@@ -70,7 +70,7 @@ float gap(float v, float ring) {
   return smoothstep(.62, .74, s);
 }
 vec4 high(vec2 p) {
-  vec2 q = p + (R.x > R.y ? vec2(-6.4, 3.4) : vec2(3.1, 3.3)); // the whirl turns round a place at the edge of the screen, so no round middle is seen
+  vec2 q = (gl_FragCoord.xy - R*(R.x > R.y ? vec2(1.02, -.04) : vec2(-.10, .26)))/U; // the whirl turns round a place outside the screen, so no round middle is seen
   q += .16*vec2(sin(P*.31), cos(P*.27)); q = rot(-.35)*q; q.y *= 1.35;
   float r = sqrt(dot(q, q) + .30), v = atan(q.y, q.x), turn = P*.20 + .10*sin(P*.9), l = log(r);
   float a = v*3. + l*4.6 + turn*3., b = v*2. + l*8.5 + turn*2. + 1.3, wave = sin(a) + .45*sin(b), lean = cos(a) + .5*cos(b);

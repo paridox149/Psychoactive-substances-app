@@ -13,17 +13,19 @@ vec4 cap(vec2 q, float tilt, float px, float seed, vec3 red, vec3 rim, vec3 flec
   vec3 lamp = normalize(vec3(.45, .70, .55)), n = vec3(q, z); float lit = clamp(dot(n, lamp), 0., 1.), e = px*1.1/(.25 + z)*1.6;
   vec3 k = mix(red*.22, red, smoothstep(.0, .75, lit)); k = mix(k, rim, smoothstep(.76, 1., far)*(.20 + .55*lit));
   k *= 1. - .12*smoothstep(.80, .98, far)*(.5 + .5*sin(atan(u.x, u.y)*70.))*smoothstep(.030, .004, px);        // fine furrows at the rim
-  k += vec3(1., .72, .58)*pow(clamp(dot(n, normalize(vec3(.30, .62, .72))), 0., 1.), 26.)*.42;
+
   vec2 g = u*3.3 + seed*3.7 + .5, id = floor(g), f = g - id;
   for (int j = -1; j < 1; j++) for (int i = -1; i < 1; i++) { // the flecks, each a small raised crumb with its shadow
     vec2 b = vec2(float(i), float(j)) + step(.5, f), me = id + b; float w = hash(me + seed*13.), a = hash(me + 7. + seed);
     vec2 d = b + .5 + .46*(vec2(a, hash(me + 19.)) - .5) - f; float big = .17 + .17*w, flat_ = max(1. - 1.*smoothstep(.70, 1., length((me + .5 - seed*3.7 - .5)/3.3)), .0);
     if (flat_ <= 0. || w < .12) continue;
-    float edge = big*flat_*(1. + .07*sin(atan(d.y, d.x)*3. + a*40.) + .05*sin(atan(d.y, d.x)*7. + w*50.)), o = length(d) - edge, sh = length(d + vec2(-.06, .09)) - edge;
-    k *= 1. - .60*smoothstep(.10, -.05, sh);
-    vec3 crumb = fleck*(.52 + .62*clamp(.55 - dot(d, vec2(.55, -.83))/big*.65, 0., 1.))*(.40 + .70*lit);
+    float v = atan(d.y, d.x), edge = big*flat_*(1. + .10*sin(v*2. + a*40.) + .06*sin(v*3. + w*50.) + .025*sin(v*5. + a*90.)), o = length(d) - edge, sh = length(d + vec2(-.05, .10)) - edge;
+    k *= 1. - .62*smoothstep(.11, -.06, sh);
+    vec2 up_ = -d/edge; float dome = sqrt(clamp(1. - dot(up_, up_)*.86, 0., 1.)), sun = clamp(.34 + .50*dome + .46*dot(up_, vec2(.42, .80)), 0., 1.15); // a raised wart: bright above, shaded below
+    vec3 crumb = fleck*mix(mix(vec3(.16, .10, .15), vec3(.60, .50, .54), L), vec3(1.06), sun*sun)*(.46 + .60*lit);
     k = mix(k, crumb, ink(o, e*3.3));
   }
+  float gloss = clamp(dot(n, normalize(vec3(.30, .62, .72))), 0., 1.); k += vec3(1., .80, .70)*(pow(gloss, 80.)*.95 + pow(gloss, 12.)*.14); // wet and shiny
   return vec4(k, on);
 }
 vec4 stalk(vec2 q, float px, vec3 pale, vec3 shade) { // below the cap, with a skirt and a thick foot
@@ -62,7 +64,7 @@ vec4 low(vec2 p) {
   return vec4(c, 1.);
 }
 vec4 mid(vec2 p) {
-  vec2 s = gl_FragCoord.xy/R; float w = R.x/U, up = R.y/U, px = 1.2/U, more = clamp(w/4.1, 1., 1.7);
+  vec2 s = gl_FragCoord.xy/R; float w = R.x/U, up = R.y/U, px = 1.2/U, more = clamp(min(w/4.1, up/6.2), 1., 1.7);
   vec2 q = vec2((s.x - .5)*w, (s.y - .5)*up);
   float tip = .05*sin(P*.31); q = rot(tip)*q;
   vec3 c = wood(p, P, mix(vec3(.10, .05, .17), vec3(.94, .82, .90), L), mix(vec3(.05, .22, .26), vec3(.80, .95, .92), L), mix(vec3(1., .46, .36), vec3(1., .78, .62), L));
