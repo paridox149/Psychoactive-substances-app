@@ -13,11 +13,13 @@ vec4 low(vec2 p) {
     float f = float(i), way = f*TAU*.4 + step(4.5, f)*.63 + .4 + .06*sin(P*.42 + f*1.9), a = mod(v - way + TAU*.5, TAU) - TAU*.5;
     float big = 4.7 + 1.3*rand(f + 4.) + .20*sin(P*.5 + f*2.3), w = 1.12 + .10*sin(P*.3 + f);
     if (abs(a) > w*1.33) continue;
-    float wave = noise(vec2(a*3.4 + f*9., P*.10 + f)) + .35*noise(vec2(a*11. + f*5., P*.13));
+    if (r > big + 1.2) continue;
+    float wave = noise(vec2(a*3.4 + f*9., P*.10 + f)) + .17 + .10*sin(a*13. + f*5. + P*.11)*sin(a*7.3 + f*2.);
     float edge = big*pow(max(cos(a/w*1.18), 0.), .34)*(.84 + .18*wave), d = (edge - r)*clamp(1.35 - abs(a/w), .22, 1.), on = smoothstep(-1./U, 1./U, d);
     c *= 1. - .42*exp(-max(r - edge, 0.)*2.4)*(1. - on)*smoothstep(1.3, .8, abs(a/w));                     // the shadow a petal lays on the next one
     if (on < .001) continue;
-    float s = r/edge, vein = noise(vec2(a*42. + f*17., r*.5 + f)), bend = noise(vec2(a*4., r*1.3 + f)), crepe = noise(vec2(a*17. + 5.*bend, r*1.5 + f*3.));
+    if (max(c.r, max(c.g, c.b)) < .02) continue;
+    float s = r/edge, vein = noise(vec2(a*42. + f*17., r*.5 + f)), bend = .5 + .5*sin(a*5. + f*4. + 1.7*sin(r*1.5 + f*2.)), crepe = noise(vec2(a*17. + 5.*bend, r*1.5 + f*3.));
     float thick = .66 + .40*vein*(1.1 - s) + .26*crepe + .4*exp(-r*.9) - .20*smoothstep(.6, 1., s);
     vec3 skin = five(f*.31, vec3(1., .58, .20), vec3(1., .38, .30), vec3(1., .40, .52), vec3(1., .50, .24), vec3(.98, .34, .40));
     skin = mix(skin, mix(vec3(.34, .10, .38), vec3(.74, .42, .66), L), exp(-r*r*.42)*.85);             // the dark spot at the foot of the petal
@@ -69,7 +71,8 @@ vec4 high(vec2 p) {
     c = mix(c, mist*(1. - .10*f), .75*smoothstep(base - .1*z, base - 2.3*z, s.y + .25*z*sin(s.x*1.1 + f*2. + P*.09)));
     if (s.y > base + 1.7*z || s.y < base - 3.9*z) continue;
     for (int j = 0; j < 2; j++) {
-      float id = n + float(j), m = hash(vec2(id, f*7. + 1.)), size = z*(.86 + .3*rand(m*9.));
+      float id = n + float(j); if (abs(x/gap - id - .5) > .92) continue;
+      float m = hash(vec2(id, f*7. + 1.)), size = z*(.86 + .3*rand(m*9.));
       vec2 q = (vec2(x, s.y) - vec2((id + .5 + .3*(m - .5))*gap, base + z*.7*(m - .5)))/size;
       q = rot(.05*sin(P*.27 + m*20.))*q;
       if (q.y > 1.3 || q.y < -3.4 || abs(q.x) > 1.3) continue;

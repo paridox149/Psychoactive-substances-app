@@ -15,10 +15,11 @@ vec4 sand(vec2 p, float mood) {
   sky = mix(sky, mix(vec3(1., .52, .44), vec3(.50, .26, .56), smoothstep(-.2, 1.2, s.y)), mood);
   if (L > .5) sky = mix(sky, vec3(1.), .35);
   float t = way.y < 0. ? (at.y - 1.6)/-way.y : 60.;
-  if (t < 40.) for (int i = 0; i < 22; i++) {
+  float t0 = t, d0 = 1.;
+  if (t < 40.) for (int i = 0; i < 13; i++) { // long steps, and once under the sand back to where the ray went in
     vec3 q = at + way*t; float d = q.y - dune(q.xz);
-    if (d < .004*t) break;
-    t += d*.60; if (t > 40.) break;
+    if (d < 0.) { t = mix(t0, t, d0/(d0 - d)); break; }
+    t0 = t; d0 = d; t += d*.92 + .006*t; if (t > 40.) break;
   }
   if (t >= 40.) return vec4(sky*.92, 1.);
   vec3 q = at + way*t; float e = .02 + .004*t, h = dune(q.xz);
@@ -36,7 +37,8 @@ vec4 sand(vec2 p, float mood) {
       float f = float(i); vec2 g = q.xz*(3.5 + 1.9*f); g += vec2(.8 + .5*f, -.6 + 1.1*f)*(P*.60 + .45*sin(P*1.1 + g.y*.4)) + .35*vec2(sin(g.y*1.3 + P*.7), cos(g.x*1.1 - P*.6));
       vec2 id = floor(g), w = fract(g) - .5; float m = hash(mod(id, 251.) + 3.*f);
       w -= .5*(vec2(hash(mod(id, 251.) + 7.), hash(mod(id, 251.) + 13.)) - .5);
-      float crowd = smoothstep(.46, .58, noise(q.xz*.50 + vec2(P*.09, 3.*f - P*.05))), big = .08 + .11*m, d = length(w) - big, px = fwidth(g.x) + .02;
+      float crowd = smoothstep(.38, .60, .5 + .27*sin(q.x*1.1 + 1.3*sin(q.z*.7 + P*.13) + f*3. + P*.17) + .23*sin(q.z*.9 - q.x*.4 - P*.11 + f*2.)); if (crowd*step(.25, m) < .01) continue;
+      float big = .08 + .11*m, d = length(w) - big, px = fwidth(g.x) + .02;
       c = mix(c, c*.42, smoothstep(.10, -.05, length(w - vec2(.05, .06)) - big)*crowd*.7);
       c = mix(c, mix(vec3(1., .86, .66), vec3(1., .34, .36), step(.62, m))*(.75 + .35*lit), smoothstep(px, -px, d)*crowd*step(.25, m));
     }
