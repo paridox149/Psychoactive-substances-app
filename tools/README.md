@@ -23,6 +23,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | `node tools/run.mjs` | the quick round: check, changes, sideways, behave, behave2, keys, site, places |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, webkit, firefox, opening |
 | `node tools/run.mjs lint,axe` | only the ones named |
+| `node tools/design.mjs`, `node tools/design-test.mjs` | the preview of a new look in `tools/out/design`, and its test: see `tools/design/README.md` |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
 
 | Test | What it looks at |
