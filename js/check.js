@@ -120,6 +120,23 @@ function checkData(everything) {
       PAIR_FLOOR_RAW.flatMap(p => p.a.concat(p.b)),
       "pair minimums"
     );
+    // The words of the search: ids, groups and sections exist, and what is compared without accents is written without them.
+    refer(Object.keys(WORDS.more), "data/words.js, more");
+    WORDS.absent.forEach(a => {
+      const w = "data/words.js, " + a[0];
+      need(a.length === 4 && filled(a[0]) && filled(a[1]), w, "[English, Portuguese, other names, group]");
+      need(!a[3] || CATS.some(c => c.id === a[3]), w, "unknown group " + a[3]);
+      a.slice(0, 3)
+        .flatMap(split1)
+        .forEach(t => need(!readKnown(t).length, w, t + " is also a name of " + readKnown(t).join(", ")));
+    });
+    WORDS.parts.forEach(p =>
+      need(NAV.some(n => n[0] === p.to) && filled(UI.en[p.label]), "data/words.js, " + p.w, "unknown section or label")
+    );
+    [WORDS.danger, WORDS.dangerFull, WORDS.skip]
+      .concat(WORDS.parts.map(p => p.w))
+      .flatMap(split1)
+      .forEach(t => need(/^[a-z0-9 ]+\*?$/.test(t), "data/words.js, " + t, "small letters without accents only, a star at the end"));
     [
       ["EMERGENCY", EMERGENCY],
       ["GENERAL", GENERAL],

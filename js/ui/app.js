@@ -297,6 +297,14 @@ function App() {
     setEmgId(ex && chose.current ? selId : "");
     show("emg");
   });
+  // From the search: about names the substance typed with a word of danger, "" means something else, null nothing.
+  const helpWith = useFn(about => {
+    if (about === null) help();
+    else {
+      setEmgId(about);
+      show("emg");
+    }
+  });
   const unzoom = useFn(() => {
     clearTimeout(timers.current.zoom);
     setZoom(z => z && { i: z.i, out: true });
@@ -397,13 +405,14 @@ function App() {
     } else window.scrollTo({ top: far1 ? at : 0, behavior: "instant" });
     settle(far1 ? 1 : 0);
   };
-  // Opens a substance. keep (arrows) stays at the section being read, so entries can be flipped through; otherwise its name is shown.
+  // Opens a substance. keep (arrows) stays at the section being read, so entries can be flipped through; to names a section; otherwise its
+  // name is shown.
   const open = useFn((id, o) => {
     o = o || {};
     if (!byId(id)) return;
     const r = hero.current && hero.current.getBoundingClientRect(),
       gone = !r || r.bottom < (wide ? bars.current.top : 70) || r.left >= vw || r.right <= 0,
-      at = o.keep && ex && gone ? (jump.current >= 0 ? NAV[jump.current][0] : active) : "",
+      at = o.to ? o.to : o.keep && ex && gone ? (jump.current >= 0 ? NAV[jump.current][0] : active) : "",
       d = o.el && o.el.querySelector(".dish"),
       was = want.current;
     want.current = id;
@@ -636,10 +645,32 @@ function App() {
       }
     );
   });
-  const toMix = useFn(() => {
-    const full = mixIds.indexOf(selId) < 0 && mixIds.length >= MIX_MAX,
-      l = full || mixIds.indexOf(selId) >= 0 ? mixIds : mixIds.concat(selId);
-    go("mix", () => setMixIds(l), full ? () => say(u.mixFull) : l.length < 2 ? addMix : null);
+  const joinMix = useFn(id => {
+    const full = mixIds.indexOf(id) < 0 && mixIds.length >= MIX_MAX,
+      l = full || mixIds.indexOf(id) >= 0 ? mixIds : mixIds.concat(id);
+    go(
+      "mix",
+      () => {
+        setMixIds(l);
+        clean();
+      },
+      full ? () => say(u.mixFull) : l.length < 2 ? addMix : null
+    );
+  });
+  const toMix = useFn(() => joinMix(selId));
+  // A mix typed into the search takes the place of the one before it.
+  const showMix = useFn(ids => {
+    const was = mixIds;
+    go(
+      "mix",
+      () => {
+        setMixIds(ids);
+        clean();
+      },
+      () => {
+        if (was.some(x => ids.indexOf(x) < 0)) say(u.mixNew, u.undo, undoMix(was, true));
+      }
+    );
   });
 
   const drawHero = useFn(() => put(o => ({ rules: !o.rules }))),
@@ -986,9 +1017,15 @@ function App() {
     shared = { sub, lang, u }; // snug: the name would not fit beside the specimen
   const findSet = useFn(p => setFind(v => Object.assign({}, v, p))),
     askSet = useFn(p => setAsk(v => Object.assign({}, v, p))),
-    pickItem = useFn((id, el) => open(id, { el }));
+    pickItem = useFn((id, el) => open(id, { el })),
+    toPart = useFn((id, to) => open(id || selId, { to })),
+    act = { emg: helpWith, mix: showMix, med: joinMix, part: toPart },
+    actEmg = { emg: helpWith };
   const finder = x =>
-    h(Finder, Object.assign({ u, lang, theme, sel: [selId], f: find, setF: findSet, saved: prefs.saved, recent, onPick: pickItem }, x));
+    h(
+      Finder,
+      Object.assign({ u, lang, theme, sel: [selId], f: find, setF: findSet, saved: prefs.saved, recent, act, onPick: pickItem }, x)
+    );
   const tool = (k, label, fn, body) =>
     h("button", { key: k, type: "button", className: "tool tool-" + k, "aria-label": label, title: label, onClick: fn }, body);
   const tools = h(
@@ -1278,6 +1315,7 @@ function App() {
           sel: panel.for === "with" ? [mixWith] : [cmp[panel.for]],
           skip: panel.for === "with" ? selId : panel.for === "b" ? cmp.a : null,
           meds: panel.for === "with",
+          act: actEmg,
           onPick: answer
         })
       ),
@@ -1298,7 +1336,19 @@ function App() {
             u.mixDone + (mixIds.length ? " (" + mixIds.length + ")" : "")
           )
         },
-        h(Finder, { u, lang, theme, multi: true, meds: true, saved: prefs.saved, sel: mixIds, f: ask, setF: askSet, onPick: toggleMix })
+        h(Finder, {
+          u,
+          lang,
+          theme,
+          multi: true,
+          meds: true,
+          saved: prefs.saved,
+          sel: mixIds,
+          f: ask,
+          setF: askSet,
+          act: actEmg,
+          onPick: toggleMix
+        })
       ),
     panel &&
       panel.id === "set" &&
