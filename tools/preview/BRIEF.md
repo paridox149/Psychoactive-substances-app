@@ -9,6 +9,7 @@ This is a preview: nothing here is in the live guide.
 - Good-looking, vivid, stylish and professional, and it must make sense for the substance.
 - Every substance distinct: another one with different colours does not count.
 - The three doses clearly different from each other, and true to what people report at that dose.
+- Nothing follows or answers the mouse or a finger: the owner found it ugly. There is no input for it in a look.
 - The layout of the guide stays exactly as it is. No eyes: the one rare eye in LSD high is the only one.
 - Doses, warnings, ratings and sources of the guide are not touched.
 

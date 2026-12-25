@@ -42,7 +42,7 @@ async function bench(ids) {
       const at = [W * 0.3, H * 0.6], far = Math.hypot(Math.max(at[0], W - at[0]), Math.max(at[1], H - at[1])) + 2 * unit, v = o.wave ?? 1;
       art.draw({
         look: o.look, color: o.color, page: o.light ? "#f5f3fa" : "#0f0b19", light: o.light, phase: o.t * (LOOKS[o.look].pace || 1), unit, x: x * W, y: y * H,
-        wave: [...at, v >= 1 ? 1e5 : (v * v * (3 - 2 * v) * 0.75 + v * 0.25) * far - unit, unit * 0.6], to: o.dose, from: o.from ?? o.dose, trail: new Float32Array(24)
+        wave: [...at, v >= 1 ? 1e5 : (v * v * (3 - 2 * v) * 0.75 + v * 0.25) * far - unit, unit * 0.6], to: o.dose, from: o.from ?? o.dose
       });
       return true;
     };
