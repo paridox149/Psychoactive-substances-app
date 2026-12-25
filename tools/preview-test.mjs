@@ -220,7 +220,7 @@ const tests = {
           await page.evaluate(() => {
             BACKDROP.hold(false);
             window.seen = [];
-            const look = () => (seen.push([...BACKDROP.now.mid.slice(0, 2), scrollY || document.querySelector(".page")?.scrollTop || 0, ...BACKDROP.now.row.map(r => r[2])]), (window.due = requestAnimationFrame(look)));
+            const look = () => (seen.push([...BACKDROP.now.mid.slice(0, 2), scrollY || document.querySelector(".page")?.scrollTop || 0]), (window.due = requestAnimationFrame(look)));
             look();
           });
           const finger = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: w * 0.3, y }] });
@@ -233,8 +233,8 @@ const tests = {
             await finger("touchEnd");
             await wait(page, 60);
           }
-          const moved = await page.evaluate(() => (cancelAnimationFrame(due), [Math.max(...seen.map(s => s[2])), new Set(seen.map(s => s[0] + "," + s[1])).size, Math.max(...seen.flatMap(s => s.slice(3)))]));
-          ok(moved[0] > 200 && moved[1] === 1 && moved[2] === 0, `${name}: under a scrolling finger its middle stays and nothing follows the finger`, moved);
+          const moved = await page.evaluate(() => (cancelAnimationFrame(due), [Math.max(...seen.map(s => s[2])), new Set(seen.map(s => s[0] + "," + s[1])).size]));
+          ok(moved[0] > 200 && moved[1] === 1, `${name}: under a scrolling finger its middle stays`, moved);
           await page.evaluate(() => (scrollTo(0, 0), document.querySelectorAll(".page").forEach(e => (e.scrollTop = 0))));
         }
       ok(!page.errs.length, `${w}x${h} ${layout}: no errors`, page.errs);
@@ -444,6 +444,20 @@ const tests = {
     ok(await page.evaluate(() => [...Array(40)].every((_, i) => !document.elementsFromPoint(10 + i * 9, 150 + i * 15).some(e => e.matches(".alive")))), "the background takes no touch");
     ok(!page.errs.length, "no errors", page.errs);
     await ctx.close();
+    // A mouse that moves over the art leaves no trace in it
+    const m = await open({ w: 1440, h: 900, mobile: false });
+    for (const id of SOME) {
+      await pick(m.page, id, 2);
+      await shown(m.page, id, 2);
+      await m.page.evaluate(id => ((document.querySelector(".app").style.visibility = "hidden"), (LOOKS[id].pace = 1e-9)), id); // the art alone, its clock all but stopped
+      await m.page.mouse.move(300, 300);
+      await wait(m.page, 1500);
+      const calm = await m.page.screenshot();
+      await m.page.mouse.move(900, 500, { steps: 12 });
+      ok(calm.equals(await m.page.screenshot()), id + ": nothing follows the mouse");
+      await m.page.evaluate(() => (document.querySelector(".app").style.visibility = ""));
+    }
+    await m.ctx.close();
     // A phone that saves its battery shows 30 pictures a second: the background must stay sharp all the same
     const z = await b.newContext({ viewport: { width: 390, height: 844 } });
     await z.addInitScript(() => {
