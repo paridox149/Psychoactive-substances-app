@@ -47,8 +47,8 @@ vec4 ring(float r, float angle, float n, float len, float w, float gate, float s
   float v = angle*n + seed; vec4 o = vec4(0.);
   for (int j = 0; j < 2; j++) { // two that overlap
     float k = floor(v + .5*float(j)), h = hash(vec2(mod(k, n), seed)), x = v - (k + .5 - .5*float(j)) + .28*(h - .5);
-    float l = len*(.72 + .28*h)*grown, y = r/l; if (y > 1.05) continue; float half_ = w*pow(max(sin(clamp(y*.93 + .07, 0., 1.)*3.1), 0.), .55)*(.8 + .35*y)*mix(.7, 1., gate);
-    float across = (x + .10*sin(y*3. + h*9.)*y)*TAU/n*r, d = max(abs(across) - half_, (r - l)*.6), on = ink(d, px); o.a += exp(-max(d, 0.)*16.)*.42*(1. - o.a)*(1. - on)*(1. - .55*L)*step(r, l*1.02); if (on < .004) continue;
+    float l = len*(.72 + .28*h)*grown, y = r/l; if (y > 1.05) continue; float half_ = w*sqrt(max(sin(clamp(y*.93 + .07, 0., 1.)*3.1), 0.))*(.8 + .35*y)*mix(.7, 1., gate);
+    float across = (x + .10*sin(y*3. + h*9.)*y)*TAU/n*r; if (abs(across) > half_ + .22) continue; float d = max(abs(across) - half_, (r - l)*.6), on = ink(d, px); o.a += exp(-max(d, 0.)*16.)*.42*(1. - o.a)*(1. - on)*(1. - .55*L)*step(r, l*1.02); if (on < .004) continue;
     float u = across/max(half_, .001), lit = .60 + .28*u*(h > .5 ? 1. : -1.) + .20*sin(h*40.); vec3 c = mix(mix(root, body, smoothstep(.10, .48, y)), tip, smoothstep(.55, 1., y));
     c *= (.60 + .60*lit)*mix(.62, 1., smoothstep(.02, .34, y)); c *= 1. - .14*smoothstep(.30, .0, abs(u)); c += .10*tip*smoothstep(.45, .95, abs(u))*on;
     o.rgb += c*on*(1. - o.a); o.a += on*(1. - o.a);
@@ -74,13 +74,13 @@ vec4 mid(vec2 p) {
     }
     vec3 gold = vec3(1., .74, .22), pink = i == 1 ? vec3(1., .46, .42) : vec3(1., .30, .55), pale = mix(vec3(1., .66, .74), vec3(1., .88, .91), L); pink = mix(pink, vec3(1.), .28*L);
     for (int j = 0; j < 5; j++) { // from the inner ring to the outer one
-      float g = float(j), gate = slow(clamp(.62 + .52*sin(t - g*.55), 0., 1.)); if (o.a > .985) break;
+      float g = float(j), gate = slow(clamp(.62 + .52*sin(t - g*.55), 0., 1.)); if (o.a > .985) break; if (r > (.85 + .52*g)*mix(.40, 1., gate)*1.02) continue;
       vec4 k = ring(r, angle, j < 2 ? 26. : 34., .85 + .52*g, .070 + .012*g, gate, g + 3. + f*7., px/big, gold, mix(mix(gold, pink, .55), pink, min(g*.45, 1.)), mix(pale, pink, .18*g));
       o.rgb += k.rgb*(1. - o.a); o.a += k.a*(1. - o.a);
     }
   }
   vec3 c = back*(1. - o.a) + o.rgb;
-  for (int i = 0; i < 8; i++) { // pollen in the light
+  for (int i = 0; i < 7; i++) { // pollen in the light
     float f = float(i), h = rand(f*5.3), y = mod(P*(.12 + .12*h) + h*30., 1.2) - .1; vec2 at = vec2(fract(h*7.7) + .05*sin(P*.4 + f), y)*R/U; float d = length(gl_FragCoord.xy/U - at), r = .035 + .05*fract(h*13.); if (d > .4) continue;
     c += vec3(1., .78, .36)*(smoothstep(r, r*.3, d) + .25*exp(-d*d*40.))*.55*smoothstep(-.1, .1, y)*smoothstep(1.1, .8, y)*(1. - .75*L);
   }
