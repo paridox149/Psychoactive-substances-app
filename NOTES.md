@@ -3,6 +3,8 @@
 A bilingual (English and Portuguese) harm-reduction reference on 50 psychoactive substances. Plain files, no build step: what is
 published is what is written here. React 18 is used through `h(tag, properties, children)`, without JSX.
 
+What will be built next, and in which order: `PLAN.md` in the repository.
+
 ## Rules
 
 - Doses, verdicts, risk scores, warnings, emergency steps and sources change only when the owner asks for that change and a source
