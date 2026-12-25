@@ -446,16 +446,26 @@ const tests = {
     await ctx.close();
     // A mouse that moves over the art leaves no trace in it
     const m = await open({ w: 1440, h: 900, mobile: false });
+    await m.page.addStyleTag({ content: ".art-only body *{visibility:hidden!important} .art-only .alive{visibility:visible!important}" });
     for (const id of SOME) {
       await pick(m.page, id, 2);
       await shown(m.page, id, 2);
-      await m.page.evaluate(id => ((document.querySelector(".app").style.visibility = "hidden"), (LOOKS[id].pace = 1e-9)), id); // the art alone, its clock all but stopped
-      await m.page.mouse.move(300, 300);
-      await wait(m.page, 1500);
-      const calm = await m.page.screenshot();
-      await m.page.mouse.move(900, 500, { steps: 12 });
-      ok(calm.equals(await m.page.screenshot()), id + ": nothing follows the mouse");
-      await m.page.evaluate(() => (document.querySelector(".app").style.visibility = ""));
+      await m.page.evaluate(id => (document.documentElement.classList.add("art-only"), (LOOKS[id].pace = 1e-30)), id); // the art alone, its clock stopped
+      let same = false; // right after a change the picture still settles a little, so it has a few tries. What follows a mouse fails them all
+      for (let n = 0; n < 5 && !same; n++) {
+        await m.page.mouse.move(300, 300);
+        await wait(m.page, 1200);
+        const calm = await m.page.screenshot();
+        let going = true;
+        const move = (async () => { for (let i = 0; going; i++) await m.page.mouse.move(700 + 300 * Math.sin(i / 9), 450, { steps: 2 }); })();
+        await wait(m.page, 700);
+        const busy = await m.page.screenshot(); // while the mouse is moving
+        going = false;
+        await move;
+        same = calm.equals(busy);
+      }
+      ok(same, id + ": nothing follows the mouse");
+      await m.page.evaluate(() => (document.documentElement.classList.remove("art-only")));
     }
     await m.ctx.close();
     // A phone that saves its battery shows 30 pictures a second: the background must stay sharp all the same
