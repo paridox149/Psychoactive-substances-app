@@ -3,7 +3,7 @@
 Decided on 25 December 2026: every idea below will be built. No more substances are planned. Mark an idea as done here, with its version,
 in the same commit that adds it. How the site is organised, its rules and how to change it: [NOTES.md](NOTES.md). Read that first.
 
-Where things stand: version 6.7. The copy as a Claude artifact has everything except use without internet and the icon of its own, which work at
+Where things stand: version 6.8. The copy as a Claude artifact has everything except use without internet and the icon of its own, which work at
 the public address only. Sizes: S small, M medium, L large.
 
 ## First task: a combined preview of the visual ideas
