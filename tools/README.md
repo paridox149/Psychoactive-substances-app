@@ -8,6 +8,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 | --- | --- |
 | `node tools/check.mjs` | is every entry complete, in both languages, every file listed, the version and the count of substances the same everywhere? |
 | `node tools/changes.mjs [commit or folder] [--all]` | what changed in amounts, texts, warnings, all pair verdicts and risk bars, compared with the last commit; an error if anything got milder |
+| `node tools/search.mjs` | does the search understand typing mistakes, medicines, two names, words of danger and names the guide lacks? `--ask "words"` shows how it reads something |
 | `node tools/new.mjs <id> <group> --after <id>` | starts a new substance |
 | `node tools/version.mjs 6.6 "What changed."` | sets the version and its line in the history |
 | `node tools/single.mjs [file.html]` | the whole guide as one file that works without internet |
@@ -20,7 +21,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, sideways, behave, behave2, keys, site, places |
+| `node tools/run.mjs` | the quick round: check, changes, search, sideways, behave, behave2, keys, site, places |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, webkit, firefox, opening |
 | `node tools/run.mjs lint,axe` | only the ones named |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
