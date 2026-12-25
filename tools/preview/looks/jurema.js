@@ -45,7 +45,7 @@ vec4 twig(vec2 q, float w, float seed, float lamp) { // a branch along x with it
   float on = smoothstep(px, -px, d); if (on <= 0.) return vec4(0.); float z = clamp(q.y/w, -1., 1.), h = sqrt(max(1. - z*z, 0.)); vec3 k = mix(vec3(.10, .055, .14), vec3(.52, .34, .52), clamp(.62*z + .45*h, 0., 1.)*(.3 + .7*lamp)*(.7 + .5*noise(vec2(q.x*2.2, z*2. + seed)))); k += vec3(.70, .72, 1.)*smoothstep(.030, .0, -d)*step(0., q.y)*.55*lamp; return vec4(k, on);
 }
 vec4 mid(vec2 p) {
-  vec2 s = gl_FragCoord.xy/R, moon = vec2(-2.05, .55); float dm = length(p - moon); vec3 c = mix(vec3(.02, .03, .13), vec3(.16, .08, .36), smoothstep(-.1, 1.1, s.y)); c += vec3(.38, .42, .95)*exp(-dm*.62)*.62; c = mix(c, vec3(.34, .20, .62), smoothstep(.40, .80, noise(p*vec2(.5, 1.2) + vec2(P*.05, 0.)))*.40*exp(-dm*.12));
+  vec2 s = gl_FragCoord.xy/R, moon = R.x > R.y ? vec2(2.5, 1.0) : vec2(-2.05, .55); float dm = length(p - moon); vec3 c = mix(vec3(.02, .03, .13), vec3(.16, .08, .36), smoothstep(-.1, 1.1, s.y)); c += vec3(.38, .42, .95)*exp(-dm*.62)*.62; c = mix(c, vec3(.34, .20, .62), smoothstep(.40, .80, noise(p*vec2(.5, 1.2) + vec2(P*.05, 0.)))*.40*exp(-dm*.12));
   if (dm < .82) c = mix(c, mix(vec3(.80, .84, 1.), vec3(1., .96, .90), noise((p - moon)*1.7 + 5.))*(.80 + .25*noise((p - moon)*3.9)), smoothstep(.80, .785, dm));
   for (int i = 0; i < 6; i++) { // branches from far to near
     float f = float(i), near = i < 2 ? 0. : 1., way = mod(f, 2.)*2. - 1.; vec2 at = i == 0 ? vec2(0., 1.6) : i == 1 ? vec2(0., -1.7) : i == 2 ? vec2(0., 1.75) : i == 3 ? vec2(0., -.55) : i == 4 ? vec2(0., -2.75) : vec2(0., -4.9);
@@ -71,7 +71,7 @@ float tree(vec2 q, float seed, float wind) { // a thorn tree with its foot at 0.
   return d;
 }
 vec4 high(vec2 p) {
-  vec2 eye = vec2(-1.35 + .10*sin(P*.13), -.75), v = p - eye; float r = length(v*vec2(1., .72)), go = P*.055;                       // the far point of the path
+  vec2 eye = vec2((R.x > R.y ? 2.2 : -1.35) + .10*sin(P*.13), -.75), v = p - eye; float r = length(v*vec2(1., .72)), go = P*.055;                       // the far point of the path
   vec3 fog = mix(vec3(.10, .025, .25), vec3(.62, .20, 1.), exp(-r*.95)) + vec3(.55, .10, .40)*exp(-r*r*1.1)*.5, shine = vec3(0.); if (L > .5) fog = fog*1.3 + vec3(.22, .12, .34);
   vec3 c = fog*(.80 + .4*noise(vec2(v.x*1.1, v.y*.5 - P*.05)));
   // small lights, very far inside. They tremble a little and never come nearer

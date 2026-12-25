@@ -23,7 +23,7 @@ vec4 low(vec2 p) {
   p += .05*vec2(sin(p.y*.7 + P*.3), cos(p.x*.6 - P*.26));
   for (int i = 0; i < 7; i++) {
     float f = float(i); vec3 a = i == 0 ? vec3(-3.2, 1.7, 1.5) : i == 1 ? vec3(6.8, .9, 1.7) : i == 2 ? vec3(3.6, -3.4, 1.8) : i == 3 ? vec3(-3.6, -4.6, 1.7) : i == 4 ? vec3(-.1, -4.0, 2.0) : i == 5 ? vec3(-2.5, -1.5, 1.75) : vec3(.1, .05, 2.25);
-    if (i == 2) a = vec3(4.1, -.9, 2.3); a.xy += .10*vec2(sin(P*.21 + f*2.), cos(P*.17 + f*3.)); float breath = 1. + .025*sin(P*.5 + f*1.7); vec2 q = (p - a.xy)/a.z/breath; float r = length(q); if (r > 1.6) continue;
+    if (i == 2) a = vec3(4.1, -.9, 2.3); if (i == 3 && R.x > R.y) a = vec3(6.5, -2.9, 1.8); a.xy += .10*vec2(sin(P*.21 + f*2.), cos(P*.17 + f*3.)); float breath = 1. + .025*sin(P*.5 + f*1.7); vec2 q = (p - a.xy)/a.z/breath; float r = length(q); if (r > 1.6) continue;
     float far = i < 4 && i != 2 ? .10 : i < 5 ? .035 : .012;
     c *= 1. - .55*smoothstep(1.35, .80, length(q + vec2(-.10, .16)));
     vec4 g = glory(q, 1., far, petal(mod(f, 4.)), heart(mod(f, 4.)), f*1.3 + .05*sin(P*.16 + f)); g.rgb *= far > .05 ? .62 : 1.; c = mix(c, g.rgb, g.a);

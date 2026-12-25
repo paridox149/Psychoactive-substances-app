@@ -6,13 +6,13 @@
 LOOKS.ibogaine = { pace: 1, lift: 0.4, code: `
 vec3 day(vec3 c) { float m = max(c.r, max(c.g, c.b)); return L > .5 ? c*mix(.42, 1., min(m, 1.))/max(m, .04) : c; } // on a light page shadows stay deep colours instead of going white
 vec4 low(vec2 p) {
-  p.x += 1.45; float x0 = .22*sin(p.y*.55 + 1.) + .08*sin(p.y*1.7), wide = .34 + .055*(p.y + 2.) + .05*noise(vec2(p.y*1.6, 3.)) , x = p.x - x0;
+  float plant = floor((p.x + 1.45)/6. + .5); p -= vec2(plant*6. - 1.45, plant*1.7); p.x *= 1. - 2.*mod(plant, 2.); float x0 = .22*sin(p.y*.55 + 1.) + .08*sin(p.y*1.7), wide = .34 + .055*(p.y + 2.) + .05*noise(vec2(p.y*1.6, 3.)) , x = p.x - x0;
   vec3 c = mix(vec3(.05, .022, .035), vec3(.13, .055, .05), noise(p*.55 + 3.)); c += vec3(.34, .17, .03)*exp(-abs(x)*.62)*(.6 + .4*sin(P*.35 + p.y*.4));
   float grit = noise(p*9.); c *= .82 + .36*grit;                                     // earth
   // root hairs: from both sides of the root, thin, hanging, each with a length of its own
   float side = x < 0. ? 0. : 1., ax = abs(x) - wide;
   for (int k = 0; k < 3; k++) {
-    float g = float(k), n = k == 0 ? 8.5 : k == 1 ? 3.6 : 1.35, reach = k == 0 ? .55 : k == 1 ? 1.5 : 3.4, warp = .22*sin(ax*1.5 + g*5. + p.y*1.1 + side*4.) + .12*sin(ax*3.1 - p.y*1.9 + g*2. + side*9.);
+    float g = float(k), n = k == 0 ? 8.5 : k == 1 ? 3.6 : 1.35, reach = k == 0 ? .55 : k == 1 ? 1.5 : 2.6, warp = .22*sin(ax*1.5 + g*5. + p.y*1.1 + side*4.) + .12*sin(ax*3.1 - p.y*1.9 + g*2. + side*9.);
     float drop = ax*(1.25 - .15*ax ) + 1.5*warp*min(ax, 1.3) + .05*sin(ax*4. + P*.3 + p.y), v = (p.y + drop)*n + side*37.4, id = floor(v), me = rand(id + 3. + g*11.), len = reach*(.25 + .75*me), at = .5 + .56*(rand(id + 9.) - .5);
     float d = abs(v - id - at)/n*.66, t = clamp(ax/len, 0., 1.), w = (k == 2 ? .085 : .026)*(1. - .85*t); if (ax < -.1 || ax > len) continue;
     vec3 k3 = k == 2 ? mix(vec3(.30, .13, .06), vec3(.86, .52, .18), smoothstep(w, -w, (v - id - at)/n)) : vec3(.88, .60, .26)*(k == 0 ? .55 : .70)*(1. - .5*t); c = mix(c, k3, smoothstep(w + .010, w*.5, d));
@@ -20,7 +20,7 @@ vec4 low(vec2 p) {
   // rings of gold around it, half in front and half behind. They hum: a wave stands on each of them
   vec3 front = vec3(0.), back = vec3(0.);
   for (int i = 0; i < 8; i++) {
-    float f = float(i), y = mod(f*1.32 + P*.055, 10.56) - 6.9; if (abs(p.y - y) > 1.25) continue; float near = smoothstep(-6.9, -5.9, y)*smoothstep(3.6, 2.6, y), a = .95 + 1.9*rand(f + 2.) + .10*sin(P*.4 + f), b = a*(.24 + .02*sin(P*.3 + f*2.));
+    float f = float(i), y = mod(f*1.32 + P*.055, 10.56) - 6.9; if (abs(p.y - y) > 1.25) continue; float near = smoothstep(-6.9, -5.9, y)*smoothstep(3.6, 2.6, y)*smoothstep(3., 2.8, abs(p.x)), a = .95 + 1.6*rand(f + 2. + plant*3.) + .10*sin(P*.4 + f), b = a*(.24 + .02*sin(P*.3 + f*2.));
     vec2 q = p - vec2(.22*sin(y*.55 + 1.) + .08*sin(y*1.7), y); q = rot(.09*sin(P*.17 + f*1.9))*q; if (abs(q.y) > b*1.3 + .35) continue;
     vec2 e = q/vec2(a, b); float r = length(e), far = r/max(length(e/vec2(a, b)), .001); if (r < .6 || (r - 1.4)*far > .4) continue;
     float v = atan(e.y, e.x), hum = .5 + .5*sin(P*.55 + f*2.4), wave = .020*hum*sin(v*(16. + 2.*mod(f, 4.)))*cos(P*5. + f);

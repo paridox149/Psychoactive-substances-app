@@ -59,7 +59,7 @@ vec4 mid(vec2 p) {
     float open = smoothstep(-.55, .65, sin(v + t*1.5 + 1.) + .45*sin(2.*v - t + f)), d = (r - R_)/R_, out_ = max(d, 0.);  // on this side the edge is gone already
     // what was inside leaves in long threads that bend as they go
     float bend = (v + .55*out_*sin(P*.21 + f) + .22*sin(r*1.7 - P*.6 + f*2.))/TAU + 2., y = r*.75 - mod(P*.42, 512.) + f*9.;
-    float th = turn(bend, y, 30.)*.6 + turn(bend, y*1.5 + 40., 71.)*.4, stream = open*smoothstep(2.3, .1, out_)*smoothstep(.36 + .22*out_, .72 + .2*out_, th + .30*exp(-out_*3.));
+    float th = turn(bend, y*.8, 11.)*.7 + turn(bend, y*1.2 + 40., 26.)*.3, stream = open*smoothstep(3., .1, out_)*smoothstep(.36 + .22*out_, .72 + .2*out_, th + .30*exp(-out_*3.));
     float body = smoothstep(.010 + .50*open, -.010 - .40*open, d);
     vec2 n = q/R_; float h = sqrt(max(1. - dot(n, n), 0.)), up = .5 + .5*dot(n, vec2(-.5, .78)), inner = silk(q*.9 + 3., P*.35);
     vec3 k = mix(vec3(.52, .07, .40), vec3(1., .22, .42), smoothstep(.05, .75, up + .25*inner - .1));
