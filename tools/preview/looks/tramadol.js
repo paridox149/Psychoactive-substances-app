@@ -52,7 +52,7 @@ float branch(vec2 q, float r, float seed) { // how far the nearest arm is from q
   for (int j = 0; j < 2; j++) { // the two lanes nearest to it
     float lane = floor(x - .5) + float(j), id = mod(lane, many), up = id, lost = 0., own = lane + .5 + .45*(hash(vec2(id + seed*31., i + 77.)) - .5);
     float from = i < .5 ? own : (floor(lane*.5) + .5 + .45*(hash(vec2(floor(id*.5) + seed*31., i + 76.)) - .5))*2., d = abs(x - mix(from, own, smoothstep(0., .8, at)))/many*TAU*r;
-    if (d > min(best, .5)) continue;
+    if (d > min(best, .42)) continue;
     for (int k = 1; k < 6; k++) { // an arm that ended further in has no children
       float n = i - float(k); if (n < 0.) break;
       up = floor(up*.5); lost = max(lost, step(hash(vec2(up + seed*31., n*5. + 1.)), .26 + .03*n));
@@ -66,9 +66,9 @@ float branch(vec2 q, float r, float seed) { // how far the nearest arm is from q
 vec4 high(vec2 p) {
   vec2 s = gl_FragCoord.xy/U, all = R/U;
   // what is left of the two currents, nearly dark
-  vec2 q = rot(.90)*(p + vec2(1.3, 1.4)); vec4 w = stream(q*.55, P*.16, 3.);
-  vec3 c = mix(vec3(.030, .020, .050), vec3(.17, .085, .045), w.y*w.y) + vec3(.02, .05, .07)*w.x;
-  if (L > .5) c = mix(vec3(.62, .54, .68), vec3(.76, .64, .72), w.y);
+  vec2 q = rot(.90)*(p + vec2(1.3, 1.4))*.55; float t_ = P*.16, a = q.y + .42*sin(q.x*.55 - t_*.5 + 3.) + .16*sin(q.x*1.3 + t_*.4 + 6.), body = sin(3.14159*fract(a*5.2 + 1.1*noise(vec2(q.x*.42 - t_*.35, a*1.3 + 15.))));
+  vec3 c = mix(vec3(.030, .020, .050), vec3(.17, .085, .045), body*body);
+  if (L > .5) c = mix(vec3(.62, .54, .68), vec3(.76, .64, .72), body);
   for (int i = 0; i < 3; i++) {
     float f = float(i), t = P/(9.5 + 1.7*f) + f*.37, one = mod(floor(t), 173.), h = fract(t), seed = mod(one + f*57., 61.);
     vec2 at = all*(vec2(.12, .10) + vec2(.76, .80)*vec2(rand(seed + 1.), rand(seed + 2.)));
