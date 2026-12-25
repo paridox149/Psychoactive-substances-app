@@ -24,6 +24,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | `node tools/run.mjs` | the quick round: check, changes, search, sideways, behave, behave2, keys, site, places |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, webkit, firefox, opening |
 | `node tools/run.mjs lint,axe` | only the ones named |
+| `node tools/pictures.mjs` | compares pictures of every screen before and after a change: [below](#comparing-pictures) |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
 
 | Test | What it looks at |
@@ -40,3 +41,29 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 Each test can run alone and takes another page as its first argument: `node tools/behave.mjs /path/to/site mix,compare`.
 A test that was not run, for example because a browser is missing, is listed as not run and does not count as passed.
+
+## Comparing pictures
+
+`node tools/pictures.mjs` opens the guide before and after a change side by side, takes both through the same steps and compares about
+1,700 pictures in two to three minutes: every screen, scrolled to its end, in nine views (phone, tablet, computer; both languages, themes
+and layouts; smallest and largest text), and the pages of all substances in both languages. Without a change of any file it stops at once.
+
+| Command | What it compares |
+| --- | --- |
+| `node tools/pictures.mjs` | this copy with the place where its branch left `main`; on `main`, with the last commit |
+| `node tools/pictures.mjs b6ec827` | this copy with that commit, branch or folder |
+| `node tools/pictures.mjs main tools/out/preview` | any two versions |
+| `... --views phone-en,computer --screens panels,heroin` | only a part, in seconds: good while working. The names are in `pictures.mjs` and `screens.mjs` |
+| `... --out mine` | into `tools/out/mine`, when two comparisons run at the same time |
+
+It ends with 0 if nothing differs, 1 if something does, 2 if a screen no longer opens or the page reports an error. A difference is not a
+mistake yet: what was meant to change differs too. Read the list of places first. A place that has nothing to do with the change is the
+mistake to look for. Each picture in `tools/out/pictures` shows before, after, and the changes in pink; `report.html` holds them in one
+file that can be sent.
+
+- What a change only pushed further down is not reported again. The list says how many pixels were added or removed, and between which texts.
+- Only Chromium, and with reduced motion: movement, the opening and Safari's own mistakes are not seen. In content that was pushed up or
+  down, an element that moved by a single pixel is not seen either.
+- A new screen or state belongs in `screens.mjs`. `tour.mjs` takes its pictures from the same list.
+- `node tools/pictures-test.mjs` tests the comparison itself with planted mistakes (a minute), `node tools/pictures-test.mjs same` with two
+  equal copies, where not one picture may differ (three minutes). Both only after a change to these tools.
