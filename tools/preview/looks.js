@@ -13,7 +13,7 @@ uniform vec3 K, G;       // colour of the substance; colour of the page
 uniform vec4 W;          // the change of level: a wave from (x, y) that has come z pixels far; w = how soft its front is
 uniform vec2 D;          // the level inside the wave and outside of it
 const float TAU = 6.2831853;
-float rand(float x) { return fract(sin(x*91.17 + 3.7)*43758.547); }
+float rand(float x) { x = fract(x*.1031 + .617); x *= x + 33.33; return fract(x*(x + x)); } // without sin, which every graphics chip rounds in its own way
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6. - 15.) + 10.);
