@@ -1,7 +1,8 @@
 /* Methadone. It leaves the body so slowly that each day adds to the one before. Low: one layer of coloured glass, calm and even, with a fine
    grain. Medium: day after day another sheet slides over the last one, which has not gone and still shows through. High: the pile, seen from
    the side, has filled the view, and an uneven pulse runs through it, for the irregular heart rhythm.
-   Source: the guide's text for each dose. The colours are those of the liquid that clinics hand out: green, amber and red */
+   Source: the guide's text for each dose. Green, yellow and red are the colours it gives for the liquid; the two blues and the
+   glass are a choice of this guide */
 LOOKS.methadone = { lift: 0.40, code: `
 vec3 glass(float id) { return five(id*.2 + .02, vec3(.16, .66, .44), vec3(.96, .66, .22), vec3(.86, .34, .22), vec3(.10, .54, .58), vec3(.20, .38, .78)); }
 float weave(vec2 q) { return noise(q*vec2(20., 6.) + 3.)*.6 + noise(q*vec2(46., 13.))*.4; } // the fine grain of the glass
