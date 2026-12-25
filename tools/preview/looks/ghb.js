@@ -51,7 +51,7 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   // one round takes 48 seconds: sinking, dark, and back
-  float t = mod(P + 44., 48.), light = .12 + .88*(smoothstep(27., 21., t) + smoothstep(38., 47., t)), sink = smoothstep(0., 27., t)*(1. - smoothstep(37., 48., t));
+  float t = mod(P + 44., 48.), light = .36 + .64*(smoothstep(28., 22., t) + smoothstep(34., 45., t)), sink = smoothstep(0., 27., t)*(1. - smoothstep(33., 48., t));
   vec2 q = p + vec2(R.x > R.y ? -1.6 : 1.2, mix(.5, -.35, sink)) + .10*vec2(sin(P*.3), cos(P*.25)); q.y *= 1.32;
   float r = length(q), size = mix(2.7, .85, sink); // the window of light above, smaller and smaller
   // the waves of the surface pull its edge about: soft crescents of light that swim off and melt back

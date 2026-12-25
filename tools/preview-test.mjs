@@ -332,7 +332,7 @@ const tests = {
             await wait(page, 60);
             for (const phase of [9 + turn * 13, 47 + turn * 7]) {
               // the picture is held while it is photographed, so the page must not have moved under it: on a busy computer it may still be settling
-              const where = () => page.evaluate(() => [scrollY, ...[...document.querySelectorAll("main h2,main h3,main .btn-t")].map(e => e.getBoundingClientRect().top)].join());
+              const where = () => page.evaluate(() => [scrollY, ...[...document.querySelectorAll("main h2,main h3,main .btn-t,.top,.bar,.bar *")].map(e => e.getBoundingClientRect().top)].join());
               let png;
               for (let old = "", now = "", k = 0; k < 9 && (!k || old !== now); k++) {
                 await page.evaluate(p => BACKDROP.at(p), phase);

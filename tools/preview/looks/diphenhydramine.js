@@ -50,7 +50,7 @@ vec4 mid(vec2 p) {
     float gap = min(B*.5 - abs(g), abs(fract(y/3.4) - .5)*3.4);
     wood += pool*(.66 + .36*me)*(.70 + .52*grain)*(.80 + .22*smoothstep(-.4, .3, -g))*smoothstep(.0, .07, gap)*.5;
   }
-  vec3 c = mix(wood*(.80 + .34*seen), wood*(.07 + .20*seen) + vec3(.012, .026, .020), smoothstep(.10, 1.08 + .16*seen, r));
+  vec3 c = mix(wood*(.80 + .34*seen), wood*(.16 + .20*seen) + vec3(.016, .032, .026), smoothstep(.10, 1.08 + .16*seen, r));
   if (max(abs(e.x), abs(e.y)) > .34) for (int i = 0; i < 10; i++) { // they keep to the edge
     float n = float(i), me = fract(n*.618 + .37), way = me > .5 ? 1. : -1., pace = .10 + .13*fract(n*.381 + .2), s = mod(k, 512.) + run; // all run, all stop
     float a = n*TAU/10. + me + way*s*pace, hold = .84 + .16*sin(n*3. + s*1.3), size = .50 + .42*fract(n*.754 + .6);
