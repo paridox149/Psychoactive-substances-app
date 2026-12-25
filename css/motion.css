@@ -1,0 +1,97 @@
+/* ===== Motion =====
+   Movement answers a tap or shows data arriving. In the vertical layout nothing ever travels sideways. */
+.swap{animation:swap-y .42s var(--ease)} .is-horz .swap{animation-name:swap-x}
+@keyframes swap-x{from{opacity:0;transform:translateX(var(--from,1rem))}45%{opacity:1}}
+@keyframes swap-y{from{opacity:0;transform:translateY(.6rem)}45%{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(.5em)}}
+@keyframes rise{from{opacity:0;transform:translateY(.8rem)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes veil{from{opacity:0}} @keyframes veil-out{to{opacity:0}}
+@keyframes sheet{from{transform:translateY(100%)}} @keyframes sheet-out{to{transform:translateY(100%)}}
+@keyframes modal-set{from{opacity:0;transform:translateY(1.4rem) scale(.96)}} @keyframes modal-set-out{to{opacity:0;transform:translateY(.8rem) scale(.97)}}
+@keyframes modal{from{opacity:0;transform:translateY(calc(-50% + 1.4rem)) scale(.96)}} @keyframes modal-out{to{opacity:0;transform:translateY(calc(-50% + .8rem)) scale(.97)}}
+@keyframes zoom{from{opacity:0;transform:scale(.55)}}
+@keyframes glint{from{transform:translateX(-90%)}to{transform:translateX(90%)}} @keyframes glint2{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+@keyframes beat{0%,100%{transform:none}30%{transform:scale(1.22)}}
+@keyframes lay-v{from{transform:none}to{transform:translateY(-45%)}} @keyframes lay-h{from{transform:none}to{transform:translateX(-45%)}}
+@keyframes cpr{0%{transform:scale(1)}18%{transform:scale(.78)}100%{transform:scale(1)}}
+@keyframes breath{0%{transform:scale(.72)}20%{transform:scale(1.04)}42%{transform:scale(.78)}100%{transform:scale(.72)}}
+.pop{animation:pop .45s var(--spring)}
+/* A new substance: its name rises into place word by word. */
+.hero-name span{display:inline-block;animation:name .6s var(--ease) calc(var(--i)*70ms + 60ms) backwards}
+@keyframes name{from{opacity:0;transform:translateY(.45em)}}
+/* Pieces of a specimen arrive one by one */
+.live .sp,.live .sp-sh{transform-origin:50px 80px;animation:sp-drop .6s cubic-bezier(.25,1.2,.45,1) calc(var(--d,0ms) + var(--wait,0ms)) backwards}
+.live .sp-sh{animation:sp-sh .5s ease var(--wait,0ms) backwards}
+.mo-grow .sp{animation-name:sp-grow} .mo-rise .sp{animation-name:sp-rise;animation-duration:.8s} .mo-pour .sp{animation-name:sp-pour;animation-duration:.7s} .mo-set .sp{animation-name:sp-set;animation-duration:.75s} .mo-float .sp{animation-name:sp-float;animation-duration:1s}
+.wait .live .sp,.wait .live .sp-sh{animation:none;opacity:0}
+@keyframes sp-drop{0%{opacity:0;transform:translateY(-30px) rotate(-8deg)}40%{opacity:1}}
+@keyframes sp-grow{0%{opacity:0;transform:scale(.25)}40%{opacity:1}}
+@keyframes sp-rise{0%{opacity:0;transform:scale(.7,.2)}40%{opacity:1}}
+@keyframes sp-pour{0%{opacity:0;transform:scale(.86,.06)}30%{opacity:1}}
+@keyframes sp-set{0%{opacity:0;transform:translateY(-16px) rotate(-9deg)}45%{opacity:1;transform:translateY(0) rotate(4deg)}72%{transform:rotate(-2deg)}}
+@keyframes sp-float{0%{opacity:0;transform:translateY(24px)}60%{opacity:1;transform:translateY(-3px)}}
+@keyframes sp-sh{from{opacity:0}}
+/* Entrances that play once, when the element is first on screen */
+.wait .steps i.on{transform:scaleX(0);transform-origin:left} .go .steps i.on{transform-origin:left;animation:fill .45s var(--ease) calc(var(--k)*80ms + 60ms) backwards}
+.wait .dur-t i{transform:scaleX(0)} .go .dur-t i{animation:fill .7s var(--ease) backwards}
+@keyframes fill{from{transform:scaleX(0)}}
+.glance .steps i.on{transform-origin:left;animation:fill .45s var(--ease) calc(var(--k)*80ms + 300ms) backwards}
+.rules.is-open li{animation:up .4s var(--ease) calc(var(--i)*55ms) backwards} .rules.is-open li .ico path{animation:tickdraw .45s var(--ease) calc(var(--i)*55ms + 200ms) backwards}
+@keyframes tickdraw{from{stroke-dashoffset:24}}
+.sheet-find .item{animation:up .36s var(--ease) calc(min(var(--i),12)*20ms + 80ms) backwards}
+.sheet-emg .emg-do>ol>li{animation:up .34s var(--ease) calc(var(--i)*50ms + 120ms) backwards}
+.hazards li{animation:up .34s var(--ease) calc(var(--i)*45ms + 40ms) backwards} .lvg.is-open .chip-b{animation:pop .34s var(--ease) calc(min(var(--i),14)*16ms) backwards}
+.node{animation:node .5s var(--spring) calc(var(--i)*60ms) backwards} .knot{animation:node .4s var(--spring) calc(var(--i,0)*30ms + .3s) backwards}
+@keyframes node{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+.edge-dangerous{animation:edge .4s .12s ease backwards,hot 1.5s .6s ease-in-out infinite} .edge-caution,.edge-lowrisk{animation:edge .4s .12s ease backwards,flow 1.6s linear infinite} .edge.dim{animation:none}
+@keyframes hot{50%{opacity:.45}} @keyframes flow{to{stroke-dashoffset:-28}}
+/* Sections settle in once, the first time they are reached. */
+.sec-w>*{opacity:0} .sec-g>*{animation:rise .6s var(--ease) backwards} .sec-g>:nth-child(2){animation-delay:.07s} .sec-g>:nth-child(n+3){animation-delay:.14s}
+.pager .sec-w>*{opacity:1} .pager .sec-g>*{animation:none}
+/* Horizontal layout: the page being left recedes while the next one comes forward, tied to the finger. */
+@supports (animation-timeline:view()){ .page{view-timeline:--pg x} .page-in{animation:page linear both;animation-timeline:--pg} }
+@keyframes page{0%{opacity:.25;transform:scale(.94)}50%{opacity:1;transform:none}100%{opacity:.25;transform:scale(.94)}}
+
+/* Page transitions. html[data-vt] says which one: pick, step, mode, next, prev, theme or fade. Taps still reach the page while one plays. */
+::view-transition{pointer-events:none}
+.chrome{view-transition-name:chrome} .mast{view-transition-name:mast} .tabs{view-transition-name:tabs} .is-wide .side{view-transition-name:side} .top{view-transition-name:top}
+.vt-old .hero-d .dish{view-transition-name:none}
+html.is-locked :is(.hero-d .dish,.chrome,.mast,.tabs,.side,.top){view-transition-name:none!important}
+html[data-vt="mode"] .chrome{view-transition-name:none}
+html[data-vt="theme"] :is(.hero-d .dish,.chrome,.mast,.tabs,.side,.top){view-transition-name:none!important} html[data-vt="theme"] .app *{transition:none!important}
+html[data-vt="step"] .hero-d .dish,html[data-vt="mode"] .hero-d .dish,html[data-vt="next"] .hero-d .dish,html[data-vt="prev"] .hero-d .dish{view-transition-name:none!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:var(--ease)}
+::view-transition-group(chrome),::view-transition-group(mast),::view-transition-group(tabs),::view-transition-group(top),::view-transition-group(side){animation-duration:.28s;z-index:20}
+::view-transition-group(specimen){animation-duration:.52s;animation-timing-function:var(--soft);z-index:30}
+/* The old text is gone before the new one is readable: two texts are never legible on top of each other. */
+html:is([data-vt="pick"],[data-vt="step"])::view-transition-old(root){animation:gone .14s ease forwards} html[data-vt="pick"]::view-transition-new(root){animation:come .42s .08s var(--ease) backwards} html[data-vt="step"]::view-transition-new(root){animation:come .32s .07s var(--ease) backwards}
+html[data-vt="mode"]::view-transition-old(root){animation:gone .13s ease forwards} html[data-vt="mode"]::view-transition-new(root){animation:come .36s .06s var(--ease) backwards}
+@keyframes gone{to{opacity:0}} @keyframes come{from{opacity:0;transform:translateY(12px)}}
+html[data-vt="next"]::view-transition-old(root){animation-name:out-l} html[data-vt="next"]::view-transition-new(root){animation-name:in-r}
+html[data-vt="prev"]::view-transition-old(root){animation-name:out-r} html[data-vt="prev"]::view-transition-new(root){animation-name:in-l}
+@keyframes out-l{to{opacity:0;transform:translateX(-9%)}} @keyframes out-r{to{opacity:0;transform:translateX(9%)}} @keyframes in-r{from{opacity:0;transform:translateX(12%)}} @keyframes in-l{from{opacity:0;transform:translateX(-12%)}}
+html[data-vt="theme"]::view-transition-old(root){animation:none} html[data-vt="theme"]::view-transition-new(root){animation:reveal .65s var(--ease)}
+@keyframes reveal{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0%))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0%))}}
+/* Off: by the reader's system setting or the switch in Settings. The rhythm guide keeps moving, because there the movement is the information. */
+html[data-motion="off"] *:not(.rhy-d),html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
+html[data-motion="off"] .wait :is(.sp,.sp-sh),html[data-motion="off"] .sec-w>*{opacity:1!important} html[data-motion="off"] .wait i,html[data-motion="off"] .wait i::before{transform:none!important}
+@media (prefers-reduced-motion:reduce){ *:not(.rhy-d),*::before,*::after{animation:none!important;transition:none!important} .sec-w>*,.wait :is(.sp,.sp-sh){opacity:1!important} .wait i,.wait i::before{transform:none!important} ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important} }
+
+/* ===== High contrast (forced colours): backgrounds and shadows are replaced, so frames and the chosen state are drawn as lines ===== */
+@media (forced-colors:active){
+  .card,.fold-w,.verdict,.glance,.sheet,.hazards,.proof,.rules,.btn-t,.chip-b,.sq,.tool,.act,.sos,.call,.pick,.cat,.seg,.play,.lay,.who,.rhy-k,.size-b,.tag,.tip,.toast,.find-q input,.sel select,.ask{border:1px solid}
+  .seg-thumb,.tabs-i{display:none} .seg-btn[aria-checked="true"],.lay[aria-checked="true"],.nav-b[aria-current="true"],.tab[aria-current="page"],.cat[aria-pressed="true"],.mix-b[aria-pressed="true"],.rhy-k[aria-pressed="true"],.item:is([aria-current="true"],[aria-pressed="true"]),.chip-b[aria-current="true"],.act[data-on],.dur-b[aria-current="true"]{outline:2px solid Highlight;outline-offset:-3px}
+  .steps i{border:1px solid} .steps i.on{background:CanvasText} .ico,.lv{forced-color-adjust:auto} .dish,.reag-s,.plot svg,.web>svg,.lgd svg,.key,.dist i,.gap-l,.gap-d,.sim-b i,.dur-t i,.size input{forced-color-adjust:none} .stain{display:none}
+}
+
+/* ===== Paper: the substance on screen, everything unfolded ===== */
+@media print{
+  :root,:root[data-look]{color-scheme:light;--page:#fff;--s1:#fff;--s2:#fff;--s3:#eee;--well:#eee;--line:#ccc;--line-2:#999;--t1:#000;--t2:#222;--t3:#444;--acc:#222;--danger:#a11;--danger-bg:#fff;--risky:#944b05;--caution:#6d5a08;--ok:#236a39;--none:#555;--grid:#ddd;--track:#ddd}
+  .skip,.chrome,.tabs,.top,.side,.bar,.stain,.toast,.up,.acts-w,.play,.veil,.sheet,.zoom,.links,.link,.rules,.ask,.sos,.pill .ico{display:none!important}
+  .page-in,.sec{padding-top:1rem!important;padding-bottom:0!important} .page-in{padding-inline:0!important} .page-in>*,.flow>*{max-width:none!important} .pair,.mixes,.ses,.look,.set-r{grid-template-columns:minmax(0,1fr)!important}
+  h1,h2,h3,.lvg-b,.met-b{break-after:avoid} .steps i,.reag-s,.dish,.key,.lv,.dist i,.seg-thumb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .app{padding:0 3px} .flow,.wrap,.main,.solo{padding:0!important;margin:0!important;max-width:none!important} .layout{display:block!important} .pager,.pages,.page{display:block!important;height:auto!important;overflow:visible!important}
+  .fold{grid-template-rows:1fr!important;visibility:visible!important;opacity:1!important} .chev{display:none!important} .sec-w>*,.wait :is(.sp,.sp-sh){opacity:1!important} .wait i,.wait i::before{transform:none!important}
+  .card,.fact,.risk,.sx,.met{break-inside:avoid} *,*::before,*::after{animation:none!important;transition:none!important}
+}

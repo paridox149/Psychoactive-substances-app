@@ -1,0 +1,67 @@
+/* ===== Bars =====
+   Solid on purpose: see-through bars let text ghost through on some browsers and slow scrolling down on phones. */
+.brand{font:600 1.12rem/1.14 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.brand-s{font-size:.9rem;color:var(--t3);margin-top:.15rem}
+.tools{display:flex;gap:.35rem;flex:none}
+.tool{height:2.75rem;min-width:2.75rem;padding:0 .5rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:.85rem;color:var(--t2);font-size:.95rem;font-weight:600;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+@media (hover:hover){ .tool:hover{color:var(--t1);background:var(--hov)} }
+.tool b{font-weight:700}
+.tool-emg{color:var(--danger);background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)}
+@media (hover:hover){ .tool-emg:hover{color:var(--danger);background:var(--danger-bg);box-shadow:inset 0 0 0 1.5px var(--danger)} }
+.aa{font:600 1.15rem/1 var(--serif)} .aa small{font-size:.72em;margin-left:.04em}
+.turn{animation:turn .5s var(--spring)}
+@keyframes turn{from{opacity:.2;transform:rotate(-80deg) scale(.5)}}
+
+/* Phone: three rows on top. Title and tools leave as soon as the page is read; the picker comes back on scrolling up; the
+   section tabs always stay. The tab bar at the bottom, with Emergency in it, never leaves. */
+.chrome{position:fixed;z-index:20;inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);background:var(--page);border-bottom:1px solid var(--line);transition:transform .38s var(--ease)}
+.mast,.bar-row{transition:opacity .22s}
+.tuck-1 .chrome{transform:translateY(calc(-1*var(--mast,0px)))}
+.tuck-2 .chrome{transform:translateY(calc(-1*var(--mast,0px) - var(--pick,0px)))}
+.tuck-1 .mast,.tuck-2 .mast,.tuck-2 .bar-row{opacity:0;pointer-events:none}
+.bare.tuck-1 .chrome,.bare.tuck-2 .chrome{border-color:transparent}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .7rem;padding:.55rem var(--pad) .45rem}
+.mast .brand{flex:1 1 8rem;min-width:0}
+.nav-w,.bar-row{container-type:inline-size}
+.bar-row{display:flex;align-items:center;gap:.2rem;padding:.35rem calc(var(--pad) - .4rem) .3rem var(--pad)}
+.pick{container-type:inline-size;flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;height:2.95rem;padding:0 .9rem 0 .35rem;border-radius:1.5rem;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line-2)} .pick .dish{--d:min(2.3rem,40px)}
+@media (hover:hover){ .pick:hover{box-shadow:inset 0 0 0 1px var(--line-3)} }
+.pick-n{flex:1;min-width:0;font-weight:700;font-size:1.05rem;font-size:max(.74rem,min(1.05rem,calc((100cqi - 6.4rem)/var(--pl,9)/.57)));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-n>span{display:block;overflow:hidden;text-overflow:ellipsis;animation:up .4s var(--ease)}
+.pick .ico{color:var(--t3);max-width:24px} @container (max-width:16rem){ .pick>.ico{display:none} } @container (max-width:10rem){ .pick>.dish{display:none} .pick>.pick-n{padding-left:.55rem;font-size:max(.66rem,min(1.05rem,calc((100cqi - 2.1rem)/var(--pl,9)/.56)))} }
+.sq{width:min(2.85rem,46px);height:2.95rem;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:.9rem;color:var(--t2)}
+@media (hover:hover){ .sq:hover{background:var(--hov);color:var(--t1)} }
+.nav{position:relative;display:flex;padding:0 calc(var(--pad) - .65rem)}
+.nav-b{flex:none;padding:.62rem .65rem .72rem;font-size:.96rem;font-weight:600;line-height:1.3;color:var(--t3);white-space:nowrap;transition:color .25s}
+@media (hover:hover){ .nav-b:hover{color:var(--t2)} }
+.nav-b[aria-current="true"]{color:var(--t1)}
+.nav-b:focus-visible{outline-offset:-3px}
+.ink{pointer-events:none;position:absolute;left:0;bottom:0;height:.22rem;width:100px;transform-origin:0 0;background:var(--c);border-radius:.2rem .2rem 0 0;transition:transform .4s var(--soft),width .4s var(--soft)}
+.flow{padding:calc(var(--chrome,9rem) + .9rem) var(--pad) calc(5.4rem + env(safe-area-inset-bottom,0px))}
+
+.tabs{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));--tp:.35rem;padding:.3rem var(--tp) calc(.3rem + env(safe-area-inset-bottom,0px));background:var(--page);border-top:1px solid var(--line)}
+.tab{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:.16rem;min-height:3.5rem;font-size:min(.84rem,3.3vw);font-weight:600;line-height:1.2;color:var(--t3);transition:color .25s}
+.tab>i{position:relative;width:3.6rem;max-width:100%;height:1.95rem;display:grid;place-items:center;border-radius:1rem;transition:transform .3s var(--spring),background .2s}
+.tab .ico{width:1.55rem;height:1.55rem;overflow:visible}
+.tab:active>i{transform:scale(.88)}
+.tab:focus-visible{outline-offset:-3px}
+.tab[aria-current]{color:var(--t1)} .tab[aria-current] .ico{color:var(--acc)}
+.tab-emg{color:var(--danger)} .tab-emg>i{background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)}
+/* The marker stretches towards the tab it is going to: its leading edge moves first. */
+.tabs-i{position:absolute;top:.3rem;bottom:calc(.3rem + env(safe-area-inset-bottom,0px));left:calc(var(--tp) + (100% - 2*var(--tp))/5*var(--i));right:calc(var(--tp) + (100% - 2*var(--tp))/5*(4 - var(--i)));display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;transition:left .46s var(--soft),right .28s var(--soft)}
+.tabs-i.back{transition:left .28s var(--soft),right .46s var(--soft)}
+.tabs-i::before{content:"";width:3.6rem;min-width:calc(100% - 1.4rem);max-width:100%;height:1.95rem;border-radius:1rem;background:var(--acc-soft)}
+.tabs-i::after{content:"\00a0";margin-top:.16rem;font-size:min(.84rem,3.3vw);line-height:1.2}
+/* Each icon answers in its own way when its tab is chosen. */
+.tab[aria-current] .k-needle{animation:needle .8s var(--spring)} .tab[aria-current] .k-pans{animation:pans .9s var(--ease)} .tab[aria-current] .k-l{animation:join-l .6s var(--spring)} .tab[aria-current] .k-r{animation:join-r .6s var(--spring)} .tab[aria-current] .k-hand{animation:hand .8s var(--ease)}
+.k-needle,.k-pans,.k-hand{transform-box:view-box;transform-origin:12px 12px} .k-pans{transform-origin:12px 7px}
+@keyframes needle{from{transform:rotate(-160deg)}} @keyframes pans{0%{transform:rotate(-13deg)}35%{transform:rotate(9deg)}65%{transform:rotate(-5deg)}85%{transform:rotate(2deg)}} @keyframes join-l{from{transform:translateX(-3px)}} @keyframes join-r{from{transform:translateX(3px)}} @keyframes hand{from{transform:rotate(-360deg)}}
+
+/* Phone, horizontal layout: every section is a page, swiped sideways */
+.pager{height:100vh;height:100dvh;overflow:clip}
+.pages{display:flex;height:100%;margin-left:var(--rail);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;-webkit-overflow-scrolling:touch;scroll-padding:calc(var(--clear,8rem) + .7rem) 0 calc(var(--foot,0px) + .7rem)}
+.page-in{min-height:100%;padding:calc(var(--chrome,9rem) + .9rem) var(--pad) calc(5.4rem + env(safe-area-inset-bottom,0px))}
+.pager .sec{padding-top:.4rem} .pager .page:first-child .sec{padding-top:2rem}
+.pager .plot{touch-action:auto}

@@ -1,0 +1,81 @@
+/* ===== Larger phones and tablets ===== */
+@media (min-width:640px){
+  .hero-name{font-size:clamp(1.9rem,calc((100vw - 16rem)/var(--len)*1.68),3.3rem)} .hero-d .dish{--d:8.6rem} .clamp{-webkit-line-clamp:6}
+  .act{flex:0 1 auto;padding:.3rem 1.2rem}
+  .risks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem 2rem}
+  .slim:not(.pager) .set-r{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem} .slim:not(.pager) .set-r>span{flex:1 1 9rem} .slim:not(.pager) .set-r>.seg{flex:100 1 16rem;max-width:22rem}   /* side by side only where the label keeps its words whole */
+  .emg-i{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)} .facts,.durs-t{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))} .durs-t{column-gap:2.2rem}
+}
+@media (min-width:640px) and (max-width:999px){
+  .flow>*,.page-in>*{max-width:50rem;margin-left:auto;margin-right:auto}
+  .hero{--out:max(var(--pad),calc((100vw - var(--rail) - 50rem)/2))} .hero>.stain::before{right:calc(var(--out) + 4.3rem)}
+  .mast,.bar-row,.nav{width:100%;max-width:calc(50rem + 2*var(--pad));margin-left:auto;margin-right:auto}
+  .tabs{--tp:max(.35rem,calc((100vw - 34rem)/2))}
+  .sheet{left:50%;right:auto;width:min(38rem,100vw);margin-left:calc(min(38rem,100vw)/-2)} .sheet-set{width:min(calc(40*var(--base)),100vw);margin-left:calc(min(40*var(--base),100vw)/-2)}
+  .pager .pair,.pager .ses,.pager .mixes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start} .pager .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.4rem} .pager .pair .risks{grid-template-columns:minmax(0,1fr)} .pager .pair .set-r{grid-template-columns:minmax(0,1fr)} .pager .over{grid-template-rows:auto 1fr} .pager .over>:nth-child(1){grid-area:1/1} .pager .over>:nth-child(2){grid-area:1/2/3/3} .pager .over>:nth-child(3){grid-area:2/1} .pager .over>:nth-last-child(2):first-child{grid-area:1/1/3/2}
+}
+
+/* ===== Phone lying on its side: the tab bar becomes a rail on the left and the bars on top share one row ===== */
+@media (max-width:999px) and (max-height:520px) and (orientation:landscape){
+  :root{--rail:calc(5.2rem + env(safe-area-inset-left,0px))}
+  .chrome{left:var(--rail);display:flex;align-items:center} .chrome .mast{flex:1} .stained .chrome .mast{flex:none;order:3;padding:0 .5rem 0 .15rem} .stained .mast :is(.brand,.tool:not(.tool-set)){display:none} .stained.tuck-1 .mast,.stained.tuck-2 .mast,.tuck-2 .bar-row{opacity:1;pointer-events:auto}
+  .bar-row{flex:0 0 min(19rem,45%);width:auto;margin:0;padding:.35rem .2rem .35rem var(--pad)} .nav-w{flex:1;min-width:0;align-self:stretch} .nav{height:100%;width:auto;max-width:none;margin:0} .nav-b{display:flex;align-items:center}
+  .mast{width:auto;max-width:none;margin:0}
+  .tabs{inset:0 auto 0 0;width:var(--rail);grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));padding:.3rem .2rem .3rem calc(.2rem + env(safe-area-inset-left,0px));border-top:0;border-right:1px solid var(--line)}
+  .tab{min-height:0;font-size:.78rem} .tab>i{height:1.75rem}
+  .tabs-i{left:calc(.2rem + env(safe-area-inset-left,0px));right:.2rem;top:calc(.3rem + (100% - .6rem)/5*var(--i));bottom:calc(.3rem + (100% - .6rem)/5*(4 - var(--i)));transition:top .46s var(--soft),bottom .28s var(--soft)} .tabs-i.back{transition:top .28s var(--soft),bottom .46s var(--soft)} .tabs-i::before{height:1.75rem} .tabs-i::after{font-size:.78rem}
+  .flow{margin-left:var(--rail)} .flow,.page-in{padding-right:max(1.2rem,env(safe-area-inset-right,0px));padding-bottom:1.6rem}
+  .toast{bottom:1.2rem} .sheet{max-height:96dvh} .sheet-find{height:96dvh}
+}
+
+/* ===== Wide screens ===== */
+@media (min-width:1000px){
+  html{scrollbar-gutter:stable}
+  .top{position:sticky;top:0;z-index:22;background:var(--page);border-bottom:1px solid var(--line)}
+  .top-in{max-width:94rem;margin:0 auto;padding:.7rem 2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(22rem,30rem) minmax(max-content,1fr);gap:1.2rem;align-items:center}
+  /* Larger text needs the room a smaller screen would: then the switch gets a row of its own. */
+  .top{container:top/inline-size} @container top (max-width:86rem){ .top .brand-s{display:none} } @container top (max-width:66rem){ .top-in{grid-template-columns:minmax(0,1fr) auto;row-gap:.55rem} .top-in>.seg{grid-area:2/1/3/3} }
+  .top .brand{font-size:1.25rem}
+  .tools{justify-self:end} .tool{height:2.6rem}
+  .wrap{max-width:94rem;margin:0 auto;padding:0 2rem}
+  .layout{display:grid;grid-template-columns:min(19.5rem,27vw) minmax(0,1fr);gap:2.6rem;align-items:start}
+  .main{min-width:0;padding-bottom:6rem}   /* here and not on the wrap, or the list beside it is pushed up at the end of the page */
+  .side{position:sticky;top:var(--toph,4rem);height:calc(100vh - var(--toph,4rem));padding:1.1rem 0 0;--bg-list:var(--page);--gut:.6rem} .side .find{height:100%;container:find/inline-size} .side .list-h{position:static;background:none} .side .list{padding-right:.5rem} .side .item[aria-current="true"]{background:var(--c-soft);box-shadow:inset .2rem 0 0 var(--c)} .side .item[aria-current="true"] small{color:var(--t2)}
+  .bar{container:bar/inline-size;position:sticky;top:var(--toph,4rem);z-index:20;display:flex;align-items:center;gap:.2rem;margin:0 -.6rem;padding:0 .6rem;background:var(--page);border-bottom:1px solid var(--line)}
+  .bar .nav{flex:1;min-width:0;padding:0} .nav-b{padding:.85rem .75rem .9rem;font-size:1rem}
+  .bar .sq{height:2.6rem}
+  .rules{margin-top:1.2rem} .rules ul{padding-bottom:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:.45rem 1.6rem}
+  .hero{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:2.8rem;padding-top:2.4rem}
+  .hero>.stain{inset:-9rem -2rem auto -24rem;height:48rem} .hero>.stain::before{right:auto;left:calc(24rem + 7.5rem);top:21rem;width:60rem;height:60rem;margin:-30rem 0 0 -30rem}
+  .hero-d{grid-area:1/1/5/2;align-self:center} .hero-d .dish{--d:15rem} .hero-t{grid-area:1/2} .hero-desc{grid-area:2/2;margin-top:.9rem} .glance-w{grid-area:3/2;max-width:50rem;margin-top:1.2rem} .acts-w{grid-area:4/2}
+  .hero-name{font-size:clamp(1.8rem,calc(min(100vw - 46rem,var(--name-max,46rem))/var(--len)*1.68),4.4rem)} .clamp{display:block}
+  .tight .hero{grid-template-columns:minmax(0,1fr) auto;column-gap:1.4rem} .tight .hero-t{grid-area:1/1} .tight .hero-d{grid-area:1/2} .tight .hero-d .dish{--d:9rem} .tight :is(.hero-desc,.glance-w,.acts-w){grid-area:auto/1/auto/-1}
+  .tight .hero-name{font-size:clamp(1.6rem,calc((var(--main) - 11rem)/var(--len)*1.72),3.4rem)} .tight .hero>.stain::before{left:auto;right:6.5rem;top:16rem;width:46rem;height:46rem;margin:-23rem -23rem 0 0}
+  .sos{margin-top:1.4rem}
+  .sec{padding-top:3.4rem}
+  .h2{font-size:1.9rem;margin-bottom:1rem} .h3{font-size:1.22rem} .card{padding:1.35rem} .fx{padding:.7rem} .fx-in{padding:1.3rem .9rem .8rem} .read{line-height:1.56}
+  .ses{gap:1rem 2rem} .ses-r{gap:0 2rem} .spec{width:6.8rem} .spec .dish{--d:6rem}
+  .pair,.mixes{gap:1.1rem} .gap-top{margin-top:1.1rem}
+  .slim .main,.slim .solo{max-width:54rem;--name-max:36rem} .slim .folds,.slim .facts,.slim .durs-t{grid-template-columns:minmax(0,1fr)}
+  .solo{max-width:76rem;margin:0 auto;padding:1.4rem 0 6rem} .who{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;text-align:left;gap:1.4rem;padding:1.3rem 2.2rem 1.3rem 1.5rem} .who .dish{--d:7rem} .who strong{font-size:min(1.35rem,calc((100cqi - 8.4rem)/var(--len,9)/.66))} .who small{font-size:.9rem} .swap-b{top:50%;margin-top:calc(var(--w)/-2 - .33rem)} .duo>.who:last-child{padding-left:3.3rem}
+  .ask{max-width:32rem} .web{max-width:34rem} .node .dish{--d:min(5.2rem,17cqi)} .web-5 .dish,.web-6 .dish{--d:min(4.4rem,14cqi)} .node{width:26cqi} .node>span:last-child{font-size:1rem}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(36rem,92vw);max-height:86vh;margin-left:calc(min(36rem,92vw)/-2);transform:translateY(-50%);border-radius:1.5rem;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);animation:modal .38s var(--soft)}
+  .sheet-emg{width:min(56rem,92vw);margin-left:calc(min(56rem,92vw)/-2)} .sheet-find{height:82vh} .sheet-set{height:auto;top:7vh;width:min(calc(37*var(--base)),92vw);margin-left:calc(min(37*var(--base),92vw)/-2);transform:none;animation-name:modal-set} .is-out.sheet-set{animation-name:modal-set-out} .sheet-h{cursor:default;padding-top:.9rem;min-height:3.8rem} .sheet-h::before{display:none} .is-out.sheet{animation:modal-out .2s var(--out) forwards}
+  .calls{grid-template-columns:1fr 1fr;align-items:start}
+  .toast{bottom:1.8rem}
+}
+/* Two columns: only where each one keeps a comfortable line length */
+@media (min-width:1000px) and (max-width:1279px){ .top .brand{font-size:1.12rem} .top .brand-s{display:none} }
+@container bar (max-width:53rem){ .bar .nav-b{padding-inline:.45rem;font-size:.95rem} } @container bar (max-width:45.5rem){ .bar .nav-b{padding-inline:.4rem;font-size:.92rem;letter-spacing:-.005em} .bar .sq{width:2.4rem} }
+@container find (max-width:17.5rem){ .sorts{grid-template-columns:minmax(0,1fr)} }
+@media (min-width:1200px){
+  .wide .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .wide #sec-risk .pair{align-items:start} .wide .pair .risks{grid-template-columns:minmax(0,1fr)}
+  .wide .cmp-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:1.1rem;margin-top:1.1rem} .wide .cmp-top>.pair{display:contents} .wide .cmp-top>.pair>:first-child{grid-area:1/1} .wide .cmp-top>.pair>:last-child{grid-area:2/1} .wide .cmp-top>.card{grid-area:1/2/3/3;margin-top:0;display:flex;flex-direction:column} .wide .cmp-top .gap:has(>:nth-child(6)){flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .wide .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.4rem;align-items:start} .wide .tray{margin-bottom:0} .wide .proof{margin-top:1rem}
+  .wide .ses{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .wide .ses>:only-child{grid-column:1/-1} .wide .ses-r .sx:nth-child(2){border-top:0}
+  .wide .mix-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.1rem;align-items:start} .wide .mix-out>:first-child{margin-top:0}
+  .wide .mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2rem} .wide .mix li:nth-child(2){border-top:0}
+  .wide .over{grid-template-rows:auto 1fr} .wide .over>:nth-child(1){grid-area:1/1} .wide .over>:nth-child(2){grid-area:1/2/3/3} .wide .over>:nth-child(3){grid-area:2/1} .wide .over>:nth-last-child(2):first-child{grid-area:1/1/3/2} .wide .over .set-r{grid-template-columns:minmax(0,1fr)}
+}
+/* iOS zooms into fields below 16px when they are tapped */
+@supports (-webkit-touch-callout:none){ input,select{font-size:max(16px,1rem)!important} }
