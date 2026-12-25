@@ -378,6 +378,7 @@ function Settings({ u, lang, prefs, set, wide, horiz, detail, clearSaved, layout
           )
         : h("p", { className: "note" }, u.savedNone)
     ),
+    h(Offline, { lang }),
     wide &&
       row(
         u.keysT,
