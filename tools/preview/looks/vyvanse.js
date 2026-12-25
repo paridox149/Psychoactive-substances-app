@@ -113,7 +113,7 @@ vec4 high(vec2 p) {
   for (int i = 0; i < 8; i++) { // from the near ones to the far ones
     float f = float(i), row = mod(f, 2.), far = 1.55 + .62*f + .10*f*f*.5; vec2 at = vec2(row < .5 ? .62 + .03*f : -1.05 - .10*f, far);
     if (depth > 0.) {
-      vec2 e = G_ - at, way = normalize(vec2(-.62, -.78)); float a = dot(e, way), b = abs(dot(e, vec2(way.y, -way.x))), soft = .004 + .9*z/3./U*1.4;
+      vec2 e = G_ - at, way = normalize(vec2(sun.x > 0. ? -.62 : .62, -.78)); float a = dot(e, way), b = abs(dot(e, vec2(way.y, -way.x))), soft = .004 + .9*z/3./U*1.4;
       shade = max(shade, smoothstep(soft, -soft, b - .085)*smoothstep(-.02, .02, a)*smoothstep(2.7, 2.68, a));
     }
     vec2 e = q - vec2(3.*at.x/far, hor - 2.2/far + .02); float s = 3./far, tall = 1.75*s, wide = .095*s, y = clamp(e.y/tall, 0., 1.), taper = wide*(1. - .40*y);
