@@ -27,9 +27,9 @@ vec4 march(vec2 q, float gap, float h, float v, float seed, float many, float wa
 vec4 pores(vec2 q, out vec2 g, out float id) { // the spongy underside: round, uneven holes in rows. Returns colour and height
   vec2 r = vec2(.60, 1.0392), a = mod(q, r) - .5*r, b = mod(q - .5*r, r) - .5*r; g = dot(a, a) < dot(b, b) ? a : b; id = hash(floor((q - g)*vec2(3.4, 1.93) + .5) + 7.);
   vec2 z = g*vec2(1., 1.06 + .22*(id - .5)); float l = length(z), R_ = .150 + .075*id + .012*sin(atan(z.y, z.x)*3. + id*20.) + .012*sin(z.x*17. + z.y*13. + id*9.), d = l - R_; vec2 n = z/max(l, .001); float lamp = dot(n, vec2(-.62, .78));
-  vec3 wall = mix(vec3(.92, .62, .10), vec3(1., .90, .36), smoothstep(-.4, .6, lamp*smoothstep(.12, .0, d) + .2)); wall *= .72 + .28*smoothstep(.0, .07, d) + .16*lamp*smoothstep(.10, .02, d);
-  float deep = clamp(-d/R_, 0., 1.); vec3 hole = mix(vec3(.80, .46, .08), vec3(.44, .19, .03), smoothstep(.0, .62, deep + .30*lamp)); hole += vec3(.55, .30, .02)*smoothstep(.0, .9, -lamp)*smoothstep(.75, .1, deep)*.7;
-  return vec4(mix(wall, hole, smoothstep(.014, -.014, d)), d);
+  vec3 wall = mix(vec3(.92, .62, .10), vec3(1., .90, .36), smoothstep(-.4, .6, lamp*smoothstep(.12, .0, d) + .2)); wall *= .90 + .10*smoothstep(.0, .07, d) + .13*lamp*smoothstep(.12, .0, d);
+  float deep = smoothstep(.05, -.75*R_, d); vec3 dip = mix(vec3(.78, .55, .12), vec3(.68, .47, .13), noise(q*5.)); dip *= 1. - .16*lamp*smoothstep(-.9*R_, .0, d); // a shallow dimple with a floor like velvet
+  return vec4(mix(wall, dip, deep*.92), d);
 }
 vec4 low(vec2 p) {
   vec2 q = p + .16*vec2(sin(p.y*.9 + 1.), sin(p.x*.8)) + .05*vec2(sin(p.y*2.3), cos(p.x*2.1 + 1.)) + .012*vec2(sin(p.y*3. + P*.5), cos(p.x*3. - P*.45)), g; float id; vec4 s = pores(q, g, id); vec3 c = s.rgb;
@@ -66,12 +66,15 @@ vec4 high(vec2 p) {
   p += .10*vec2(sin(p.y*1.1 + P*.33), cos(p.x*.9 - P*.29)); vec2 q = p*1.05 + .16*vec2(sin(p.y*.9 + 1.), sin(p.x*.8)), g; float id; vec4 s = pores(q, g, id); vec3 c = s.rgb*vec3(.78, .80, .55);
   float d = 9., z = noise(p*.9)*1.2 + noise(p*2.7 + 4.)*.45; // the bruise: it starts at many places, grows until they meet, draws back and starts elsewhere
   for (int i = 0; i < 5; i++) { float f = float(i), t = P*.020 + f*.2, n = mod(floor(t), 31.), age = fract(t); vec2 at = R.x > R.y ? vec2(-2.5 + 10.*rand(n + f*5.), -3.2 + 6.4*rand(n*3. + f*2.)) : vec2(-3.6 + 4.4*rand(n + f*5.), -5.4 + 7.8*rand(n*3. + f*2.)); d = min(d, length(p - at) - 4.3*(smoothstep(-.15, .75, age) - .12)*smoothstep(1., .78, age)); }
-  d += z; float vein = smoothstep(-.05, .05, s.a), blue = smoothstep(.40, -.10, d), edge = smoothstep(.75, .1, d)*vein; vec3 ink_ = mix(vec3(.02, .03, .14), mix(vec3(.04, .20, .56), vec3(.10, .12, .40), smoothstep(-.4, -2.6, d)), vein*(.62 + .38*sin(p.x*.7 + p.y*.5 + P*.2)));
+  d += z; float vein = smoothstep(-.12, .06, s.a), blue = smoothstep(.40, -.10, d), edge = smoothstep(.75, .1, d)*vein, wash = .5 + .5*sin(p.x*.7 + p.y*.5 + P*.2);
+  vec3 ink_ = mix(vec3(.05, .22, .58), vec3(.12, .13, .44), smoothstep(-.4, -2.6, d))*(.74 + .26*wash); ink_ = mix(ink_*.86, ink_*1.08, vein); c *= .86;
   c = mix(c, vec3(.10, .34, .62), edge*.55); c = mix(c, ink_, blue*.97); c += vec3(.10, .30, .60)*exp(-d*d*26.)*vein*.35;
-  for (int i = 0; i < 5; i++) { // swarms, from far and small to near and large. Every second row walks upside down
-    float f = float(i), h = .42 + .06*f + .040*f*f, down = mod(f, 2.), way = mod(floor(f*.5), 2.)*2. - 1., row = 1.75 + .62*f, y = p.y - f*1.13 + .20*sin(p.x*.75 + f*2. + P*.21), j = floor(y/row), px = 1.4/U + .012*f; y -= (j + .5)*row; y *= 1. - 2.*down;
-    if (abs(y) > h*.95) continue; vec2 w = vec2(p.x + f*.7 + j*.4 + .06*sin(P*.5 + f)*y, y + h*.5); vec4 k = march(w, h*.60, h, way*(.12 + .03*f), f*1.3 + j*.7, .94, 0., px); if (k.a <= 0.) continue;
-    float near = f/4.; vec3 cold = k.rgb*vec3(.50, .62, 1.) + vec3(.02, .10, .26)*(1. - near); k.rgb = mix(mix(k.rgb*.72, cold, blue*.85), vec3(.012, .018, .07), .15 + .62*near); c *= 1. - .35*k.a; c = mix(c, k.rgb, k.a);
+  for (int i = 0; i < 4; i++) { // swarms, from far and small to near and large. Every second row walks upside down
+    float f = float(i), h = i == 0 ? .36 : i == 1 ? .50 : i == 2 ? .72 : 1.22, down = i == 1 ? 1. : 0., way = i == 0 || i == 3 ? 1. : -1., row = i == 0 ? 1.30 : i == 1 ? 2.60 : i == 2 ? 2.60 : 5.20, near = f/3.;
+    float y = p.y + (i == 0 ? .10 : i == 1 ? .75 : i == 2 ? -.62 : 3.15) + .16*sin(p.x*.75 + f*2. + P*.21), j = floor(y/row), px = 1.4/U; y -= (j + .5)*row; y *= 1. - 2.*down; if (abs(y) > h*.95) continue;
+    vec2 w = vec2(p.x + f*.7 + j*.4 + .06*sin(P*.5 + f)*y, y + h*.5); vec4 k = march(w, h*(.62 + .16*near), h, way*(.11 + .03*f), f*1.3 + j*.7, i == 3 ? .80 : .94, 0., px); if (i > 1) c *= 1. - .40*march(w + vec2(-.10, .10)*h, h*(.62 + .16*near), h, way*(.11 + .03*f), f*1.3 + j*.7, i == 3 ? .80 : .94, 0., .10).a;
+    if (k.a <= 0.) continue; vec3 cold = mix(k.rgb, vec3(.16, .34, .74)*(.35 + dot(k.rgb, vec3(.5))), .62*(1. - near)); // the far ones have taken on the blue
+    k.rgb = mix(k.rgb, cold, blue)*(.62 + .38*near) + vec3(.30, .52, .90)*smoothstep(.98, .55, k.a)*.4; c = mix(c, k.rgb, k.a);
   }
   return vec4(day(c), 1.);
 }

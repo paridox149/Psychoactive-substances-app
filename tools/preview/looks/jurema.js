@@ -75,15 +75,16 @@ vec4 high(vec2 p) {
   vec3 fog = mix(vec3(.10, .025, .25), vec3(.62, .20, 1.), exp(-r*.95)) + vec3(.55, .10, .40)*exp(-r*r*1.1)*.5, shine = vec3(0.); if (L > .5) fog = fog*1.3 + vec3(.22, .12, .34);
   vec3 c = fog*(.80 + .4*noise(vec2(v.x*1.1, v.y*.5 - P*.05)));
   // small lights, very far inside. They tremble a little and never come nearer
-  for (int i = 0; i < 7; i++) { float f = float(i), a = f*2.4 + .06*sin(P*.3 + f*2.), far = .16 + .115*f; vec2 at = far*vec2(cos(a)*1.15, sin(a)*1.1 + .1); float d = length(v - at); shine += (vec3(1., .80, .50)*smoothstep(.050, .015, d)*1.5 + mix(vec3(1., .50, .50), vec3(1., .70, .36), fract(f*.37))*exp2(-d*11.)*.50)*(.72 + .28*sin(P*.8 + f*2.4)); }
+  if (r < 1.9) for (int i = 0; i < 7; i++) { float f = float(i), a = f*2.4 + .06*sin(P*.3 + f*2.), far = .16 + .115*f; vec2 at = far*vec2(cos(a)*1.15, sin(a)*1.1 + .1); float d = length(v - at); shine += (vec3(1., .80, .50)*smoothstep(.050, .015, d)*1.5 + mix(vec3(1., .50, .50), vec3(1., .70, .36), fract(f*.37))*(exp2(-d*11.)*.50))*smoothstep(1.9, 1.4, r)*(.72 + .28*sin(P*.8 + f*2.4)); }
   c += shine;
   for (int i = 0; i < 4; i++) { // the trees, from far to near, each row of them larger than the last. Every second row hangs from above
     float f = float(i), age = fract(go + f/4.), id = mod(floor(go + f/4.)*4. + f, 41.), z = exp(-age*2.3)*1.45, down = mod(f, 2.); vec2 q = v*z; q.y *= 1. - 2.*down;
     float show = smoothstep(0., .16, age)*smoothstep(1., .80, age); if (show < .01) continue;
     float step_ = 3.0, x = q.x + step_*rand(id + 3.), cell = floor(x/step_), me = rand(cell*3.1 + id*1.7), px = 1.3*z/U; vec2 b = vec2(x - (cell + .5 + .16*(me - .5))*step_, q.y + 1.55 - .25*down); b.x *= me > .5 ? 1. : -1.;
     float d = tree(b*1.15, me, .03*sin(P*.33 + me*6.))/1.15, on = smoothstep(px + .02*age*age, -px, d);
+    if (on*show < .003) { c += shine*.10*show; continue; }
     vec3 deep = mix(fog*(.42 - .22*L), vec3(.022, .006, .05), smoothstep(.0, .5, age)) + L*vec3(.07, .0, .15); float rim = smoothstep(.045, .0, -d)*smoothstep(3.8, .2, r);
-    c = mix(c, deep + mix(vec3(.62, .30, 1.), vec3(1., .40, .66), me)*rim*(.95 - .45*age), on*show); c = mix(c, fog*.75, .06*show) + shine*.10*show;
+    c = mix(c, deep + mix(vec3(.62, .30, 1.), vec3(1., .40, .66), me)*rim*(.95 - .45*age), on*show) + shine*.10*show;
   }
   return vec4(day(c), 1.);
 }
