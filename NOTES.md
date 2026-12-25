@@ -3,7 +3,8 @@
 A bilingual (English and Portuguese) harm-reduction reference on 50 psychoactive substances. Plain files, no build step: what is
 published is what is written here. React 18 is used through `h(tag, properties, children)`, without JSX.
 
-What will be built next, and in which order: `PLAN.md` in the repository.
+What will be built next, and in which order: `PLAN.md` in the repository. `CLAUDE.md` is the short briefing a session reads first;
+it points back here.
 
 ## Rules
 
@@ -41,6 +42,7 @@ What will be built next, and in which order: `PLAN.md` in the repository.
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
 | bars, tabs, layouts, keyboard, Back button | `js/ui/app.js` |
+| what puts the app on the page, and the notice naming a file that did not arrive | `js/ui/start.js` |
 | the opening animation | `js/intro.js`, `css/intro.css` |
 | colours, page, pressed states | `css/base.css` |
 | bars | `css/bars.css` |
@@ -49,9 +51,15 @@ What will be built next, and in which order: `PLAN.md` in the repository.
 | Compare, Durations | `css/views.css` |
 | tablets, landscape, computers | `css/wide.css` |
 | movement, high contrast, printing | `css/motion.css` |
+| the two embedded fonts | `css/fonts.css` |
 | tests and helpers (not part of the site) | `tools/`, explained in `tools/README.md` |
 
 The files share one global scope and load in the order of `index.html`; so do the styles, where later files adjust earlier ones.
+
+Two helpers used all over the app do not sit where their name would suggest. `byId(id)`, in `js/text.js`, finds a substance, and only
+a substance: for anything that can appear in a mix, medicines included, use `entById(id)` and `allEntities()` from `data/shared.js`,
+or a medicine is silently not found. `tone(colour, theme)`, in `js/drawings.js`, turns a substance's one colour into the shades that
+stay readable in that theme.
 
 ## A substance
 
@@ -111,7 +119,8 @@ TripSit's chart) can raise it again. `REDOSE` covers taking more of the same. Ev
 
 The site is kept in two places with the same files: the public one, https://paridox149.github.io/Psychoactive-substances-app/, which GitHub
 Pages serves from the `main` branch of `paridox149/Psychoactive-substances-app`, and a Claude artifact with the same title. The
-repository is the original; the folder `tools/`, `.gitignore` and `.nojekyll` are only there.
+repository is the original; the folder `tools/`, `CLAUDE.md`, `.prettierrc`, `.prettierignore`, `.gitignore` and `.nojekyll` are only
+there.
 
 1. Clone the repository. Read only the files the table above names, change those, and leave all others alone.
 2. `node tools/check.mjs`: complete and in its place? `node tools/changes.mjs`: what did it do to amounts, warnings and verdicts? Both take
