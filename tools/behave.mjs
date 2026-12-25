@@ -252,6 +252,122 @@ await group("find", {}, async T => {
   ok((await T.ev(() => document.querySelector(".hero-name").getBoundingClientRect().top)) < 330, "its name is in view");
 });
 
+// What a search leads to besides an entry (js/ui/answers.js). What it understands is tested in search.mjs.
+await group("answers", {}, async T => {
+  const type = async q => {
+    if (!(await T.ev(() => !!document.querySelector(".sheet input")))) {
+      await T.ev(() => document.querySelector(".pick").click()); // the bar may be tucked away
+      await T.w(650);
+    }
+    await T.page.fill(".sheet input", q);
+    await T.w(250);
+    return T.ev(() => document.querySelector(".sheet .list")?.textContent || "");
+  };
+  const enter = async () => {
+      await T.page.keyboard.press("Enter");
+      await T.w(1000);
+    },
+    tab = () => T.ev(() => document.querySelector(".tab[aria-current]").textContent),
+    nodes = () => T.ev(() => [...document.querySelectorAll(".node>span:last-child")].map(x => x.textContent).join()),
+    taken = () => T.ev(() => document.querySelector(".emg-q select")?.value);
+  const was = await T.name();
+  ok(/Did you mean.*Ketamine/.test(await type("ketmine")), "a typing mistake asks back");
+  await T.page.keyboard.press("Enter");
+  await T.w(300);
+  ok((await T.ev(() => document.activeElement.dataset.id)) === "ketamine", "Enter does not open a guess, it goes to it");
+  ok(/Ketamine\?/.test(await T.ev(() => document.querySelector(".sheet [role=status]").textContent)), "a screen reader hears the question");
+  await enter();
+  ok((await T.name()) === "Ketamine" && was !== "Ketamine", "the second Enter opens it", await T.name());
+
+  await type("cocaine overdose");
+  await enter();
+  ok((await taken()) === "cocaine", "danger with a name opens its emergency steps", await taken());
+  ok((await T.ev(() => document.querySelectorAll(".sheet").length)) === 1, "one panel only");
+  await T.ev(() => document.querySelector(".sheet .sq").click());
+  await T.w(500);
+  await type("vicodin overdose");
+  await T.click(".ans-sos");
+  await T.w(500);
+  ok((await taken()) === "", "danger with a name the guide lacks: nothing is assumed", await taken());
+  await T.ev(() => document.querySelector(".sheet .sq").click());
+  await T.w(500);
+
+  ok(/not in this guide/.test(await type("vicodin")), "says what is not in the guide");
+  await T.click(".ans-n .link");
+  await T.w(300);
+  ok(
+    await T.ev(() => [...document.querySelectorAll(".sheet .item")].every(x => byId(x.dataset.id).cat === "opioid")),
+    "and shows its group"
+  );
+  ok(
+    /No substance matches/.test(
+      await T.page
+        .fill(".sheet input", "zzzz")
+        .then(() => T.w(250))
+        .then(() => T.ev(() => document.querySelector(".none").textContent))
+    ),
+    "nothing found says so"
+  );
+
+  await type("ketamine half-life");
+  await enter();
+  ok((await T.active()) === "Pharmacology" && (await T.name()) === "Ketamine", "a part of a page opens there", await T.active());
+  ok(
+    await T.ev(() => {
+      const r = document.querySelector("#sec-pharma").getBoundingClientRect();
+      return r.top < innerHeight * 0.5 && r.bottom > 0;
+    }),
+    "and it is in view"
+  );
+
+  await type("alcohol xanax");
+  ok(/Dangerous/.test(await T.ev(() => document.querySelector(".ans-mix").textContent)), "a mix shows its verdict");
+  await enter();
+  ok((await tab()) === "Mix" && (await nodes()) === "Alcohol,Benzodiazepines", "two names open the mix", [await tab(), await nodes()]);
+  await T.click(".tabs .tab", 0);
+  await T.w(800);
+  await type("lsd and weed");
+  await enter();
+  ok((await nodes()) === "LSD,THC", "another mix takes its place", await nodes());
+  await T.click(".toast button");
+  await T.w(700);
+  ok((await nodes()) === "Alcohol,Benzodiazepines", "undo brings the one before back", await nodes());
+  await T.click(".tabs .tab", 0);
+  await T.w(800);
+  await type("ritalin");
+  ok(
+    /only in Mix check/.test(await T.ev(() => document.querySelector(".sheet .list").textContent)),
+    "a medicine says where it can be used"
+  );
+  await T.click('.sheet .item[data-id="med_stim"]');
+  await T.w(900);
+  ok((await nodes()) === "Alcohol,Benzodiazepines,Prescribed stimulant", "a medicine joins the mix", await nodes());
+
+  await T.click(".links-c .btn-t");
+  await T.w(600);
+  await T.page.fill(".sheet input", "mdma + ssri");
+  await T.w(250);
+  await T.page.keyboard.press("Enter");
+  await T.w(300);
+  ok(
+    (await T.ev(() => [...document.querySelectorAll(".node>span:last-child")].length)) === 5,
+    "both names join from the picker",
+    await nodes()
+  );
+  await T.click(".sheet .btn-p");
+  await T.w(600);
+  await T.click(".tabs .tab", 1);
+  await T.w(700);
+  await T.click(".who");
+  await T.w(500);
+  await T.page.fill(".sheet input", "zoloft");
+  await T.w(250);
+  ok(
+    /only be checked in Mix/.test(await T.ev(() => document.querySelector(".sheet .list").textContent)),
+    "Compare says that medicines are in Mix"
+  );
+});
+
 await group("saved", {}, async T => {
   await T.click(".act-save");
   ok(await T.ev(() => document.querySelector(".act-save").hasAttribute("data-on")), "saved");
@@ -435,6 +551,13 @@ await group("wide", { w: 1440, h: 900, dpr: 1, mobile: false }, async T => {
   await T.page.keyboard.press("Enter");
   await T.w(900);
   ok((await vis()) === "Ketamine", "Enter opens");
+  await T.page.fill(".side input", "alcohol xanax");
+  await T.w(300);
+  await T.page.focus(".side input");
+  await T.page.keyboard.press("ArrowDown");
+  ok(await T.ev(() => document.activeElement.classList.contains("ans-mix")), "down goes to the answers too");
+  await T.page.fill(".side input", "");
+  await T.w(200);
   await T.page.keyboard.press("Escape");
   await T.page.keyboard.press("ArrowRight");
   await T.w(900);

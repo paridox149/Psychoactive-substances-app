@@ -7,11 +7,13 @@
 <html lang="en" data-look="dark">
 <head>
   <meta charset="utf-8">
-  <title>Psychoactive Substance Guide v6.5</title>
+  <title>Psychoactive Substance Guide v6.7</title>
   <meta name="claude:search" content="Bilingual (English and Portuguese) harm-reduction reference on 50 psychoactive substances. Look up effects, risks, long-term harm, appearance, timing and sources of each one, compare two side by side, check what happens when several are mixed, and open emergency steps and numbers. Dark, app-like interface with a short animated opening, a drawing of each substance and charts. Also known as drug guide, substance encyclopedia, interaction checker, guia de substâncias psicoativas.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">   <!-- not listed by search engines; remove this line to be found there -->
   <meta name="theme-color" content="#0f0b19">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/small-48.png">
+  <link rel="apple-touch-icon" href="icons/touch-180.png">
   <script>
   // Before anything is drawn: the reader's own theme, language and motion setting, so the page never starts in the wrong one.
   // data-look is the theme in use. data-theme belongs to Claude's viewer: it says what the surroundings look like, and the automatic theme follows it.
@@ -20,7 +22,15 @@
     if(t==="light"){ d.dataset.look=t; d.querySelector('meta[name="theme-color"]').content="#f5f3fa"; }
     if(p.motion===false) d.dataset.motion="off";
   } catch(e){}
-    if(/^pt/i.test((p&&p.lang)||navigator.language||"")) d.lang="pt-BR"; })(document.documentElement);
+    if(/^pt/i.test((p&&p.lang)||navigator.language||"")) d.lang="pt-BR";
+    // At the public address: the name and the pictures for the home screen, in the reader's language. Without internet: sw.js.
+    if(/\.github\.io$/.test(location.hostname)){
+      var pt=d.lang==="pt-BR", m=document.createElement("link"), n=document.createElement("meta");
+      m.rel="manifest"; m.href=pt ? "manifest.pt.webmanifest" : "manifest.webmanifest";
+      n.name="apple-mobile-web-app-title"; n.content=pt ? "Substâncias" : "Substances";
+      document.head.append(m,n);
+    }
+  })(document.documentElement);
   // Files that did not arrive or have a typing mistake. If the guide opens all the same, js/ui/start.js names them at the bottom of
   // the screen. If it does not open, this says so instead of leaving the page blank, with the numbers to call.
   var LOST=[];
@@ -107,6 +117,7 @@
   <script defer src="data/substances/rape_snuff.js"></script>
   <script defer src="data/medicines.js"></script>
   <script defer src="data/emergency.js"></script>
+  <script defer src="data/words.js"></script>
 
   <!-- What works with the facts -->
   <script defer src="js/drawings.js"></script>
@@ -119,7 +130,9 @@
   <script defer src="js/ui/helpers.js"></script>
   <script defer src="js/ui/parts.js"></script>
   <script defer src="js/ui/charts.js"></script>
+  <script defer src="js/ui/answers.js"></script>
   <script defer src="js/ui/finder.js"></script>
+  <script defer src="js/ui/offline.js"></script>
   <script defer src="js/ui/panels.js"></script>
   <script defer src="js/ui/explore.js"></script>
   <script defer src="js/ui/compare.js"></script>
