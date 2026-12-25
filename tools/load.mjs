@@ -53,3 +53,20 @@ export function load(dir) {
     }
   };
 }
+
+// The files sw.js would keep for use without internet, found by its own rules, as paths inside the folder.
+export function kept(dir) {
+  const home = "https://guide.test/",
+    box = { URL, self: { registration: { scope: home }, addEventListener: () => {} } };
+  vm.createContext(box);
+  vm.runInContext(fs.readFileSync(path.join(dir, "sw.js"), "utf8"), box, { filename: "sw.js" });
+  const { inPage, inStyle } = vm.runInContext("({ inPage, inStyle })", box),
+    read = f => fs.readFileSync(path.join(dir, f), "utf8"),
+    all = new Set(["index.html"]);
+  for (let next = inPage(read("index.html")); next.length;) {
+    const now = [...new Set(next.map(u => u.slice(home.length).split("?")[0]))].filter(f => !all.has(f));
+    now.forEach(f => all.add(f));
+    next = now.filter(f => /\.css$/.test(f) && fs.existsSync(path.join(dir, f))).flatMap(f => inStyle(read(f), home + f));
+  }
+  return [...all];
+}
