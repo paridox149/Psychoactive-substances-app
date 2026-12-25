@@ -163,8 +163,8 @@ if (task === "check") {
         }
         const rows = new Uint32Array(H), cols = new Uint32Array(W);
         let all = 0;
-        for (let y = 1; y < H; y++)
-          for (let x = 1; x < W; x++) {
+        for (let y = 10; y < H - 10; y++) // the rim is left out: there the smoothing has no neighbours
+          for (let x = 10; x < W - 10; x++) {
             const i = (y * W + x) * 4, j = i - W * 4 - 4;
             if (Math.max(Math.abs(A[i] - B[j]), Math.abs(A[i + 1] - B[j + 1]), Math.abs(A[i + 2] - B[j + 2])) > 24) (all++, rows[y]++, cols[x]++);
           }
