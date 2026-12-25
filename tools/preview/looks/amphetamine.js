@@ -43,15 +43,15 @@ vec4 mid(vec2 p) {
   vec3 c = mix(mix(vec3(.05, .05, .16), vec3(.02, .035, .12), .5 + .5*sin(q.y*.5)), vec3(.88, .91, 1.), L);
   for (int i = 0; i < 4; i++) { // from the far lanes to the near ones
     float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, id = floor(y), h = (fract(y) - .5)*wide, me = rand(id + f*17.), r = wide*.27;
-    float pace = (1.10 + .50*f)*(.85 + .30*me), gap = 5.0 + 1.9*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
+    float pace = (1.05 + .46*f)*(.85 + .30*me), gap = 5.0 + 1.9*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
     float kind = rand(mod(n, 211.) + id*7.3 + f*3.);
     vec3 tone = kind < .42 ? BLUE : kind < .86 ? ORANGE : GOLD; float far = .34 + .22*f;
     float px = 1./U, rail = smoothstep(wide*.5 - .004, wide*.5 - .035, abs(h));
     c = mix(c, mix(c*1.10 + .010*vec3(.4, .6, 1.), c*.985, L), rail);
-    float tail = step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + along*.22), r*(.2 + along*.05), abs(h));  // the light it draws behind it
+    float here = step(fract(kind*17.3), .47), tail = here*step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + along*.22), r*(.2 + along*.05), abs(h));  // the light it draws behind it
     c = mix(c + tone*tail*.55*far, mix(c, tone, tail*.55*far), L);
     float on; vec3 b = bead(vec2(along, h), r, tone, on);
-    c = mix(c, mix(b*(.45 + .55*far*1.3), b, L), on);
+    c = mix(c, mix(b*(.45 + .55*far*1.3), b, L), on*here);
   }
   return vec4(c, 1. + .7*L);
 }
