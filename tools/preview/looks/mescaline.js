@@ -1,4 +1,5 @@
-/* Mescaline. Low: one cut stone, whose facets take the light in turn; colours a little richer, edges a little sharper, no patterns yet.
+/* Mescaline. Low: one large cut stone in dim light, with a slow shimmer along its edges: colours a little richer, edges a
+   little sharper, no patterns yet.
    Medium: the honeycomb and lattice that Heinrich Kluever wrote down from his own mescaline experiments, breathing. High: his other forms as
    well, tunnel, spiral and cobweb, stacked in depth.
    Sources: the guide's text for each dose; Bressloff 2002 (doi 10.1162/089976602317250861): the four groups of Kluever's form constants;
@@ -10,32 +11,27 @@ float ngon(vec2 p, float n, float odd) { // how large the polygon through p is; 
   float w = TAU/n, v = atan(p.y, p.x) + odd*.5*w; return length(p)*cos(mod(v, w) - .5*w)/cos(.5*w);
 }
 vec4 low(vec2 p) {
-  // the crown of a round cut: polygon in polygon, each turned by half a side, with triangles between them
-  p = rot(P*.012)*p; float N = 12., w = TAU/N, G = log(1.36), r0 = .74;
-  float a = log(ngon(p, N, 0.)/r0)/G, b = log(ngon(p, N, 1.)/r0)/G, k = max(2.*floor(a*.5), 2.*floor((b - 1.)*.5) + 1.);
-  if (max(a, 0.) <= 0. && k < 0.) k = -1.;
+  // the crown of a round cut: polygon in polygon, each turned by half a side, with triangles between them; dim, and only its edges shimmer
+  p = rot(P*.010)*p; float N = 8., w = TAU/N, Q = 1.62, G = log(Q), r0 = 1.18;
+  float a = log(max(ngon(p, N, 0.), .02)/r0)/G, b = log(max(ngon(p, N, 1.), .02)/r0)/G, k = max(max(2.*floor(a*.5), 2.*floor((b - 1.)*.5) + 1.), -3.);
   float odd = mod(k, 2.), v = atan(p.y, p.x) + odd*.5*w, near_ = floor(v/w + .5), av = v - near_*w; vec2 q = length(p)*vec2(cos(av), abs(sin(av)));
-  float R0 = r0*exp(k*G), R1 = R0*1.36; vec2 A = vec2(R0, 0.), B = R1*vec2(cos(.5*w), sin(.5*w)), C = R0*vec2(cos(w), sin(w));
+  float R0 = r0*exp(k*G), R1 = R0*Q; vec2 A = vec2(R0, 0.), B = R1*vec2(cos(.5*w), sin(.5*w));
   vec2 e = normalize(B - A); float s = e.x*(q.y - A.y) - e.y*(q.x - A.x), up = step(s, 0.); // on which side of the slanting edge
-  float cell = up > .5 ? near_ : floor(v/w), type = up + 2.*k;
-  float d1 = abs(s), d2 = up > .5 ? R1*cos(.5*w) - q.x : dot(q, vec2(cos(.5*w), sin(.5*w))) - R0*cos(.5*w), edge = min(d1, abs(d2));
-  if (k < 0.) { cell = 0.; type = -7.; edge = r0*cos(.5*w) - ngon(p, N, 0.)*cos(.5*w); }
+  float cell = up > .5 ? near_ : floor(v/w), type = up + 2.*k, d2 = up > .5 ? R1*cos(.5*w) - q.x : dot(q, vec2(cos(.5*w), sin(.5*w))) - R0*cos(.5*w), edge = min(abs(s), abs(d2)), slope = dot(q - A, e)/length(B - A);
+  if (d2 < 0. && up < .5) { cell = floor(v/w); type = -9.; edge = min(-d2, q.y); slope = length(p)/R0; } // in the middle they all meet in one point
   float me = hash(vec2(mod(cell, N) + 3., type + 40.)), dir = (cell + (up > .5 ? 0. : .5) - odd*.5)*w;
   // each facet is a small mirror: it looks outward and a little to one side, and lights up when the lamp comes round
-  vec2 tilt = vec2(cos(dir), sin(dir))*(.42 + .30*up) + .34*(vec2(me, hash(vec2(me*91., 5.))) - .5);
-  vec2 lamp = vec2(cos(P*.33), sin(P*.27)), lamp2 = vec2(cos(-P*.21 + 2.), sin(P*.24 + 2.6));
-  float l = clamp(.5 + .95*dot(tilt, lamp), 0., 1.), l2 = clamp(.5 + .95*dot(tilt, lamp2), 0., 1.);
-  // deeper in the stone the facets of its other side can be seen, broken into splinters, each with a light of its own
-  vec2 z = rot(dir)*p/(.55 + .11*R1) + me*17. + .30*lamp; vec3 id3 = floor(vec3(z.x, dot(z, vec2(-.5, .866)), dot(z, vec2(-.5, -.866))) + vec3(0., .33, .71));
-  float h3 = hash(id3.xy*1.7 + id3.z*5.3), sh = .5 + .5*sin(P*(.5 + .5*h3) + h3*40.); sh = sh*sh*(3. - 2.*sh);
-  float tone = smoothstep(.25, .75, .5 + .5*sin(dir*2. + k*1.7 + P*.04) + .5*(me - .5));
-  vec3 lo = mix(vec3(.55, .20, .04), vec3(.42, .03, .22), tone), hi = mix(vec3(1., .58, .10), vec3(1., .22, .42), tone), top = mix(vec3(1., .86, .48), vec3(1., .70, .74), tone);
-  float slope = dot(q - A, e)/length(B - A), b1 = clamp(-.04 + .50*l + .42*(sh - .30)*(.4 + l2) + .34*(slope - .4)*(me > .5 ? 1. : -1.) + .10*l2, 0., 1.);
-  vec3 c = mix(lo*.30, lo, smoothstep(0., .20, b1)); c = mix(c, hi, smoothstep(.16, .54, b1)); c = mix(c, top, smoothstep(.50, .86, b1));
-  c += top*(smoothstep(.012 + 1./U, .002, edge)*(.16 + .60*max(l, l2)) + smoothstep(.10, .0, edge)*.16*l);
-  // where edges meet, a glint opens now and then
-  vec2 c0 = q.y > .5*B.y*length(p)/R1 && distance(q, B) < distance(q, A) ? B : A; vec2 g = abs(q - c0); float t = P*.23 + hash(vec2(c0.x*3., near_)), on = pow(max(sin(fract(t)*3.14159), 0.), 6.)*step(.74, hash(vec2(mod(near_, N) + 7.*k, floor(mod(t, 64.)))));
-  c += vec3(1., .95, .85)*(exp(-g.x*60. - g.y*7.) + exp(-g.y*60. - g.x*7.) + exp(-dot(g, g)*160.))*on*.8;
+  vec2 tilt = vec2(cos(dir), sin(dir))*(.42 + .30*up) + .34*(vec2(me, hash(vec2(me*91., 5.))) - .5), lamp = vec2(cos(P*.21), sin(P*.17));
+  float l = clamp(.5 + .95*dot(tilt, lamp), 0., 1.), tone = smoothstep(.30, .70, .5 + .5*sin(dir + k*1.7 + .6) + .4*(me - .5));
+  // deeper in the stone the facets of its other side can just be made out
+  vec2 z = rot(dir)*p/(.75 + .12*R1) + me*17. + .16*lamp; vec3 id3 = floor(vec3(z.x, dot(z, vec2(-.5, .866)), dot(z, vec2(-.5, -.866))) + vec3(0., .33, .71)); float sh = hash(id3.xy*1.7 + id3.z*5.3);
+  vec3 lo = mix(vec3(.30, .11, .03), vec3(.26, .02, .15), tone), hi = mix(vec3(.92, .50, .10), vec3(.86, .16, .36), tone), top = mix(vec3(1., .84, .46), vec3(1., .66, .72), tone);
+  float b1 = clamp(.02 + .40*l*l + .16*(sh - .4)*(.4 + l) + .20*(slope - .5)*(me > .5 ? 1. : -1.), 0., 1.);
+  vec3 c = mix(lo*.45, lo, smoothstep(0., .16, b1)); c = mix(c, hi, smoothstep(.12, .62, b1)*.85);
+  float run = pow(.5 + .5*sin(dir*1. + R0*.9 - P*.42 + me*2.), 3.);                              // the light that wanders along the edges
+  c += top*(smoothstep(.012 + 1./U, .002, edge)*(.20 + .75*run) + smoothstep(.13, .0, edge)*(.03 + .16*run));
+  vec2 c0 = distance(q, B) < distance(q, A) ? B : A, g = abs(q - c0); float t = P*.16 + hash(vec2(c0.x*3., near_)), on = pow(max(sin(fract(t)*3.14159), 0.), 6.)*step(.70, hash(vec2(mod(near_, N) + 7.*k, floor(mod(t, 64.)))));
+  c += vec3(1., .93, .80)*(exp(-g.x*60. - g.y*7.) + exp(-g.y*60. - g.x*7.) + exp(-dot(g, g)*160.))*on*.7;       // and now and then a glint where they meet
   return vec4(day(c), .96);
 }
 vec3 jewel(float t) { return five(t, vec3(.95, .06, .20), vec3(.06, .22, .95), vec3(.02, .72, .36), vec3(1., .66, .10), vec3(.56, .10, .82)); }
