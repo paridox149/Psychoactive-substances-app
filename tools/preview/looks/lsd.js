@@ -1,4 +1,4 @@
-/* LSD. Low: colours and edges sharpen, with a faint shimmer. Medium: surfaces ripple, patterns move, trails follow what moves.
+/* LSD. Low: colours and edges sharpen, with a faint shimmer. Medium: surfaces ripple and patterns move.
    High: the distortion takes over the whole field of view.
    Sources: the guide's text for each dose; Holze 2021 (doi 10.1038/s41386-020-00883-6), 25 to 200 micrograms: effects grow with the dose,
    the pleasant ones stop growing at 100; ripples, trails and patterns: PsychonautWiki, TripSit. At equal strength LSD and psilocybin
@@ -12,14 +12,6 @@ vec2 flow(vec2 q, float t, float much) { // a liquid that folds over itself
     q.y += much/f*cos(f*1.15*q.x - t*.8 + 2.3*f);
   }
   return q;
-}
-vec3 trail(vec2 p) { // what moves leaves a row of copies behind, each in another colour
-  vec3 c = vec3(0.);
-  for (int i = 0; i < 8; i++) {
-    float f = float(i), d = length(p - F[i].xy);
-    c += pal(f*.11 + P*.05)*(smoothstep(.04, .0, abs(d - .36 - .02*f)) + .16*smoothstep(.40, .0, d))*F[i].z;
-  }
-  return c;
 }
 vec4 low(vec2 p) {
   float t = P*.10;
@@ -41,7 +33,7 @@ vec4 mid(vec2 p) {
   float m = n*5., g = fract(m);
   c *= .78 + .34*smoothstep(0., .5, g)*smoothstep(1., .5, g);  // and finer ripples run inside it
   c += vec3(1., .94, .88)*.75*smoothstep(1. - w - .06, 1. - w*.3, f)*smoothstep(1., 1. - w*.6, f)*(.35 + .8*noise(p*2.5 + P*.2));
-  return vec4(c + trail(p), 1.);
+  return vec4(c, 1.);
 }
 vec4 high(vec2 p) {
   // the same liquid in a hall of mirrors: the view repeats itself in three directions, and in every piece again
@@ -76,5 +68,5 @@ vec4 high(vec2 p) {
     c = mix(c, vec3(.03, .01, .07), smoothstep(.03, .0, d)*.75);
     c = mix(c, i_ + ink(length(g - vec2(-.02, .024)) - .010, e), ink(d, e));
   }
-  return vec4(c + trail(o_), 1.);
+  return vec4(c, 1.);
 }` };

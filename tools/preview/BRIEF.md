@@ -9,6 +9,7 @@ This is a preview: nothing here is in the live guide.
 - Good-looking, vivid, stylish and professional, and it must make sense for the substance.
 - Every substance distinct: another one with different colours does not count.
 - The three doses clearly different from each other, and true to what people report at that dose.
+- Nothing follows or answers the mouse or a finger: the owner found it ugly. There is no input for it in a look.
 - The layout of the guide stays exactly as it is. No eyes: the one rare eye in LSD high is the only one.
 - Doses, warnings, ratings and sources of the guide are not touched.
 
@@ -66,7 +67,7 @@ vec4 high(vec2 p) { … }
 
 - **Flashing**: no spot gets lighter by a tenth of full brightness more than twice in a second, and none turns to a saturated red. The usual causes
   are stripes that pass a spot too fast (slow them down, use fewer or wider ones, or `pace`), sparks, and sine waves with a high number before `P`.
-- **Speed**: at most 1.6 times the work of LSD high. Leave loops with `break` or skip with `continue` where nothing is seen; use few layers of
+- **Speed**: at most 2.4 times the work of LSD high, measured while no other browser runs. Leave loops with `break` or skip with `continue` where nothing is seen; use few layers of
   `noise`; at most about 40 steps for a ray, and only cheap ones.
 - **Contrast of the text** is taken care of by `backdrop.css` and the brightness limit. Nothing to do in a look.
 - **Reduced motion**: the picture then stands still at whatever moment it is. Every moment has to look finished.

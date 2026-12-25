@@ -49,7 +49,7 @@ function backdropPainter(canvas) {
         return false;
       }
       l.at = {};
-      ["R", "C", "U", "P", "L", "K", "G", "W", "D", "F[0]"].forEach(n => (l.at[n] = gl.getUniformLocation(l.prog, n)));
+      ["R", "C", "U", "P", "L", "K", "G", "W", "D"].forEach(n => (l.at[n] = gl.getUniformLocation(l.prog, n)));
       return true;
     },
     draw(o) {
@@ -66,7 +66,6 @@ function backdropPainter(canvas) {
       gl.uniform3fv(at.G, rgb(o.page));
       gl.uniform4f(at.W, o.wave[0], H - o.wave[1], o.wave[2], o.wave[3]);
       gl.uniform2f(at.D, o.to, o.from);
-      gl.uniform3fv(at["F[0]"], o.trail);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };
@@ -83,7 +82,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       art = backdropPainter(c),
       html = document.documentElement;
     if (!art) return void (c.style.display = "none");
-    const N = { look: null, phase: 6, shown: 0, from: 0, to: 0, wave: 1, at: [0, 0], speed: 1, mid: null, page: "", row: Array.from({ length: 8 }, () => [0, 0, 0]) };
+    const N = { look: null, phase: 6, shown: 0, from: 0, to: 0, wave: 1, at: [0, 0], speed: 1, mid: null, page: "" };
     let due = 0,
       last = 0,
       scale = 1, // smaller when the device is slow
@@ -92,9 +91,8 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       settled = false,
       lost = false,
       touched = performance.now(), // the last sign of a reader
-      hand = null,
-      held = false,
-      rowAt = 0;
+      hand = null, // where the page was last pressed: a new dose spreads from there. The art does not follow the mouse
+      held = false;
 
     // The art grows out of the picture of the substance, where that stands before any scrolling. It is looked up once for each substance and
     // width of the screen and then stays: scrolling the page must not move the art. offsetTop knows nothing of scrolling or animations.
@@ -133,7 +131,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         N.shown = still ? 1 : Math.min(1, N.shown + dt * 1.6);
         // Another dose: it spreads as a wave from the place that was tapped
         if (N.wave >= 1 && N.to !== G.dose) {
-          Object.assign(N, { from: N.to, to: G.dose, wave: 0, at: hand ? [hand[0], hand[1]] : N.mid.slice(0, 2) });
+          Object.assign(N, { from: N.to, to: G.dose, wave: 0, at: hand || N.mid.slice(0, 2) });
         }
         if (N.wave < 1) N.wave = still ? 1 : Math.min(1, N.wave + dt / (N.to !== G.dose ? 0.5 : 1.5));
       }
@@ -147,16 +145,9 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         unit = Math.min(140, 76 + 0.05 * w),
         far = Math.hypot(Math.max(N.at[0], w - N.at[0]), Math.max(N.at[1], h - N.at[1])) + 2 * unit,
         go = N.wave * N.wave * (3 - 2 * N.wave) * 0.75 + N.wave * 0.25;
-      // The trail: every 70 ms the last place of the hand moves one back
-      if (!still && performance.now() - rowAt > 70) {
-        rowAt = performance.now();
-        const fresh = hand && hand[3] && performance.now() - hand[2] < 160 ? 1 : 0; // only for a mouse: a finger that moves is scrolling
-        N.row = [[hand ? hand[0] : 0, hand ? hand[1] : 0, fresh], ...N.row.slice(0, 7).map(r => [r[0], r[1], r[2] * 0.8])];
-      }
       art.draw({
         look: N.look, color: N.color, page: N.page || (N.page = getComputedStyle(html).getPropertyValue("--page").trim()), light: G.theme === "light", phase: N.phase, unit: unit * k, x: x * k, y: y * k,
-        wave: [N.at[0] * k, N.at[1] * k, N.wave >= 1 ? 1e5 : (go * far - unit) * k, unit * 0.6 * k], to: N.to, from: N.from,
-        trail: new Float32Array(N.row.flatMap(r => [(r[0] - x) / unit, (y - r[1]) / unit, still ? 0 : r[2]]))
+        wave: [N.at[0] * k, N.at[1] * k, N.wave >= 1 ? 1e5 : (go * far - unit) * k, unit * 0.6 * k], to: N.to, from: N.from
       });
     };
     const step = t => {
@@ -214,9 +205,8 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         touched = performance.now();
         ask();
       },
-      point = e => {
-        const p = e.touches ? e.touches[0] : e;
-        if (p) hand = [p.clientX, p.clientY, performance.now(), e.pointerType === "mouse"];
+      press = e => {
+        hand = [e.clientX, e.clientY];
         sign();
       },
       gone = e => {
@@ -228,7 +218,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
     fit.observe(c);
     sees.observe(html, { attributes: true, attributeFilter: ["class", "data-motion", "data-look", "style"] });
     const quiet = { passive: true, capture: true };
-    [["pointerdown", point], ["pointermove", point], ["touchmove", point], ["scroll", sign], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.addEventListener(k, f, quiet));
+    [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", sign], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.addEventListener(k, f, quiet));
     c.addEventListener("webglcontextlost", gone);
     ask();
     return () => {
@@ -236,7 +226,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       lost = true;
       fit.disconnect();
       sees.disconnect();
-      [["pointerdown", point], ["pointermove", point], ["touchmove", point], ["scroll", sign], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.removeEventListener(k, f, quiet));
+      [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", sign], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.removeEventListener(k, f, quiet));
       delete html.dataset.alive;
       const e = c.getContext("webgl").getExtension("WEBGL_lose_context");
       if (e) e.loseContext();
