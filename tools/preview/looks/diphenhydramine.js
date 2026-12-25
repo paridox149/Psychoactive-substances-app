@@ -51,14 +51,14 @@ vec4 mid(vec2 p) {
     wood += pool*(.66 + .36*me)*(.70 + .52*grain)*(.80 + .22*smoothstep(-.4, .3, -g))*smoothstep(.0, .07, gap)*.5;
   }
   vec3 c = mix(wood*(.80 + .34*seen), wood*(.07 + .20*seen) + vec3(.012, .026, .020), smoothstep(.10, 1.08 + .16*seen, r));
-  for (int i = 0; i < 11; i++) {
-    float n = float(i), me = rand(n + 3.), way = me > .5 ? 1. : -1., pace = .10 + .13*rand(n*2.3), s = mod(k, 512.) + run; // all run, all stop
-    float a = n*TAU/11. + me + way*s*pace, kind = step(.62, rand(n*5.1)), size = .50 + .42*rand(n*3.7), hold = .84 + .16*sin(n*3. + s*1.3);
-    vec2 v = vec2(cos(a), sin(a)), at = b*hold*v/pow(pow(abs(v.x), 6.) + pow(abs(v.y), 6.), .16667), g = q - at; if (dot(g, g) > size*size*.34) continue;
-    vec2 w = vec2(cos(a + .02), sin(a + .02)), to = b*hold*w/pow(pow(abs(w.x), 6.) + pow(abs(w.y), 6.), .16667) - at; to = normalize(to)*way;
-    float turn = .35*sin(n + s*2.7); g = rot(-turn)*vec2(dot(g, to), dot(g, vec2(-to.y, to.x)))/size;
+  if (max(abs(e.x), abs(e.y)) > .34) for (int i = 0; i < 10; i++) { // they keep to the edge
+    float n = float(i), me = fract(n*.618 + .37), way = me > .5 ? 1. : -1., pace = .10 + .13*fract(n*.381 + .2), s = mod(k, 512.) + run; // all run, all stop
+    float a = n*TAU/10. + me + way*s*pace, hold = .84 + .16*sin(n*3. + s*1.3), size = .50 + .42*fract(n*.754 + .6);
+    vec2 v = vec2(cos(a), sin(a)), v2 = v*v, at = b*hold*v/sqrt(sqrt(dot(v2, v2))), g = q - at; if (dot(g, g) > size*size*.30) continue;
+    vec2 to = normalize(vec2(-v2.y*v.y/b.y, v2.x*v.x/b.x))*way; float turn = .35*sin(n + s*2.7), kind = mod(n, 3.) < .5 ? 0. : 1.;
+    g = rot(-turn)*vec2(dot(g, to), dot(g, vec2(-to.y, to.x)))/size;
     float gait = s*pace*150., d = bug(g, gait, kind)*size, soft = .012 + .030*(1. - seen);
-    c *= 1. - .45*smoothstep(.13, -.02, d);
+    c *= 1. - .45*smoothstep(.09, -.02, d);
     vec3 shell = vec3(.016, .020, .020) + (pool*.30*smoothstep(-.06*size, -.01, d) + vec3(.8, .9, .8)*.30*smoothstep(.06, .02, length((g - vec2(-.10, .06))*vec2(.7, 1.))))*seen*smoothstep(-.10, .10, g.y);
     c = mix(c, shell, smoothstep(soft, -soft*.6, d)*(.84 + .16*seen));
   }
@@ -87,7 +87,7 @@ vec4 high(vec2 p) {
     float S = 1.25 + .42*f, a = f*2.2 + .5, sp = .16 + .07*f; vec2 g = rot(a)*q; g.x -= P*sp; float row = floor(g.y/S); g.x += rand(mod(row, 53.) + f*9.)*S*5.; vec2 id = vec2(mod(floor(g.x/S), 211.), row); float me = hash(id + f*31.);
     if (me < .46) continue;                                      // an army on the move, each on its own line
     float swerve = sin(P*.9 + me*50.), kind = step(.74, me), size = S*(.44 + .22*me)*.86; vec2 u = (fract(g/S) - .5)*S - vec2(0., .10*S*swerve); u = rot(-.30*cos(P*.9 + me*50.))*u/size;
-    if (dot(u, u) > .42) continue;
+    if (dot(u, u) > .33) continue;
     float gait = P*(5. + 3.*me), d = bug(u, gait, kind)*size, rim = smoothstep(-.050*size, -.008, d);
     c *= 1. - .5*smoothstep(.10, -.02, d + .02);
     vec3 body = mix(vec3(.012, .035, .016), vec3(.10, .15, .03), .4*near) + (gall*.55*rim + vec3(.9, 1., .7)*.35*smoothstep(.05, .02, length(u - vec2(-.10, .06))))*step(0., u.y + .02)*(.35 + .65*glow);
