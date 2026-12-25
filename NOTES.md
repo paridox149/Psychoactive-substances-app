@@ -3,7 +3,8 @@
 A bilingual (English and Portuguese) harm-reduction reference on 50 psychoactive substances. Plain files, no build step: what is
 published is what is written here. React 18 is used through `h(tag, properties, children)`, without JSX.
 
-What will be built next, and in which order: `PLAN.md` in the repository.
+What will be built next, and in which order: `PLAN.md` in the repository. `CLAUDE.md` is the short briefing a session reads first;
+it points back here.
 
 ## Rules
 
@@ -31,14 +32,17 @@ What will be built next, and in which order: `PLAN.md` in the repository.
 | the four risk bars | `js/risk.js` |
 | drawings of the specimens | `js/drawings.js` (`SPECIMEN`) |
 | search and order of the list | `js/search.js` |
+| words the search knows besides the names: everyday names, names without an entry, words of danger, parts of a page | `data/words.js` |
 | settings, small helpers, movement | `js/ui/helpers.js` |
 | icons, chips, folds, sections | `js/ui/parts.js` |
 | charts | `js/ui/charts.js` |
 | list with search and filters | `js/ui/finder.js` |
+| what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
 | bars, tabs, layouts, keyboard, Back button | `js/ui/app.js` |
+| what puts the app on the page, and the notice naming a file that did not arrive | `js/ui/start.js` |
 | the opening animation | `js/intro.js`, `css/intro.css` |
 | colours, page, pressed states | `css/base.css` |
 | bars | `css/bars.css` |
@@ -47,9 +51,15 @@ What will be built next, and in which order: `PLAN.md` in the repository.
 | Compare, Durations | `css/views.css` |
 | tablets, landscape, computers | `css/wide.css` |
 | movement, high contrast, printing | `css/motion.css` |
+| the two embedded fonts | `css/fonts.css` |
 | tests and helpers (not part of the site) | `tools/`, explained in `tools/README.md` |
 
 The files share one global scope and load in the order of `index.html`; so do the styles, where later files adjust earlier ones.
+
+Two helpers used all over the app do not sit where their name would suggest. `byId(id)`, in `js/text.js`, finds a substance, and only
+a substance: for anything that can appear in a mix, medicines included, use `entById(id)` and `allEntities()` from `data/shared.js`,
+or a medicine is silently not found. `tone(colour, theme)`, in `js/drawings.js`, turns a substance's one colour into the shades that
+stay readable in that theme.
 
 ## A substance
 
@@ -78,6 +88,18 @@ comparison, mixes, durations and emergency pick it up by themselves. Its verdict
 - `lasting`: psychological effects that outlast the drug, `sev` 0 to 5; `kind` picks the sentence in `LASTING_REASON`, `txt` replaces it.
 - `sources`: `ref`, `url` and what it supports.
 
+## The search
+
+`readQuery(text, lang)` in `js/search.js` reads what was typed: names, the longest first; words of danger; parts of a page; names the guide
+does not have; and what is left, as a typing mistake or as not recognised. Its words are in `data/words.js`. Two rules:
+
+- Nothing is guessed silently. A guess stands under "Did you mean" and Enter does not open it. A word that was not understood is named, or a
+  mix would look checked without one of its parts.
+- A name without an entry is never replaced by a similar one: MDA is not MDMA. When a name leads to the wrong entry, add it to `absent`.
+  Under `more` belongs only what is certainly the same substance or in the class the entry describes.
+
+`node tools/search.mjs --ask "alcohol xanax"` shows how something is read. When a search fails, add it to the cases in that file first.
+
 ## The opening
 
 An eye whose iris is made of the patterns people report under psychedelics (Klüver's form constants). The pupil dilates and the guide
@@ -97,7 +119,8 @@ TripSit's chart) can raise it again. `REDOSE` covers taking more of the same. Ev
 
 The site is kept in two places with the same files: the public one, https://paridox149.github.io/Psychoactive-substances-app/, which GitHub
 Pages serves from the `main` branch of `paridox149/Psychoactive-substances-app`, and a Claude artifact with the same title. The
-repository is the original; the folder `tools/`, `.gitignore` and `.nojekyll` are only there.
+repository is the original; the folder `tools/`, `CLAUDE.md`, `.prettierrc`, `.prettierignore`, `.gitignore` and `.nojekyll` are only
+there.
 
 1. Clone the repository. Read only the files the table above names, change those, and leave all others alone.
 2. `node tools/check.mjs`: complete and in its place? `node tools/changes.mjs`: what did it do to amounts, warnings and verdicts? Both take
@@ -150,6 +173,9 @@ would not show. Opioids and benzodiazepines matter most.
 
 ## History
 
+- 6.6, December 2026. Smarter search. It forgives typing mistakes and asks "Did you mean", finds medicines and everyday names, opens Mix for
+  two names, Emergency for words of danger, and parts of a page, and says when a name is not in the guide. No dose, warning, verdict or
+  source changed.
 - 6.5, December 2026. The name MDMA no longer touches its picture at the largest text size. Tests and helpers added in `tools/`.
 - 6.4, December 2026. Opening animation.
 - 6.3, December 2026. Vertical layout locked (a glow behind the specimen had made the page wider than the phone). New look, bars, search,
