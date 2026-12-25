@@ -1,5 +1,5 @@
 /* ===== Preferences: kept on this device. How the app looks and what the reader saves on purpose, never what was opened. ===== */
-const VERSION = "6.4",
+const VERSION = "6.5",
   PREF_KEY = "psychoactive-guide",
   SIZES = [0.8, 0.9, 1, 1.12, 1.25, 1.4, 1.6];
 const PREFS = (function () {

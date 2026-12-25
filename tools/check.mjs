@@ -1,0 +1,52 @@
+// Is everything complete and in its place? A second or two, no browser.   node tools/check.mjs [folder]
+import fs from "fs";
+import path from "path";
+import { load } from "./load.mjs";
+
+const dir = path.resolve(process.argv[2] || path.join(import.meta.dirname, "..")),
+  html = fs.readFileSync(path.join(dir, "index.html"), "utf8"),
+  bad = [];
+const under = d =>
+  fs.readdirSync(path.join(dir, d), { withFileTypes: true }).flatMap(f => (f.isDirectory() ? under(d + "/" + f.name) : [d + "/" + f.name]));
+const listed = [...html.matchAll(/<(?:script|link)[^>]*\s(?:src|href)="([^"]+)"/g)].map(m => m[1]),
+  present = ["css", "data", "js"].flatMap(under).filter(f => /\.(js|css)$/.test(f));
+
+// Files: each one exists, is listed in index.html exactly once, and reads as JavaScript
+for (const f of listed) if (!fs.existsSync(path.join(dir, f))) bad.push("index.html names " + f + ", which does not exist");
+for (const f of new Set(listed)) if (listed.filter(x => x === f).length > 1) bad.push("index.html names " + f + " more than once");
+for (const f of present) if (!listed.includes(f)) bad.push(f + " is not in index.html, so the guide never loads it");
+
+let S = null;
+try {
+  S = load(dir);
+} catch (e) {
+  bad.push("a file does not run: " + (e.stack || e).toString().split("\n").slice(0, 3).join(" "));
+}
+if (S) {
+  // The guide's own check: every entry complete, both languages, all pairs
+  S.get("checkData(true)").forEach(x => bad.push(x));
+  // One file for one substance, with the same name
+  const ids = S.get("SUBSTANCES.map(s => s.id)");
+  for (const f of present.filter(f => f.startsWith("data/substances/"))) {
+    const id = path.basename(f, ".js");
+    if (listed.includes(f) && !ids.includes(id)) bad.push(f + " holds no substance with the id " + id);
+  }
+  // The version is the same everywhere
+  const v = S.get("VERSION"),
+    title = /<title>.* v([\d.]+)<\/title>/.exec(html);
+  if (!title || title[1] !== v) bad.push(`version: ${v} in js/ui/helpers.js, ${title ? title[1] : "none"} in the title of index.html`);
+  const notes = path.join(dir, "NOTES.md");
+  if (fs.existsSync(notes) && !fs.readFileSync(notes, "utf8").includes("\n- " + v + ","))
+    bad.push(`version ${v} has no line in the history of NOTES.md`);
+  // The number of substances is written in some texts
+  const n = ids.length;
+  for (const f of ["index.html", "README.md", "NOTES.md"]) {
+    if (!fs.existsSync(path.join(dir, f))) continue;
+    const text = fs.readFileSync(path.join(dir, f), "utf8");
+    for (const m of text.matchAll(/(\d+)\s+(?:psychoactive substances|substâncias psicoativas)/g))
+      if (+m[1] !== n) bad.push(`${f} says "${m[0].replace(/\s+/g, " ")}", there are ${n}`);
+  }
+  console.log(`version ${v}: ${n} substances, ${S.get("MEDS.length")} medicines, ${listed.length} files`);
+}
+console.log(bad.length ? bad.length + " problem(s)\n  " + bad.join("\n  ") : "everything is complete");
+process.exit(bad.length ? 1 : 0);

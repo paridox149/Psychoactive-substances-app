@@ -10,8 +10,8 @@ published is what is written here. React 18 is used through `h(tag, properties, 
 - No dosing schedules, no advice on how to combine, no dose timers or calculators.
 - Every text exists in both languages, `{ en, pt }`. Portuguese is Brazilian.
 - "Nothing found" and "nobody has looked" are different claims and stay apart (kind `none` and `unknown`).
-- The version goes up with every round of changes, in three places: `VERSION` in `js/ui/helpers.js`, the title in `index.html`, and the
-  title of the artifact.
+- The version goes up with every round of changes: `node tools/version.mjs 6.6 "What changed."` writes it everywhere in the files. The title
+  of the Claude artifact is set when it is updated.
 - Nothing the reader looks up is stored. Only settings and what is saved on purpose stay, on the device, under the key
   `psychoactive-guide`. Keep that key and its field names, or readers lose their settings.
 - In the vertical layout the page never moves sideways. Nothing may be wider than the screen.
@@ -45,14 +45,16 @@ published is what is written here. React 18 is used through `h(tag, properties, 
 | Compare, Durations | `css/views.css` |
 | tablets, landscape, computers | `css/wide.css` |
 | movement, high contrast, printing | `css/motion.css` |
+| tests and helpers (not part of the site) | `tools/`, explained in `tools/README.md` |
 
 The files share one global scope and load in the order of `index.html`; so do the styles, where later files adjust earlier ones.
 
 ## A substance
 
-One file, one call: `substance({ ... })`. To add one, copy the file of a similar substance, change everything in it, and add a line for
-it in `index.html` where it should appear in the list. Nothing else is needed: search, comparison, mixes, durations and emergency pick
-it up by themselves.
+One file, one call: `substance({ ... })`. `node tools/new.mjs <id> <group> --after <id>` starts one: an empty file with every field and its
+line in `index.html`. Without the tools, copy the file of a similar substance, change everything in it, and add the line. Search,
+comparison, mixes, durations and emergency pick it up by themselves. Its verdicts come from the rules at first: read them one by one
+(`node tools/changes.mjs` lists them) and give a pair its own entry where the rules say too little.
 
 - `id`: small letters, digits, `_`. Never changes afterwards; saved lists and pairs refer to it. `cat`: a group from `CATS`.
 - `color`: one hex colour. Readable shades for both themes are worked out from it.
@@ -81,7 +83,7 @@ appears through it. It plays when the page is opened, not on reload or Back, and
 Settings. It covers the loading time: the app calls `OPENING.ready()` once it is on the page. Any tap or key skips it, and its Emergency
 button goes straight to the emergency steps. Keep three things when changing it: brightness at any point rises and falls at most twice a
 second (people with photosensitive epilepsy), the site is never covered for long if something fails, and nothing but its own files is needed.
-`window.INTRO = false`, set before it runs, leaves it out in tests.
+`window.INTRO = false`, set before it runs, leaves it out in tests. Everything it promises is written in `tools/opening.md`.
 
 ## How a verdict is reached
 
@@ -92,24 +94,34 @@ TripSit's chart) can raise it again. `REDOSE` covers taking more of the same. Ev
 ## Changing it from a chat
 
 The site is kept in two places with the same files: the public one, https://paridox149.github.io/Psychoactive-substances-app/, which GitHub
-Pages serves from the `main` branch of `paridox149/Psychoactive-substances-app`, and a private Claude artifact with the same title. A change
-goes to both. Read only the files the table above names, change those, and leave all others alone: both links stay the same and the versions
-before are kept. GitHub Pages needs a minute or two, and browsers may keep the old files for about ten minutes. An open artifact page
-reloads by itself and returns to the same place.
+Pages serves from the `main` branch of `paridox149/Psychoactive-substances-app`, and a Claude artifact with the same title. The
+repository is the original; the folder `tools/`, `.gitignore` and `.nojekyll` are only there.
+
+1. Clone the repository. Read only the files the table above names, change those, and leave all others alone.
+2. `node tools/check.mjs`: complete and in its place? `node tools/changes.mjs`: what did it do to amounts, warnings and verdicts? Both take
+   a second and need nothing but Node.
+3. `node tools/run.mjs`, about six minutes, and `node tools/run.mjs full` after a change to the design, the layout or the opening. They
+   need a browser: [tools/README.md](tools/README.md).
+4. Look at the pages that changed: `node tools/snap.mjs` and `node tools/tour.mjs` take pictures. Phone and computer, both languages, both
+   themes, vertical and horizontal, smallest and largest text.
+5. `node tools/version.mjs`, commit, push to `main`. GitHub Pages needs a minute or two, and browsers may keep the old files for about ten
+   minutes.
+6. Update the artifact with the files that changed. An open artifact page reloads by itself and returns to the same place. Both links stay
+   the same and the versions before are kept.
+7. Open the public page with `#check` at the end of the address: it shows the version's own check of the data.
 
 The public page asks search engines not to list it (`robots` in `index.html`). The code is public: no names, notes about people or keys in it.
 
-## After a change
+A verdict, a danger or a risk bar that got milder makes `changes.mjs` end with an error. That is on purpose: only what the owner asked for
+and a source supports may do that.
 
-1. Open the site with `#check` at the end of the address. It checks that every entry is complete, in both languages, with known drawings,
-   properties and ids, and that all pairs have a verdict. The same function can be run without a browser: `checkData(true)`.
-2. Look at the page at 390 px and at 1280 px, in both languages and themes, vertical and horizontal, at 80% and 160% text size.
-3. A changed verdict: compare all pairs before and after. Only the intended ones may differ, and none may be lower.
+A test that is wrong because the site changed on purpose is changed together with the site. When a mistake slips through all of them, add a
+test or a rule in `js/check.js` that would have found it.
 
 A file that does not load is named at the bottom of the screen; if the guide cannot open at all, the page says so and shows the
 emergency numbers.
 
-For a copy that works without internet, put all files into one HTML page in the order of `index.html`.
+For a copy that works without internet, in one file: `node tools/single.mjs`.
 
 ## Planned: clinical layer (for mental-health professionals)
 
@@ -136,6 +148,7 @@ would not show. Opioids and benzodiazepines matter most.
 
 ## History
 
+- 6.5, December 2026. The name MDMA no longer touches its picture at the largest text size. Tests and helpers added in `tools/`.
 - 6.4, December 2026. Opening animation.
 - 6.3, December 2026. Vertical layout locked (a glow behind the specimen had made the page wider than the phone). New look, bars, search,
   saved list, Mix check with undo, kept reading place, landscape rail, larger-text support, keyboard and screen readers. Reasons in the

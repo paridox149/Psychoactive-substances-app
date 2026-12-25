@@ -1,0 +1,52 @@
+// Runs the tests, one after the other, and says plainly what passed.
+//   node tools/run.mjs              the quick round: after every change
+//   node tools/run.mjs full         everything: after a change to the design, the layout or the opening
+//   node tools/run.mjs lint,axe     only these
+import { spawn } from "child_process";
+import path from "path";
+
+const QUICK = "check changes sideways behave behave2 keys site places".split(" "),
+  FULL = QUICK.concat("lint collide axe contrast webkit firefox opening".split(" "));
+const arg = process.argv[2] || "quick",
+  list = arg === "quick" ? QUICK : arg === "full" ? FULL : arg.split(",");
+if (list.some(t => !FULL.includes(t))) {
+  console.log("tests: " + FULL.join(", "));
+  process.exit(2);
+}
+const run = t =>
+  new Promise(done => {
+    const engine = ["webkit", "firefox"].includes(t),
+      file = path.join(import.meta.dirname, (engine ? "other" : t) + ".mjs"),
+      p = spawn(process.execPath, engine ? [file, t] : [file]);
+    let text = "";
+    p.stdout.on("data", d => (text += d));
+    p.stderr.on("data", d => (text += d));
+    p.on("close", code => done({ code, text }));
+  });
+const failed = [],
+  missing = [];
+for (const t of list) {
+  const t0 = Date.now(),
+    { code, text } = await run(t),
+    last = text.trim().split("\n").pop() || "",
+    state = code === 0 ? "ok" : code === 3 ? "NOT RUN" : "FAILED";
+  console.log(`${state.padEnd(8)}${t.padEnd(10)}${(((Date.now() - t0) / 1000).toFixed(0) + " s").padStart(6)}   ${last}`);
+  if (code === 3) missing.push(t);
+  else if (code !== 0) {
+    failed.push(t);
+    console.log(
+      text
+        .trim()
+        .split("\n")
+        .slice(-40)
+        .map(l => "        " + l)
+        .join("\n")
+    );
+  }
+}
+console.log(
+  "\n" +
+    (failed.length ? "FAILED: " + failed.join(", ") : list.length - missing.length + " of " + list.length + " tests run, all passed") +
+    (missing.length ? "; not run: " + missing.join(", ") : "")
+);
+process.exit(failed.length ? 1 : 0);

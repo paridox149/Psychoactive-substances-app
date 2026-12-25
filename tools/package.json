@@ -1,0 +1,8 @@
+{
+  "name": "psychoactive-substance-guide-tools",
+  "private": true,
+  "description": "Tests and helpers for the guide. The site itself needs none of this.",
+  "type": "module",
+  "scripts": { "test": "node run.mjs", "full": "node run.mjs full" },
+  "dependencies": { "axe-core": "4", "playwright": "1", "sharp": "0" }
+}

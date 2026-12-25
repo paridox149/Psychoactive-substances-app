@@ -980,7 +980,7 @@ function App() {
   const [main] = splitName(sub.name[lang]),
     len = Math.max.apply(
       null,
-      main.split(/\s/).map(w => w.length)
+      main.split(/\s/).map(w => w.length * (/^[A-Z]{2,}$/.test(w) ? 1.3 : 1)) // capitals are wider: MDMA
     ),
     snug = !wide && room < 28 && ((room - 11) * 1.72) / len < 1.45,
     shared = { sub, lang, u }; // snug: the name would not fit beside the specimen
