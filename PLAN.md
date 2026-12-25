@@ -3,8 +3,8 @@
 Decided on 25 December 2026: every idea below will be built. No more substances are planned. Mark an idea as done here, with its version,
 in the same commit that adds it. How the site is organised, its rules and how to change it: [NOTES.md](NOTES.md). Read that first.
 
-Where things stand: version 6.6, tested and live. The copy as a Claude artifact is the same version; only this file and the line in
-NOTES.md that points to it are missing there. Sizes: S small, M medium, L large.
+Where things stand: version 6.7. The copy as a Claude artifact has everything except use without internet and the icon of its own, which work at
+the public address only. Sizes: S small, M medium, L large.
 
 ## First task: a combined preview of the visual ideas
 
@@ -50,10 +50,8 @@ One page of its own that shows ideas 1 to 5 together, so the owner can judge the
   ssri, antidepressant; alcohol xanax, weed and lsd; overdose, cant wake up, breathing, naloxone, bad trip, half-life. It forgives typing
   mistakes, opens Mix for two names, opens Emergency for words of danger, and finds the medicines and the parts of a page. It never guesses
   silently: it shows "Did you mean". A name the guide does not cover says so. How it works: "The search" in NOTES.md.
-- [ ] 10. **Offline app with its own icon (M).** Service worker, manifest and icons, only for the GitHub address. A new version must reach
-  readers without them clearing anything. Without internet the emergency part must work fully. The site is 478 KB compressed in 84 files;
-  the first load took 3.5 s on simulated slow 4G and 7.2 s on 3G. Safari can erase what a site stored after a week of use without a visit;
-  home-screen apps are exempt.
+- [x] 10. **Offline app with its own icon (M).** Done in 6.7. How it works, and what to know when files are added or renamed: NOTES.md,
+  "Without internet". Not tested on a real iPhone, only in Safari's engine on a computer.
 - [ ] 11. **Share button (S).** A link to one substance, mix or comparison, and a preview image for WhatsApp. The link is made only when Share
   is tapped: the address does not change while reading, because what is opened is never recorded.
 
