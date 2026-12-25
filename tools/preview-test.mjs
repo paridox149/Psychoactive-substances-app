@@ -1,289 +1,391 @@
-// Tests of the preview of the living backgrounds.   node tools/preview.mjs && node tools/preview-test.mjs [data,look,still,flash,read,hands]
+// Tests of the preview of the living backgrounds.   node tools/preview.mjs && node tools/preview-test.mjs [same,still,flash,read,hands]
+//   same    the page is laid out exactly as in the guide: every element at the same place, with the same size and the same text
+//   still   it stands still when it should; ONLY=lsd limits this, flash and read to some substances, separated by a plus
+//   flash   nothing flashes (SECONDS=20 looks longer)
+//   read    every text can be read over what is really behind it
+//   hands   real fingers and keys, a slow phone, no WebGL
+// The guide's own tests run on the preview too: node tools/preview.mjs mescaline, then node tools/behave.mjs tools/out/preview, and so on.
 import path from "path";
-import { launch, phone, PREF, target, axeSource, counter } from "./lib.mjs";
-import { load } from "./load.mjs";
+import { launch, phone, PREF, ROOT, axeSource, counter } from "./lib.mjs";
 const file = path.join(import.meta.dirname, "out", "preview", "index.html"),
-  parts = (process.argv[2] || "data,look,still,flash,read,hands").split(","),
+  guide = path.join(ROOT, "index.html"),
+  parts = (process.argv[2] || "same,still,flash,read,hands").split(","),
   { ok, end } = counter();
 const b = await launch();
-const open = (o = {}) => phone(b, { dpr: 1, file, ...o, prefs: PREF(o.prefs || {}) });
-const noise = e => !/GL Driver Message/.test(e); // Chromium without a graphics card remarks on reading pixels
+const open = (o = {}) => phone(b, { dpr: 1, file, ...o, prefs: PREF({ rules: false, ...(o.prefs || {}) }) });
 const wait = (page, ms) => page.waitForTimeout(ms);
-// Chooses a substance and a dose level by the page's own buttons
+const IDS = ["lsd", "psilocybin", "dmt", "cocaine", "benzodiazepines"],
+  SOME = process.env.ONLY ? process.env.ONLY.split("+") : IDS;
+// Chooses a substance by the guide's own arrows, and a dose by its own buttons
 const pick = (page, id, dose) =>
-  page.evaluate(([i, d]) => (document.querySelectorAll(".pv-chip")[Object.keys(LIVING).indexOf(i)].click(), document.querySelectorAll(".pv-live .seg-btn")[d].click()), [id, dose]);
-const IDS = ["lsd", "psilocybin", "dmt", "cocaine", "benzodiazepines"];
+  page.evaluate(
+    async ([id, dose]) => {
+      const rest = ms => new Promise(r => setTimeout(r, ms)),
+        want = Object.values(byId(id).name).map(n => splitName(n)[0]),
+        there = () => want.includes(document.querySelector(".hero-name").textContent);
+      for (let i = 0; i < SUBSTANCES.length && !there(); i++) {
+        const old = document.querySelector(".hero-name").textContent;
+        document.querySelectorAll(".sq-step")[1].click();
+        for (let j = 0; j < 100 && document.querySelector(".hero-name").textContent === old; j++) await rest(10);
+      }
+      if (!there()) throw new Error(id + " was not found");
+      const s = document.querySelectorAll("#sec-fx .seg-btn");
+      if (s[dose]) s[dose].click();
+      await rest(60);
+    },
+    [id, dose]
+  );
+// Waits until the background shows what was chosen
+const shown = (page, id, dose) =>
+  page.waitForFunction(([i, d]) => BACKDROP.now.look === i && BACKDROP.now.shown === 1 && BACKDROP.now.to === d && BACKDROP.now.wave === 1, [id, dose], { timeout: 30000 });
 
 const tests = {
-  /* What is written is what the guide says */
-  async data() {
-    const g = load(path.resolve(import.meta.dirname, "..")),
-      truth = g.get(`Object.fromEntries(${JSON.stringify(IDS)}.map(id => { const s = byId(id); return [id, {
-        group: { en: catLbl(s.cat, "en"), pt: catLbl(s.cat, "pt") }, unit: s.unit, by: s.doses.map(d => Object.fromEntries(METRICS.map(m => [m.id, mv(d, m.id)]))),
-        range: s.doses.map(d => ({ en: rangeText(d.range, "en"), pt: rangeText(d.range, "pt") })), fx: s.doses.map(d => d.fx) }]; }))`);
-    for (const lang of ["en", "pt"]) {
-      const { ctx, page } = await open({ prefs: { lang, motion: false } });
-      for (const id of IDS)
-        for (const d of [0, 1, 2]) {
-          await pick(page, id, d);
-          await wait(page, 60);
-          const seen = await page.evaluate(id => ({
-              range: document.querySelector(".pv-stack .is-on b").textContent, unit: document.querySelector(".pv-stack .is-on small").textContent,
-              fx: document.querySelector(".pv-stack .is-on .read").textContent, group: document.querySelector(".pv-hero .pill").textContent,
-              rate: document.querySelector(".pv-rate b").textContent, by: LIVING[id].by, drawn: STAGES.living.now.look === LIVING[id].look, much: STAGES.living.now.much
-            }), id),
-            t = truth[id];
-          ok(seen.range === t.range[d][lang] && seen.unit === t.unit[lang] && seen.fx === t.fx[d][lang] && seen.group === t.group[lang], [lang, id, d, "dose, effects and group are the guide's"].join(" "), seen);
-          ok(seen.rate.endsWith(" " + t.by[d][seen.by] + "/5") && seen.drawn && Math.abs(seen.much - t.by[d][seen.by] / 5) < 0.001, [lang, id, d, "the background follows the rating"].join(" "), seen);
-        }
-      await ctx.close();
-    }
-  },
-
-  /* Never wider than the screen, nothing cut off, no errors */
-  async look() {
-    const jobs = [];
-    for (const [w, h, mobile] of [[320, 568, true], [360, 740, true], [390, 844, true], [430, 932, true], [844, 390, true], [820, 1180, true], [1000, 700, false], [1440, 900, false], [1920, 1080, false]])
-      for (const lang of ["en", "pt"]) jobs.push([w, h, mobile, lang, lang === "en" ? "dark" : "light"]);
-    const one = async ([w, h, mobile, lang, theme]) => {
-      const { ctx, page } = await open({ w, h, mobile, prefs: { lang, theme } });
-      for (const id of IDS) {
-        const name = [w, lang, theme, id].join(" ");
-        await pick(page, id, 1);
-        await wait(page, 120);
-        const r = await page.evaluate(() => {
-          const out = [];
-          document.querySelectorAll(".pv *").forEach(e => {
-            if (!e.checkVisibility || !e.checkVisibility({ visibilityProperty: true }) || e.closest(".specimen,canvas,.vh")) return;
-            const r = e.getBoundingClientRect();
-            if (r.width && (r.left < -1 || r.right > innerWidth + 1) && !e.matches("canvas,.pv-live")) out.push("outside: " + e.className);
-            if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).overflowX !== "visible" && !e.matches("select,.app")) out.push("cut: " + (e.className || e.tagName));
-          });
-          const box = s => document.querySelector(s).getBoundingClientRect(),
-            d = box(".pv-hero .hero-d"), t = box(".pv-hero .hero-t"), c = box(".pv-pick");
-          if (!(t.top >= d.bottom || t.left >= d.right)) out.push("the name lies on the picture");
-          if (c.bottom > d.top) out.push("the buttons lie on the picture");
-          const small = [...document.querySelectorAll(".pv button")].filter(e => e.checkVisibility({ visibilityProperty: true })).map(e => [e.getBoundingClientRect(), e.textContent || e.ariaLabel]).filter(([r]) => Math.min(r.width, r.height) < 38 && r.width);
-          return { wide: document.documentElement.scrollWidth - innerWidth, out: [...new Set(out)].slice(0, 5), small: small.map(x => [x[1], Math.round(x[0].width), Math.round(x[0].height)]).slice(0, 4), tall: document.documentElement.scrollHeight };
+  /* Every element of the page is where it is in the guide, as large, and says the same. Where there is no background, every pixel is the same */
+  async same() {
+    const every = page =>
+      page.evaluate(() => {
+        const all = [...document.querySelectorAll("body *:not(.alive):not(script)")].map(e => {
+          const r = e.getBoundingClientRect(),
+            s = getComputedStyle(e);
+          return [
+            e.tagName + "." + (e.className.baseVal ?? e.className), +r.left.toFixed(2), +r.top.toFixed(2), +r.width.toFixed(2), +r.height.toFixed(2),
+            s.fontSize, s.fontWeight, s.color, s.borderColor, s.padding, s.margin, s.opacity, s.zIndex, s.position, s.display,
+            e.children.length ? "" : e.textContent
+          ].join("|");
         });
-        ok(r.wide <= 0, name + ": not wider than the screen", r.wide);
-        ok(!r.out.length, name + ": nothing outside or cut off", r.out);
-        ok(!r.small.length, name + ": everything to tap is large enough", r.small);
+        const d = document.scrollingElement;
+        return { all, size: [d.scrollWidth, d.scrollHeight, scrollX, scrollY].join() };
+      });
+    const jobs = [];
+    for (const [w, h, mobile] of [[320, 568, true], [390, 844, true], [430, 932, true], [844, 390, true], [820, 1180, true], [1440, 900, false]])
+      for (const [lang, theme, layout] of [["en", "dark", "v"], ["pt", "light", "h"], ["pt", "dark", "h"], ["en", "light", "v"]]) jobs.push([w, h, mobile, lang, theme, layout]);
+    let many = 0;
+    const one = async ([w, h, mobile, lang, theme, layout]) => {
+      const o = { w, h, mobile, prefs: { lang, theme, layoutS: layout, layoutL: layout, motion: false } },
+        [p, g] = await Promise.all([open(o), open({ ...o, file: guide })]),
+        both = f => Promise.all([f(p.page), f(g.page)]),
+        name = [w + "x" + h, lang, theme, layout === "v" ? "one page" : "pages"].join(" ");
+      const compare = async what => {
+        const [x, y] = await both(every),
+          off = x.all.flatMap((e, i) => (e === y.all[i] ? [] : [[e, y.all[i]]]));
+        many += x.all.length;
+        ok(x.all.length === y.all.length && !off.length && x.size === y.size, `${name}: ${what} is laid out as in the guide`, [x.all.length, y.all.length, x.size, y.size, off.length, off.slice(0, 2)]);
+      };
+      const pixels = async what => {
+        let same = false;
+        for (let i = 0; i < 4 && !same; i++) {
+          // both are drawn anew: how the browser smooths an edge depends a little on what it had drawn there before
+          await both(page => page.evaluate(() => (document.querySelector(".app").style.display = "none")));
+          await both(page => wait(page, 150));
+          await both(page => page.evaluate(() => (document.querySelector(".app").style.display = "")));
+          await both(page => wait(page, 300));
+          const [x, y] = await both(page => page.screenshot());
+          same = x.equals(y);
+        }
+        ok(same, `${name}: ${what} is the same in every pixel`);
+      };
+      await both(page => pick(page, "lsd", 0)); // the two open on different substances, so both go the same way
+      await both(page => pick(page, "mescaline", 0));
+      await both(page => wait(page, 300));
+      await pixels("a substance without a background");
+      for (const id of IDS)
+        for (const dose of [0, 1, 2]) {
+          await both(page => pick(page, id, dose));
+          await shown(p.page, id, dose);
+          await compare(id + " " + (dose + 1));
+          ok(await p.page.evaluate(() => "alive" in document.documentElement.dataset), `${name}: ${id} ${dose + 1} has its background`);
+          if (dose !== 2) continue;
+          await both(page => wait(page, 1000)); // the guide keeps its head still for a moment after a change
+          await both(page => page.evaluate(() => (scrollTo(0, 700), document.querySelectorAll(".page-in,.main").forEach(e => (e.scrollTop = 500)))));
+          await both(page => wait(page, 600)); // the head of the page has gone out of the way
+          await compare(id + ", scrolled");
+          await both(page => page.evaluate(() => (scrollTo(0, 0), document.querySelectorAll(".page-in,.main").forEach(e => (e.scrollTop = 0)))));
+        }
+      for (const n of [1, 2, 3]) {
+        await both(page => page.evaluate(n => (document.querySelectorAll(".tab")[n] || document.querySelectorAll(".top .seg-btn")[n]).click(), n));
+        await both(page => wait(page, 500));
+        await compare("tab " + (n + 1));
+        await pixels("tab " + (n + 1));
       }
-      ok(!page.errs.filter(noise).length, [w, lang].join(" ") + ": no errors", page.errs.filter(noise));
-      await ctx.close();
+      ok(!p.page.errs.length, name + ": no errors", p.page.errs);
+      await Promise.all([p.ctx.close(), g.ctx.close()]);
     };
     for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(one));
+    console.log(`  ${many} elements compared`);
   },
 
-  /* With reduced motion, or Animations off, everything stands still; out of view nothing is drawn */
+  /* With reduced motion, or Animations off, it stands still but still follows the dose; under a panel it pauses; after two minutes it rests */
   async still() {
     const one = async (name, o) => {
       const { ctx, page } = await open(o);
-      for (const id of IDS) {
-        await pick(page, id, 2);
-        await wait(page, 400);
-        const x = await page.screenshot();
-        await page.mouse.move(40, 300);
-        await wait(page, 700);
-        ok(x.equals(await page.screenshot()), name + ": " + id + " stands still");
-        ok(await page.evaluate(id => STAGES.living.now.look === LIVING[id].look && document.querySelector(".pv-live>canvas").style.opacity === "1", id), name + ": " + id + " is shown");
+      for (const id of SOME) {
+        let old = null;
+        for (const dose of [0, 1, 2]) {
+          await pick(page, id, dose);
+          await shown(page, id, dose);
+          await wait(page, 250);
+          const x = await page.screenshot();
+          await page.mouse.move(40, 300);
+          await wait(page, 500);
+          ok(x.equals(await page.screenshot()), `${name}: ${id} ${dose + 1} stands still`);
+          ok(!old || !x.equals(old), `${name}: ${id} ${dose + 1} looks different from the dose below`);
+          old = x;
+        }
       }
       await ctx.close();
     };
     await Promise.all([one("reduced motion", { reduced: true }), one("Animations off", { prefs: { motion: false } })]);
-    const { ctx, page } = await open({ h: 500 });
-    const drawn = () =>
-      page.evaluate(async () => {
-        const a = STAGES.living.now.phase;
-        await new Promise(r => setTimeout(r, 700));
-        return STAGES.living.now.phase - a;
-      });
-    ok((await drawn()) > 0, "it moves");
+    const { ctx, page } = await open();
+    const moved = ms =>
+      page.evaluate(async ms => {
+        const a = BACKDROP.now.phase;
+        await new Promise(r => setTimeout(r, ms));
+        return BACKDROP.now.phase - a;
+      }, ms);
+    await pick(page, "lsd", 1);
+    await shown(page, "lsd", 1);
+    ok((await moved(700)) > 0.02, "it moves");
+    await page.locator(".tab-emg").click();
+    await wait(page, 700);
+    ok((await moved(700)) === 0, "under the emergency panel it pauses");
+    await page.keyboard.press("Escape");
+    await wait(page, 700);
+    ok((await moved(700)) > 0.02, "and goes on after it");
+    await page.locator(".tab").nth(1).click();
+    await wait(page, 700);
+    ok((await page.locator("canvas.alive").count()) === 0 && !(await page.evaluate(() => "alive" in document.documentElement.dataset)), "on another tab there is no background");
+    await page.locator(".tab").first().click();
+    await wait(page, 1500);
+    ok((await moved(700)) > 0.02, "back on the substance it is there again");
     await page.evaluate(() => {
-      document.querySelector(".pv").style.paddingBottom = "200vh";
-      scrollTo(0, 1e5);
+      const real = performance.now.bind(performance); // two minutes pass at once
+      performance.now = () => real() + 121000;
     });
-    await wait(page, 300);
-    ok((await drawn()) === 0, "out of view nothing is drawn");
-    await page.evaluate(() => scrollTo(0, 0));
-    await wait(page, 300);
-    ok((await drawn()) > 0, "back in view it goes on");
-    await page.locator(".tools .tool").first().click();
-    await wait(page, 200);
-    ok((await drawn()) === 0, "the button turns the animation off");
-    await page.locator(".tools .tool").first().click();
-    ok((await drawn()) > 0, "and on again");
+    await wait(page, 6000);
+    ok((await moved(700)) === 0, "after two minutes without a touch it rests");
+    await page.mouse.move(200, 300);
+    await wait(page, 700);
+    ok((await moved(700)) > 0, "a touch wakes it");
     await ctx.close();
   },
 
-  /* Flashing, as in tools/opening.md: no spot of 8 px gets lighter by 0.1 of relative luminance more than twice in any second.
-     Every look at every dose, both themes, at its fastest, with the eyes looking about; nothing is left out */
+  /* Flashing, as in tools/opening.md: no spot of 8 px gets lighter by 0.1 of relative luminance more than twice in any second; and by the rule of
+     WCAG 2.3.1 for saturated red, no spot turns to or from it more than twice in any second. Every look at every dose and the change between
+     doses, both themes, on the picture itself without the page that covers most of it */
   async flash() {
-    const [only, seconds] = [process.env.ONLY, +(process.env.SECONDS || 5)]; // ONLY=cocaine SECONDS=20 looks longer at one
+    const seconds = +(process.env.SECONDS || 5);
     const one = async (theme, ids) => {
-      const { ctx, page } = await open({ prefs: { theme } });
-      for (const id of ids.filter(i => !only || i === only)) {
+      const { ctx, page } = await open({ prefs: { theme, motion: false } });
+      for (const id of ids) {
         const said = [];
-        for (const dose of [0, 1, 2]) {
-          await page.evaluate(() => (STAGES.living.now.held = true));
+        for (const [from, dose] of [[0, 0], [1, 1], [2, 2], [0, 2], [2, 0], [0, 1], [1, 2]]) {
           await pick(page, id, dose);
-          await wait(page, 100);
-          const r = await page.evaluate(async ([seconds, fps]) => {
-            const LIN = Float32Array.from({ length: 256 }, (_, i) => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4)),
-              c = document.querySelector(".pv-live>canvas"),
-              w = c.clientWidth, h = Math.min(520, c.clientHeight), W = w >> 3, H = h >> 3,
-              x = Object.assign(document.createElement("canvas"), { width: w, height: h }).getContext("2d", { willReadFrequently: true }),
-              n = W * H, lo = new Float32Array(n), hi = new Float32Array(n), way = new Int8Array(n), ups = Array.from({ length: n }, () => []);
-            let most = 0, span = 0, many = 0;
-            for (let t = 0; t < seconds * fps; t++) {
-              STAGES.living.at(40 + t / fps, { eye: [w * (0.5 + 0.6 * Math.sin(t / 25)), h * (0.4 + 0.5 * Math.cos(t / 18))] });
-              x.drawImage(c, 0, 0, c.clientWidth, c.clientHeight);
-              const d = x.getImageData(0, 0, W * 8, H * 8).data, m = new Float32Array(n);
-              for (let j = 0, p = 0; j < H * 8; j++) for (let i = 0; i < W * 8; i++, p += 4) m[(j >> 3) * W + (i >> 3)] += (0.2126 * LIN[d[p]] + 0.7152 * LIN[d[p + 1]] + 0.0722 * LIN[d[p + 2]]) / 64;
-              for (let k = 0; k < n; k++) {
-                const v = m[k];
-                if (!t) lo[k] = hi[k] = v;
-                if (way[k] >= 0 && v > hi[k]) hi[k] = v;
-                if (way[k] <= 0 && v < lo[k]) lo[k] = v;
-                if (way[k] !== 1 && v - lo[k] >= 0.1) {
-                  ups[k].push(t);
-                  way[k] = 1;
-                  hi[k] = v;
-                } else if (way[k] !== -1 && hi[k] - v >= 0.1) {
-                  way[k] = -1;
-                  lo[k] = v;
+          await shown(page, id, dose);
+          const r = await page.evaluate(
+            async ([seconds, fps, from, to]) => {
+              const LIN = Float32Array.from({ length: 256 }, (_, i) => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4)),
+                c = document.querySelector("canvas.alive"),
+                w = c.clientWidth, h = c.clientHeight, W = w >> 3, H = h >> 3,
+                x = Object.assign(document.createElement("canvas"), { width: w, height: h }).getContext("2d", { willReadFrequently: true }),
+                n = W * H;
+              const track = step => ({ step, lo: new Float32Array(n), hi: new Float32Array(n), way: new Int8Array(n), ups: Array.from({ length: n }, () => []) });
+              const light = track(0.1), red = track(20 / 320), waving = from !== to, last = waving ? 1.8 : seconds;
+              const put = (q, k, v, t) => {
+                if (!t) q.lo[k] = q.hi[k] = v;
+                if (q.way[k] >= 0 && v > q.hi[k]) q.hi[k] = v;
+                if (q.way[k] <= 0 && v < q.lo[k]) q.lo[k] = v;
+                if (q.way[k] !== 1 && v - q.lo[k] >= q.step) (q.ups[k].push(t), (q.way[k] = 1), (q.hi[k] = v));
+                else if (q.way[k] !== -1 && q.hi[k] - v >= q.step) ((q.way[k] = -1), (q.lo[k] = v));
+              };
+              document.querySelector("main").style.visibility = "hidden";
+              const m = new Float32Array(n), R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n);
+              for (let t = 0; t < last * fps; t++) {
+                BACKDROP.at(40 + t / fps, waving ? { from, to, wave: Math.min(1, t / fps / 1.5), at: [w * 0.3, h * 0.6] } : {});
+                x.drawImage(c, 0, 0, w, h);
+                const d = x.getImageData(0, 0, W * 8, H * 8).data;
+                [m, R, G, B].forEach(a => a.fill(0));
+                for (let j = 0, p = 0; j < H * 8; j++)
+                  for (let i = 0; i < W * 8; i++, p += 4) {
+                    const k = (j >> 3) * W + (i >> 3);
+                    R[k] += LIN[d[p]] / 64; G[k] += LIN[d[p + 1]] / 64; B[k] += LIN[d[p + 2]] / 64;
+                  }
+                for (let k = 0; k < n; k++) {
+                  put(light, k, 0.2126 * R[k] + 0.7152 * G[k] + 0.0722 * B[k], t);
+                  put(red, k, R[k] / (R[k] + G[k] + B[k] + 1e-6) >= 0.8 ? Math.max(0, R[k] - G[k] - B[k]) : 0, t);
                 }
-                span = Math.max(span, hi[k] - lo[k]);
               }
-            }
-            ups.forEach(u => {
-              const q = Math.max(0, ...u.map((t, i) => u.slice(i).filter(z => z < t + fps).length));
-              most = Math.max(most, q);
-              if (q > 2) many++;
-            });
-            return [most, many, +span.toFixed(2)];
-          }, [seconds, 20]);
-          said.push(r);
-          ok(r[0] <= 2, `${theme}: ${id}, dose ${dose + 1} does not flash`, r);
+              document.querySelector("main").style.visibility = "";
+              const most = q => Math.max(...q.ups.map(u => Math.max(0, ...u.map((t, i) => u.slice(i).filter(z => z < t + fps).length))));
+              return [most(light), most(red)];
+            },
+            [seconds, 20, from, dose]
+          );
+          said.push(r.join("/"));
+          ok(r[0] <= 2 && r[1] <= 2, `${theme}: ${id}, dose ${from + 1}${from === dose ? "" : " to " + (dose + 1)} does not flash`, r);
         }
-        console.log(`  ${theme} ${id}: [most in a second, spots above two, greatest difference] ${JSON.stringify(said)}`);
+        console.log(`  ${theme} ${id}: most in a second, light/red, doses 1, 2, 3 and the changes 1-3, 3-1, 1-2, 2-3: ${said.join(" ")}`);
       }
       await ctx.close();
     };
-    await Promise.all(["dark", "light"].flatMap(t => [one(t, IDS.slice(0, 3)), one(t, IDS.slice(3))]));
+    await Promise.all(["dark", "light"].flatMap(t => [one(t, SOME.filter((_, i) => i % 2)), one(t, SOME.filter((_, i) => !(i % 2)))]));
   },
 
-  /* Text can be read: axe on the whole page, and the text over the backgrounds against the pixels really behind it */
+  /* Every text on the page against the pixels that are really behind it: the page is photographed without its letters */
   async read() {
-    const one = async (theme, lang, w, mobile) => {
-      const { ctx, page } = await open({ w, h: 900, mobile, prefs: { theme, lang, motion: false } });
+    const LARGE = 3, NORMAL = 4.5;
+    const one = async (theme, lang, w, h, mobile) => {
+      const { ctx, page } = await open({ w, h, mobile, prefs: { theme, lang, motion: false } });
       await page.evaluate(axeSource());
-      for (const id of IDS) {
+      for (const id of SOME)
         for (const dose of [0, 1, 2]) {
           await pick(page, id, dose);
-          await wait(page, 120);
-          const low = await page.evaluate(async () => {
-            const LIN = i => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4),
-              lum = c => 0.2126 * LIN(c[0]) + 0.7152 * LIN(c[1]) + 0.0722 * LIN(c[2]),
-              c = document.querySelector(".pv-live>canvas"),
-              box = c.getBoundingClientRect(),
-              x = Object.assign(document.createElement("canvas"), { width: Math.round(box.width), height: Math.round(box.height) }).getContext("2d", { willReadFrequently: true });
-            let worst = [99];
-            for (const phase of [2, 9, 17.3, 31, 52, 77]) {
-              STAGES.living.at(phase);
-              x.drawImage(c, 0, 0, x.canvas.width, x.canvas.height);
-              document.querySelectorAll(".pv-live .hero-name,.pv-live .hero-sub,.pv-live .pv-stack .is-on b,.pv-live .pv-stack .is-on small,.pv-live .pv-stack .is-on .read").forEach(e => {
-                const r = e.getBoundingClientRect(),
-                  ink = lum(getComputedStyle(e).color.match(/[\d.]+/g).map(Number)),
-                  d = x.getImageData(Math.max(0, r.left - box.left), r.top - box.top, Math.max(1, Math.min(r.width, box.width)), Math.max(1, r.height)).data;
-                for (let i = 0; i < d.length; i += 4) {
-                  const l = lum([d[i], d[i + 1], d[i + 2]]),
-                    k = (Math.max(l, ink) + 0.05) / (Math.min(l, ink) + 0.05);
-                  if (k < worst[0]) worst = [+k.toFixed(2), e.className || e.tagName, e.textContent.slice(0, 30), phase];
-                }
-              });
+          await shown(page, id, dose);
+          let worst = [99], n = 0;
+          const tall = await page.evaluate(() => document.scrollingElement.scrollHeight);
+          for (let y = 0, turn = 0; y < Math.min(tall, 4200); y += h - 200, turn++) {
+            await page.evaluate(y => scrollTo(0, y), y);
+            await wait(page, 60);
+            for (const phase of [9 + turn * 13, 47 + turn * 7]) {
+              await page.evaluate(p => BACKDROP.at(p), phase);
+              const png = (await page.screenshot({ style: "*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}svg{visibility:hidden!important}" })).toString("base64");
+              const r = await page.evaluate(
+                async ([png, LARGE, NORMAL]) => {
+                  const LIN = i => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4),
+                    lum = c => 0.2126 * LIN(c[0]) + 0.7152 * LIN(c[1]) + 0.0722 * LIN(c[2]),
+                    img = new Image();
+                  img.src = "data:image/png;base64," + png;
+                  await img.decode();
+                  const x = Object.assign(document.createElement("canvas"), { width: innerWidth, height: innerHeight }).getContext("2d", { willReadFrequently: true });
+                  x.drawImage(img, 0, 0, innerWidth, innerHeight);
+                  const one = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true }),
+                    rgba = color => {
+                      one.clearRect(0, 0, 1, 1);
+                      one.fillStyle = color;
+                      one.fillRect(0, 0, 1, 1);
+                      const d = one.getImageData(0, 0, 1, 1).data;
+                      return [d[0], d[1], d[2], d[3] / 255];
+                    };
+                  let worst = [99], n = 0;
+                  const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), range = document.createRange();
+                  for (let t; (t = walker.nextNode()); ) {
+                    const e = t.parentElement;
+                    if (!t.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest("svg,.vh,select,[disabled]")) continue;
+                    range.selectNodeContents(t);
+                    const s = getComputedStyle(e), size = parseFloat(s.fontSize), need = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? LARGE : NORMAL,
+                      c = rgba(s.color);
+                    for (const r of range.getClientRects()) {
+                      if (r.width < 2 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) continue;
+                      const free = [r.top + 1, r.top + r.height / 2, r.bottom - 1].every(y => {
+                        const at = document.elementFromPoint(r.left + r.width / 2, y);
+                        return at && (e.contains(at) || at.contains(e));
+                      });
+                      if (!free) continue; // under the head of the page
+                      const d = x.getImageData(r.left, r.top, Math.max(1, r.width), Math.max(1, r.height)).data;
+                      n++;
+                      // a letter is read against what surrounds it: the worst of all spots of 3 x 3 px
+                      const W = Math.max(1, Math.floor(r.width)), H = Math.max(1, Math.floor(r.height));
+                      for (let j = 1; j < H - 1; j += 2)
+                        for (let i = 1; i < W - 1; i += 2) {
+                          let b = [0, 0, 0];
+                          for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const p = ((j + v) * Math.max(1, Math.trunc(r.width)) + i + u) * 4; b[0] += d[p]; b[1] += d[p + 1]; b[2] += d[p + 2]; }
+                          b = b.map(z => z / 9);
+                          const a = c[3] ?? 1, ink = lum([0, 1, 2].map(k => c[k] * a + b[k] * (1 - a))), l = lum(b),
+                            k = ((Math.max(l, ink) + 0.05) / (Math.min(l, ink) + 0.05)) * (NORMAL / need);
+                          if (k < worst[0]) worst = [+k.toFixed(2), e.className || e.tagName + " in ." + e.parentElement.className, t.data.slice(0, 40), Math.round(r.left + i), Math.round(r.top + j)];
+                        }
+                    }
+                  }
+                  return [worst, n];
+                },
+                [png, LARGE, NORMAL]
+              );
+              n += r[1];
+              if (r[0][0] < worst[0]) worst = [...r[0], "scrolled " + y, "phase " + phase];
             }
-            STAGES.living.now.held = false;
-            return worst;
-          });
-          ok(low[0] >= 4.5, `${theme} ${lang} ${w}: text over ${id}, dose ${dose + 1}`, low);
-          if (process.env.SAY) console.log(theme, w, id, dose, low.join(" | "));
+          }
+          ok(worst[0] >= NORMAL && n > 40, `${theme} ${lang} ${w}: ${id}, dose ${dose + 1}: every text can be read`, worst);
+          if (process.env.SAY) console.log(" ", theme, w, id, dose + 1, n, worst.join(" | "));
+          await page.evaluate(() => scrollTo(0, 0));
         }
-        const r = await page.evaluate(async () => {
-          const r = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
-          return r.violations.map(v => v.id + ": " + v.nodes.map(n => n.target.join(" ") + " " + n.failureSummary.split("\n")[1]).slice(0, 3).join(" / "));
-        });
-        ok(!r.length, `${theme} ${lang} ${w}: axe finds nothing (${id})`, r);
-      }
+      const r = await page.evaluate(async () => {
+        const r = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
+        return r.violations.map(v => v.id + ": " + v.nodes.map(n => n.target.join(" ")).slice(0, 3).join(" / "));
+      });
+      ok(!r.length, `${theme} ${lang} ${w}: axe finds nothing`, r);
       await ctx.close();
     };
-    await Promise.all([one("dark", "en", 390, true), one("light", "pt", 390, true), one("light", "en", 1280, false), one("dark", "pt", 1280, false)]);
+    await Promise.all([one("dark", "en", 390, 844, true), one("light", "pt", 390, 844, true), one("light", "en", 1440, 900, false), one("dark", "pt", 1440, 900, false)]);
   },
 
   /* Real fingers and keys */
   async hands() {
-    const { ctx, page } = await open({ prefs: { motion: true } });
-    const now = () => page.evaluate(() => { const n = STAGES.living.now; return { look: n.look, veil: n.veil, much: n.much, eye: n.eye }; });
-    await page.locator(".pv-chip").nth(2).tap();
+    const { ctx, page } = await open();
+    const now = () => page.evaluate(() => { const n = BACKDROP.now; return { look: n.look, to: n.to, wave: +n.wave.toFixed(2), at: n.at }; });
+    await pick(page, "lsd", 0);
+    await shown(page, "lsd", 0);
+    await page.locator("#sec-fx .seg-btn").nth(2).scrollIntoViewIfNeeded();
+    const box = await page.locator("#sec-fx .seg-btn").nth(2).boundingBox();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await wait(page, 250);
+    const n = await now();
+    ok(n.to === 2 && Math.hypot(n.at[0] - box.x - box.width / 2, n.at[1] - box.y - box.height / 2) < 3, "a tap on High changes the background, starting at the finger", n);
+    await shown(page, "lsd", 2);
+    await page.locator("#sec-fx .seg-btn").nth(1).focus();
+    await page.keyboard.press("Enter");
+    await shown(page, "lsd", 1);
+    ok(true, "by keyboard too");
+    await page.evaluate(() => scrollTo(0, 0));
+    await wait(page, 600);
+    await page.locator(".sq-step").last().click();
     await wait(page, 2500);
-    ok((await now()).look === "dmt" && (await now()).veil === 0, "a tap changes the background", await now());
-    await page.locator(".pv-chip").first().tap();
-    await page.locator(".pv-live .seg-btn").nth(2).tap();
-    await wait(page, 5000);
-    ok(Math.abs((await now()).much - 1) < 0.05, "a tap on High dose makes it stronger", await now());
-    await page.touchscreen.tap(20, 330);
-    await wait(page, 1800);
-    const left = (await now()).eye[0];
-    await page.touchscreen.tap(370, 330);
-    await wait(page, 1800);
-    ok((await now()).eye[0] > left + 60, "the eyes follow the finger", [left, (await now()).eye]);
-    await page.setViewportSize({ width: 390, height: 620 });
-    const y = await page.evaluate(() => scrollY);
-    const cdp = await ctx.newCDPSession(page);
-    const finger = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 195, y }] });
-    await finger("touchStart", 300);
+    ok((await now()).look !== "lsd", "another substance has another background, or none", await now());
+    await page.evaluate(() => scrollTo(0, 0));
+    await wait(page, 300);
+    const y = await page.evaluate(() => scrollY),
+      cdp = await ctx.newCDPSession(page),
+      finger = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 195, y }] });
+    await finger("touchStart", 600);
     for (let i = 1; i <= 12; i++) {
-      await finger("touchMove", 300 - i * 20);
+      await finger("touchMove", 600 - i * 20);
       await wait(page, 16);
     }
     await finger("touchEnd");
     await wait(page, 300);
-    ok((await page.evaluate(() => scrollY)) > y + 100, "a finger on the picture scrolls the page");
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.locator(".pv-chip").nth(1).focus();
-    await page.keyboard.press("Enter");
-    ok((await page.locator('.pv-chip[aria-pressed="true"]').innerText()) === "Psilocybin", "by keyboard too");
-    await page.locator(".tools .tool").nth(1).tap();
-    ok((await page.evaluate(() => document.documentElement.dataset.look)) === "light", "light theme");
-    await page.locator(".tools .tool").nth(2).tap();
-    ok((await page.locator("h1").innerText()) === "Fundos vivos", "Portuguese");
-    ok(await page.evaluate(() => localStorage.length === 1 && JSON.parse(localStorage["psychoactive-guide"]).lang === "en"), "nothing is stored");
-    ok(!page.errs.filter(noise).length, "no errors", page.errs.filter(noise));
+    ok((await page.evaluate(() => scrollY)) > y + 100, "a finger scrolls the page");
+    ok(await page.evaluate(() => [...Array(40)].every((_, i) => !document.elementsFromPoint(10 + i * 9, 150 + i * 15).some(e => e.matches(".alive")))), "the background takes no touch");
+    ok(!page.errs.length, "no errors", page.errs);
     await ctx.close();
     // A phone that saves its battery shows 30 pictures a second: the background must stay sharp all the same
     const z = await b.newContext({ viewport: { width: 390, height: 844 } });
     await z.addInitScript(() => {
+      window.INTRO = false;
       let t = 0;
       window.requestAnimationFrame = f => setTimeout(() => f((t += 33.4)), 4);
       window.cancelAnimationFrame = clearTimeout;
     });
     const low = await z.newPage();
     await low.goto("file://" + file);
-    await low.waitForFunction(() => STAGES.living.now.phase > 12, null, { timeout: 60000 });
-    ok((await low.evaluate(() => STAGES.living.scale)) === 1, "at 30 pictures a second it stays sharp", await low.evaluate(() => STAGES.living.scale));
+    await low.waitForFunction(() => BACKDROP.now && BACKDROP.now.phase > 12, null, { timeout: 90000 });
+    ok((await low.evaluate(() => BACKDROP.scale)) === 1, "at 30 pictures a second it stays sharp", await low.evaluate(() => BACKDROP.scale));
     await z.close();
-    // Without WebGL a still glow is shown, and it is said
-    const q = await b.newContext({ viewport: { width: 390, height: 844 } });
-    await q.addInitScript(() => {
-      const old = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : old.call(this, k, ...a); };
-    });
-    const p = await q.newPage();
-    await p.goto("file://" + file);
-    await wait(p, 800);
-    ok((await p.locator(".pv-live.is-still").count()) === 1 && (await p.locator(".pv-rate").innerText()).includes("still glow"), "without WebGL a still glow is shown");
-    await q.close();
+    // Without WebGL the page is the guide's, glow and all
+    const seen = [];
+    for (const f of [file, guide]) {
+      const q = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+      await q.addInitScript(() => {
+        window.INTRO = false;
+        const old = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : old.call(this, k, ...a); };
+      });
+      const p = await q.newPage();
+      await p.goto("file://" + f);
+      await p.waitForSelector(".hero-name");
+      await pick(p, "lsd", 2);
+      await wait(p, 600);
+      seen.push(await p.screenshot());
+      await q.close();
+    }
+    ok(seen[0].equals(seen[1]), "without WebGL every pixel is as in the guide");
   }
 };
 for (const t of parts) {

@@ -94,7 +94,8 @@ export async function prepare(ctx, prefs) {
 const listen = page => {
   page.errs = [];
   page.on("pageerror", e => page.errs.push("pageerror: " + e.message));
-  page.on("console", m => ["error", "warning"].includes(m.type()) && page.errs.push(m.type() + ": " + m.text()));
+  // Chromium without a graphics card remarks on the speed of WebGL; that says nothing about the page
+  page.on("console", m => ["error", "warning"].includes(m.type()) && !/GL Driver Message/.test(m.text()) && page.errs.push(m.type() + ": " + m.text()));
 };
 const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36";
 

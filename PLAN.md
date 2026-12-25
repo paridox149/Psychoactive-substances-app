@@ -13,19 +13,25 @@ A combined preview of ideas 1 to 5 was built on 25 December 2026. The owner's ve
 more style but still professional, and the psychedelic ones more vivid, with changing shapes and eyes for example. The other four ideas are
 not wanted.
 
-**The second version, with the backgrounds only, is built; the owner's verdict on it is still open.** It is a private Claude artifact,
-separate from the guide's own. Its source is in `tools/preview`; `node tools/preview.mjs` puts it together from the guide's own files and
-`node tools/preview-test.mjs` tests it. The site was not changed. It shows LSD, psilocybin and DMT, each with a background of its own, and one
-background each for stimulants and depressants.
+The second version had only the backgrounds. The owner's verdict, also on 25 December 2026: the layout of the guide must stay as it is, there
+were far too many eyes, the dose levels hardly differed, and it should be closer to real accounts of trips.
+
+**The third version is built; the owner's verdict on it is still open.** It is the guide itself with one canvas behind the page, so nothing
+moves or changes its size; only the surfaces of the cards let some of it through. LSD, psilocybin, DMT, cocaine and benzodiazepines have a
+background, each with three separate pictures for low, medium and high, after the guide's own text for that dose and the studies and reports
+named beside each look in `tools/preview/backdrop-looks.js`. The preview is a private Claude artifact, separate from the guide's own.
+`node tools/preview.mjs` puts it together from the guide's files and `tools/preview`; `node tools/preview-test.mjs` tests it. The site was
+not changed.
 
 ## Ideas
 
 ### Visual
 
-- [ ] 2. **Living backgrounds (M).** Each group has its own motion behind the picture of the substance. It follows the dose level chosen,
-  makes way for the text and keeps its contrast, stops when it is out of view, and stands still with Animations off or reduced motion. No
-  spot gets lighter more than twice a second, as in `tools/opening.md`. Built as a preview for three groups; six are missing (empathogens,
-  cannabinoids, dissociatives, deliriants, inhalants, opioids). Only after the owner's yes does it enter the site.
+- [ ] 2. **Living backgrounds (M).** A moving background behind the page of a substance, without any change to the layout. It has its own
+  picture for each dose level, makes way for the text and keeps its contrast, pauses under a panel, and stands still with Animations off or
+  reduced motion. No spot gets lighter more than twice a second, as in `tools/opening.md`, and none turns to a saturated red. Built as a
+  preview for five substances; the other 45 still need a look of their own or one of their group. Only after the owner's yes does it enter the
+  site.
 
 Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. substance galaxy, 3. brain animations, 4. combination map,
 5. animated recovery position. Their code can still be found in pull request 1 (commit b0c67d0).
@@ -64,11 +70,10 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 
 ## Order
 
-1. The combined preview.
-2. 10, 9 and 5: they close real gaps. 16 with them, because the rest changes the look.
-3. 2, then 4 and 12.
+1. The preview of the living backgrounds.
+2. 10 and 9: they close real gaps. 16 with them, because the rest changes the look.
+3. 2, then 12.
 4. 6, 7, 8, 11, 13, 14, 15.
-5. 1 and 3, each as a project of its own.
 
 The order may change with what the owner says about the preview.
 
