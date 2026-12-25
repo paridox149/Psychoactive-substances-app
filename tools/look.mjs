@@ -1,0 +1,194 @@
+// Shows and tests one living background while it is being made, without the guide around it.
+//   node tools/look.mjs sheet thc            tools/out/looks/thc.png: low, medium and high in six moments, dark; add "light" for the light theme
+//   node tools/look.mjs sheet thc dark 1     one dose only, larger: ten moments, half a second apart, to judge the movement
+//   SIZE=1440x900 node tools/look.mjs sheet thc   the same on a computer screen
+//   node tools/look.mjs page thc             the same background behind the real page, all three doses, dark and light
+//   node tools/look.mjs check thc            compiles, moves, differs between the doses, does not flash, is not too slow; ends with 0 or 1
+//   node tools/look.mjs all [thc dmt ...]    one small picture of each background, to compare them with each other; MOMENT=30 DOSE=2
+import fs from "fs";
+import path from "path";
+import { execFileSync } from "child_process";
+import { launch, phone, PREF, counter } from "./lib.mjs";
+const own = path.join(import.meta.dirname, "preview"),
+  out = path.join(import.meta.dirname, "out", "looks"),
+  [task, ...rest] = process.argv.slice(2),
+  has = fs.readdirSync(path.join(own, "looks")).filter(f => f.endsWith(".js")).map(f => f.replace(/\.js$/, ""));
+if (!["sheet", "page", "check", "all"].includes(task) || (task !== "all" && !has.includes(rest[0]))) {
+  console.log("node tools/look.mjs sheet|page|check|all <substance>, one of: " + has.join(" "));
+  process.exit(1);
+}
+fs.mkdirSync(out, { recursive: true });
+const color = {};
+new Function("substance", fs.readdirSync(path.join(import.meta.dirname, "..", "data", "substances")).map(f => fs.readFileSync(path.join(import.meta.dirname, "..", "data", "substances", f), "utf8")).join("\n"))(s => (color[s.id] = s.color));
+const b = await launch();
+
+// A page with nothing but the painter
+async function bench(ids) {
+  const page = await b.newPage({ viewport: { width: 400, height: 400 } }),
+    errs = [];
+  page.on("console", m => !/GL Driver Message/.test(m.text()) && errs.push(m.text()));
+  page.on("pageerror", e => errs.push(e.message));
+  await page.setContent("<canvas id=c></canvas>");
+  await page.addScriptTag({ content: "const React = { memo: f => f }, rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));" });
+  await page.addScriptTag({ content: [fs.readFileSync(path.join(own, "looks.js"), "utf8"), ...ids.map(i => fs.readFileSync(path.join(own, "looks", i + ".js"), "utf8")), fs.readFileSync(path.join(own, "backdrop.js"), "utf8")].join("\n") });
+  await page.evaluate(() => {
+    const c = document.getElementById("c"), art = backdropPainter(c);
+    // o: look, color, light, dose, from, wave (0 to 1), t (seconds), w, h (size of the screen), k (pixels of the picture for one of the screen), mid (0 to 1)
+    window.paint = o => {
+      while (art.prepare(o.look) === null);
+      if (!art.prepare(o.look)) return false;
+      const W = Math.round(o.w * o.k), H = Math.round(o.h * o.k), unit = Math.min(140, 76 + 0.05 * o.w) * o.k, [x, y] = o.mid || [o.w > 700 ? 0.24 : 0.84, 0.31];
+      if (c.width !== W || c.height !== H) Object.assign(c, { width: W, height: H });
+      const at = [W * 0.3, H * 0.6], far = Math.hypot(Math.max(at[0], W - at[0]), Math.max(at[1], H - at[1])) + 2 * unit, v = o.wave ?? 1;
+      art.draw({
+        look: o.look, color: o.color, page: o.light ? "#f5f3fa" : "#0f0b19", light: o.light, phase: o.t * (LOOKS[o.look].pace || 1), unit, x: x * W, y: y * H,
+        wave: [...at, v >= 1 ? 1e5 : (v * v * (3 - 2 * v) * 0.75 + v * 0.25) * far - unit, unit * 0.6], to: o.dose, from: o.from ?? o.dose, trail: new Float32Array(24)
+      });
+      return true;
+    };
+    window.shot = o => (paint(o) ? c.toDataURL() : "");
+  });
+  return { page, errs };
+}
+const save = async (pics, cols, name, w) => {
+  const p = await b.newPage({ viewport: { width: (w + 6) * cols, height: 400 } });
+  await p.setContent(`<body style="margin:0;background:#777;display:grid;gap:6px;font:14px sans-serif;color:#fff;grid-template-columns:repeat(${cols},${w}px)">` + pics.map(([s, t]) => `<div><img style="width:${w}px;display:block" src="${s}">${t || ""}</div>`).join(""));
+  await p.waitForTimeout(200);
+  await p.screenshot({ path: path.join(out, name), fullPage: true });
+  console.log(path.join(out, name));
+};
+const { page, errs } = task === "page" ? {} : await bench(task === "all" ? (rest.length ? rest : has) : [rest[0]]);
+const id = rest[0],
+  [w, h] = (process.env.SIZE || "390x780").split("x").map(Number),
+  base = { look: id, color: color[id], w, h, k: 1 };
+
+if (task === "sheet") {
+  const light = rest.includes("light"), one = rest.slice(1).find(x => /^[123]$/.test(x)), pics = [];
+  for (const dose of one ? [one - 1] : [0, 1, 2])
+    for (let i = 0; i < (one ? 10 : 6); i++) {
+      const t = one ? 20 + i * 0.5 : [8, 9, 11, 20, 47, 110][i];
+      pics.push([await page.evaluate(o => shot(o), { ...base, light, dose, t }), `dose ${dose + 1}, ${t} s`]);
+    }
+  await save(pics, w > 700 ? 3 : one ? 5 : 6, id + (one ? "-" + one : "") + (light ? "-light" : "") + (w > 700 ? "-wide" : "") + ".png", w > 700 ? 640 : one ? 380 : 300);
+  if (errs.length) console.log(errs.join("\n"));
+}
+
+if (task === "all") {
+  const pics = [];
+  for (const look of rest.length ? rest : has)
+    for (const dose of process.env.DOSE ? [process.env.DOSE - 1] : [0, 1, 2])
+      pics.push([await page.evaluate(o => shot(o), { ...base, look, color: color[look], dose, t: +(process.env.MOMENT || 20), k: 0.6 }), look + " " + (dose + 1)]);
+  await save(pics, process.env.DOSE ? 10 : 9, "all.png", 200);
+  if (errs.length) console.log(errs.join("\n"));
+}
+
+if (task === "page") {
+  execFileSync(process.execPath, [path.join(import.meta.dirname, "preview.mjs")]);
+  const pics = [];
+  for (const theme of ["dark", "light"]) {
+    const { ctx, page } = await phone(b, { dpr: 1, h: 780, file: path.join(import.meta.dirname, "out", "preview", "index.html"), prefs: PREF({ theme, rules: false }) });
+    for (const dose of [0, 1, 2]) {
+      await page.evaluate(
+        async ([id, dose]) => {
+          const name = splitName(byId(id).name.en)[0], rest = ms => new Promise(r => setTimeout(r, ms));
+          for (let i = 0; i < SUBSTANCES.length && document.querySelector(".hero-name").textContent !== name; i++) {
+            document.querySelectorAll(".sq-step")[1].click();
+            await rest(40);
+          }
+          document.querySelectorAll("#sec-fx .seg-btn")[dose].click();
+          await rest(1500);
+          BACKDROP.at(20);
+        },
+        [id, dose]
+      );
+      for (const y of dose === 2 ? [0, 420] : [0]) {
+        await page.evaluate(y => scrollTo(0, y), y);
+        await page.waitForTimeout(500);
+        pics.push(["data:image/png;base64," + (await page.screenshot()).toString("base64"), theme + ", dose " + (dose + 1)]);
+      }
+      await page.evaluate(() => scrollTo(0, 0));
+    }
+    await ctx.close();
+  }
+  await save(pics, 4, id + "-page.png", 390);
+}
+
+if (task === "check") {
+  const { ok, end } = counter();
+  ok(await page.evaluate(o => paint(o), { ...base, dose: 0, t: 1 }), "it compiles", errs);
+  if (errs.length) end();
+  // Speed: against the background of LSD at a high dose, which runs well enough on a phone
+  const ref = await bench(["lsd"]),
+    cost = (p, o) =>
+      p.evaluate(o => {
+        const px = new Uint8Array(4), gl = document.getElementById("c").getContext("webgl"), n = [];
+        for (let i = 0; i < 9; i++) {
+          const a = performance.now();
+          paint({ ...o, t: 10 + i });
+          gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // waits until it is drawn
+          n.push(performance.now() - a);
+        }
+        return n.sort((x, y) => x - y)[3];
+      }, o);
+  const lsd = await cost(ref.page, { ...base, look: "lsd", color: color.lsd, dose: 2 });
+  for (const dose of [0, 1, 2]) {
+    const own = await cost(page, { ...base, dose });
+    console.log(`  dose ${dose + 1}: ${(own / lsd).toFixed(2)} times the work of LSD high`);
+    ok(own < lsd * 1.6, `dose ${dose + 1} is not too slow for a phone`, +(own / lsd).toFixed(2));
+  }
+  // Movement and difference: how much the picture changes in two seconds, and from dose to dose
+  const seen = await page.evaluate(o => {
+    const c = document.getElementById("c"), s = Object.assign(document.createElement("canvas"), { width: 65, height: 130 }).getContext("2d", { willReadFrequently: true });
+    const look = p => (paint({ ...o, ...p, k: 0.5 }), s.drawImage(c, 0, 0, 65, 130), s.getImageData(0, 0, 65, 130).data.slice());
+    const off = (a, b) => a.reduce((n, v, i) => n + Math.abs(v - b[i]), 0) / (a.length * 0.75);
+    const at = [0, 1, 2].map(dose => [20, 22, 60].map(t => look({ dose, t })));
+    return { moves: at.map(a => +off(a[0], a[1]).toFixed(1)), later: at.map(a => +off(a[0], a[2]).toFixed(1)), doses: [[0, 1], [1, 2], [0, 2]].map(([a, b]) => +off(at[a][0], at[b][0]).toFixed(1)), light: at.map(a => +(a[0].reduce((n, v, i) => (i % 4 < 3 ? n + v : n), 0) / (65 * 130 * 3)).toFixed(0)) };
+  }, base);
+  console.log(`  change in two seconds ${seen.moves.join(" ")}; between the doses 1-2 2-3 1-3: ${seen.doses.join(" ")}; mean brightness of 255: ${seen.light.join(" ")}`);
+  seen.moves.forEach((m, i) => ok(m >= 1, `dose ${i + 1} moves`, m));
+  seen.doses.forEach((m, i) => ok(m > 14, `the doses ${["1 and 2", "2 and 3", "1 and 3"][i]} look different`, m));
+  // Flashing. WCAG 2.3.1 allows three flashes in a second. Here no spot of 8 px may get lighter by 0.1 of relative luminance more than twice in
+  // a second, nor turn to a saturated red; three times is accepted in at most 4 spots of the 4656 on the screen, more than three nowhere
+  const flash = await page.evaluate(
+    async ([base, quick]) => {
+      const LIN = Float32Array.from({ length: 256 }, (_, i) => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4)), gl = document.getElementById("c").getContext("webgl"), said = [];
+      const look = (o, start, long) => {
+        const W = 48, H = 97, n = W * H, fps = 20, px = new Uint8Array(W * 4 * H * 4 * 4);
+        const track = step => ({ step, lo: new Float32Array(n), hi: new Float32Array(n), way: new Int8Array(n), ups: Array.from({ length: n }, () => []) }), light = track(0.1), red = track(20 / 320);
+        const put = (q, k, v, t) => {
+          if (!t) q.lo[k] = q.hi[k] = v;
+          if (q.way[k] >= 0 && v > q.hi[k]) q.hi[k] = v;
+          if (q.way[k] <= 0 && v < q.lo[k]) q.lo[k] = v;
+          if (q.way[k] !== 1 && v - q.lo[k] >= q.step) (q.ups[k].push(t), (q.way[k] = 1), (q.hi[k] = v));
+          else if (q.way[k] !== -1 && q.hi[k] - v >= q.step) ((q.way[k] = -1), (q.lo[k] = v));
+        };
+        for (let t = 0; t < long * fps; t++) {
+          paint({ ...o, t: start + t / fps, w: W * 8, h: H * 8, k: 0.5, ...(o.from === undefined ? {} : { wave: Math.min(1, t / fps / 1.5) }) });
+          gl.readPixels(0, 0, W * 4, H * 4, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          for (let k = 0; k < n; k++) {
+            let R = 0, G = 0, B = 0;
+            for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const p = ((((k / W) | 0) * 4 + j) * W * 4 + (k % W) * 4 + i) * 4; R += LIN[px[p]]; G += LIN[px[p + 1]]; B += LIN[px[p + 2]]; }
+            R /= 16; G /= 16; B /= 16;
+            put(light, k, 0.2126 * R + 0.7152 * G + 0.0722 * B, t);
+            put(red, k, R / (R + G + B + 1e-6) >= 0.8 ? Math.max(0, R - G - B) : 0, t);
+          }
+        }
+        const worst = q => q.ups.map(u => Math.max(0, ...u.map((t, i) => u.slice(i).filter(z => z < t + fps).length)));
+        const l = worst(light), r = worst(red), m = Math.max(...l, ...r), at = l.indexOf(m) < 0 ? r.indexOf(m) : l.indexOf(m);
+        return [m, l.filter((v, i) => v > 2 || r[i] > 2).length, [(at % W) / W, 1 - ((at / W) | 0) / H].map(v => +v.toFixed(2))];
+      };
+      for (const lightTheme of [false, true]) {
+        for (const dose of [0, 1, 2])
+          for (const [start, mid] of quick ? [[20], [90, [0.1, 0.8]]] : [[8], [40, [0.1, 0.2]], [90, [0.9, 0.8]], [200, [0.1, 0.8]], [400], [900, [0.5, 0.5]]]) said.push([`${lightTheme ? "light" : "dark"}, dose ${dose + 1}, from second ${start}`, ...look({ ...base, light: lightTheme, dose, mid }, start, 5)]);
+        for (const [from, dose] of [[0, 2], [2, 0], [0, 1], [1, 2]]) said.push([`${lightTheme ? "light" : "dark"}, dose ${from + 1} to ${dose + 1}`, ...look({ ...base, light: lightTheme, from, dose }, 40, 1.8)]);
+      }
+      return said;
+    },
+    [base, !!process.env.QUICK]
+  );
+  flash.forEach(([what, most, spots, at]) => ok(most <= 2 || (most === 3 && spots < 5), `${what}: no spot flashes`, `${most} times a second in ${spots} spots, the worst at ${at.join(" ")} of the width and height`));
+  ok(!errs.length, "no errors", errs);
+  await b.close();
+  end();
+}
+await b.close();

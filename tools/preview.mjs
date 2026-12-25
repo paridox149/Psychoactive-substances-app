@@ -33,10 +33,13 @@ const done = files.map(f => {
   });
   return [f, text];
 });
-fs.readdirSync(own).forEach(f => done.push([(f.endsWith(".css") ? "css/" : "js/ui/") + f, fs.readFileSync(path.join(own, f))]));
+const read = f => fs.readFileSync(path.join(own, f), "utf8"),
+  looks = fs.readdirSync(path.join(own, "looks")).filter(f => f.endsWith(".js")).sort();
+done.push(["css/backdrop.css", read("backdrop.css")], ["js/ui/backdrop.js", read("backdrop.js")]);
+done.push(["js/ui/backdrop-looks.js", [read("looks.js"), ...looks.map(f => read("looks/" + f))].join("\n")]);
 fs.rmSync(out, { recursive: true, force: true });
 done.forEach(([f, text]) => {
   fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true });
   fs.writeFileSync(path.join(out, f), text);
 });
-console.log(`${out}: ${files.length} files of the guide, ${Object.keys(change).length} of them changed, and ${fs.readdirSync(own).length} of the preview`);
+console.log(`${out}: ${files.length} files of the guide, ${Object.keys(change).length} of them changed, and 3 of the preview with ${looks.length} backgrounds`);
