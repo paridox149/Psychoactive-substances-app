@@ -279,80 +279,44 @@ const Plate = React.memo(function Plate({ s, lang, theme, saved, onPick }) {
     )
   );
 });
-const WALL = { cat: "all", query: "" }; // stays while the page is open, never stored
-function Wall({ u, lang, theme, wide, saved, open, help }) {
+const WALL = { cat: "all", query: "", sort: "default" }; // stays while the page is open, never stored
+function Wall({ u, lang, theme, wide, saved, sel, open, act }) {
   const [f, setF] = useState(WALL),
-    q = f.query.trim(),
-    list = filterSort(f.query, f.cat, lang, "default", saved),
+    asking = !!f.query.trim(),
+    list = asking ? [] : filterSort("", f.cat, lang, "default", saved),
     pick = useFn((id, el) => open(id, { el })),
     plate = s => h(Plate, { key: s.id, s, lang, theme, saved: saved.indexOf(s.id) >= 0, onPick: pick }),
-    change = p => {
+    change = useFn(p => {
       Object.assign(WALL, p);
       setF(Object.assign({}, WALL));
-    };
+    });
   useEffect(() => {
     if (f.cat === "saved" && !saved.length) change({ cat: "all" });
   }, [saved.length]);
   const title = u.title.split(" "),
     half = lang === "pt" ? 3 : 1,
     lines = wide ? [u.title] : [title.slice(0, half).join(" "), title.slice(half).join(" ")];
+  // The search is the guide's own Finder. Its list of results takes the place of the plates while something is typed.
   return h(
     "div",
-    { className: "wall" },
-    h(
-      "header",
-      { className: "wall-h" },
-      h("h1", { className: "wall-t" }, h(Fit, { lines, ideal: wide ? 0.08 : 0.2, cap: 0.3, tall: 0.17 }))
-    ),
-    h(
-      "form",
-      {
-        className: "find-q",
-        role: "search",
-        onSubmit: e => {
-          e.preventDefault();
-          if (q && list[0]) open(list[0].id, {});
-        }
-      },
-      h(Icon, { n: "search" }),
-      h("input", {
-        type: "search",
-        value: f.query,
-        placeholder: u.search,
-        "aria-label": u.search,
-        autoComplete: "off",
-        autoCorrect: "off",
-        autoCapitalize: "off",
-        spellCheck: false,
-        enterKeyHint: "go",
-        onChange: e => change({ query: e.target.value, cat: e.target.value ? "all" : f.cat })
-      }),
-      f.query && h("button", { type: "button", className: "find-x", "aria-label": u.clear, onClick: () => change({ query: "" }) }, h(Icon, { n: "close" }))
-    ),
-    h(Cats, { u, lang, value: f.cat, saved, onChange: v => change({ cat: v, query: "" }) }),
-    h("p", { className: "vh", role: "status" }, q ? (list.length ? put1(list.length === 1 ? u.found1 : u.found, list.length) : u.noResults + " “" + q + "”") : ""),
-    list.length === 0
-      ? h(
-          "div",
-          { className: "none" },
-          h("p", null, h("b", null, u.noResults + " “" + q + "”.")),
-          h("p", { className: "note" }, u.noResultsHint),
-          h("button", { type: "button", className: "btn-t", onClick: () => change({ query: "", cat: "all" }) }, u.clearF)
-        )
-      : h(
-          "div",
-          { className: "plates" },
-          q || f.cat !== "all"
-            ? h("ul", null, list.map(plate))
-            : CATS.map(c => {
-                const m = list.filter(s => s.cat === c.id);
-                return h(
-                  "section",
-                  { key: c.id, "aria-label": c[lang] },
-                  h("h2", null, h("button", { type: "button", className: "plate plate-h", onClick: () => change({ cat: c.id }) }, h("span", null, c[lang]), h("small", null, m.length))),
-                  h("ul", null, m.map(plate))
-                );
-              })
-        )
+    { className: "wall" + (asking ? " is-asking" : "") },
+    h("header", { className: "wall-h" }, h("h1", { className: "wall-t" }, h(Fit, { lines, ideal: wide ? 0.08 : 0.2, cap: 0.3, tall: 0.17 }))),
+    h(Finder, { u, lang, theme, f, setF: change, sel: [sel], saved, act, onPick: pick }),
+    !asking &&
+      h(
+        "div",
+        { className: "plates" },
+        f.cat !== "all"
+          ? h("ul", null, list.map(plate))
+          : CATS.map(c => {
+              const m = list.filter(s => s.cat === c.id);
+              return h(
+                "section",
+                { key: c.id, "aria-label": c[lang] },
+                h("h2", null, h("button", { type: "button", className: "plate plate-h", onClick: () => change({ cat: c.id }) }, h("span", null, c[lang]), h("small", null, m.length))),
+                h("ul", null, m.map(plate))
+              );
+            })
+      )
   );
 }

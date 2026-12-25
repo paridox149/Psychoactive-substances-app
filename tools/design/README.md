@@ -23,7 +23,7 @@ A redesign of the guide, to be judged before anything enters the site. Nothing i
 
 ## What is arranged differently from the site
 
-- A start page: a plate for each of the 50 substances, by category, with search and filters. The Explore tab leads to it.
+- A start page: a plate for each of the 50 substances, by category. The Explore tab leads to it. Its search is the guide's own (`Finder`): while something is typed, the answers and results take the place of the plates.
 - A substance opens with its poster: picture, name, curve, onset, peak and duration. Description, dependence and buttons follow (beside the
   picture on wide screens).
 - The harm-reduction principles stand below the emergency bar instead of above the name.

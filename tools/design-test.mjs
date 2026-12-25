@@ -122,12 +122,12 @@ const start = async () => {
     await tab(0);
     ok((await see()).home, at + "Explore again leads to the start page", await see());
     await page.evaluate(() => scrollTo(0, 0));
-    await page.locator(".wall .find-q input").fill("valium");
-    await page.waitForTimeout(300);
-    const n = await page.locator(".plate").count();
-    await page.locator(".wall .find-q input").fill("ketamine");
-    await page.waitForTimeout(300);
-    ok((await page.locator(".plate").count()) === 1, at + "search leaves one plate for ketamine", [n, await page.locator(".plate").count()]);
+    const type = async t => (await page.locator(".wall .find-q input").fill(t), await page.waitForTimeout(300)),
+      count = q => page.locator(q).count();
+    await type("overdose");
+    ok((await count(".wall .ans-sos")) === 1 && !(await count(".plate")), at + "a word of danger leads to Emergency");
+    await type("ketamine");
+    ok((await count(".wall .item")) === 1, at + "search finds ketamine", await count(".wall .item"));
     await page.locator(".wall .find-q input").press("Enter");
     await page.waitForTimeout(900);
     ok((await see()).name === "Ketamine", at + "Enter opens it", await see());

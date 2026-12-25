@@ -50,7 +50,7 @@ const change = {
     ['          { className: "hero", ref: hero,', '          { className: "hero poster", ref: hero,'],
     ["onBrowse: browse, onZoom: enlarge }, shared))", "onBrowse: browse, onZoom: enlarge, onSet: () => show(\"set\"), onTime: () => goTo(\"time\"), theme, wide }, shared))"],
     ["        h(Appearance, Object.assign({ onZoom: enlarge }, shared))", "        h(Rules, { u, open: prefs.rules, onToggle: drawHero }),\n$&"],
-    ['      mode === "compare"\n', '      mode === "home"\n        ? h(Wall, { u, lang, theme, wide, saved: prefs.saved, open, help })\n        : mode === "compare"\n'],
+    ['      mode === "compare"\n', '      mode === "home"\n        ? h(Wall, { u, lang, theme, wide, saved: prefs.saved, sel: selId, open, act })\n        : mode === "compare"\n'],
     ["const at = MODES.findIndex(m => m[0] === mode),\n    backw", 'const at = Math.max(0, MODES.findIndex(m => m[0] === mode)),\n    backw'],
     ["h(Seg, { label: u.title, value: mode, onChange: m => go(m),", 'h(Seg, { label: u.title, value: mode === "home" ? "explore" : mode, onChange: tab,'],
     ['h("div", { style: { minWidth: 0 } }, h("p", { className: "brand" }, u.title), h("p", { className: "brand-s" }, u.sub))', 'h(Brand, { u, home: mode === "home", go: () => go("home") })'],
