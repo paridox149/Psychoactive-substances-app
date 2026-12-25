@@ -24,7 +24,7 @@ vec4 low(vec2 p) {
   tone /= sum + 1e-4; float in_ = ink(d - .02, .09), deep = clamp(-d*1.7, 0., 1.);
   if (L < .5) {
     c += air*.62;
-    vec3 ball = tone*(.62 + .30*deep) + mix(vec3(1., .80, .50), vec3(1., .93, .84), deep)*deep*deep*.75 + tone*exp(-abs(d + .05)*16.)*.55;
+    vec3 ball = tone*(.62 + .30*deep) + mix(vec3(1., .66, .34), vec3(1., .78, .60), deep)*deep*deep*.70 + tone*exp(-abs(d + .05)*16.)*.55;
     c = mix(c, ball, in_*.92);
     return vec4(c, .55 + .45*clamp(halo + in_, 0., 1.));
   }
@@ -39,7 +39,8 @@ vec4 mid(vec2 p) {
   for (int i = 0; i < 8; i++) { // sheets of light, one behind the other, all moving to the same beat
     float f = float(i), y0 = half_.y*1.18*(1. - f/3.5), k = q.x*.80/more + f*.20;
     float amp = .42 + .13*beat, wave = amp*sin(k*1.25 - t) + .24*sin(k*2.1 - t*1.0 + .8) , y = y0 + wave*1.25, slope = cos(k*1.25 - t);
-    float d = y - q.y; vec3 tone = warm(f*.115 + .05*q.x + .02*P), high_ = mix(tone, vec3(1., .88, .62), .62);
+    float d = y - q.y; if (d < -.75 || d > 3.7) continue; // out of reach
+    vec3 tone = warm(f*.115 + .05*q.x + .02*P), high_ = mix(tone, vec3(1., .88, .62), .62);
     float sheet = smoothstep(-.02, .02, d)*exp(-max(d, 0.)*(1.05 - .25*slope)), rim = exp(-d*d*620.) , near = exp(-abs(d)*5.);
     float fold = .5 + .5*sin(q.x*5.2/more + f*1.3 + 1.2*sin(q.x*1.7 + t*.5) - t*.6); // threads hang in it, like in a curtain
     if (L < .5) c = mix(c, tone*(.46 + .34*fold + .10*beat), sheet*.62) + high_*(rim*.62 + near*.22)*(.80 + .20*beat);
@@ -47,32 +48,31 @@ vec4 mid(vec2 p) {
     // the balls ride on the waves, side by side
     float gap = 1.45*more, n = q.x/gap + .5*mod(f, 2.) - P*.05, j = floor(n), x = (j + .5 - .5*mod(f, 2.) + P*.05)*gap, kx = x*.80/more + f*.20;
     float by = y0 + 1.25*(amp*sin(kx*1.25 - t) + .24*sin(kx*2.1 - t + .8)) + .10, r = (.15 + .12*rand(mod(j, 97.) + f*9.))*more*(.92 + .16*beat), o = length(q - vec2(x, by));
-    vec3 ball = mix(vec3(1., .93, .74), tone, smoothstep(.2, 1., o/r)*.8);
-    if (L < .5) c += ball*exp(-o*o/(r*r)*.75)*.34; c = mix(c, ball*(L > .5 ? 1. : 1.05), ink(o - r, .035));
+    vec3 ball = mix(tone, vec3(1., .74, .48), .45); float body = smoothstep(r*1.15, r*.35, o);
+    if (L < .5) c += ball*(exp(-o*o/(r*r)*.42)*.40 + body*.75); else c = mix(c, mix(tone, vec3(1., .95, .80), .45*smoothstep(r*.8, 0., o)), smoothstep(r*1.25, r*.45, o)*.92);
   }
   return vec4(c, 1.);
 }
 vec4 high(vec2 p) {
-  vec2 q = field(p), half_ = R/U*.5; float more = clamp(half_.x/2.05, 1., 1.5);
-  // heat: the air trembles and rises
-  float h1 = noise(vec2(q.x*1.3, q.y*1.1 - P*1.1)), h2 = noise(vec2(q.x*3.1 + 7., q.y*2.3 - P*1.9));
-  q += vec2((h1 - .5)*.34 + (h2 - .5)*.15, (h2 - .5)*.10);
-  float burst = smoothstep(.1, .8, sin(P*.83) + .4*sin(P*1.91)), shake = .045*sin(P*15.)*burst, two = .19 + .08*sin(P*.7); // quick small jerks of the eyes, in bursts
-  vec3 c = mix(mix(vec3(.17, .015, .03), vec3(1., .84, .72), L), mix(vec3(.46, .10, .02), vec3(1., .72, .46), L), smoothstep(half_.y, -half_.y, q.y + (h1 - .5)*2.));
-  for (int k = 0; k < 2; k++) { // everything twice
-    float s = float(k)*2. - 1.; vec2 z = q + vec2(s*two + shake, s*.05); vec3 cast = k == 0 ? vec3(1., .30, .10) : vec3(1., .66, .22);
-    for (int i = 0; i < 4; i++) { // the waves have lost their common beat
-      float f = float(i), y = half_.y*(.85 - .56*f) + .40*sin(z.x*(1.1 + .23*f) - P*(.6 + .23*f) + f*2.) + .13*sin(z.x*4.3 + P*(1.1 - .3*f) + f), d = abs(z.y - y);
-      vec3 l = mix(cast, vec3(1., .88, .70), exp(-d*20.));
-      if (L < .5) c += l*(exp(-d*d*260.)*.50 + exp(-d*3.6)*.15); else c = mix(c, mix(cast, vec3(1., .96, .86), .35), exp(-d*d*200.)*.55 + exp(-d*3.4)*.14);
+  vec2 q = field(p), half_ = R/U*.5; float more = clamp(half_.x/2.05, 1., 1.5); q = rot(.16)*q;
+  // heat: hot air rises from below and bends the light into fine horizontal waves
+  float hot = smoothstep(1.1, -1., q.y/half_.y), n = noise(vec2(q.x*.7, q.y*1.6 - P*1.3));
+  q.x += (.022 + .038*hot)*(sin(q.y*7. - P*2.6 + q.x*.9 + n*1.2) + .40*sin(q.y*12.5 - P*3.6 - q.x*1.3)) + (n - .5)*.10;
+  float burst = smoothstep(.0, .7, sin(P*.83) + .5*sin(P*1.91)), shake = .045*sin(P*8.)*burst, two = .26 + .10*sin(P*.6); // quick small jerks of the eyes, in bursts
+  vec3 c = mix(mix(vec3(.13, .01, .06), vec3(1., .86, .84), L), mix(vec3(.62, .15, .02), vec3(1., .76, .46), L), hot*hot*.9 + .10*n);
+  for (int k = 0; k < 2; k++) { // everything twice, once in pink and once in amber, and never quite together
+    float s = float(k)*2. - 1.; vec2 z = q + vec2(s*two + shake, s*.10); vec3 hue = k == 0 ? vec3(1., .12, .38) : vec3(1., .55, .08);
+    for (int i = 0; i < 4; i++) { // the sheets of light have lost their common beat
+      float f = float(i), kx = z.x/more, y = half_.y*(.98 - .58*f) + .50*sin(kx*(.85 + .21*f) - P*(.55 + .21*f) + f*2.) + .16*sin(kx*3.1 + P*(1.1 - .35*f) + f), d = y - z.y;
+      float sheet = smoothstep(-.03, .03, d)*exp(-max(d, 0.)*1.5), rim = exp(-d*d*240.);
+      if (L < .5) c += hue*sheet*.30 + mix(hue, vec3(1., .80, .56), .5)*rim*.38; else c = mix(c, mix(hue, vec3(1.), .30), sheet*.34 + rim*.34);
     }
     for (int i = 0; i < 5; i++) { // the balls keep their distance
-      float f = float(i), r = (.34 + .24*rand(f + 3.))*more; vec2 at = half_*vec2(1.7*(fract(f*.618 + .35) - .5), 1.6*(f/4. - .5)) + .22*vec2(sin(P*.5 + f*2.), cos(P*.43 + f*3.));
-      float o = length(z - at) - r, in_ = ink(o, .03);
-      vec3 ball = mix(cast*.75, vec3(1., .84, .58), smoothstep(-.02, -r, o)*.9);
-      c = mix(c, ball, in_*.46); c += (L < .5 ? 1. : -.12)*cast*(exp(-o*o*420.)*.42 + exp(-max(o, 0.)*3.)*.12*(1. - in_));
+      float f = float(i), r = (.36 + .26*rand(f + 3.))*more; vec2 at = half_*vec2(1.7*(fract(f*.618 + .35) - .5), 1.6*(f/4. - .5)) + .22*vec2(sin(P*.5 + f*2.), cos(P*.43 + f*3.));
+      float o = length(z - at), in_ = smoothstep(r + .03, r - .05, o);
+      if (L < .5) c += hue*(in_*(.40 + .22*smoothstep(r, 0., o)) + exp(-max(o - r, 0.)*3.2)*.16); else c = mix(c, hue, in_*.42 + .14*exp(-max(o - r, 0.)*3.2));
     }
   }
-  float edge = length((gl_FragCoord.xy/R - .5)*vec2(1.5, 1.35)); c *= 1. - .62*smoothstep(.42, 1.0, edge)*(1. - .8*L);
+  float edge = length((gl_FragCoord.xy/R - .5)*vec2(1.5, 1.35)); c *= 1. - .55*smoothstep(.45, 1.0, edge)*(1. - L);
   return vec4(c, 1.);
 }` };

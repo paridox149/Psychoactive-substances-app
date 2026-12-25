@@ -70,9 +70,9 @@ float gap(float v, float ring) {
   return smoothstep(.62, .74, s);
 }
 vec4 high(vec2 p) {
-  vec2 q = p + vec2(R.x > R.y ? -1.6 : 1.3, 1.7); // the eye of the whirl stands low, away from the photo
+  vec2 q = p + (R.x > R.y ? vec2(-6.4, 3.4) : vec2(3.1, 3.3)); // the whirl turns round a place at the edge of the screen, so no round middle is seen
   q += .16*vec2(sin(P*.31), cos(P*.27)); q = rot(-.35)*q; q.y *= 1.35;
-  float r = max(length(q), .04), v = atan(q.y, q.x), turn = P*.20 + .10*sin(P*.9), l = log(r);
+  float r = sqrt(dot(q, q) + .30), v = atan(q.y, q.x), turn = P*.20 + .10*sin(P*.9), l = log(r);
   float a = v*3. + l*4.6 + turn*3., b = v*2. + l*8.5 + turn*2. + 1.3, wave = sin(a) + .45*sin(b), lean = cos(a) + .5*cos(b);
   float crest = smoothstep(.55, 1.40, wave), light = .5 + .5*sin(v - .9);
   vec3 sea = mix(vec3(.010, .030, .10), mix(K, vec3(.06, .22, .52), .72), .20 + .30*wave*.7 + .26*lean*light);
@@ -82,11 +82,11 @@ vec4 high(vec2 p) {
     float f = float(i), y = l*3.9 + f*.5, ring = floor(y), me = rand(ring*3.1 + f*17.), t = fract(v/TAU + turn/TAU*(.75 + .5*me)*(1. + f*.3) + me*7.);
     float len = .22 + .40*rand(ring + 4.), tail = smoothstep(len, 0., t)*smoothstep(.0, .012, t), z = (fract(y) - .5);
     vec3 k = mix(vec3(1., .50, .05), rand(ring*1.7 + 2.) < .3 ? vec3(1., .16, .28) : vec3(1., .74, .24), .55);
-    c += k*tail*(exp(-z*z*90.)*1.15 + exp(-z*z*14.)*.22)*step(.30, me)*smoothstep(.10, .7, r);
+    c += k*tail*(exp(-z*z*90.)*1.15 + exp(-z*z*14.)*.22)*step(.30, me)*smoothstep(.75, 1.3, r);
   }
   float part = l*2.3 + 40., far = floor(part), z = fract(part), next = z < .5 ? -1. : 1., at = v + turn*.5; // what is not remembered
   float gone = mix(gap(at, far), gap(at, far + next), .5*smoothstep(.022/r + .01, 0., min(z, 1. - z)));
   c = mix(c, vec3(.006, .007, .020), gone*.96);
-  c *= smoothstep(.0, 1.1, r);
+
   return vec4(c, 1.);
 }` };

@@ -68,7 +68,7 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   // a corridor, walked slowly: the steps rock the view from side to side
-  vec2 s = gl_FragCoord.xy/R, q = (gl_FragCoord.xy - vec2(.5, .56)*R)/U; float walk = P*.42;
+  vec2 s = gl_FragCoord.xy/R, q = (gl_FragCoord.xy - vec2(.5, .56)*R)/U; float walk = P*.35;
   float wide = R.x > R.y ? 1.35 : .82; q /= wide*2.0; q = rot(.055*sin(walk*1.57) + .05*sin(P*.17))*q; q.y += .020*cos(walk*3.14);
   q.x += .10*sin(P*.21);
   vec3 dir = vec3(q, .62); float side = .62, top = .92, down = .86;
@@ -101,6 +101,6 @@ vec4 high(vec2 p) {
   c = mix(c, vec3(.006, .008, .020), lost);
   vec3 end = mix(cold*.9, warm, .30)*.42;
   c = mix(end, c, fade); c *= smoothstep(-.02, .35, at.z);
-  if (L > .5) c = mix(vec3(.86, .89, .98), c*1.75 + .20, .88);
+  if (L > .5) c = mix(vec3(.86, .89, .98), c*1.5 + .26, .88);
   return vec4(c, 1.);
 }` };

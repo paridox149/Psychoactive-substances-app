@@ -11,17 +11,17 @@ vec4 cap(vec2 q, float tilt, float px, float seed, vec3 red, vec3 rim, vec3 flec
   if (on <= 0.) return vec4(0.);
   vec2 u = vec2(q.x, z*c - q.y*s)/(1. + max(h, 0.)); float far = length(u);                                   // the cap laid flat, its top in the middle
   vec3 lamp = normalize(vec3(.45, .70, .55)), n = vec3(q, z); float lit = clamp(dot(n, lamp), 0., 1.), e = px*1.1/(.25 + z)*1.6;
-  vec3 k = mix(red*.22, red, smoothstep(.0, .75, lit)); k = mix(k, rim, smoothstep(.62, 1., far)*(.25 + .55*lit));
-  k *= 1. - .16*smoothstep(.80, .98, far)*(.5 + .5*sin(atan(u.x, u.y)*70.))*smoothstep(.030, .004, px);        // fine furrows at the rim
+  vec3 k = mix(red*.22, red, smoothstep(.0, .75, lit)); k = mix(k, rim, smoothstep(.76, 1., far)*(.20 + .55*lit));
+  k *= 1. - .12*smoothstep(.80, .98, far)*(.5 + .5*sin(atan(u.x, u.y)*70.))*smoothstep(.030, .004, px);        // fine furrows at the rim
   k += vec3(1., .72, .58)*pow(clamp(dot(n, normalize(vec3(.30, .62, .72))), 0., 1.), 26.)*.42;
   vec2 g = u*3.3 + seed*3.7 + .5, id = floor(g), f = g - id;
   for (int j = -1; j < 1; j++) for (int i = -1; i < 1; i++) { // the flecks, each a small raised crumb with its shadow
     vec2 b = vec2(float(i), float(j)) + step(.5, f), me = id + b; float w = hash(me + seed*13.), a = hash(me + 7. + seed);
     vec2 d = b + .5 + .46*(vec2(a, hash(me + 19.)) - .5) - f; float big = .17 + .17*w, flat_ = max(1. - 1.*smoothstep(.70, 1., length((me + .5 - seed*3.7 - .5)/3.3)), .0);
     if (flat_ <= 0. || w < .12) continue;
-    float edge = big*flat_*(1. + .16*sin(atan(d.y, d.x)*5. + a*40.)), o = length(d) - edge, sh = length(d + vec2(-.05, -.07)) - edge;
-    k *= 1. - .55*smoothstep(.10, -.05, sh);
-    vec3 crumb = fleck*(.60 + .55*clamp(.45 - dot(d, vec2(.6, -.8))/big*.5*-1., 0., 1.))*(.35 + .75*lit);
+    float edge = big*flat_*(1. + .07*sin(atan(d.y, d.x)*3. + a*40.) + .05*sin(atan(d.y, d.x)*7. + w*50.)), o = length(d) - edge, sh = length(d + vec2(-.06, .09)) - edge;
+    k *= 1. - .60*smoothstep(.10, -.05, sh);
+    vec3 crumb = fleck*(.52 + .62*clamp(.55 - dot(d, vec2(.55, -.83))/big*.65, 0., 1.))*(.40 + .70*lit);
     k = mix(k, crumb, ink(o, e*3.3));
   }
   return vec4(k, on);
@@ -50,10 +50,10 @@ vec3 wood(vec2 p, float t, vec3 a, vec3 b, vec3 glow) { // dusk between trees, o
 vec4 low(vec2 p) {
   float wide = step(R.y, R.x), px = 1.2/U, breath = sin(P*.55);
   vec3 c = wood(p, P, mix(vec3(.02, .09, .10), vec3(.70, .86, .80), L), mix(vec3(.05, .16, .22), vec3(.86, .94, .92), L), mix(vec3(.95, .62, .30), vec3(1., .84, .60), L));
-  vec3 red = mix(K, vec3(.92, .08, .05), .45), rim = vec3(1., .50, .12), pale = vec3(1., .95, .84), shade = mix(vec3(.42, .32, .34), vec3(.80, .68, .66), L);
+  vec3 red = mix(K, vec3(.94, .08, .11), .75), rim = vec3(1., .42, .10), pale = vec3(1., .95, .84), shade = mix(vec3(.42, .32, .34), vec3(.80, .68, .66), L);
   for (int i = 0; i < 3; i++) { // two small ones further back, and the large one that breathes
-    float f = float(i), big = i == 0 ? .82 : i == 1 ? .62 : 2.25, b = i == 2 ? breath : sin(P*.55 - 1.2 - f); big *= 1. + (i == 2 ? .13 : .09)*b;
-    vec2 q = p - (i == 0 ? vec2(.0, -2.1) : i == 1 ? vec2(-3.0, -1.0) : vec2(-1.5, -4.3)) - wide*vec2(i == 0 ? 6.2 : i == 1 ? 1.6 : 5.2, i == 0 ? .8 : i == 1 ? -.6 : 1.3);
+    float f = float(i), big = i == 0 ? .82 : i == 1 ? .62 : 2.45, b = i == 2 ? breath : sin(P*.55 - 1.2 - f); big *= 1. + (i == 2 ? .13 : .09)*b;
+    vec2 q = p - (i == 0 ? vec2(.0, -2.1) : i == 1 ? vec2(-3.0, -1.0) : vec2(-1.45, -4.1)) - wide*vec2(i == 0 ? 6.2 : i == 1 ? 1.6 : 5.2, i == 0 ? .8 : i == 1 ? -.6 : 1.3);
     q /= big; q = rot(.05*sin(P*.37 + f*2.))*q; vec2 z = vec2(q.x, q.y*(1.22 - .10*b)); float e = px/big;
     vec4 s = stalk(q*vec2(1., 1.), e, pale, shade), k = cap(z, .50 + .06*b, e, f + 1., red, rim, pale);
     c *= 1. - .40*exp(-max(length(z) - 1., 0.)*4.)*smoothstep(1.4, -.4, z.y)*(1. - .7*L);
@@ -66,13 +66,13 @@ vec4 mid(vec2 p) {
   vec2 q = vec2((s.x - .5)*w, (s.y - .5)*up);
   float tip = .05*sin(P*.31); q = rot(tip)*q;
   vec3 c = wood(p, P, mix(vec3(.10, .05, .17), vec3(.94, .82, .90), L), mix(vec3(.05, .22, .26), vec3(.80, .95, .92), L), mix(vec3(1., .46, .36), vec3(1., .78, .62), L));
-  vec3 red = mix(K, vec3(.98, .10, .05), .5), rim = vec3(1., .58, .10), pale = vec3(1., .94, .82), shade = mix(vec3(.40, .28, .44), vec3(.80, .68, .78), L);
+  vec3 red = mix(K, vec3(.98, .08, .12), .75), rim = vec3(1., .46, .10), pale = vec3(1., .94, .82), shade = mix(vec3(.40, .28, .44), vec3(.80, .68, .78), L);
   for (int i = 0; i < 7; i++) { // from the back to the front
-    float f = float(i), h = rand(f*3.3 + 1.), swell = sin(P*.42 + f*2.45), big = more*.62*exp(1.05*swell);
-    float foot = up*(.18 - .105*f), x = w*(fract(f*.382 + .12) - .5)*1.05 + .35*sin(P*.21 + f*1.9);
-    vec2 z = (q - vec2(x, foot))/big; z = rot(.10*sin(P*.5 + f*2.)*(1. - .5*swell))*z; z.y -= 2.28;
+    float f = float(i), h = rand(f*3.3 + 1.), swell = sin(P*.145 + f*2.45), big = more*.62*exp(1.05*swell);
+    float foot = up*(.18 - .105*f), x = w*(fract(f*.382 + .12) - .5)*1.05 + .30*sin(P*.13 + f*1.9);
+    vec2 z = (q - vec2(x, foot))/big; z = rot(.10*sin(P*.27 + f*2.)*(1. - .5*swell))*z; z.y -= 2.28;
     if (abs(z.x) > 1.1 || z.y > 1. || z.y < -2.45) continue;
-    float e = px/big; vec4 a = stalk(z, e, pale, shade), k = cap(z*vec2(1., 1.25), .34 + .10*sin(P*.4 + f), e, f + 2., mix(red, vec3(1., .34, .08), .35*h), rim, pale);
+    float e = px/big; vec4 a = stalk(z, e, pale, shade), k = cap(z*vec2(1., 1.25), .34 + .10*sin(P*.23 + f), e, f + 2., mix(red, vec3(1., .24, .08), .35*h), rim, pale);
     c *= 1. - .30*exp(-max(length(z) - .95, 0.)*7.)*(1. - .6*L);
     float back = .62 + .38*f/6.; c = mix(c, mix(c, a.rgb, back*.6 + .4), a.a); c = mix(c, mix(c, k.rgb, back*.5 + .5), k.a);
   }
@@ -81,16 +81,16 @@ vec4 mid(vec2 p) {
 vec4 high(vec2 p) {
   vec2 q = p + (R.x > R.y ? vec2(-3.2, .6) : vec2(1.45, 1.9)); q += .18*vec2(sin(P*.23), cos(P*.19));
   float r = max(length(q), .03), v = atan(q.y, q.x), l = log(r) + .10*sin(P*.31) + mod(P*.085, TAU*34.); // the spiral runs inward and never arrives
-  vec2 m = vec2(4.*v - 3.*l, 3.*v + 4.*l)/TAU*1., id = floor(m), f = fract(m) - .5;
-  float size = r*TAU/5., px = 1.2/(U*size), far = smoothstep(.25, 2.6, r), one = hash(mod(id, vec2(204., 272.)) + 5.);
+  vec2 m = vec2(5.*v - 4.*l, 4.*v + 5.*l)/TAU, id = floor(m), f = fract(m) - .5;
+  float size = r*TAU/6.4, px = 1.2/(U*size), far = smoothstep(.25, 2.4, r), one = mod(5.*id.y - 4.*id.x, 1394.);           // its number along the spiral
   vec3 dark = mix(vec3(.020, .024, .045), vec3(.70, .70, .78), L), c = mix(dark, mix(vec3(.05, .10, .10), vec3(.76, .82, .80), L), .5 + .5*sin(v*2. + l*3.));
-  float turn = 2.214 + .10*sin(P*.4 + one*6.); vec2 z = rot(-turn)*f*2.15; z = vec2(z.x, z.y);
+  float turn = 2.246 + .16*sin(P*.4 + one*.7); vec2 z = rot(-turn)*f*2.15; z = vec2(z.x, z.y);
   float again = sin(l*1.3 - P*.42), wake = smoothstep(-.9, .5, again);                      // a wave of falling asleep and starting over
   float grow = .84 + .16*wake; z = (z - vec2(0., .16))/grow; float e = px*2.15/grow;
   vec3 red = mix(mix(K, vec3(.60, .05, .10), .6), mix(K, vec3(.86, .52, .56), .7), L), rim = vec3(.72, .34, .20), pale = mix(vec3(.72, .72, .66), vec3(.96), L), shade = mix(vec3(.16, .14, .24), vec3(.70, .68, .78), L);
-  vec4 a = stalk(z*vec2(1.3, 1.9), e*1.6, pale*.8, shade), k = cap(z*vec2(1.06, 1.36) , .42, e, floor(one*5.) + 1., red, rim, pale);
+  vec4 a = stalk(z*vec2(1.3, 1.9), e*1.6, pale*.8, shade), k = cap(z*vec2(1.06, 1.36) , .42, e, 3., red, rim, pale);
   c *= 1. - .4*exp(-max(length(z) - .9, 0.)*6.)*(1. - .6*L);
   c = mix(c, a.rgb, a.a); c = mix(c, k.rgb, k.a);
-  c = mix(dark, c, (.20 + .55*wake)*(.25 + .75*far)*mix(1., 1.15, L));
+  c = mix(dark, c, (.44 + .42*wake)*(.55 + .45*far)*mix(1., 1.15, L));
   return vec4(c, 1.);
 }` };
