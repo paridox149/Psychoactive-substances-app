@@ -100,6 +100,10 @@ export const GROUPS = {
   panels: async h => [
     { name: "finder", open: async h => (await h.count(".pick")) && h.tap(".pick"), scroll: LIST },
     { name: "finder-q", open: h => h.type("coc") },
+    { name: "finder-near", open: h => h.type("ketmine") },
+    { name: "finder-medicine", open: h => h.type("ritalin") },
+    { name: "finder-two", open: h => h.type("lsd alcohol") },
+    { name: "finder-danger", open: h => h.type("overdose") },
     { name: "finder-none", open: h => h.type("zzzz") },
     { name: "settings", open: h => h.close().then(() => h.tap(".tool-set")), scroll: SHEET },
     { name: "emg", open: h => h.close().then(() => h.tap(".sos")), scroll: SHEET },
