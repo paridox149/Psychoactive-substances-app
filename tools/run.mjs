@@ -5,7 +5,7 @@
 import { spawn } from "child_process";
 import path from "path";
 
-const QUICK = "check changes sideways behave behave2 keys site places".split(" "),
+const QUICK = "check changes search sideways behave behave2 keys site places".split(" "),
   FULL = QUICK.concat("lint collide axe contrast webkit firefox opening".split(" "));
 const arg = process.argv[2] || "quick",
   list = arg === "quick" ? QUICK : arg === "full" ? FULL : arg.split(",");
