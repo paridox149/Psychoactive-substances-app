@@ -91,6 +91,6 @@ vec4 high(vec2 p) {
   vec4 a = stalk(z*vec2(1.3, 1.9), e*1.6, pale*.8, shade), k = cap(z*vec2(1.06, 1.36) , .42, e, 3., red, rim, pale);
   c *= 1. - .4*exp(-max(length(z) - .9, 0.)*6.)*(1. - .6*L);
   c = mix(c, a.rgb, a.a); c = mix(c, k.rgb, k.a);
-  c = mix(dark, c, (.44 + .42*wake)*(.55 + .45*far)*mix(1., 1.15, L));
+  c = mix(dark, c, (.74 + .30*wake)*(.62 + .38*far)*mix(1., 1.15, L));
   return vec4(c, 1.);
 }` };

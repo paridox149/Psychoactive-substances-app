@@ -52,19 +52,16 @@ vec4 mid(vec2 p) {
 vec4 high(vec2 p) {
   // one round takes 48 seconds: sinking, dark, and back
   float t = mod(P + 44., 48.), light = .12 + .88*(smoothstep(27., 21., t) + smoothstep(38., 47., t)), sink = smoothstep(0., 27., t)*(1. - smoothstep(37., 48., t));
-  vec2 q = p + vec2(R.x > R.y ? -1.6 : 1.2, mix(.5, -.35, sink)) + .10*vec2(sin(P*.3), cos(P*.25)); q.y *= 1.55;
-  float r = length(q), v = atan(q.y, q.x), size = mix(3.1, .95, sink); // the window of light above, smaller and smaller
-  float wave = (.030*sin(v*3. + P*.7) + .022*sin(v*7. - P*.9) + .012*sin(v*13. + P*1.1)), d = r/size - 1. - wave;
+  vec2 q = p + vec2(R.x > R.y ? -1.6 : 1.2, mix(.5, -.35, sink)) + .10*vec2(sin(P*.3), cos(P*.25)); q.y *= 1.32;
+  float r = length(q), size = mix(2.7, .85, sink); // the window of light above, smaller and smaller
+  // the waves of the surface pull its edge about: soft crescents of light that swim off and melt back
+  vec2 u = q/size; float n1 = noise(u*1.7 + vec2(P*.20, -P*.12)), n2 = noise(rot(.8)*u*2.9 + vec2(-P*.22, P*.17)), d = r/size - 1. - .34*(n1 - .5) - .12*sin(r/size*17. - P*1.1 + 8.*n1 + 5.*n2)*smoothstep(.5, 1., r/size);
   vec3 deep = mix(vec3(.003, .028, .058), vec3(.44, .60, .70), L), blue = mix(mix(K, vec3(.0, .30, .48), .78), mix(K, vec3(.62, .86, .92), .6), L);
   vec3 c = mix(deep, blue, exp(-max(d, 0.)*1.5)*(.10 + .72*light)*(.70 + .30*smoothstep(-6., 2., p.y)));
-  float in_ = smoothstep(.07, -.16, d);
-  if (in_ > 0.) {
-    float n = spread(q/size*3.4*(1. + .5*r*r/(size*size)) + vec2(P*.10, 2.), P*.9, vec3(.9)).g; n = .16/(n + .16);
-    vec2 sun = q/size - vec2(-.30, .34); // the sun stands to one side
-    vec3 sky = mix(mix(K, vec3(.04, .50, .66), .60), vec3(.86, 1., .96), clamp(exp(-dot(sun, sun)*1.6)*.70 + n*1.1, 0., 1.));
-    c = mix(c, sky*mix(.06 + .98*light, 1., L), in_*mix(.15 + .85*light, light, L));
-  }
-
+  float in_ = smoothstep(.10, -.16, d), swell = noise(u*vec2(1.5, 2.3) + vec2(P*.12, P*.17) + 1.2*vec2(n1, n2)); // slow swells inside, without any line
+  vec2 sun = u - vec2(-.22, .20) - .30*vec2(n1 - .5, n2 - .5); // the sun, spread out by the waves
+  vec3 sky = mix(mix(K, vec3(.04, .50, .66), .60), vec3(.86, 1., .96), clamp(exp(-dot(sun, sun)*2.2)*.85 + .55*(swell - .25)*in_, 0., 1.));
+  c = mix(c, sky*mix(.06 + .98*light, 1., L), in_*mix(.15 + .85*light, light, L));
   float fan = atan(q.x, 1.2*size + max(-q.y, -size))*7., ray = pow(.5 + .5*sin(fan*2.3 + 1.8*sin(fan + P*.14) + P*.12), 2.2)*smoothstep(.1, -1.6, q.y)*exp(min(q.y, 0.)*.16)*exp(-abs(q.x)/(size*1.1));
   c += mix(blue, vec3(.50, .95, .95), .35)*ray*.62*light*smoothstep(-.1, .5, d)*mix(1., .5, L); // its light falls down in beams
   for (int i = 0; i < 2; i++) { // specks in the water rise past, since the viewer sinks
