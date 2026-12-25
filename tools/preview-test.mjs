@@ -2,7 +2,7 @@
 //   same    the page is laid out exactly as in the guide: every element at the same place, with the same size and the same text; WIDTHS=390+844
 //           limits it to some screens
 //   scroll  scrolling does not move the art
-//   still   it stands still when it should; ONLY=lsd limits this, flash and read to some substances, separated by a plus
+//   still   it stands still when it should; ONLY=lsd limits this and same, scroll, flash and read to some substances, separated by a plus
 //   flash   nothing flashes (SECONDS=20 looks longer, START=90 at another moment)
 //   read    every text can be read over what is really behind it
 //   hands   real fingers and keys, a slow phone, no WebGL
@@ -91,10 +91,13 @@ const tests = {
         ok(same, `${name}: ${what} is the same in every pixel`);
       };
       await both(page => pick(page, "lsd", 0)); // the two open on different substances, so both go the same way
-      await both(page => pick(page, "mescaline", 0));
-      await both(page => wait(page, 300));
-      await pixels("a substance without a background");
-      for (const id of IDS)
+      const bare = await p.page.evaluate(ids => (SUBSTANCES.find(s => !ids.includes(s.id)) || {}).id, IDS); // none, once every one has its background
+      if (bare) {
+        await both(page => pick(page, bare, 0));
+        await both(page => wait(page, 300));
+        await pixels("a substance without a background");
+      }
+      for (const id of SOME)
         for (const dose of [0, 1, 2]) {
           await both(page => pick(page, id, dose));
           await shown(p.page, id, dose);
