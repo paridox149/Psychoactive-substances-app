@@ -97,7 +97,7 @@ vec4 high(vec2 p) {
   }
   float arch = abs(f - .06) - .06; c = mix(c, cold*1.25, ink(arch, px)*.8); c *= 1. - .5*exp(-max(f - .12, 0.)*7.)*step(.12, f);
   // what is missing: whole stretches of the way are not there
-  float gone = smoothstep(.60, .66, rand(id + 21.)), hole = noise(vec2(at.x*2. + at.y*1.6 + id*7., f*2.2 + at.y*1.5)), lost = max(gone*smoothstep(.0, .25, f)*smoothstep(room, room - .25, f)*smoothstep(.36, .44, hole + .12), 0.);
+  float gone = smoothstep(.60, .66, rand(id + 21.)), hole = noise(vec2(at.x*2. + at.y*1.6 + id*7., f*2.2 + at.y*1.5)), lost = max(gone*smoothstep(.0, .25, f)*smoothstep(room, room - .25, f)*smoothstep(.48, .58, hole + .06), 0.);
   c = mix(c, vec3(.006, .008, .020), lost);
   vec3 end = mix(cold*.9, warm, .30)*.42;
   c = mix(end, c, fade); c *= smoothstep(-.02, .35, at.z);
