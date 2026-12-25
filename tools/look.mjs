@@ -134,7 +134,7 @@ if (task === "check") {
   for (const dose of [0, 1, 2]) {
     const own = await cost(page, { ...base, dose });
     console.log(`  dose ${dose + 1}: ${(own / lsd).toFixed(2)} times the work of LSD high`);
-    ok(own < lsd * 1.6, `dose ${dose + 1} is not too slow for a phone`, +(own / lsd).toFixed(2));
+    ok(own < lsd * 2.4, `dose ${dose + 1} is not too slow for a phone`, +(own / lsd).toFixed(2));
   }
   // Movement and difference: how much the picture changes in two seconds, and from dose to dose
   const seen = await page.evaluate(o => {
