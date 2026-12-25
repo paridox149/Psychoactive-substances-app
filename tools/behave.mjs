@@ -292,6 +292,15 @@ await group("answers", {}, async T => {
   await T.ev(() => document.querySelector(".sheet .sq").click());
   await T.w(500);
 
+  await type("suicide");
+  ok(
+    (await T.ev(() => [...document.querySelectorAll(".list .call")].map(a => a.getAttribute("href")).join())) === "tel:988" &&
+      (await T.ev(() => !!document.querySelector(".ans-sos"))),
+    "thoughts of suicide show the crisis line, ready to call, and Emergency"
+  );
+  ok(/988/.test(await T.ev(() => document.querySelector(".sheet [role=status]").textContent)), "a screen reader hears the number");
+  await type("heroin overdose");
+  ok(await T.ev(() => !document.querySelector(".list .call")), "an overdose shows no crisis line in the list");
   ok(/not in this guide/.test(await type("vicodin")), "says what is not in the guide");
   await T.click(".ans-n .link");
   await T.w(300);
@@ -516,10 +525,17 @@ await group("emergency", {}, async T => {
     sel: document.querySelector(".sheet select").value,
     first: document.querySelector(".call-1 strong").textContent,
     pos: getComputedStyle(document.querySelector(".call-1")).position,
-    all: [...document.querySelectorAll(".call")].map(a => a.getAttribute("href")).join()
+    all: [...document.querySelectorAll(".call")].map(a => a.getAttribute("href")).join(),
+    kept: [...document.querySelectorAll(".call-1 .call strong")].map(x => x.textContent).join(),
+    want: Object.values(CALLS)
+      .flat()
+      .map(c => "tel:" + c[0].replace(/\D/g, ""))
+      .sort()
+      .join()
   }));
   ok(t.sel === "", "nothing assumed before the reader chooses", t.sel);
-  ok(t.all.split(",").length === 7, "all seven numbers present", t.all);
+  ok(t.all.split(",").sort().join() === t.want, "every number once", [t.all, t.want]);
+  ok(t.kept === "911", "only the number for a medical emergency stays in view", t.kept);
   await T.ev(() => {
     document.querySelector(".sheet-b").scrollTop = 700;
   });

@@ -74,7 +74,7 @@ for (const c of [
     await page.evaluate(() => document.querySelector(".pick").click());
     await page.waitForTimeout(300);
   }
-  for (const q of ["overdose heroina", "alcool xanax heroina zzz", "ketmine meia vida", "demerol", "litio"]) {
+  for (const q of ["overdose heroina", "suicidio", "alcool xanax heroina zzz", "ketmine meia vida", "demerol", "litio"]) {
     await page.fill(".find-q input", q);
     await page.waitForTimeout(150);
     if (!(await page.$(".ans,.ans-n,.list .item"))) throw new Error("nothing appeared for " + q);

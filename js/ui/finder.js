@@ -106,7 +106,7 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const t = e.target;
     if (t.tagName === "SELECT") return;
-    const all = Array.from(wrap.current.querySelectorAll(".item,.ans")),
+    const all = Array.from(wrap.current.querySelectorAll(".item,.ans,.list .call")),
       i = all.indexOf(t);
     if (i < 0 && t.tagName !== "INPUT") return;
     if (i < 0 && e.key === "ArrowUp") return;
