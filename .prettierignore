@@ -1,0 +1,10 @@
+# React, not ours to edit.
+js/vendor/
+
+# The styles are written compactly by hand, several declarations to a line. A formatter would rewrite every one of them.
+css/
+
+# Not part of the repository.
+tools/node_modules/
+tools/out/
+tools/.browsers

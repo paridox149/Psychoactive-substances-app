@@ -52,13 +52,13 @@ vec4 high(vec2 p) {
   for (int i = 0; i < 8; i++) { // from the furthest vault to the nearest
     float near = float(i) + part, id = base - float(i), size = .16*exp(near*.62), odd = mod(id, 2.), n = 8., w = TAU/n;
     float v = v0 + (odd - .5)*P*.06 + odd*w*.5, k = floor(v/w), x = (fract(v/w) - .5)*w; // x from the middle of an arch
-    float bow = 1. - .30*pow(abs(x)/(.5*w), 1.6) + .025*cos(x*n*4.);       // a pointed arch, scalloped
+    float bow = 1. - .30*pow(abs(x)/(.5*w) + 1e-4, 1.6) + .025*cos(x*n*4.);       // a pointed arch, scalloped
     float d = r/size - bow, px = 1.3/(U*size), on = ink(-d, px);
     if (r/size > 2.6) continue;                                             // hidden by the next one
     if (on <= 0.) continue;
-    float tone = id*.17 + P*.03, m = d*7., f = fract(m), ring = floor(m);
-    vec3 c = mix(pal(tone + ring*.16), pal(tone + ring*.16 - .16), smoothstep(px*7.*1.5, 0., f));
-    c = dim(c, .48 + .55*f);
+    float tone = id*.17 + P*.03, m = d*7., f = fract(m), ring = floor(m), soft = min(px*7.*1.5, .6);
+    vec3 c = mix(pal(tone + ring*.16), pal(tone + ring*.16 - .16), smoothstep(soft, 0., f));
+    c = dim(c, .48 + .55*mix(f, 1., smoothstep(soft, 0., f)));                  // the step from one band to the next is as soft as a pixel
     float many = 16., bead = length(vec2((fract(x/w*many) - .5)*w/many*r/size*7., f - .5)) - .20; // jewels along every second band
     c = mix(c, dim(pal(tone + ring*.16 + .5), 1.)*1.15, ink(bead, px*7.)*step(.5, mod(ring, 2.))*.9);
     c += vec3(1., .92, .75)*smoothstep(px*2. + .02, 0., abs(d))*.9;
@@ -67,8 +67,8 @@ vec4 high(vec2 p) {
     float girth = .026 + .072*smoothstep(.150, .215, q.y) - .034*smoothstep(.23, .36, q.y) + .075*smoothstep(.34, .60, q.y),
       body = min(length((q - vec2(0., .085))*vec2(1.15, 1.)) - .050, max(q.x - girth, abs(q.y - .37) - .25));
     float alive = smoothstep(.35, .80, .5 + .5*sin(P*.35 + rand(mod(id, 32.))*TAU))*smoothstep(5.2, 4., near);
-    float g = -body*34. - P*.45, gf = fract(g), warm = smoothstep(.60, .10, q.y);
-    vec3 light = mix(pal(tone + .45 + floor(g)*.12), vec3(1., .90, .66), .25 + .45*warm)*(.50 + .65*gf);
+    float g = -body*34. - P*.45, gf = fract(g), up = mix(gf, 1., smoothstep(min(px*50., .8), 0., gf)), warm = smoothstep(.60, .10, q.y);
+    vec3 light = mix(pal(tone + .45 + (g - up)*.12), vec3(1., .90, .66), .25 + .45*warm)*(.50 + .65*up);
     c = mix(c, c*vec3(.25, .12, .38), exp(-max(body, 0.)*20.)*.85*alive);
     c = mix(c, light, ink(body, px)*alive);
     c += mix(pal(tone + .45), vec3(1., .85, .55), .4)*exp(-max(body, 0.)*36.)*.55*alive;

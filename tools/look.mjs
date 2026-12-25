@@ -4,7 +4,7 @@
 //   SIZE=1440x900 node tools/look.mjs sheet thc   the same on a computer screen
 //   node tools/look.mjs page thc             the same background behind the real page, all three doses, dark and light
 //   node tools/look.mjs check thc            compiles, moves, differs between the doses, does not flash, is not too slow; ends with 0 or 1
-//   node tools/look.mjs all [thc dmt ...]    one small picture of each background, to compare them with each other; MOMENT=30 DOSE=2
+//   node tools/look.mjs all [thc dmt ...]    one small picture of each background, to compare them with each other; MOMENT=30 DOSE=2 THEME=light
 import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
@@ -80,8 +80,8 @@ if (task === "all") {
   const pics = [];
   for (const look of rest.length ? rest : has)
     for (const dose of process.env.DOSE ? [process.env.DOSE - 1] : [0, 1, 2])
-      pics.push([await page.evaluate(o => shot(o), { ...base, look, color: color[look], dose, t: +(process.env.MOMENT || 20), k: 0.6 }), look + " " + (dose + 1)]);
-  await save(pics, process.env.DOSE ? 10 : 9, "all.png", 200);
+      pics.push([await page.evaluate(o => shot(o), { ...base, look, color: color[look], dose, light: process.env.THEME === "light", t: +(process.env.MOMENT || 20), k: 0.6 }), look + " " + (dose + 1)]);
+  await save(pics, process.env.DOSE ? 10 : 9, ["all", process.env.DOSE, process.env.THEME, w > 700 && "wide"].filter(Boolean).join("-") + ".png", 200);
   if (errs.length) console.log(errs.join("\n"));
 }
 
@@ -163,8 +163,8 @@ if (task === "check") {
         }
         const rows = new Uint32Array(H), cols = new Uint32Array(W);
         let all = 0;
-        for (let y = 1; y < H; y++)
-          for (let x = 1; x < W; x++) {
+        for (let y = 10; y < H - 10; y++) // the rim is left out: there the smoothing has no neighbours
+          for (let x = 10; x < W - 10; x++) {
             const i = (y * W + x) * 4, j = i - W * 4 - 4;
             if (Math.max(Math.abs(A[i] - B[j]), Math.abs(A[i + 1] - B[j + 1]), Math.abs(A[i + 2] - B[j + 2])) > 24) (all++, rows[y]++, cols[x]++);
           }

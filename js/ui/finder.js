@@ -55,20 +55,31 @@ function Cats({ u, lang, value, onChange, saved }) {
   );
 }
 // f: {query,cat,sort}. multi: several picks at once. meds: also list medicines. skip: an id to leave out. side: the permanent list on wide screens.
-function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, recent, onPick }) {
+// act: where a search can lead besides an entry: {emg, mix, med, part}, each only where it makes sense (js/ui/answers.js).
+function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, recent, act, onPick }) {
   const list = useRef(null),
     wrap = useRef(null),
-    q = plain(f.query.trim());
+    read = readQuery(f.query, lang),
+    q = read.q;
   const vis = filterSort(f.query, f.cat, lang, f.sort, saved).filter(s => s.id !== skip),
-    med = meds && f.cat === "all" ? MEDS.filter(m => matchQ(m, q, lang) > 0) : [];
+    found = q ? MEDS.filter(m => read.score[m.id] > 0) : MEDS,
+    med = f.cat === "all" && (meds || (q && act.med)) ? found : [],
+    // What rests on a guess stands apart, under "Did you mean".
+    sure = s => read.guess.indexOf(s.id) < 0,
+    ans = answers({ u, lang, read, act, now: sel[0], multi, meds, setF });
   const grouped = f.sort === "default" && f.cat === "all" && !q,
     on = id => sel.indexOf(id) >= 0,
     late = !q && f.cat === "all" && !multi && !side && recent ? recent.filter(id => id !== skip) : [];
+  const own = vis.concat(med).filter(sure),
+    maybe = vis.concat(med).filter(s => !sure(s));
   // Say why an item matched when the hit was a street name or alias, not the visible name.
   const note = s => {
-    if (!q || plain(s.name[lang]).indexOf(q) >= 0) return "";
-    const a = (s.aka || []).find(x => plain(x).indexOf(q) >= 0);
-    return a ? u.alsoKnown + " " + a : "";
+    const w = read.why[s.id] ? plain(read.why[s.id]) : q;
+    if (!w || plain(s.name[lang]).indexOf(w) >= 0) return "";
+    const has = x => plain(x).indexOf(w) >= 0,
+      a = (s.aka || []).find(has),
+      b = a ? "" : (MORE[s.id] || []).find(has);
+    return a ? u.alsoKnown + " " + a : b ? u.covers + " " + b : "";
   };
   const value = s => (!s.look ? "" : f.sort === "dep" ? DEP[lang][s.meta.dep] : f.sort === "dur" ? fmtMin(s.meta.durationMin, lang) : "");
   const roll = () => list.current && (getComputedStyle(list.current).overflowY === "visible" ? wrap.current : list.current); // what scrolls: the list, or on short screens the whole panel
@@ -95,7 +106,7 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const t = e.target;
     if (t.tagName === "SELECT") return;
-    const all = Array.from(wrap.current.querySelectorAll(".item")),
+    const all = Array.from(wrap.current.querySelectorAll(".item,.ans,.list .call")),
       i = all.indexOf(t);
     if (i < 0 && t.tagName !== "INPUT") return;
     if (i < 0 && e.key === "ArrowUp") return;
@@ -118,10 +129,28 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
       note: note(s),
       value: value(s),
       saved: !!saved && saved.indexOf(s.id) >= 0,
-      q,
+      q: read.why[s.id] ? plain(read.why[s.id]) : q,
       i: n++,
-      onPick
+      onPick: s.look || meds ? onPick : act.med
     });
+  // Go on the keyboard: only to what was certainly meant. Otherwise the choice is put in front of the reader.
+  const enter = () => {
+    if (!q) return;
+    const clear = !read.unknown.length && !read.absent.length,
+      mixes = read.mixes.filter(m => !m.guess),
+      at = read.parts.filter(p => p.id && !p.guess);
+    if (read.danger) act.emg(read.about);
+    else if (clear && multi && own.length) {
+      (mixes.length === 1 ? own.filter(x => mixes[0].ids.indexOf(x.id) >= 0) : own.slice(0, 1)).forEach(x => on(x.id) || onPick(x.id));
+      if (mixes.length < 2) setF({ query: "" });
+    } else if (clear && act.mix && mixes.length === 1) act.mix(mixes[0].ids);
+    else if (clear && act.part && at.length === 1) act.part(at[0].id, at[0].to);
+    else if (clear && own.length && !mixes.length && !at.length) (own[0].look || meds ? onPick : act.med)(own[0].id);
+    else {
+      const x = wrap.current.querySelector(".list .ans,.list .item");
+      if (x) x.focus();
+    }
+  };
   const sorts = [
     ["default", u.sortCat],
     ["name", u.sortName],
@@ -142,13 +171,7 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
         role: "search",
         onSubmit: e => {
           e.preventDefault();
-          const x = vis[0] || med[0];
-          if (!q || !x) return;
-          if (!multi) onPick(x.id);
-          else {
-            if (!on(x.id)) onPick(x.id);
-            setF({ query: "" });
-          }
+          enter();
         }
       },
       h(Icon, { n: "search" }),
@@ -207,14 +230,15 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
     h(
       "p",
       { className: "vh", role: "status" },
-      q
-        ? vis.length + med.length
-          ? put1(vis.length + med.length === 1 ? u.found1 : u.found, vis.length + med.length)
-          : u.noResults + " “" + f.query + "”"
-        : ""
+      !q
+        ? ""
+        : ans.say
+            .concat(own.length ? put1(own.length === 1 ? u.found1 : u.found, own.length) : [])
+            .concat(maybe.length ? u.mean + ": " + maybe.map(s => short(s, lang)).join(", ") + "?" : [])
+            .join(". ") || u.noResults + " “" + f.query + "”"
     ),
     late.length > 0 && h(Frag, null, h("p", { className: "late-h" }, u.recentL), h(Late, { ids: late, lang, theme, onPick })),
-    vis.length + med.length === 0
+    vis.length + med.length + ans.say.length === 0
       ? h(
           "div",
           { className: "none" },
@@ -230,8 +254,10 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
                 const m = vis.filter(s => s.cat === c.id);
                 return m.length ? h(Frag, { key: c.id }, h("li", { className: "list-h" }, c[lang]), m.map(item)) : null;
               })
-            : vis.map(item),
-          med.length > 0 && h(Frag, null, h("li", { className: "list-h" }, u.mixMeds), med.map(item))
+            : h(Frag, null, ans.first, vis.filter(sure).map(item)),
+          own.length > vis.filter(sure).length &&
+            h(Frag, null, h("li", { className: "list-h" }, meds ? u.mixMeds : u.medOnly), med.filter(sure).map(item)),
+          maybe.length + ans.maybe.length > 0 && h(Frag, null, h("li", { className: "list-h" }, u.mean + "…"), ans.maybe, maybe.map(item))
         )
   );
 }

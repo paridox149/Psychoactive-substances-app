@@ -331,20 +331,46 @@ var EMERGENCY = {
 };
 
 /* ===== Emergency: numbers to call, signs and actions, a rhythm to follow, recovery position ===== */
-// [number, who answers, place]. Shown for both languages; the reader's own country comes first.
+// [number, who answers, kind]. Shown for both languages; the reader's own country comes first, and in it the number for a medical emergency.
+// kind: "now" stays in view while the steps are read; "talk" is a crisis line, drawn apart from the numbers for a body in danger.
+// Checked in December 2026. 190: gov.br and Anatel, Ato 43.151. 188: Ministério da Saúde. 988: samhsa.gov (USA), 988.ca (Canada).
+// 1411: portugal.gov.pt and DECO PROteste. 116 123: samaritans.org, Ofcom (UK) and HSE (Ireland).
 const CALLS = {
   br: [
-    ["192", "SAMU"],
-    ["193", { en: "Fire and rescue", pt: "Bombeiros" }],
-    ["0800 722 6001", { en: "Poison line", pt: "Disque-Intoxicação" }]
+    ["192", "SAMU", "now"],
+    ["193", { en: "Fire and rescue", pt: "Bombeiros" }, "now"],
+    ["190", { en: "Police", pt: "Polícia" }],
+    ["0800 722 6001", { en: "Poison line", pt: "Disque-Intoxicação" }],
+    [
+      "188",
+      {
+        en: "CVV: emotional support and suicide prevention, free, 24\u00a0h",
+        pt: "CVV: apoio emocional e prevenção do suicídio, grátis, 24\u00a0h"
+      },
+      "talk"
+    ]
   ],
   us: [
-    ["911", { en: "Emergency", pt: "Emergência" }],
-    ["1-800-222-1222", { en: "Poison Help (US only)", pt: "Poison Help (intoxicação, só EUA)" }]
+    ["911", { en: "Emergency", pt: "Emergência" }, "now"],
+    ["1-800-222-1222", { en: "Poison Help (US only)", pt: "Poison Help (intoxicação, só EUA)" }],
+    [
+      "988",
+      { en: "Suicide and crisis line: call or text, 24\u00a0h", pt: "Crise e prevenção do suicídio: ligação ou SMS, 24\u00a0h" },
+      "talk"
+    ]
   ],
   eu: [
-    ["112", { en: "Emergency", pt: "Emergência" }],
-    ["800 250 250", { en: "Poison line (Portugal)", pt: "Intoxicações (Portugal)" }]
+    ["112", { en: "Emergency", pt: "Emergência" }, "now"],
+    ["800 250 250", { en: "Poison line (Portugal)", pt: "Intoxicações (Portugal)" }],
+    ["1411", { en: "Suicide prevention (Portugal), free, 24\u00a0h", pt: "Prevenção do suicídio (Portugal), grátis, 24\u00a0h" }, "talk"],
+    [
+      "116 123",
+      {
+        en: "Samaritans: emotional support (UK and Ireland), free, 24\u00a0h",
+        pt: "Samaritans: apoio emocional (Reino Unido e Irlanda), grátis, 24\u00a0h"
+      },
+      "talk"
+    ]
   ]
 };
 const PLACES = { br: { en: "Brazil", pt: "Brasil" }, us: { en: "USA and Canada", pt: "EUA e Canadá" }, eu: { en: "Europe", pt: "Europa" } };

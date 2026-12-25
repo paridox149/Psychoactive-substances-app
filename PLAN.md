@@ -4,8 +4,8 @@ Decided on 25 December 2026: every idea below will be built, except those marked
 as done here, with its version, in the same commit that adds it. How the site is organised, its rules and how to change it:
 [NOTES.md](NOTES.md). Read that first.
 
-Where things stand: version 6.5, tested and live. The copy as a Claude artifact is the same version; only this file and the line in
-NOTES.md that points to it are missing there. Sizes: S small, M medium, L large.
+Where things stand: version 6.8. The copy as a Claude artifact has everything except use without internet and the icon of its own, which work at
+the public address only. Sizes: S small, M medium, L large.
 
 ## First task: a preview of the living backgrounds
 
@@ -43,14 +43,12 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [ ] 7. **Practice mode (M).** Short scenarios that train those steps. Clearly marked as practice, so nobody mistakes it for the real thing.
 - [ ] 8. **My medicines (M).** Chosen once from the medicines the guide knows (`data/medicines.js`, plus those among the 50); every page then
   shows their warnings first. Kept on the device only, easy to remove, and mentioned in the note about what is stored.
-- [ ] 9. **Smarter search (M).** Today it finds nothing for: ketmine, coccaine, mdna, psylocybin, heroine; ritalin, vicodin, sertraline,
-  ssri, antidepressant; alcohol xanax, weed and lsd; overdose, cant wake up, breathing, naloxone, bad trip, half-life. It should forgive typing
-  mistakes, open Mix for two names, open Emergency for words of danger, and find the medicines and the parts of a page. Never guess
-  silently: show "Did you mean". A name the guide does not cover says so.
-- [ ] 10. **Offline app with its own icon (M).** Service worker, manifest and icons, only for the GitHub address. A new version must reach
-  readers without them clearing anything. Without internet the emergency part must work fully. The site is 478 KB compressed in 84 files;
-  the first load took 3.5 s on simulated slow 4G and 7.2 s on 3G. Safari can erase what a site stored after a week of use without a visit;
-  home-screen apps are exempt.
+- [x] 9. **Smarter search (M).** Done in 6.6. Before, it found nothing for: ketmine, coccaine, mdna, psylocybin, heroine; ritalin, vicodin, sertraline,
+  ssri, antidepressant; alcohol xanax, weed and lsd; overdose, cant wake up, breathing, naloxone, bad trip, half-life. It forgives typing
+  mistakes, opens Mix for two names, opens Emergency for words of danger, and finds the medicines and the parts of a page. It never guesses
+  silently: it shows "Did you mean". A name the guide does not cover says so. How it works: "The search" in NOTES.md.
+- [x] 10. **Offline app with its own icon (M).** Done in 6.7. How it works, and what to know when files are added or renamed: NOTES.md,
+  "Without internet". Not tested on a real iPhone, only in Safari's engine on a computer.
 - [ ] 11. **Share button (S).** A link to one substance, mix or comparison, and a preview image for WhatsApp. The link is made only when Share
   is tapped: the address does not change while reading, because what is opened is never recorded.
 
@@ -65,8 +63,9 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 
 ### Under the hood
 
-- [ ] 16. **Picture comparison (S).** A tool that compares pictures of every screen before and after a change, so that visual mistakes show up
-  by themselves.
+- [x] 16. **Picture comparison (S).** A tool that compares pictures of every screen before and after a change, so that visual mistakes show up
+  by themselves. Done on 25 December 2026: `node tools/pictures.mjs`, explained in [tools/README.md](tools/README.md). It is not part
+  of the site, so it has no version.
 
 ## Order
 

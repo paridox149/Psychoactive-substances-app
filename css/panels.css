@@ -31,6 +31,16 @@
 .late button{flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:2.5rem;padding:.15rem .9rem .15rem .2rem;border-radius:1.4rem;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.94rem;transition:box-shadow .2s} @media (hover:hover){ .late button:hover{box-shadow:inset 0 0 0 1px var(--line-3)} } .late .dish{--d:2.1rem}
 .late-h{font-size:.92rem;font-weight:600;color:var(--t3);margin:.1rem 0 -.25rem .4rem}
 
+/* What a search leads to besides an entry (js/ui/answers.js) */
+.ans{width:100%;display:flex;align-items:center;gap:.75rem;min-height:3.5rem;margin:.15rem 0 .4rem;padding:.5rem .85rem;border-radius:var(--r2);background:var(--s2);box-shadow:inset 0 0 0 1px var(--line-2);font-weight:700;line-height:1.25;transition:transform .25s var(--spring),box-shadow .2s} .ans:active{transform:scale(.985)}
+@media (hover:hover){ .ans:hover{box-shadow:inset 0 0 0 1.5px var(--line-3)} .ans:hover .chev-r .ico{transform:translateX(.2rem)} }
+.ans>.ico{flex:none;color:var(--acc)} .ans>.dish{flex:none;margin-left:-.35rem} .ans-t{flex:1;min-width:0;overflow-wrap:break-word} .ans-t small{display:block;margin-top:.1rem;font-size:.92rem;font-weight:400;line-height:1.35;color:var(--t2)}
+.ans-l{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--lv)} .ans-l .lv{flex:none;width:1.15rem;height:1.15rem}
+.ans-sos{background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line);color:var(--danger)} .ans-sos>.ico{color:var(--danger)} .ans-sos .ans-t small{color:var(--t1)}
+/* No room beside long names: the signs make way. */
+.ans-w{container-type:inline-size} @container (max-width:15rem){ .ans>:is(.ico,.dish,.chev-r){display:none} } .ans-t{hyphens:auto;-webkit-hyphens:auto}
+.ans-n{padding:.4rem .4rem .7rem;font-size:.97rem;line-height:1.42;color:var(--t2);overflow-wrap:break-word}
+
 /* ===== Panels: bottom sheet on phones, centred on wide screens ===== */
 .veil{position:fixed;inset:0;z-index:40;background:var(--veil);touch-action:none;animation:veil .28s ease}
 .sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;border-radius:1.6rem 1.6rem 0 0;background:var(--s1);box-shadow:0 -1rem 3rem rgba(0,0,0,.35),inset 0 1px 0 var(--line-2);animation:sheet .52s var(--soft);will-change:transform;touch-action:pan-y pinch-zoom}
@@ -75,6 +85,8 @@
 .call-p{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem} .call-w{flex:0 0 100%;font-size:.9rem;color:var(--t3);font-weight:600}
 .call{flex:1 1 auto;display:flex;align-items:center;gap:.6rem;min-height:3.1rem;padding:.3rem .9rem;border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--danger-line);color:var(--t1);text-decoration:none;line-height:1.2} @media (hover:hover){ .call:hover{box-shadow:inset 0 0 0 1.5px var(--danger)} } .call .ico{color:var(--danger)}
 .call strong{display:block;white-space:nowrap} .call small{font-size:.88rem;color:var(--t2)}
+/* A crisis line: for talking, not for a body in danger, and drawn that way. */
+.call-t{box-shadow:inset 0 0 0 1px var(--acc-line)} .call-t .ico{color:var(--acc)} @media (hover:hover){ .call-t:hover{box-shadow:inset 0 0 0 1.5px var(--acc)} } .ans-c{margin-bottom:.6rem}
 /* The reader's own numbers stay on screen while the steps are read. */
 .call-1{position:sticky;top:-.5rem;z-index:3;margin:-.5rem -1.15rem -.45rem;padding:.5rem 1.15rem .7rem;background:var(--s1);border-bottom:1px solid var(--line)}
 .call-1 .call{background:var(--danger-bg)} .call-1 .call:nth-of-type(1){background:var(--danger-fill);box-shadow:0 .4rem 1.2rem -.3rem var(--danger-fill);color:#fff} .call-1 .call:nth-of-type(1) :is(.ico,small){color:#fff} .call-1 .call:nth-of-type(1) strong{font-size:1.45rem}

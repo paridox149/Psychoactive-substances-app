@@ -58,6 +58,11 @@ export const copyOf = (dir, name, change) => {
 
 const ARGS = ["--no-sandbox", "--disable-dev-shm-usage"];
 export const launch = () => chromium.launch({ executablePath: process.env.CHROME || undefined, args: ARGS });
+// The whole browser instead of the smaller one Playwright prefers for tests: only that one can install apps and be told which addresses to trust.
+export const launchWhole = more =>
+  chromium.launch(
+    Object.assign({ args: ARGS.concat(more) }, process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chromium" })
+  );
 
 // Firefox and WebKit: the path of the program, or null when it is not installed.
 export function engine(name) {

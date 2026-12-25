@@ -7,6 +7,25 @@
 const BACKDROP = {}; // for the tests
 const between = (a, b, k) => a + (b - a) * k;
 
+// The last step for every picture: edges that would run in steps from pixel to pixel, and so seem to flicker while they move, are smoothed
+// along their direction (FXAA by Timothy Lottes, the short form)
+const SMOOTH = `
+precision highp float;
+uniform sampler2D T;
+uniform vec2 R;
+vec3 at(vec2 o) { return texture2D(T, (gl_FragCoord.xy + o)/R).rgb; }
+float lum(vec3 c) { return dot(c, vec3(.299, .587, .114)); }
+void main() {
+  vec3 m = at(vec2(0.));
+  float a = lum(at(vec2(-1., 1.))), b = lum(at(vec2(1., 1.))), c = lum(at(vec2(-1., -1.))), d = lum(at(vec2(1., -1.))), e = lum(m),
+    lo = min(e, min(min(a, b), min(c, d))), hi = max(e, max(max(a, b), max(c, d)));
+  vec2 way = vec2(c + d - a - b, a + c - b - d);
+  way = clamp(way/(min(abs(way.x), abs(way.y)) + max((a + b + c + d)*.03125, .0078)), -8., 8.);
+  vec3 near = .5*(at(way*-.1667) + at(way*.1667)), wide = near*.5 + .25*(at(way*-.5) + at(way*.5));
+  float w = lum(wide);
+  gl_FragColor = vec4(w < lo || w > hi ? near : wide, 1.);
+}`;
+
 // The painter: null when the browser has no WebGL. prepare() says whether a look is ready; draw() paints one picture.
 function backdropPainter(canvas) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false });
@@ -18,26 +37,41 @@ function backdropPainter(canvas) {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const rgb = hex => rgbOf(hex).map(v => v / 255);
+  const build = text => {
+    const prog = gl.createProgram();
+    [
+      [gl.VERTEX_SHADER, "attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }"],
+      [gl.FRAGMENT_SHADER, text]
+    ].forEach(([kind, text]) => {
+      const s = gl.createShader(kind);
+      gl.shaderSource(s, text);
+      gl.compileShader(s);
+      gl.attachShader(prog, s);
+    });
+    gl.bindAttribLocation(prog, 0, "a");
+    gl.linkProgram(prog);
+    return prog;
+  };
+  // Each picture is painted on a sheet of its own first, and from there, smoothed, on the canvas
+  const smooth = build(SMOOTH),
+    sheet = gl.createFramebuffer(),
+    paper = gl.createTexture(),
+    size = gl.getUniformLocation(smooth, "R");
+  let wide = 0,
+    high = 0;
+  gl.bindTexture(gl.TEXTURE_2D, paper);
+  [
+    [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+    [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+    [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+    [gl.TEXTURE_MAG_FILTER, gl.LINEAR]
+  ].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
   return {
     // null: still being prepared; false: it does not work here
     prepare(look) {
       let l = made[look];
       if (!l) {
-        const prog = gl.createProgram();
-        [
-          [gl.VERTEX_SHADER, "attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }"],
-          [
-            gl.FRAGMENT_SHADER,
-            LOOK_HEAD.trim() + LOOKS[look].code + LOOK_FOOT.replace("LIFT", (LOOKS[look].lift || 0.62).toFixed(3))
-          ]
-        ].forEach(([kind, text]) => {
-          const s = gl.createShader(kind);
-          gl.shaderSource(s, text);
-          gl.compileShader(s);
-          gl.attachShader(prog, s);
-        });
-        gl.bindAttribLocation(prog, 0, "a");
-        gl.linkProgram(prog);
+        const prog = build(LOOK_HEAD.trim() + LOOKS[look].code + LOOK_FOOT.replace("LIFT", (LOOKS[look].lift || 0.62).toFixed(3)));
         l = made[look] = { prog, at: null };
       }
       if (l.at) return true;
@@ -55,6 +89,11 @@ function backdropPainter(canvas) {
     draw(o) {
       const { prog, at } = made[o.look],
         H = canvas.height;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sheet);
+      if (wide !== canvas.width || high !== H) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, (wide = canvas.width), (high = H), 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, paper, 0);
+      }
       gl.useProgram(prog);
       gl.viewport(0, 0, canvas.width, H);
       gl.uniform2f(at.R, canvas.width, H);
@@ -66,6 +105,10 @@ function backdropPainter(canvas) {
       gl.uniform3fv(at.G, rgb(o.page));
       gl.uniform4f(at.W, o.wave[0], H - o.wave[1], o.wave[2], o.wave[3]);
       gl.uniform2f(at.D, o.to, o.from);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.useProgram(smooth);
+      gl.uniform2f(size, canvas.width, H);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };

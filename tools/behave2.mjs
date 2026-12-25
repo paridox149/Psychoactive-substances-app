@@ -443,9 +443,9 @@ await group("landzoom", { w: 740, h: 360 }, async T => {
     const r = await page.evaluate(() => ({
       msg: document.querySelector(".broken")?.innerText.slice(0, 60),
       tabs: !!document.querySelector(".tabs"),
-      tel: document.querySelectorAll('.broken a[href^="tel:"]').length
+      tel: document.querySelectorAll('.broken a[href^="tel:"]').length === Object.values(CALLS).flat().length
     }));
-    ok(r.msg && r.tabs && r.tel === 7, "an error leaves the tabs and the numbers standing", r);
+    ok(r.msg && r.tabs && r.tel, "an error leaves the tabs and the numbers standing", r);
     await page.locator(".tab-emg").click();
     await page.waitForTimeout(700);
     ok(await page.evaluate(() => !!document.querySelector(".sheet-emg")), "Emergency still opens");
