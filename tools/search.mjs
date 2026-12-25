@@ -17,7 +17,7 @@ const bad = [],
 
 // [typed, what must come of it]. first: the first in the list; guess: only as "Did you mean"; mix: the first mix offered, guessed when it
 // starts with ?; sos: Emergency, for this substance, "" for something else, null for nothing named; part: section and label;
-// not: names the guide does not cover; unread: words not understood; med: a medicine is listed
+// talk: with or without the crisis line; not: names the guide does not cover; unread: words not understood; med: a medicine is listed
 const CASES = [
   // Typing mistakes
   ...[
@@ -148,9 +148,30 @@ const CASES = [
   ["convulsão", { sos: null }],
   ["passando mal", { sos: null }],
   ["dor no peito", { sos: null }],
-  ["i want to die", { sos: null }],
-  ["quero morrer", { sos: null }],
-  ["suicide", { sos: null }],
+  // The crisis line comes with these, and only with these
+  ["i want to die", { sos: null, talk: true }],
+  ["quero morrer", { sos: null, talk: true }],
+  ["suicide", { sos: null, talk: true }],
+  ["suicidal thoughts", { sos: null, talk: true }],
+  ["sucide", { sos: null, talk: true }],
+  ["suicídio", { sos: null, talk: true }],
+  ["I don’t want to live anymore", { sos: null, talk: true }],
+  ["não quero mais viver", { sos: null, talk: true }],
+  ["self-harm", { sos: null, talk: true }],
+  ["tomei tudo que tinha e quero morrer", { sos: null, talk: true }],
+  ["me cortar", { sos: null, talk: true }],
+  ["cvv", { sos: null, talk: true }],
+  ["188", { sos: null, talk: true }],
+  ["988", { sos: null, talk: true }],
+  ["crisis line", { sos: null, talk: true }],
+  ["alcohol xanax suicide", { sos: "", talk: true, mixes: 0 }],
+  ["alcohol suicide", { sos: "alcohol", talk: true }],
+  ["police", { sos: null, talk: false }],
+  ["polícia", { sos: null, talk: false }],
+  ["190", { sos: null, talk: false }],
+  ["he is dying", { sos: null, talk: false }],
+  ["heroin overdose", { sos: "heroin", talk: false }],
+  ["ketamine", { first: "ketamine", talk: false }],
   ["cocaine overdose", { sos: "cocaine", first: "cocaine" }],
   ["overdose on weed", { sos: "thc" }],
   ["vicodin overdose", { sos: "", not: "Hydrocodone" }],
@@ -210,6 +231,7 @@ for (const lang of ["en", "pt"])
     if ("mixes" in x) say(r.mixes.length === x.mixes, x.mixes + " mixes", r.mixes);
     if ("sos" in x) say(r.danger && r.about === x.sos, "leads to Emergency", [r.danger, r.about]);
     else say(!r.danger, "is no word of danger");
+    if ("talk" in x) say(r.crisis === x.talk, x.talk ? "shows the crisis line" : "does not show the crisis line");
     if (x.part)
       say(r.parts[0] && r.parts[0].to + "/" + r.parts[0].label === x.part && r.parts[0].id === x.of, "leads to " + x.part, r.parts);
     if (x.unread) say(r.unknown.join() === x.unread, "names the word it did not understand", r.unknown);
@@ -223,7 +245,7 @@ for (const s of S)
   for (const n of s.names) {
     const r = read(n);
     ok(r.score[s.id] > 0 && !r.guess.includes(s.id), n, "finds " + s.id, r.score);
-    ok(!r.danger && !r.unknown.length, n, "is read as a name only", [r.danger, r.unknown]);
+    ok(!r.danger && !r.crisis && !r.unknown.length, n, "is read as a name only", [r.danger, r.unknown]);
     ok(!r.mixes.length, n, "is one name, not a mix", r.mixes);
     if (!/^(tylenol 3|.*(allyl|allil|lalil).*)$/i.test(n)) ok(!r.absent.length, n, "is not reported as missing", r.absent);
   }

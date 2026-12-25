@@ -33,6 +33,18 @@ function answers({ u, lang, read, act, now, multi, meds, setF }) {
       })
     );
   }
+  // Someone who may be thinking of suicide gets the line to call at once, without another step.
+  if (read.crisis) {
+    const l = crisisLines(lang);
+    l.forEach(c => say.push(c[0] + ", " + c[1][lang]));
+    first.push(
+      h(
+        "li",
+        { key: "talk", className: "call-p ans-c" },
+        l.map(c => h(Call, { key: c[0], c, lang }))
+      )
+    );
+  }
   // Names that are not in the guide, and words nobody could place, are named before anything that leaves them out.
   read.absent.forEach(a => {
     const main = splitName(a[lang])[0],

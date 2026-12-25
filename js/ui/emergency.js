@@ -29,6 +29,16 @@ function countries(lang) {
 function hereCall(t, p) {
   return p === "br" ? t : t.replace(/\b192(?: \(SAMU\))?/g, CALLS[p][0][0]);
 }
+function Call({ c, lang }) {
+  return h(
+    "a",
+    { className: "call" + (c[2] === "talk" ? " call-t" : ""), href: "tel:" + c[0].replace(/[^0-9]/g, "") },
+    h(Icon, { n: "phone" }),
+    h("span", null, h("strong", null, c[0]), h("small", null, typeof c[1] === "string" ? c[1] : c[1][lang]))
+  );
+}
+// The crisis lines of the reader's own country.
+const crisisLines = lang => CALLS[countries(lang)[0]].filter(c => c[2] === "talk");
 // A metronome to see, hear and feel. Works with animations switched off, because here the movement is the information.
 function Rhythm({ lang }) {
   const e = EMG_UI[lang],
@@ -188,25 +198,15 @@ function EmergencyBody({ lang, u, id, setId }) {
     order = countries(lang),
     tell = t => hereCall(t, order[0]);
   const names = SUBSTANCES.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)),
-    say = x => (typeof x === "string" ? x : x[lang]),
     more = sub ? sub.se.filter(s => s.d) : [],
     [any, setAny] = useState(false);
-  // The short numbers of the reader's own country stay in view; its poison line comes right after them.
+  // k: 0 the numbers of the reader's own country that stay in view, 1 its other numbers, right after them, 2 all numbers of another place.
   const place = (p, k) =>
     h(
       "div",
       { key: p + k, className: "call-p" + (k === 0 ? " call-1" : "") },
       k !== 1 && h("span", { className: "call-w" }, PLACES[p][lang]),
-      CALLS[p]
-        .filter(c => k === 2 || c[0].length < 5 === (k === 0))
-        .map(c =>
-          h(
-            "a",
-            { key: c[0], className: "call", href: "tel:" + c[0].replace(/[^0-9]/g, "") },
-            h(Icon, { n: "phone" }),
-            h("span", null, h("strong", null, c[0]), h("small", null, say(c[1])))
-          )
-        )
+      CALLS[p].filter(c => k === 2 || (c[2] === "now") === (k === 0)).map(c => h(Call, { key: c[0], c, lang }))
     );
   return h(
     "div",
