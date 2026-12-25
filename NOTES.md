@@ -31,10 +31,12 @@ What will be built next, and in which order: `PLAN.md` in the repository.
 | the four risk bars | `js/risk.js` |
 | drawings of the specimens | `js/drawings.js` (`SPECIMEN`) |
 | search and order of the list | `js/search.js` |
+| words the search knows besides the names: everyday names, names without an entry, words of danger, parts of a page | `data/words.js` |
 | settings, small helpers, movement | `js/ui/helpers.js` |
 | icons, chips, folds, sections | `js/ui/parts.js` |
 | charts | `js/ui/charts.js` |
 | list with search and filters | `js/ui/finder.js` |
+| what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
@@ -77,6 +79,18 @@ comparison, mixes, durations and emergency pick it up by themselves. Its verdict
 - `longTerm`: physical harm of long use. `sev` 0 none documented, 1 mild or reversible, 2 serious, 3 disabling or irreversible.
 - `lasting`: psychological effects that outlast the drug, `sev` 0 to 5; `kind` picks the sentence in `LASTING_REASON`, `txt` replaces it.
 - `sources`: `ref`, `url` and what it supports.
+
+## The search
+
+`readQuery(text, lang)` in `js/search.js` reads what was typed: names, the longest first; words of danger; parts of a page; names the guide
+does not have; and what is left, as a typing mistake or as not recognised. Its words are in `data/words.js`. Two rules:
+
+- Nothing is guessed silently. A guess stands under "Did you mean" and Enter does not open it. A word that was not understood is named, or a
+  mix would look checked without one of its parts.
+- A name without an entry is never replaced by a similar one: MDA is not MDMA. When a name leads to the wrong entry, add it to `absent`.
+  Under `more` belongs only what is certainly the same substance or in the class the entry describes.
+
+`node tools/search.mjs --ask "alcohol xanax"` shows how something is read. When a search fails, add it to the cases in that file first.
 
 ## The opening
 
@@ -151,6 +165,9 @@ would not show. Opioids and benzodiazepines matter most.
 
 ## History
 
+- 6.6, December 2026. Smarter search. It forgives typing mistakes and asks "Did you mean", finds medicines and everyday names, opens Mix for
+  two names, Emergency for words of danger, and parts of a page, and says when a name is not in the guide. No dose, warning, verdict or
+  source changed.
 - 6.5, December 2026. The name MDMA no longer touches its picture at the largest text size. Tests and helpers added in `tools/`.
 - 6.4, December 2026. Opening animation.
 - 6.3, December 2026. Vertical layout locked (a glow behind the specimen had made the page wider than the phone). New look, bars, search,

@@ -3,7 +3,7 @@
 Decided on 25 December 2026: every idea below will be built. No more substances are planned. Mark an idea as done here, with its version,
 in the same commit that adds it. How the site is organised, its rules and how to change it: [NOTES.md](NOTES.md). Read that first.
 
-Where things stand: version 6.5, tested and live. The copy as a Claude artifact is the same version; only this file and the line in
+Where things stand: version 6.6, tested and live. The copy as a Claude artifact is the same version; only this file and the line in
 NOTES.md that points to it are missing there. Sizes: S small, M medium, L large.
 
 ## First task: a combined preview of the visual ideas
@@ -46,10 +46,10 @@ One page of its own that shows ideas 1 to 5 together, so the owner can judge the
 - [ ] 7. **Practice mode (M).** Short scenarios that train those steps. Clearly marked as practice, so nobody mistakes it for the real thing.
 - [ ] 8. **My medicines (M).** Chosen once from the medicines the guide knows (`data/medicines.js`, plus those among the 50); every page then
   shows their warnings first. Kept on the device only, easy to remove, and mentioned in the note about what is stored.
-- [ ] 9. **Smarter search (M).** Today it finds nothing for: ketmine, coccaine, mdna, psylocybin, heroine; ritalin, vicodin, sertraline,
-  ssri, antidepressant; alcohol xanax, weed and lsd; overdose, cant wake up, breathing, naloxone, bad trip, half-life. It should forgive typing
-  mistakes, open Mix for two names, open Emergency for words of danger, and find the medicines and the parts of a page. Never guess
-  silently: show "Did you mean". A name the guide does not cover says so.
+- [x] 9. **Smarter search (M).** Done in 6.6. Before, it found nothing for: ketmine, coccaine, mdna, psylocybin, heroine; ritalin, vicodin, sertraline,
+  ssri, antidepressant; alcohol xanax, weed and lsd; overdose, cant wake up, breathing, naloxone, bad trip, half-life. It forgives typing
+  mistakes, opens Mix for two names, opens Emergency for words of danger, and finds the medicines and the parts of a page. It never guesses
+  silently: it shows "Did you mean". A name the guide does not cover says so. How it works: "The search" in NOTES.md.
 - [ ] 10. **Offline app with its own icon (M).** Service worker, manifest and icons, only for the GitHub address. A new version must reach
   readers without them clearing anything. Without internet the emergency part must work fully. The site is 478 KB compressed in 84 files;
   the first load took 3.5 s on simulated slow 4G and 7.2 s on 3G. Safari can erase what a site stored after a week of use without a visit;
