@@ -1,5 +1,7 @@
-// Tests of the preview of the living backgrounds.   node tools/preview.mjs && node tools/preview-test.mjs [same,still,flash,read,hands]
-//   same    the page is laid out exactly as in the guide: every element at the same place, with the same size and the same text
+// Tests of the preview of the living backgrounds.   node tools/preview.mjs && node tools/preview-test.mjs [same,scroll,still,flash,read,hands]
+//   same    the page is laid out exactly as in the guide: every element at the same place, with the same size and the same text; WIDTHS=390+844
+//           limits it to some screens
+//   scroll  scrolling does not move the art
 //   still   it stands still when it should; ONLY=lsd limits this, flash and read to some substances, separated by a plus
 //   flash   nothing flashes (SECONDS=20 looks longer)
 //   read    every text can be read over what is really behind it
@@ -9,7 +11,7 @@ import path from "path";
 import { launch, phone, PREF, ROOT, axeSource, counter } from "./lib.mjs";
 const file = path.join(import.meta.dirname, "out", "preview", "index.html"),
   guide = path.join(ROOT, "index.html"),
-  parts = (process.argv[2] || "same,still,flash,read,hands").split(","),
+  parts = (process.argv[2] || "same,scroll,still,flash,read,hands").split(","),
   { ok, end } = counter();
 const b = await launch();
 const open = (o = {}) => phone(b, { dpr: 1, file, ...o, prefs: PREF({ rules: false, ...(o.prefs || {}) }) });
@@ -58,7 +60,8 @@ const tests = {
       });
     const jobs = [];
     for (const [w, h, mobile] of [[320, 568, true], [390, 844, true], [430, 932, true], [844, 390, true], [820, 1180, true], [1440, 900, false]])
-      for (const [lang, theme, layout] of [["en", "dark", "v"], ["pt", "light", "h"], ["pt", "dark", "h"], ["en", "light", "v"]]) jobs.push([w, h, mobile, lang, theme, layout]);
+      if (!process.env.WIDTHS || process.env.WIDTHS.split("+").includes(String(w)))
+        for (const [lang, theme, layout] of [["en", "dark", "v"], ["pt", "light", "h"], ["pt", "dark", "h"], ["en", "light", "v"]]) jobs.push([w, h, mobile, lang, theme, layout]);
     let many = 0;
     const one = async ([w, h, mobile, lang, theme, layout]) => {
       const o = { w, h, mobile, prefs: { lang, theme, layoutS: layout, layoutL: layout, motion: false } },
@@ -167,6 +170,74 @@ const tests = {
     await wait(page, 700);
     ok((await moved(700)) > 0, "a touch wakes it");
     await ctx.close();
+  },
+
+  /* Scrolling does nothing to the art: with the clock held, and without the parts that make way for text, every pixel stays the same however far
+     the page has been scrolled, in both layouts; and while a finger scrolls it for real, the middle of the art does not move */
+  async scroll() {
+    const art = page =>
+      page.evaluate(async () => {
+        BACKDROP.hold(true);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); // the last picture before the stop may still change the size
+        BACKDROP.at(20, {}, true);
+        const c = document.querySelector("canvas.alive"),
+          x = Object.assign(document.createElement("canvas"), { width: c.width, height: c.height }).getContext("2d");
+        x.drawImage(c, 0, 0);
+        return c.width + " " + x.canvas.toDataURL();
+      });
+    const one = async (w, h, mobile, layout) => {
+      const { ctx, page } = await open({ w, h, mobile, prefs: { layoutS: layout, layoutL: layout } }),
+        cdp = await ctx.newCDPSession(page);
+      for (const id of SOME)
+        for (const dose of [0, 1, 2]) {
+          const name = `${w}x${h} ${layout === "v" ? "one page" : "pages"}: ${id} ${dose + 1}`;
+          await page.evaluate(() => BACKDROP.hold(false));
+          await pick(page, id, dose);
+          await shown(page, id, dose);
+          const top = await art(page);
+          for (const y of [160, 420, 1500]) {
+            const far = await page.evaluate(async y => {
+              scrollTo(0, y);
+              document.querySelectorAll(".page").forEach(e => (e.scrollTop = y));
+              await new Promise(r => setTimeout(r, 350));
+              return Math.max(scrollY, ...[...document.querySelectorAll(".page")].map(e => e.scrollTop));
+            }, y);
+            const now = await art(page);
+            ok(far > 100 && now === top, `${name} is the same after scrolling ${y} px`, [far, top.slice(0, 4), now.slice(0, 4)]);
+          }
+          if (layout === "h" && mobile) {
+            await page.evaluate(() => document.querySelectorAll(".nav-b")[2].click());
+            await wait(page, 900);
+            ok((await art(page)) === top, `${name} is the same on another page`);
+            await page.evaluate(() => document.querySelectorAll(".nav-b")[0].click());
+            await wait(page, 900);
+          }
+          await page.evaluate(() => (scrollTo(0, 0), document.querySelectorAll(".page").forEach(e => (e.scrollTop = 0))));
+          if (!mobile || dose !== 1) continue;
+          await page.evaluate(() => {
+            BACKDROP.hold(false);
+            window.seen = [];
+            const look = () => (seen.push([...BACKDROP.now.mid.slice(0, 2), scrollY || document.querySelector(".page")?.scrollTop || 0, ...BACKDROP.now.row.map(r => r[2])]), (window.due = requestAnimationFrame(look)));
+            look();
+          });
+          const finger = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: w * 0.3, y }] });
+          for (let n = 0; n < 3; n++) {
+            await finger("touchStart", h * 0.75);
+            for (let i = 1; i <= 10; i++) {
+              await finger("touchMove", h * (0.75 - i * 0.045));
+              await wait(page, 16);
+            }
+            await finger("touchEnd");
+            await wait(page, 60);
+          }
+          const moved = await page.evaluate(() => (cancelAnimationFrame(due), [Math.max(...seen.map(s => s[2])), new Set(seen.map(s => s[0] + "," + s[1])).size, Math.max(...seen.flatMap(s => s.slice(3)))]));
+          ok(moved[0] > 200 && moved[1] === 1 && moved[2] === 0, `${name}: under a scrolling finger its middle stays and nothing follows the finger`, moved);
+          await page.evaluate(() => (scrollTo(0, 0), document.querySelectorAll(".page").forEach(e => (e.scrollTop = 0))));
+        }
+      ok(!page.errs.length, `${w}x${h} ${layout}: no errors`, page.errs);
+      await ctx.close();
+    };
+    await Promise.all([one(390, 760, true, "v"), one(390, 760, true, "h"), one(844, 390, true, "v"), one(1440, 900, false, "v")]);
   },
 
   /* Flashing, as in tools/opening.md: no spot of 8 px gets lighter by 0.1 of relative luminance more than twice in any second; and by the rule of

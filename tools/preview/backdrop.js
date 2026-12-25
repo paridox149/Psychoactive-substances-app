@@ -119,7 +119,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       art = backdropPainter(c),
       html = document.documentElement;
     if (!art) return void (c.style.display = "none");
-    const N = { look: null, phase: 6, shown: 0, from: 0, to: 0, wave: 1, at: [0, 0], speed: 1, x: null },
+    const N = { look: null, phase: 6, shown: 0, from: 0, to: 0, wave: 1, at: [0, 0], speed: 1, mid: null, row: Array.from({ length: 8 }, () => [0, 0, 0]) },
       small = document.createElement("canvas"),
       pen = small.getContext("2d"),
       SOFT = [[30, "#300000"], [23, "#600000"], [17, "#980000"], [11, "#ff0000"]]; // how the art gives way round a text: pixels, how much
@@ -135,26 +135,42 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       lost = false,
       touched = performance.now(), // the last sign of a reader
       hand = null,
+      pace = 0,
+      tops = new Map(),
       held = false,
-      row = Array.from({ length: 8 }, () => [0, 0, 0]),
       rowAt = 0;
 
     const measure = () => {
       places = backdropPlaces();
       N.page = getComputedStyle(html).getPropertyValue("--page").trim();
-      const d = document.querySelector(".hero-d"),
-        home = d && d.closest(".flow,.page-in,.main"),
-        b = d && d.getBoundingClientRect(),
-        a = home && home.getBoundingClientRect();
-      N.dish = d && home ? [home, (b.left + b.right) / 2 - a.left, (b.top + b.bottom) / 2 - a.top] : null;
       drawn = "";
     };
-    const veil = (w, h) => {
+    // The art grows out of the picture of the substance, where that stands before any scrolling. It is looked up once for each substance and
+    // width of the screen and then stays: scrolling the page must not move the art. offsetTop knows nothing of scrolling or animations.
+    const middle = (w, h) => {
+      const d = document.querySelector(".hero-d");
+      let x = d ? d.offsetWidth / 2 : w * 0.5,
+        y = d ? d.offsetHeight / 2 : h * 0.34;
+      for (let e = d; e; e = e.offsetParent) {
+        x += e.offsetLeft;
+        y += e.offsetTop;
+      }
+      N.mid = [Math.min(w * 0.9, Math.max(w * 0.1, x)), Math.min(h * 0.8, Math.max(h * 0.2, y)), w];
+    };
+    const veil = (w, h, still) => {
       const bases = new Map(),
         at = e => bases.get(e) || (bases.set(e, e.getBoundingClientRect()), bases.get(e));
       const key = [w, h, ...new Set(places.map(p => p[0]))].map(e => (e.getBoundingClientRect ? at(e).left.toFixed(1) + "," + at(e).top.toFixed(1) : e)).join();
-      if (key === drawn) return;
-      drawn = key;
+      // On phones the page scrolls ahead of the script by a picture or two. While it moves, the room round a text grows by as much
+      let far = 0;
+      bases.forEach((b, e) => {
+        far = Math.max(far, Math.abs(b.top - (tops.get(e) ?? b.top)));
+        tops.set(e, b.top);
+      });
+      pace = still ? 0 : Math.max(Math.min(60, far * 1.5), pace * 0.85);
+      if (pace < 1) pace = 0;
+      if (key === drawn && !pace) return;
+      drawn = pace ? "" : key;
       const k = 1 / 7,
         W = Math.ceil(w * k),
         H = Math.ceil(h * k);
@@ -181,7 +197,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         } else
           SOFT.forEach(([m, tone]) => {
             pen.fillStyle = tone;
-            pen.fillRect((r[0] - m) * k, (r[1] - m * 0.8) * k, (r[2] - r[0] + 2 * m) * k, (r[3] - r[1] + 1.6 * m) * k);
+            pen.fillRect((r[0] - m) * k, (r[1] - m * 0.8 - pace) * k, (r[2] - r[0] + 2 * m) * k, (r[3] - r[1] + 1.6 * m + 2 * pace) * k);
           });
       });
       art.mask(small);
@@ -201,28 +217,22 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         stale = 0;
         measure();
       }
-      veil(w, h);
-      // The art grows out of the picture of the substance; when that scrolls away, its middle stays in the upper part of the screen
-      let x = w * 0.5,
-        y = h * 0.34;
-      if (N.dish && N.dish[0].isConnected) {
-        const b = N.dish[0].getBoundingClientRect(),
-          up = b.top + N.dish[2],
-          gone = Math.min(1, Math.max(0, (h * 0.34 - up) / (h * 0.6)));
-        x = between(Math.min(w * 0.9, Math.max(w * 0.1, b.left + N.dish[1])), w * 0.5, gone * gone * (3 - 2 * gone));
-        y = Math.max(h * 0.34, Math.min(h * 0.8, up));
-      }
+      veil(w, h, still);
+      if (!N.mid || N.mid[2] !== w) middle(w, h);
       // Another substance: the old art goes out, the new one comes up
       if (N.look !== G.look) {
         N.shown = still || !N.look ? 0 : Math.max(0, N.shown - dt * 4);
         const ready = G.look ? art.prepare(G.look) : true;
         if (ready === false) goal.current = G.look = null;
-        if (!N.shown && ready) Object.assign(N, { look: G.look, color: G.color, from: G.dose, to: G.dose, wave: 1 });
+        if (!N.shown && ready) {
+          Object.assign(N, { look: G.look, color: G.color, from: G.dose, to: G.dose, wave: 1 });
+          middle(w, h);
+        }
       } else if (N.look) {
         N.shown = still ? 1 : Math.min(1, N.shown + dt * 1.6);
         // Another dose: it spreads as a wave from the place that was tapped
         if (N.wave >= 1 && N.to !== G.dose) {
-          Object.assign(N, { from: N.to, to: G.dose, wave: 0, at: hand ? [hand[0], hand[1]] : [x, y] });
+          Object.assign(N, { from: N.to, to: G.dose, wave: 0, at: hand ? [hand[0], hand[1]] : N.mid.slice(0, 2) });
         }
         if (N.wave < 1) N.wave = still ? 1 : Math.min(1, N.wave + dt / (N.to !== G.dose ? 0.5 : 1.5));
       }
@@ -232,19 +242,20 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       seen();
       if (!N.look) return;
       if (!still) N.phase += dt * N.speed;
-      const unit = Math.min(140, 76 + 0.05 * w),
+      const [x, y] = N.mid,
+        unit = Math.min(140, 76 + 0.05 * w),
         far = Math.hypot(Math.max(N.at[0], w - N.at[0]), Math.max(N.at[1], h - N.at[1])) + 2 * unit,
         go = N.wave * N.wave * (3 - 2 * N.wave) * 0.75 + N.wave * 0.25;
       // The trail: every 70 ms the last place of the hand moves one back
       if (!still && performance.now() - rowAt > 70) {
         rowAt = performance.now();
-        const fresh = hand && performance.now() - hand[2] < 160 ? 1 : 0;
-        row = [[hand ? hand[0] : 0, hand ? hand[1] : 0, fresh], ...row.slice(0, 7).map(r => [r[0], r[1], r[2] * 0.8])];
+        const fresh = hand && hand[3] && performance.now() - hand[2] < 160 ? 1 : 0; // only for a mouse: a finger that moves is scrolling
+        N.row = [[hand ? hand[0] : 0, hand ? hand[1] : 0, fresh], ...N.row.slice(0, 7).map(r => [r[0], r[1], r[2] * 0.8])];
       }
       art.draw({
         look: N.look, color: N.color, page: N.page, light: G.theme === "light", phase: N.phase, unit: unit * k, soft: 9 * k, x: x * k, y: y * k,
         wave: [N.at[0] * k, N.at[1] * k, N.wave >= 1 ? 1e5 : (go * far - unit) * k, unit * 0.6 * k], to: N.to, from: N.from,
-        trail: new Float32Array(row.flatMap(r => [(r[0] - x) / unit, (y - r[1]) / unit, still ? 0 : r[2]]))
+        trail: new Float32Array(N.row.flatMap(r => [(r[0] - x) / unit, (y - r[1]) / unit, still ? 0 : r[2]]))
       });
     };
     const step = t => {
@@ -288,11 +299,12 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         held = on;
         if (!on) ask();
       },
-      at(phase, o) { // paints one picture, for the tests
+      at(phase, o, bare) { // paints one picture, for the tests; bare: without making way for text
         Object.assign(N, { phase, look: goal.current.look, color: goal.current.color, shown: 1, wave: 1, from: goal.current.dose, to: goal.current.dose }, o);
         while (N.look && art.prepare(N.look) === null);
         held = true;
         measure();
+        if (bare) places = [];
         paint(0);
       },
       get scale() { return scale; },
@@ -306,7 +318,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       },
       point = e => {
         const p = e.touches ? e.touches[0] : e;
-        if (p) hand = [p.clientX, p.clientY, performance.now()];
+        if (p) hand = [p.clientX, p.clientY, performance.now(), e.pointerType === "mouse"];
         sign();
       },
       gone = e => {
