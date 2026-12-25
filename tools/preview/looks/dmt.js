@@ -27,17 +27,19 @@ vec4 mid(vec2 p) {
   p += .40*vec2(sin(P*.33), cos(P*.41));
   float r = length(p), n = 6., w = TAU/n, v = atan(p.y, p.x) + .09*P;
   float wall = r*cos(mod(v, w) - .5*w)/cos(.5*w), z = 1.9/(wall + .04);            // six walls, running to one point
-  v += .30*sin(z*.35 + P*.35);
+  float twist = .30*sin(z*.35 + P*.35);
+  v += twist;
   float y = z*1.05 + P*.40, x = v/w*3., ring = floor(y), id = floor(x), far = smoothstep(.05, .55, wall);
   vec2 q = vec2(fract(x) - .5, fract(y) - .5);
-  float e = min(fwidth(y)*1.2, .4), tone = mod(ring, 60.)*.09 + mod(id, 3.)*.13 + P*.05;
+  float ex = 3./w*(1./(r*U) + fwidth(twist)), e = min(max(fwidth(y), ex)*1.2, .4), // not fwidth(x): where atan starts over, that draws a flickering line
+    tone = mod(ring, 60.)*.09 + mod(id, 3.)*.13 + P*.05;
   vec2 k = abs(q); if (k.y > k.x) k = k.yx;
   float turn = .5 + .5*sin(P*.55 + ring*.6 + id), d = mix(k.x + k.y, k.x*1.45, turn) + .10*sin(k.y*18. + P)*turn;
   float m = d*5. - P*.15, f = fract(m);
   vec3 c = mix(pal(tone + floor(m)*.19), pal(tone + floor(m)*.19 - .19), smoothstep(e*5., 0., f));
   c *= sqrt(.20/(dot(c*c, vec3(.2126, .7152, .0722)) + .05));  // all equally bright, so that the speed does not flicker
   c *= .80 + .28*f;
-  float bar = min((.5 - abs(q.x))/(fwidth(x) + 1e-4), (.5 - abs(q.y))/(fwidth(y) + 1e-4));
+  float bar = min((.5 - abs(q.x))/(ex + 1e-4), (.5 - abs(q.y))/(fwidth(y) + 1e-4));
   c = mix(mix(pal(tone + .5), vec3(1., .96, .90), .5)*.62, c, smoothstep(.6, 2.0, bar));  // the ribs between the panels
   c *= .60 + .55*smoothstep(.2, 2.4, wall);
   vec3 end = vec3(1., .74, .42)*.80 + pal(P*.06)*.22; // light at the end of it

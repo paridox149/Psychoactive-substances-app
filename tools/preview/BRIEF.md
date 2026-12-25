@@ -69,6 +69,8 @@ vec4 high(vec2 p) { … }
   are stripes that pass a spot too fast (slow them down, use fewer or wider ones, or `pace`), sparks, and sine waves with a high number before `P`.
 - **Speed**: at most 2.4 times the work of LSD high, measured while no other browser runs. Leave loops with `break` or skip with `continue` where nothing is seen; use few layers of
   `noise`; at most about 40 steps for a ray, and only cheap ones.
+- **Flickering lines**: never take `fwidth` (or `line`, which uses it) of something that jumps: an angle from `atan`, `fract`, `floor`, `mod`, a cell number.
+  Where it jumps, a thin line comes and goes. Work the width out instead: for an angle it is `1./(length(p)*U)` for one pixel.
 - **Contrast of the text** is taken care of by `backdrop.css` and the brightness limit. Nothing to do in a look.
 - **Reduced motion**: the picture then stands still at whatever moment it is. Every moment has to look finished.
 

@@ -20,6 +20,12 @@ html = html.replace(
 html = html.replace(/[ \t]*<script defer src="([^"]+)"><\/script>\n?/g, (m, f) => (later.push(f), "")); // these wait for the page, so they go to its end
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, f) => `<script>/* ${f} */\n${code(f)}</script>`);
 html = html.replace("</body>", () => later.map(f => `<script>/* ${f} */\n${code(f)}</script>\n`).join("") + "</body>");
+// The picture in the browser's tab comes along; what only the home screen needs does not.
+html = html.replace(
+  /href="(icons\/small-48\.png)"/,
+  (m, f) => `href="data:image/png;base64,${fs.readFileSync(path.join(root, f)).toString("base64")}"`
+);
+html = html.replace(/[ \t]*<link rel="apple-touch-icon"[^>]*>\n?/, "");
 const left = html.match(/<(?:script|link)[^>]*\s(?:src|href)="(?!data:)[^"]+"/g);
 if (left) {
   console.log("still refers to other files: " + left.join(" "));

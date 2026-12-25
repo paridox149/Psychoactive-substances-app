@@ -21,7 +21,7 @@ const change = {
 };
 const page = fs.readFileSync(path.join(root, "index.html"), "utf8"),
   css = f => [...fs.readFileSync(path.join(root, f), "utf8").matchAll(/url\(["']?(?!data:)([^"')]+)/g)].map(m => path.posix.join(path.posix.dirname(f), m[1])),
-  named = [...page.matchAll(/(?:src|href)="((?:js|css|data|fonts)\/[^"]+)"/g)].map(m => m[1]),
+  named = [...page.matchAll(/(?:src|href)="((?:js|css|data|fonts|icons)\/[^"]+)"/g)].map(m => m[1]),
   files = [...new Set(["index.html", ...named, ...named.filter(f => f.endsWith(".css")).flatMap(css)])];
 const done = files.map(f => {
   let text = fs.readFileSync(path.join(root, f));

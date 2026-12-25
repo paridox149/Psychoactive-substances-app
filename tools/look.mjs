@@ -30,7 +30,10 @@ async function bench(ids) {
   page.on("pageerror", e => errs.push(e.message));
   await page.setContent("<canvas id=c></canvas>");
   await page.addScriptTag({ content: "const React = { memo: f => f }, rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));" });
-  await page.addScriptTag({ content: [fs.readFileSync(path.join(own, "looks.js"), "utf8"), ...ids.map(i => fs.readFileSync(path.join(own, "looks", i + ".js"), "utf8")), fs.readFileSync(path.join(own, "backdrop.js"), "utf8")].join("\n") });
+  // OFF draws the picture as it is one or more pixels further on: only what depends on how the pixels are paired then changes
+  const text = [path.join(own, "looks.js"), ...ids.map(i => path.join(own, "looks", i + ".js"))].map(f => fs.readFileSync(f, "utf8")).join("\n").replace(/gl_FragCoord/g, "(gl_FragCoord + vec4(OFF, OFF, 0., 0.))").replace("uniform vec2 R, C;", "uniform float OFF; $&"),
+    paint = fs.readFileSync(path.join(own, "backdrop.js"), "utf8").replace("gl.uniform2f(at.D,", 'gl.uniform1f(gl.getUniformLocation(prog, "OFF"), window.OFF || 0);\n      $&');
+  await page.addScriptTag({ content: text + "\n" + paint });
   await page.evaluate(() => {
     const c = document.getElementById("c"), art = backdropPainter(c);
     // o: look, color, light, dose, from, wave (0 to 1), t (seconds), w, h (size of the screen), k (pixels of the picture for one of the screen), mid (0 to 1)
@@ -147,6 +150,33 @@ if (task === "check") {
   console.log(`  change in two seconds ${seen.moves.join(" ")}; between the doses 1-2 2-3 1-3: ${seen.doses.join(" ")}; mean brightness of 255: ${seen.light.join(" ")}`);
   seen.moves.forEach((m, i) => ok(m >= 1, `dose ${i + 1} moves`, m));
   seen.doses.forEach((m, i) => ok(m > 14, `the doses ${["1 and 2", "2 and 3", "1 and 3"][i]} look different`, m));
+  // Lines that flicker: fwidth goes wrong where a value jumps, for example where atan starts over, and there draws a line that comes and goes
+  const seams = await page.evaluate(o => {
+    const c = document.getElementById("c"), gl = c.getContext("webgl"), W = o.w, H = o.h, A = new Uint8Array(W * H * 4), B = new Uint8Array(W * H * 4), said = [];
+    for (const dose of [0, 1, 2]) {
+      let worst = [0, 0, 0];
+      for (const t of [8, 23, 47, 75, 110, 611]) {
+        for (const [off, to] of [[0, A], [1, B]]) {
+          window.OFF = off;
+          paint({ ...o, dose, t });
+          gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, to);
+        }
+        const rows = new Uint32Array(H), cols = new Uint32Array(W);
+        let all = 0;
+        for (let y = 1; y < H; y++)
+          for (let x = 1; x < W; x++) {
+            const i = (y * W + x) * 4, j = i - W * 4 - 4;
+            if (Math.max(Math.abs(A[i] - B[j]), Math.abs(A[i + 1] - B[j + 1]), Math.abs(A[i + 2] - B[j + 2])) > 24) (all++, rows[y]++, cols[x]++);
+          }
+        const line = Math.max(...rows, ...cols);
+        if (line > worst[0]) worst = [line, all, t];
+      }
+      said.push(worst);
+    }
+    window.OFF = 0;
+    return said;
+  }, base);
+  seams.forEach(([line, all, t], i) => ok(line < 45 && all < 2500, `dose ${i + 1}: no flickering line`, `${line} pixels in one line, ${all} in all, at second ${t}`));
   // Flashing. WCAG 2.3.1 allows three flashes in a second. Here no spot of 8 px may get lighter by 0.1 of relative luminance more than twice in
   // a second, nor turn to a saturated red; three times is accepted in at most 4 spots of the 4656 on the screen, more than three nowhere
   const flash = await page.evaluate(

@@ -39,7 +39,7 @@ float line(float n, float w) { return smoothstep(w + fwidth(n)*1.2, w*.4, abs(fr
 const LOOK_FOOT = `
 vec4 level(float d, vec2 p) { return d < .5 ? low(p) : d < 1.5 ? mid(p) : high(p); }
 void main() {
-  vec2 f = gl_FragCoord.xy, p = (f - C)/U;
+  vec2 f = gl_FragCoord.xy, p = (f - C)/U + vec2(.00013, .00017); // never exactly 0, where atan(y, x) is undefined on some phones
   float inside = smoothstep(W.w, -W.w, length(f - W.xy) - W.z);
   vec4 c = vec4(0.);
   if (inside > .002) c += level(D.x, p)*inside;

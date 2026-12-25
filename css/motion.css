@@ -80,7 +80,7 @@ html[data-motion="off"] .wait :is(.sp,.sp-sh),html[data-motion="off"] .sec-w>*{o
 
 /* ===== High contrast (forced colours): backgrounds and shadows are replaced, so frames and the chosen state are drawn as lines ===== */
 @media (forced-colors:active){
-  .card,.fold-w,.verdict,.glance,.sheet,.hazards,.proof,.rules,.btn-t,.chip-b,.sq,.tool,.act,.sos,.call,.pick,.cat,.seg,.play,.lay,.who,.rhy-k,.size-b,.tag,.tip,.toast,.find-q input,.sel select,.ask{border:1px solid}
+  .card,.fold-w,.verdict,.glance,.sheet,.hazards,.proof,.rules,.btn-t,.chip-b,.sq,.tool,.act,.sos,.ans,.call,.pick,.cat,.seg,.play,.lay,.who,.rhy-k,.size-b,.tag,.tip,.toast,.find-q input,.sel select,.ask{border:1px solid}
   .seg-thumb,.tabs-i{display:none} .seg-btn[aria-checked="true"],.lay[aria-checked="true"],.nav-b[aria-current="true"],.tab[aria-current="page"],.cat[aria-pressed="true"],.mix-b[aria-pressed="true"],.rhy-k[aria-pressed="true"],.item:is([aria-current="true"],[aria-pressed="true"]),.chip-b[aria-current="true"],.act[data-on],.dur-b[aria-current="true"]{outline:2px solid Highlight;outline-offset:-3px}
   .steps i{border:1px solid} .steps i.on{background:CanvasText} .ico,.lv{forced-color-adjust:auto} .dish,.reag-s,.plot svg,.web>svg,.lgd svg,.key,.dist i,.gap-l,.gap-d,.sim-b i,.dur-t i,.size input{forced-color-adjust:none} .stain{display:none}
 }
