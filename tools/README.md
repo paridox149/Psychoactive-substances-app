@@ -24,6 +24,8 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, webkit, firefox, opening |
 | `node tools/run.mjs lint,axe` | only the ones named |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
+| `node tools/preview.mjs` | puts the preview of the visual ideas 1 to 5 (`PLAN.md`, its source in `tools/preview`) together in `tools/out/preview` |
+| `node tools/preview-test.mjs [data,look,still,flash,read,hands]` | tests that preview: the numbers against the guide, nine screen sizes, reduced motion, flashing, contrast and axe, touch and keyboard |
 
 | Test | What it looks at |
 | --- | --- |

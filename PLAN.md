@@ -8,7 +8,11 @@ NOTES.md that points to it are missing there. Sizes: S small, M medium, L large.
 
 ## First task: a combined preview of the visual ideas
 
-One page of its own that shows ideas 1 to 5 together, so the owner can judge the look before anything enters the site. Not yet built.
+One page of its own that shows ideas 1 to 5 together, so the owner can judge the look before anything enters the site.
+
+**Built on 25 December 2026; the owner's verdict on each look is still open.** It is a private Claude artifact, "Preview: five visual ideas".
+Its source is in `tools/preview`; `node tools/preview.mjs` puts it together from the guide's own files and `node tools/preview-test.mjs`
+tests it. The site was not changed, so ideas 1 to 5 below stay open. What it had to do:
 
 - A Claude artifact, separate from the guide's own. Nothing in the live site changes.
 - Made for an iPhone first, vertical, never moving sideways; it must also work on a computer.
