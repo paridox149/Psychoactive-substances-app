@@ -1,5 +1,5 @@
-/* 2C-B. Low: discs of soap film in pearly colours, adrift. Medium: soft sweets that pull towards each other, melt together and part again.
-   High: they swell and shrink out of all proportion, leave no room between them, and a pounding beat runs through everything.
+/* 2C-B. Low: one pearly film that covers all, in soft folds, with broad bands of colour that wander over it. Medium: soft
+   sweets that pull towards each other, melt together and part again. High: they swell and shrink out of all proportion, leave no room between them, and a pounding beat runs through everything.
    Sources: the guide's text for each dose (colours look richer; patterns that change, a keen sense of touch; objects that change size, a
    pounding heart); Gonzalez 2015 (doi 10.1155/2015/643878), 20 people, 20 mg: euphoria and changed perception, only slight hallucinations.
    The sweets are a choice of this guide, after the coloured tablets */
@@ -8,23 +8,20 @@ vec3 day(vec3 c) { float m = max(c.r, max(c.g, c.b)); return L > .5 ? c*mix(.42,
 vec3 film(float t) { // the colours of a soap film: pink, cream, mint, sky, lilac
   return five(t, vec3(1., .42, .72), vec3(1., .78, .60), vec3(.42, 1., .76), vec3(.40, .74, 1.), vec3(.78, .50, 1.));
 }
+vec3 pearl(float t) { return five(t, vec3(1., .34, .70), vec3(.70, .40, 1.), vec3(.28, .58, 1.), vec3(.22, .92, .74), vec3(.62, .52, 1.)); } // pink, lilac, sky, mint
+float drape(vec2 q) { // the height of the film: wide soft folds that lean into each other
+  q += .55*vec2(sin(q.y*.62 + P*.13), cos(q.x*.55 - P*.11)); q += .22*vec2(sin(q.y*1.5 - P*.17 + 1.), cos(q.x*1.35 + P*.15));
+  float u = dot(q, vec2(.86, .50)), v = dot(q, vec2(-.50, .86)), a = sin(u*1.25 + .6*sin(v*.45 + P*.07)); return .62*(1. - sqrt(a*a + .035)) + .30*sin(u*2.4 - v*.8 + P*.10) + .22*sin(v*1.1 + P*.08);
+}
 vec4 low(vec2 p) {
-  vec2 s = gl_FragCoord.xy/R; float air = .5 + .5*sin(p.x*.5 - p.y*.35 + P*.12);
-  vec3 c = mix(vec3(.08, .03, .20), vec3(.34, .07, .34), smoothstep(.0, 1., s.y*.7 + .3*air)); c = mix(c, vec3(.05, .24, .34), smoothstep(.55, .0, s.y)*(.45 + .4*air)); if (L > .5) c = mix(vec3(1., .86, .94), vec3(.80, .98, .94), s.y*.6 + .4*air);
-  for (int i = 0; i < 12; i++) {
-    float f = float(i), me = rand(f*3.1 + 2.), size = i < 3 ? 1.25 + .35*me : .34 + .62*me*me, wide = R.x/U + 3.4, tall = R.y/U + 3.4;
-    vec2 at = vec2(mod(rand(f*7.7)*wide + P*(.045 + .05*me)*(me > .5 ? 1. : -1.) + 60., wide) - 1.7, mod(rand(f*5.3 + 1.)*tall + P*(.05 + .07*me) + .2*sin(P*.4 + f*2.), tall) - 1.7);
-    vec2 z = gl_FragCoord.xy/U - at; z += .035*size*vec2(sin(z.y*3./size + P*1.1 + f), cos(z.x*3./size - P*.9 + f)); float r = length(z)/size; if (r > 1.25) continue;
-    float px = 1.3/(U*size), on = ink(r - 1., px), h = sqrt(max(1. - r*r, 0.)), v = atan(z.y, z.x);
-    vec2 n = z/size; float flow = .55*sin(n.x*2.3 + n.y*1.7 + P*.5 + f) + .35*sin(n.y*4.1 - n.x*2. - P*.42 + f*2.);  // the film is thicker below, and swirls
-    vec3 k = film(.55*n.y + .30*flow + .9*pow(r, 3.) + f*.21 + P*.03);
-    float rim = pow(r, 7.), body = .20 + .12*(1. - h) + .62*rim;
-    c = mix(c, k, on*body); c += k*on*(rim*.55 + .10)*(1. - .8*L); c = mix(c, k*vec3(1., .82, .92), L*on*rim*.7);
-    vec2 g = n - vec2(-.42, .50); float win = smoothstep(.20, .12, length(rot(.75)*g*vec2(1., 2.1)))*.75 + .5*smoothstep(.09, .04, length(n - vec2(.50, -.52)));  // light of a window on it, and its return from the back
-    c += vec3(1., .97, 1.)*win*on*(1. - .4*L); c += vec3(1., .85, .97)*smoothstep(.030 + px, .0, abs(r - .985))*.55;
-    c += k*exp(-max(r - 1., 0.)*16.)*(1. - on)*.16*(1. - L);
-  }
-  return vec4(day(c), .97);
+  // one large film with the shine of a pearl. Broad bands of colour wander over it, and it lies in soft folds
+  float h = drape(p), e = .03; vec2 g = vec2(drape(p + vec2(e, 0.)) - h, drape(p + vec2(0., e)) - h)/e; vec3 n = normalize(vec3(-g*1.05, 1.));
+  float lamp = dot(n, normalize(vec3(-.55, .62, .56))), tilt = 1. - n.z, thick = .16*p.y + .10*p.x + .34*h + .85*tilt + .10*sin(p.x*1.1 + p.y*.7 + P*.21) + P*.022;
+  vec3 k = pearl(thick), k2 = pearl(thick + .22 + .3*tilt);                                                                     // the colour turns with the angle, as on mother-of-pearl
+  vec3 c = dim(k, .10 + .90*smoothstep(-.10, 1., lamp)); c = mix(c, k2, smoothstep(.10, .55, tilt)*.55);
+  float gloss = pow(max(dot(n, normalize(vec3(-.30, .42, .86))), 0.), 26.), rim = pow(max(dot(n, normalize(vec3(.75, -.45, .48))), 0.), 5.);
+  c += mix(k2, vec3(1., .94, .98), .6)*gloss*.95 + k2*rim*.42; c *= .62 + .38*smoothstep(-.45, .45, h);
+  return vec4(day(c), 1.);
 }
 vec3 sweet(float t) { return five(t, vec3(1., .16, .52), vec3(1., .50, .10), vec3(.18, .90, .62), vec3(.62, .26, 1.), vec3(1., .80, .14)); }
 vec4 mid(vec2 p) {
