@@ -68,8 +68,9 @@ One page of its own that shows ideas 1 to 5 together, so the owner can judge the
 
 ### Under the hood
 
-- [ ] 16. **Picture comparison (S).** A tool that compares pictures of every screen before and after a change, so that visual mistakes show up
-  by themselves.
+- [x] 16. **Picture comparison (S).** A tool that compares pictures of every screen before and after a change, so that visual mistakes show up
+  by themselves. Done on 25 December 2026: `node tools/pictures.mjs`, explained in [tools/README.md](tools/README.md). The site did not
+  change, so it is still version 6.5.
 
 ## Order
 
