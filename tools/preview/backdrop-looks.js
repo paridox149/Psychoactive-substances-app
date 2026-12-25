@@ -65,11 +65,16 @@ void main() {
   // No saturated red (WCAG 2.3.1: 80 % or more of the light), since moving stripes of it are the riskiest for photosensitive epilepsy
   vec2 gb = rgb.gb*rgb.gb + 1e-4; float all = gb.x + gb.y;
   rgb.gb = sqrt(gb*max(1., rgb.r*rgb.r/3./all));
+  if (L > .5) { // an opacity above 1 asks for colours that are all equally bright on a light page too
+    float y = dot(rgb*rgb, vec3(.2126, .7152, .0722));
+    rgb *= mix(1., sqrt((.42 + .2*(y - .42))/y), clamp(c.a - 1., 0., 1.));
+  }
   rgb = mix(G, rgb, a*(1. - .80*m2.y));
   rgb += (fract(52.9829*fract(dot(f, vec2(.0671106, .0058372)))) - .5)*.007;
   gl_FragColor = vec4(rgb, 1.);
 }`;
 const LOOK_LIFT = { benzodiazepines: ".25" };
+const LOOK_PACE = { lsd: 0.9, psilocybin: 0.85, dmt: 0.85 }; // how fast time runs in it: slow enough that no spot flashes (preview-test.mjs flash)
 const LOOKS = {
   /* LSD. Low: colours and edges sharpen, with a faint shimmer. Medium: surfaces ripple, patterns move, trails follow what moves.
      High: the distortion takes over the whole field of view.
@@ -119,9 +124,9 @@ vec4 mid(vec2 p) {
 vec4 high(vec2 p) {
   // the same liquid in a hall of mirrors: the view repeats itself in three directions, and in every piece again
   vec2 o_ = p;
-  p += .30*vec2(sin(p.y*.9 + P*.34), cos(p.x*.8 - P*.29)) + .10*vec2(sin(p.y*2.3 - P*.5), sin(p.x*2.1 + P*.45));
+  p += .30*vec2(sin(p.y*.9 + P*.26), cos(p.x*.8 - P*.22)) + .10*vec2(sin(p.y*2.3 - P*.38), sin(p.x*2.1 + P*.34));
   p *= .46 + .05*sin(P*.23);
-  p = rot(P*.03)*p;
+  p = rot(P*.02)*p;
   vec2 cell = vec2(1., 1.7320508), a = mod(p, cell) - .5*cell, b = mod(p - .5*cell, cell) - .5*cell, g = dot(a, a) < dot(b, b) ? a : b;
   vec2 id = p - g;
   float v = atan(g.y, g.x), s = TAU/6., k = 1., tone = hash(floor(id*2. + .5))*.35;
@@ -133,7 +138,7 @@ vec4 high(vec2 p) {
     q *= 1.40; k *= 1.40;
     tone += .11*step(q.y, q.x) + .07*step(0., q.x);
   }
-  float h = q.x*1.2 + q.y*.9 + .16*sin(q.y*5. + P*.7) + dot(o_, vec2(.10, -.14)), n = h*3.3 - P*.17, f = fract(n), w = fwidth(n)*1.2;
+  float h = q.x*1.2 + q.y*.9 + .11*sin(q.y*5. + P*.5) + dot(o_, vec2(.10, -.14)), n = h*2.7 - P*.12, f = fract(n), w = fwidth(n)*1.2;
   w = min(w, .45);
   vec3 c = mix(pal(tone + floor(n)*.15 + P*.03), pal(tone + floor(n)*.15 + .15 + P*.03), f);
   c = dim(c, .06 + 1.05*pow(f, 1.2));
@@ -175,12 +180,12 @@ vec4 low(vec2 p) {
 }
 vec4 mid(vec2 p) {
   float r = length(p), t = P*.05;
-  p *= 1. + .09*sin(P*.6 - r*.7);                             // breathing in and out, like a chest
-  p.x += .16*sin(p.y*1.1 + P*.30) + .07*sin(p.y*2.7 - P*.4);
+  p *= 1. + .08*sin(P*.5 - r*.7);                             // breathing in and out, like a chest
+  p.x += .16*sin(p.y*1.1 + P*.24) + .07*sin(p.y*2.7 - P*.3);
   // the grain of wood, flowing round its knots like a river
   vec2 s = p*vec2(1.05, .30);
   float knots = fbm(s*1.15 + vec2(0., t)), bend = noise(s*.9 + vec2(4., -t));
-  float n = p.x*2.1 + knots*10.5 + bend*3. + .22*noise(vec2(p.x*5., p.y*.8)), f = fract(n), id = floor(n), w = min(fwidth(n)*1.2, .4);
+  float n = p.x*2.1 + knots*9. + bend*3. + .22*noise(vec2(p.x*5., p.y*.8)), f = fract(n), id = floor(n), w = min(fwidth(n)*1.2, .4);
   float fine = fract(n*4. + .7*noise(vec2(n*2., p.y*1.6 - P*.2))), tone = knots*.95 + bend*.5 + hash(vec2(id, 3.))*.12 + t*.5;
   vec3 c = five(tone, vec3(.98, .58, .08), vec3(.78, .20, .06), vec3(.56, .06, .28), vec3(.10, .40, .34), vec3(.46, .56, .08));
   float body = smoothstep(0., .22, f)*smoothstep(1., .45, f);
@@ -189,9 +194,9 @@ vec4 mid(vec2 p) {
   return vec4(c, 1.);
 }
 vec4 high(vec2 p) {
-  p += .16*vec2(sin(p.y*1.3 + P*.42), sin(p.x*1.2 - P*.36)); // melting
+  p += .16*vec2(sin(p.y*1.3 + P*.32), sin(p.x*1.2 - P*.28)); // melting
   float r = length(p), v = atan(p.y, p.x)/TAU, u = log(max(r, .04));
-  u += .07*sin(P*.6 - 2.1*u) + .035*sin(TAU*3.*v + P*.3);
+  u += .07*sin(P*.48 - 2.1*u) + .035*sin(TAU*3.*v + P*.3);
   v += .014*sin(u*4. - P*.4);
   u -= P*.035;
   // two families of spirals, 8 and 13, cross and make leaves; each leaf is made of leaves
@@ -201,11 +206,11 @@ vec4 high(vec2 p) {
     vec2 near = i == 0 ? vec2(-1., 0.) : i == 1 ? vec2(0., 1.) : i == 2 ? vec2(0.) : i == 3 ? vec2(0., -1.) : i == 4 ? vec2(1., 0.) : vec2(1., -1.);
     vec2 id = floor(vec2(a, b)) + near, z = vec2(a, b) - id - .5, q = vec2(z.x + z.y, z.y - z.x)*.7071;
     float age = (8.*id.y - 13.*id.x)/37.3, tone = age*.42 + .06*sin(id.x*TAU*.375) + P*.02, m = .5 + .5*sin(P*.34 + age*2.2 + id.x*TAU*.125);
-    q.y -= .18; q.x += .10*sin(q.y*3. + P*.7 + age*3.);
+    q.y -= .18; q.x += .10*sin(q.y*3. + P*.5 + age*3.);
     float d = lens(q.yx*vec2(1., 1. + .35*q.y), 1.04, .56 + .10*m), on = ink(d, px);
     if (on <= 0.) continue;
     // the leaves within the leaf stand along its middle, in pairs
-    float s = q.y*5.2 - abs(q.x)*4.4 - P*.10, k = fract(s) - .5, tag = floor(s);
+    float s = q.y*5.2 - abs(q.x)*4.4 - P*.06, k = fract(s) - .5, tag = floor(s);
     float d2 = lens(vec2(abs(q.x)*2.6 - .62, k*.72), .64, .27 + .05*m), on2 = ink(d2, px*2.6);
     vec3 c = dim(mix(pal(tone), pal(tone + .18), smoothstep(-.7, .8, q.y)), .30 + .35*smoothstep(-.6, .9, q.y));
     vec3 c2 = dim(pal(tone + .30 + .07*tag), .45 + .75*smoothstep(0., .26, -d2));
@@ -227,7 +232,7 @@ vec3 pal(float t) { return five(t, vec3(1., .04, .42), vec3(1., .46, .02), vec3(
 float lens(vec2 q, float w, float h) { float a = (w*w + h*h)/(2.*h); return length(vec2(q.x, abs(q.y) + a - h)) - a; }
 vec4 low(vec2 p) {
   // the "chrysanthemum": rings of petals in thin lines, turning against each other
-  float r = length(p), v = atan(p.y, p.x), N = 16., w = TAU/N, H = .62, u = log(max(r, .03)), y = u/(w*H) - P*.20, ring = floor(y);
+  float r = length(p), v = atan(p.y, p.x), N = 16., w = TAU/N, H = .62, u = log(max(r, .03)), y = u/(w*H) - P*.17, ring = floor(y);
   vec3 c = vec3(0.); float px = 1.1/(U*max(r, .08)*w);
   for (int i = 0; i < 3; i++) {
     float k = ring + 1. - float(i), spin = (mod(k, 2.) - .5)*(1. + .12*P), x = v/w + spin, q = fract(x) - .5;
@@ -255,12 +260,12 @@ vec4 mid(vec2 p) {
   float m = d*5. - P*.15, f = fract(m);
   vec3 c = mix(pal(tone + floor(m)*.19), pal(tone + floor(m)*.19 - .19), smoothstep(e*5., 0., f));
   c *= sqrt(.20/(dot(c*c, vec3(.2126, .7152, .0722)) + .05));  // all equally bright, so that the speed does not flicker
-  c *= .74 + .40*f;
+  c *= .80 + .28*f;
   float bar = min((.5 - abs(q.x))/(fwidth(x) + 1e-4), (.5 - abs(q.y))/(fwidth(y) + 1e-4));
   c = mix(mix(pal(tone + .5), vec3(1., .96, .90), .5)*.62, c, smoothstep(.6, 2.0, bar));  // the ribs between the panels
   c *= .60 + .55*smoothstep(.2, 2.4, wall);
   vec3 end = vec3(1., .74, .42)*.80 + pal(P*.06)*.22; // light at the end of it
-  return vec4(mix(end, c, far) + end*exp(-r*1.4)*.35, 1.);
+  return vec4(mix(end, c, far) + end*exp(-r*1.4)*.35, 1. + far);
 }
 vec4 high(vec2 p) {
   float v0 = atan(p.y, p.x), r = max(length(p), .02), go = P*.12;

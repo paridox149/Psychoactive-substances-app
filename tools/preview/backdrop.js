@@ -241,7 +241,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       c.style.opacity = N.shown;
       seen();
       if (!N.look) return;
-      if (!still) N.phase += dt * N.speed;
+      if (!still) N.phase += dt * N.speed * (LOOK_PACE[N.look] || 1);
       const [x, y] = N.mid,
         unit = Math.min(140, 76 + 0.05 * w),
         far = Math.hypot(Math.max(N.at[0], w - N.at[0]), Math.max(N.at[1], h - N.at[1])) + 2 * unit,
@@ -268,7 +268,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       N.speed = Math.min(1, Math.max(0, N.speed + ((rest ? -1 : 1) * Math.min(50, wait)) / 2500));
       last = t;
       paint(Math.min(50, wait) / 1000);
-      if (wait && !settled && N.look) waits.push(wait);
+      if (wait && !settled && N.look && !calm()) waits.push(wait); // a picture that stands still can stay sharp
       if (waits.length > 24) {
         const mid = waits.sort((x, y) => x - y)[12];
         if (before && mid > before * 0.9) {

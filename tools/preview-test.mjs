@@ -3,7 +3,7 @@
 //           limits it to some screens
 //   scroll  scrolling does not move the art
 //   still   it stands still when it should; ONLY=lsd limits this, flash and read to some substances, separated by a plus
-//   flash   nothing flashes (SECONDS=20 looks longer)
+//   flash   nothing flashes (SECONDS=20 looks longer, START=90 at another moment)
 //   read    every text can be read over what is really behind it
 //   hands   real fingers and keys, a slow phone, no WebGL
 // The guide's own tests run on the preview too: node tools/preview.mjs mescaline, then node tools/behave.mjs tools/out/preview, and so on.
@@ -252,8 +252,8 @@ const tests = {
         for (const [from, dose] of [[0, 0], [1, 1], [2, 2], [0, 2], [2, 0], [0, 1], [1, 2]]) {
           await pick(page, id, dose);
           await shown(page, id, dose);
-          const r = await page.evaluate(
-            async ([seconds, fps, from, to]) => {
+          const look = mid => page.evaluate(
+            async ([seconds, fps, from, to, mid, start]) => {
               const LIN = Float32Array.from({ length: 256 }, (_, i) => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4)),
                 c = document.querySelector("canvas.alive"),
                 w = c.clientWidth, h = c.clientHeight, W = w >> 3, H = h >> 3,
@@ -271,7 +271,7 @@ const tests = {
               document.querySelector("main").style.visibility = "hidden";
               const m = new Float32Array(n), R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n);
               for (let t = 0; t < last * fps; t++) {
-                BACKDROP.at(40 + t / fps, waving ? { from, to, wave: Math.min(1, t / fps / 1.5), at: [w * 0.3, h * 0.6] } : {});
+                BACKDROP.at(start + (t / fps) * (LOOK_PACE[BACKDROP.now.look] || 1), waving ? { from, to, wave: Math.min(1, t / fps / 1.5), at: [w * 0.3, h * 0.6] } : mid ? { mid: [w * mid[0], h * mid[1], w] } : {});
                 x.drawImage(c, 0, 0, w, h);
                 const d = x.getImageData(0, 0, W * 8, H * 8).data;
                 [m, R, G, B].forEach(a => a.fill(0));
@@ -289,8 +289,13 @@ const tests = {
               const most = q => Math.max(...q.ups.map(u => Math.max(0, ...u.map((t, i) => u.slice(i).filter(z => z < t + fps).length))));
               return [most(light), most(red)];
             },
-            [seconds, 20, from, dose]
+            [seconds, 20, from, dose, mid, +(process.env.START || 40)]
           );
+          // the middle of the art stands elsewhere on another screen, so its other parts are looked at too
+          const all = [await look(null)];
+          if (from === dose) for (const mid of [[0.1, 0.2], [0.9, 0.8], [0.1, 0.8]]) all.push(await look(mid));
+          await page.evaluate(() => (BACKDROP.now.mid = null));
+          const r = [0, 1].map(i => Math.max(...all.map(a => a[i])));
           said.push(r.join("/"));
           ok(r[0] <= 2 && r[1] <= 2, `${theme}: ${id}, dose ${from + 1}${from === dose ? "" : " to " + (dose + 1)} does not flash`, r);
         }
@@ -317,8 +322,15 @@ const tests = {
             await page.evaluate(y => scrollTo(0, y), y);
             await wait(page, 60);
             for (const phase of [9 + turn * 13, 47 + turn * 7]) {
-              await page.evaluate(p => BACKDROP.at(p), phase);
-              const png = (await page.screenshot({ style: "*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}svg{visibility:hidden!important}" })).toString("base64");
+              // the picture is held while it is photographed, so the page must not have moved under it: on a busy computer it may still be settling
+              const where = () => page.evaluate(() => [scrollY, ...[...document.querySelectorAll("main h2,main h3,main .btn-t")].map(e => e.getBoundingClientRect().top)].join());
+              let png;
+              for (let old = "", now = "", k = 0; k < 9 && (!k || old !== now); k++) {
+                await page.evaluate(p => BACKDROP.at(p), phase);
+                old = await where();
+                png = (await page.screenshot({ style: "*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}svg{visibility:hidden!important}" })).toString("base64");
+                now = await where();
+              }
               const r = await page.evaluate(
                 async ([png, LARGE, NORMAL]) => {
                   const LIN = i => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4),
