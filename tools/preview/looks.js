@@ -12,7 +12,6 @@ uniform float U, P, L;   // pixels in one unit; time; 1 = light theme
 uniform vec3 K, G;       // colour of the substance; colour of the page
 uniform vec4 W;          // the change of level: a wave from (x, y) that has come z pixels far; w = how soft its front is
 uniform vec2 D;          // the level inside the wave and outside of it
-uniform vec3 F[8];       // the last places of a finger or the mouse, and how fresh they are
 const float TAU = 6.2831853;
 float rand(float x) { return fract(sin(x*91.17 + 3.7)*43758.547); }
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
