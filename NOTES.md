@@ -97,7 +97,7 @@ does not have; and what is left, as a typing mistake or as not recognised. Its w
   mix would look checked without one of its parts.
 - A name without an entry is never replaced by a similar one: MDA is not MDMA. When a name leads to the wrong entry, add it to `absent`.
   Under `more` belongs only what is certainly the same substance or in the class the entry describes.
-- Words about suicide or self-harm (`crisis`) show the crisis line of the reader's country at once, with Emergency, and nothing is asked back.
+- Words about suicide or self-harm (`crisis`) show the crisis line of the reader's country at once, with Emergency. Nothing is asked back.
 
 `node tools/search.mjs --ask "alcohol xanax"` shows how something is read. When a search fails, add it to the cases in that file first.
 
@@ -175,7 +175,8 @@ would not show. Opioids and benzodiazepines matter most.
 
 ## History
 
-- 6.8, December 2026. Emergency names the crisis lines (188 in Brazil, 988 in the USA and Canada, 1411 in Portugal, 116 123 in the UK and Ireland) and the police in Brazil, 190. Searching for words about suicide shows the crisis line at once.
+- 6.8, December 2026. Emergency names the crisis lines (188 in Brazil, 988 in the USA and Canada, 1411 in Portugal, 116 123 in the UK and
+  Ireland) and the police in Brazil, 190. Searching for words about suicide shows the crisis line at once.
 - 6.6, December 2026. Smarter search. It forgives typing mistakes and asks "Did you mean", finds medicines and everyday names, opens Mix for
   two names, Emergency for words of danger, and parts of a page, and says when a name is not in the guide. No dose, warning, verdict or
   source changed.
