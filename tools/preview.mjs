@@ -1,4 +1,4 @@
-// Puts the preview of the visual ideas together: the guide's own files as they are, and those of tools/preview beside them.
+// Puts the preview of the living backgrounds together: the guide's own files as they are, and those of tools/preview beside them.
 //   node tools/preview.mjs   writes tools/out/preview, which can be opened with any small web server
 import fs from "fs";
 import path from "path";

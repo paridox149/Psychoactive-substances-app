@@ -1,47 +1,34 @@
 # Plan: what will be built next
 
-Decided on 25 December 2026: every idea below will be built. No more substances are planned. Mark an idea as done here, with its version,
-in the same commit that adds it. How the site is organised, its rules and how to change it: [NOTES.md](NOTES.md). Read that first.
+Decided on 25 December 2026: every idea below will be built, except those marked as not wanted. No more substances are planned. Mark an idea
+as done here, with its version, in the same commit that adds it. How the site is organised, its rules and how to change it:
+[NOTES.md](NOTES.md). Read that first.
 
 Where things stand: version 6.5, tested and live. The copy as a Claude artifact is the same version; only this file and the line in
 NOTES.md that points to it are missing there. Sizes: S small, M medium, L large.
 
-## First task: a combined preview of the visual ideas
+## First task: a preview of the living backgrounds
 
-One page of its own that shows ideas 1 to 5 together, so the owner can judge the look before anything enters the site.
+A combined preview of ideas 1 to 5 was built on 25 December 2026. The owner's verdict on the same day: keep only the living backgrounds, with
+more style but still professional, and the psychedelic ones more vivid, with changing shapes and eyes for example. The other four ideas are
+not wanted.
 
-**Built on 25 December 2026; the owner's verdict on each look is still open.** It is a private Claude artifact, "Preview: five visual ideas".
-Its source is in `tools/preview`; `node tools/preview.mjs` puts it together from the guide's own files and `node tools/preview-test.mjs`
-tests it. The site was not changed, so ideas 1 to 5 below stay open. What it had to do:
-
-- A Claude artifact, separate from the guide's own. Nothing in the live site changes.
-- Made for an iPhone first, vertical, never moving sideways; it must also work on a computer.
-- In the guide's own look (`css/base.css`, its two fonts, the drawings in `js/drawings.js`) and with its real data (`tools/load.mjs` reads
-  all of it), not invented numbers.
-- Each idea can be tried by hand, not only watched: drag and zoom the galaxy, change the dose level behind a living background, tap a pair.
-- Two or three substances are enough for the living backgrounds and the brain animations.
-- With reduced motion, everything stands still and stays readable. No flashing: at most two changes of brightness a second, as in
-  `tools/opening.md`.
-- Afterwards ask which look to keep or change, then build the ideas one by one.
+**The second version, with the backgrounds only, is built; the owner's verdict on it is still open.** It is a private Claude artifact,
+separate from the guide's own. Its source is in `tools/preview`; `node tools/preview.mjs` puts it together from the guide's own files and
+`node tools/preview-test.mjs` tests it. The site was not changed. It shows LSD, psilocybin and DMT, each with a background of its own, and one
+background each for stimulants and depressants.
 
 ## Ideas
 
 ### Visual
 
-- [ ] 1. **Substance galaxy (L).** All 50 as stars that can be dragged and zoomed; a tap opens the substance. The more alike the effects, the
-  closer the stars. Distance comes from the 21 metrics of the dose levels, with the same measure as "Profile similarity" in Compare
-  (`js/ui/compare.js`). Say on screen that the ratings are estimates and that near does not mean equally safe. A list does the same for
-  keyboard and screen readers.
-- [ ] 2. **Living backgrounds (M).** Each group has its own slow motion behind the picture of the substance, for example patterns for
-  psychedelics and waves for depressants. It follows the dose level chosen. It stays behind the text, keeps the contrast, stops when it is
-  out of view, and is off with Animations off. The shader in `js/intro.js` is a starting point.
-- [ ] 3. **Brain animations (L).** What a substance does between two nerve cells, as a short animation with captions in both languages,
-  next to the technical name of its mechanism. One animation per kind of mechanism serves several substances. Each needs a source; where
-  the mechanism is not known, say so.
-- [ ] 4. **Combination map (M).** All 1,540 pairs in one coloured grid that can be zoomed; a tap shows the verdict and the reason. It only
-  shows what `comboFor` already says. Colour is never the only sign: use the symbols of Mix as well.
-- [ ] 5. **Animated recovery position (S).** A figure that carries out the five steps of `RECOVERY`, one at a time, with pause and step
-  buttons. Today it is text only. The drawing must match the steps exactly and be checked against a first-aid source.
+- [ ] 2. **Living backgrounds (M).** Each group has its own motion behind the picture of the substance. It follows the dose level chosen,
+  makes way for the text and keeps its contrast, stops when it is out of view, and stands still with Animations off or reduced motion. No
+  spot gets lighter more than twice a second, as in `tools/opening.md`. Built as a preview for three groups; six are missing (empathogens,
+  cannabinoids, dissociatives, deliriants, inhalants, opioids). Only after the owner's yes does it enter the site.
+
+Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. substance galaxy, 3. brain animations, 4. combination map,
+5. animated recovery position. Their code can still be found in pull request 1 (commit b0c67d0).
 
 ### Safety and function
 
