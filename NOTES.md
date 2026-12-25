@@ -165,8 +165,9 @@ there.
    a second and need nothing but Node.
 3. `node tools/run.mjs`, about six minutes, and `node tools/run.mjs full` after a change to the design, the layout or the opening. They
    need a browser: [tools/README.md](tools/README.md).
-4. Look at the pages that changed: `node tools/snap.mjs` and `node tools/tour.mjs` take pictures. Phone and computer, both languages, both
-   themes, vertical and horizontal, smallest and largest text.
+4. `node tools/pictures.mjs`, about three minutes: compares pictures of every screen before and after the change, on phone, tablet and
+   computer, in both languages, themes and layouts, with the smallest and the largest text. Look at every place it lists; whatever has
+   nothing to do with the change is a mistake. `node tools/snap.mjs` and `node tools/tour.mjs` take single pictures.
 5. `node tools/version.mjs`, commit, push to `main`. GitHub Pages needs a minute or two. A device that has the guide saved shows the old
    version once more and then offers the new one ("Without internet", above).
 6. Update the artifact with the files that changed. An open artifact page reloads by itself and returns to the same place. Both links stay
