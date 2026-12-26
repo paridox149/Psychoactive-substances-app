@@ -92,7 +92,8 @@ const tests = {
         }
         ok(same, `${name}: ${what} is the same in every pixel`);
       };
-      await both(page => pick(page, "lsd", 0)); // the two open on different substances, so both go the same way
+      // the two open on different substances, so both go the same way. The first page of all may keep a "Read more" it no longer needs
+      for (const id of ["dmt", "lsd"]) await both(page => pick(page, id, 0));
       const bare = await p.page.evaluate(ids => (SUBSTANCES.find(s => !ids.includes(s.id)) || {}).id, IDS); // none, once every one has its background
       if (bare) {
         await both(page => pick(page, bare, 0));
