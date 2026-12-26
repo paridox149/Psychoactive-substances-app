@@ -22,8 +22,8 @@ mouse in the art, and for a check of every single one by someone who did not dra
 for low, medium and high, after the guide's own text for that dose and the studies and reports named at the top of its file in
 `tools/preview/looks/`. `tools/preview/BRIEF.md` holds the rules they follow. The preview is a Claude artifact of its own, separate from the
 guide's. `node tools/preview.mjs` puts it together from the guide's files and `tools/preview`; `node tools/preview-test.mjs` tests it, and
-`node tools/look.mjs` shows and tests one background alone. The site was not changed. Still to come: the separate check, then the owner's
-verdict.
+`node tools/look.mjs` shows and tests one background alone. The site was not changed. The separate check is done: every fault it found
+is corrected, and on 26 December 2026 it found nothing more. Still to come: the owner's verdict.
 
 ## Ideas
 
