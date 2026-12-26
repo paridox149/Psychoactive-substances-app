@@ -43,11 +43,12 @@ vec4 mid(vec2 p) {
   vec3 c = mix(mix(vec3(.05, .05, .16), vec3(.02, .035, .12), .5 + .5*sin(q.y*.5)), vec3(.88, .91, 1.), L);
   for (int i = 0; i < 4; i++) { // from the far lanes to the near ones
     float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, id = floor(y), h = (fract(y) - .5)*wide, me = rand(id + f*17.), r = wide*.27;
-    float pace = (1.05 + .46*f)*(.85 + .30*me), gap = 5.0 + 1.9*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
+    float pace = (0.96 + .42*f)*(.85 + .30*me), gap = 5.0 + 1.9*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
     float kind = rand(mod(n, 211.) + id*7.3 + f*3.);
     vec3 tone = kind < .42 ? BLUE : kind < .86 ? ORANGE : GOLD; float far = .34 + .22*f;
     float px = 1./U, rail = smoothstep(wide*.5 - .004, wide*.5 - .035, abs(h));
-    c = mix(c, mix(c*1.10 + .010*vec3(.4, .6, 1.), c*.985, L), rail);
+    vec3 own = me < .5 ? BLUE : me < .85 ? ORANGE : GOLD; float groove = pow(clamp(1. - abs(h + .10*wide)/(wide*.42), 0., 1.), 2.), rim = smoothstep(2.4*px, .3*px, abs(abs(h) - wide*.5 + 2.*px));
+    c = mix(c*(1. - .22*(1. - rail)) + own*(groove*.060 + rim*.10)*(.4 + .3*f)*step(1., f), mix(c, own, (groove*.05 + rim*.10)*step(1., f))*(1. - .03*(1. - rail)), L);
     float here = step(fract(kind*17.3), .47), tail = here*step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + along*.22), r*(.2 + along*.05), abs(h));  // the light it draws behind it
     c = mix(c + tone*tail*.55*far, mix(c, tone, tail*.55*far), L);
     float on; vec3 b = bead(vec2(along, h), r, tone, on);
@@ -64,7 +65,7 @@ vec4 high(vec2 p) {
     float w1 = q.x*.95 + P*.23 + f*2., w2 = q.x*2.15 - P*.19 + f, y = (q.y + .46*sin(w1) + .17*sin(w2))/wide, slope = .437*cos(w1) + .366*cos(w2);
     float id = floor(y), me = hash(vec2(id, f*7.)), st = sqrt(1. + slope*slope), h = (fract(y) - .5)*wide/st, r = .034, dark = 1. - .12*f*(1. - L);
     vec3 tone = me < .34 ? BLUE : me < .66 ? ORANGE : me < .80 ? vec3(1., .14, .32) : me < .90 ? GOLD : vec3(.52, .24, 1.);
-    float way = fract(me*13.7) > .5 ? 1. : -1., gap = 3.4, x = q.x*way/gap - P*(.29 + .18*me) + me*5., n = floor(x), dx = (fract(x) - .80)*gap, along = dx*st, br = .135 + .05*fract(me*7.3 + n*.618);
+    float way = fract(me*13.7) > .5 ? 1. : -1., gap = 3.4, x = q.x*way/gap - P*(.24 + .13*me) + me*5., n = floor(x), dx = (fract(x) - .80)*gap, along = dx*st, br = .135 + .05*fract(me*7.3 + n*.618);
     if (abs(h) < .36) {
       float on; vec3 b = bead(vec2(dx*way, h*st - slope*dx*way), br, tone, on);
       c += mix(b, b*.8 + .2, L)*on*open*dark; open *= 1. - on;
