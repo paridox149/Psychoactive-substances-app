@@ -29,7 +29,7 @@ vec3 ground(vec2 q, float hor, vec2 spot, float fire, float glow, vec2 ring, vec
 }
 // One steep flame standing at the origin, h high and w wide: its heat, 0 to 1
 float flame(vec2 e, float h, float w, float me) {
-  float v = e.y/h, t = P*mix(1.05, .88, L) + me*7.; if (v < -.06 || v > 1.1 || abs(e.x) > w*2.) return 0.;
+  float v = e.y/h, t = P*mix(1., .82, L) + me*7.; if (v < -.06 || v > 1.1 || abs(e.x) > w*2.) return 0.;
   float x = (e.x + (noise(vec2(e.y*.75 - t*.95, me*9.)) - .5)*w*.75*smoothstep(0., .7, v))/w, s = .5/w;
   float n = noise(vec2(x*2.4 + me*5., e.y*.50*s - t*1.15))*.58 + noise(vec2(x*5.4 + 3., e.y*.95*s - t*1.5))*.42;
   float d = smoothstep(-.06, .10, v)*pow(max(1. - v, 0.), .9)*1.08 - abs(x);
@@ -38,10 +38,10 @@ float flame(vec2 e, float h, float w, float me) {
 float sparks(vec2 q, vec2 foot, float age, float high) { // sparks thrown up by a flare that began age seconds ago
   float s = 0.;
   for (int i = 0; i < 17; i++) {
-    float f = float(i), me = rand(f*7.3), you = rand(f*3.1 + 50.), t = age - me*.9; if (t < 0.) continue;
+    float f = float(i), me = rand(f*7.3), you = rand(f*3.1 + 50.), t = age - me*1.9; if (t < 0.) continue;
     float up = high*(.45 + .75*you)*(1. - exp(-t*1.25)) + .10*t, life = 4.0 + 3.0*me;
-    vec2 at = foot + vec2((you*7.1 - floor(you*7.1) - .5)*(.5 + 1.7*(1. - exp(-t*.8))) + .10*sin(t*3. + f), up);
-    vec2 e = q - at; e.y *= .55; s += exp(-dot(e, e)*2600.*(1. + me))*1.4*smoothstep(life, life*.5, t) + exp(-dot(e, e)*160.)*.16*smoothstep(life, life*.5, t);
+    vec2 at = foot + vec2((you*7.1 - floor(you*7.1) - .5)*(.7 + 2.1*(1. - exp(-t*.8))) + .10*sin(t*3. + f), up);
+    vec2 e = q - at; e.y *= .55; s += exp(-dot(e, e)*2600.*(1. + me))*1.05*smoothstep(life, life*.5, t) + exp(-dot(e, e)*160.)*.16*smoothstep(life, life*.5, t);
   }
   return s;
 }
