@@ -1,6 +1,6 @@
 /* Oxi. Low: rust blooms in patches on brushed steel, and a film of oil in rainbow colours creeps over it. Medium: with every rush the rust eats
-   another step into the metal, terrace below terrace, and the bright steel shrinks. High: black, pitted metal with little left of it; what is left
-   breaks off in flakes.
+   another step into the metal, one thick crust below the other, and the bright steel shrinks. High: one sheet of black, pitted metal; with every
+   rush its holes grow, the light behind it shines through, and flakes break off.
    Sources: the guide's text for each dose (a rush like crack, and harsher; binges in which each round takes more; fast physical decline). The rust
    is a picture for the decline and comes from the sound of the name; that it looks like this is a choice of this guide */
 LOOKS.oxi = { lift: 0.40, code: `
@@ -46,43 +46,62 @@ vec4 low(vec2 p) {
 // How far the rust has come at time t: it creeps, and every five seconds it leaps
 float eaten(float t) { float k = floor(t/5.), f = t/5. - k; return k + .22*f + .78*smoothstep(0., .16, f); }
 vec4 mid(vec2 p) {
-  vec2 q = stage(p), H = .5*R/U; float v = .17, age = (H.y*1.12 - q.y)/v; vec2 m = vec2(q.x, q.y - 0.) ; m.y += P*v*-1.; m.y = q.y + mod(P*v, 400.)*-1.;
+  vec2 q = stage(p), H = .5*R/U; float v = .17, age = (H.y*1.12 - q.y)/v; vec2 m = vec2(q.x, q.y - mod(P*v, 400.));
   // new metal comes in from above and is eaten on its way down
-  float e = .5/U, a = rough(m*.85 + 40.), ax = rough((m + vec2(3.*e, 0.))*.85 + 40.), ay = rough((m + vec2(0., 3.*e))*.85 + 40.), fine = noise(m*15.)*.6 + noise(rot(.6)*m*33.)*.4;
-  float leap = fract(P/5.), k = (eaten(P) - eaten(P - age))*(5.*v/(2.*H.y))*1.05 - .02, s = k - (1. - a)*1.15 + .25;               // below 0: still metal
-  vec2 g = vec2(ax - a, ay - a)/(3.*e); float slope = length(g) + .001; g /= slope;
-  float step_ = s*9., stair = floor(step_), in_ = step_ - stair, wide = 9.*1.15*slope*1.4/U, wall = smoothstep(.34 + wide, .10, in_);                           // terraces: a wall and a floor each
-  float lit = dot(g, normalize(vec2(-.55, .83)));
-  vec3 metal = steel(rot(-.42)*m, P*.2 + 1.); float near_ = clamp(1. + s*3.4, 0., 1.); metal = mix(metal, film(.25 + near_*1.9)*mix(.85, .5, L) + .5*L, near_*near_*.80);  // the metal takes on colours before it gives way
-  float depth = clamp(stair/6., 0., 1.); vec3 c = rust(.88 - .80*depth + (fine - .5)*.45 + (a - .5)*.3, fine);
-  c *= 1. + (wall*(lit*1.15 - .25)*mix(1., .60, L)) - .30*smoothstep(.85, 1., in_)*(1. - .5*L);
-  c += mix(vec3(1.3, .62, .18), vec3(.10, .05, 0.), L)*smoothstep(.10, .0, abs(s - .035))*(.25 + .9*(1. - smoothstep(0., .5, leap)));        // the edge that is eating glows with each leap
-  c = mix(metal, c, smoothstep(-1., 1., s*U/(1.15*slope*1.2 + .01)*.5));
-  return vec4(c, 1. + .3*L);
+  float e = 1.5/U, a = rough(m*.80 + 40.), ax = rough((m + vec2(e, 0.))*.80 + 40.), ay = rough((m + vec2(0., e))*.80 + 40.);
+  float fine = noise(m*17.)*.6 + noise(rot(.6)*m*37.)*.4, n = rough(m*1.9 + 3.), leap = fract(P/5.);
+  float k = (eaten(P) - eaten(P - age))*(5.*v/(2.*H.y))*1.0 - .02, s = k - (1. - a)*1.15 + .27 + (n - .5)*.10 + (fine - .5)*.022;    // how deep it has eaten
+  float front = s + 1.8*max(k, 0.)*max(k, 0.);                                                                 // below 0: still metal; no island of it lasts long
+  vec2 g = vec2(ax - a, ay - a)/e; float slope = length(g) + .001; g /= slope; slope = max(slope*1.15, .16);
+  float down = clamp(.55 + .60*dot(g, normalize(vec2(.45, -.85))), .12, 1.);                                    // the light comes from above: edges that look down throw the longest shadow
+  float deep = 0., dark = 0., lip = 0., on = smoothstep(-1./U, 1./U, front/slope);
+  for (int i = 0; i < 4; i++) { // four thick crusts, one below the other
+    float edge = i == 0 ? 0. : i == 1 ? .17 : i == 2 ? .37 : .60, d = ((i == 0 ? front : s) - edge)/slope; if (i > 0) deep += smoothstep(-1./U, 1./U, d);
+    dark = max(dark, smoothstep(.34*down, 0., d)*step(0., d)*(.35 + .55*down)); lip = max(lip, smoothstep(-.17, -.015, d)*smoothstep(2./U, -1./U, d)*(i == 0 ? .0 : 1.));
+  }
+  vec2 b = vec2(rough(m*1.9 + 3. + vec2(.07, 0.)) - n, rough(m*1.9 + 3. + vec2(0., .07)) - n)*6. + .35*(vec2(fine, noise(m*17. + 9.)) - .5); // the grain of the crust, lit from above
+  float lit = clamp(dot(b, vec2(.55, -.83))*1.5, -1., 1.), red = smoothstep(.34, .60, noise(m*1.5 + 60.) + .05*deep), brown = smoothstep(.50, .74, noise(m*1.1 + 21.) + .06*deep);
+  vec3 c = rust(.72 - .17*deep + (n - .5)*1.7 + (fine - .5)*.55, fine)*(.90 + lit*mix(.75, .34, L));
+  float v0 = dot(c, vec3(.3, .55, .15)); c = mix(c, mix(vec3(1.75, .52, .30)*(v0 + .035), c*vec3(1., .80, .76), L), red*.85); c = mix(c, mix(vec3(1.10, .66, .46)*(v0*.75 + .05), c*vec3(.78, .74, .76), L), brown*.8);                                       // rust red between the orange and the brown
+  c *= 1. + lip*(.55 - .75*down)*mix(1.2, .5, L); c += mix(vec3(.34, .15, .06), vec3(.05), L)*lip*(1. - down)*.6;     // the broken edge of a crust, bright where it looks up
+  c *= 1. - dark*mix(.74, .62, L);
+  c += mix(vec3(1.2, .50, .14), vec3(.10, .05, 0.), L)*smoothstep(.09, .0, abs(front/slope - .03))*(1. - smoothstep(0., .5, leap))*.8; // the edge that is eating glows with each leap
+  vec3 metal = steel(rot(-.42)*m, P*.2 + 1.); float near_ = clamp(1. + front*3.4, 0., 1.);
+  metal = mix(metal, film(.25 + near_*1.9)*mix(.85, .5, L) + .5*L, near_*near_*.70);                                // the metal takes on colours before it gives way
+  return vec4(mix(metal, max(c, vec3(.42, .22, .16)*L), on), 1. + .2*L);
 }
 vec4 high(vec2 p) {
-  vec2 q = stage(p), H = .5*R/U; float v = .13, age = (H.y*1.12 - q.y)/v; vec2 m = vec2(q.x, q.y - mod(P*v, 400.));
-  float haze = fbm(vec2(q.x*.45 + P*.05, q.y*.5 + P*.11)), y0 = .5 + .5*q.y/H.y, k = (eaten(P) - eaten(P - age))*(5.*v/(2.*H.y)), leap = fract(P/5.), fresh = 1. - smoothstep(0., .5, leap);
-  vec3 back = mix(mix(vec3(.24, .075, .045), vec3(.055, .035, .055), y0), mix(vec3(1., .82, .70), vec3(.93, .88, .90), y0), L)*(.45 + 1.1*haze);
-  back += mix(vec3(.95, .43, .16), vec3(.06, .02, -.04), L)*exp(-dot(p - vec2(-.6, -1.2), p - vec2(-.6, -1.2))*.13)*(.35 + .9*haze);
-  float b2 = rough(m*1.05 + vec2(9., P*.02)) - .40 - .26*k; back = mix(back, back*mix(vec3(.30, .26, .34), vec3(.84), L), smoothstep(-.03, .03, b2)); // a second sheet far behind
-  vec2 n = m*.62 + 70.; n += .05*vec2(noise(m*3.7), noise(m*3.7 + 9.));
-  float e = 1.5/U, a = rough(n), ax = rough(n + vec2(e*.62, 0.)), ay = rough(n + vec2(0., e*.62)), lim = .33 + .34*k; vec2 g = vec2(ax - a, ay - a)/e; float slope = length(g) + .001;
-  float d = (a - lim)/slope, on = smoothstep(-1./U, 1./U, d), thick = smoothstep(-.012, .012, rough(n + vec2(-.030, .050)) - lim); g /= slope;           // d: how far the edge of what is left is
-  float fine = noise(m*11.)*.5 + noise(rot(.6)*m*25.)*.5, h1 = noise(m*3.1 + 3.), h2 = noise(rot(1.)*m*7.3);
-  vec2 dent = vec2(noise(m*3.1 + vec2(3.06, 3.)) - h1, noise(m*3.1 + vec2(3., 3.06)) - h1)*7. + vec2(noise(rot(1.)*m*7.3 + vec2(.08, 0.)) - h2, noise(rot(1.)*m*7.3 + vec2(0., .08)) - h2)*2.6;
-  vec3 N = normalize(vec3(dent + g*.9*smoothstep(.16, 0., d), 1.)); float lit = dot(N, normalize(vec3(-.55, -.80, .75))), glint = pow(max(dot(N, normalize(vec3(-.42, -.62, 1.05))), 0.), 22.);
-  vec3 c = mix(vec3(.040, .042, .058), vec3(.150, .150, .185), fine*.6 + .4*h1)*(.35 + 1.25*max(lit, 0.)) + vec3(.42, .50, .66)*glint*(.25 + .55*fine);
-  if (L > .5) c = mix(vec3(.52, .50, .58), vec3(.72, .69, .75), fine*.6 + .4*h1)*(.72 + .42*max(lit, 0.)) + vec3(.22)*glint;
-  c = mix(c, rust(.30 + .5*fine, fine)*(.55 + .7*max(lit, 0.)), smoothstep(.34, .04, d + .22*(h2 - .5))*.85);
-  c += film(d*4. + a*2.)*smoothstep(.22, .05, d)*smoothstep(0., .05, d)*mix(.20, .08, L);
-  vec3 side = mix(vec3(.62, .24, .09), vec3(.80, .50, .36), L)*(.5 + .8*fine) + mix(vec3(.9, .42, .12), vec3(.1, .05, 0.), L)*fresh*.7;                      // the broken edge, seen from the side
-  c = mix(mix(back, side, thick), c, on);
+  vec2 q = stage(p), H = .5*R/U; float v = .13, age = (H.y*1.15 - q.y)/v; vec2 m = vec2(q.x, q.y - mod(P*v, 400.));
+  float leap = fract(P/5.), fresh = 1. - smoothstep(0., .5, leap), now = eaten(P);
+  // the light behind the sheet
+  vec2 o = p - vec2(-.6, -.9); float haze = fbm(vec2(q.x*.5 + P*.06, q.y*.6 + P*.12)), sun = exp(-dot(o, o)*.075);
+  vec3 back = mix(mix(vec3(.50, .15, .05), vec3(1.25, .56, .14), clamp(sun*1.15 + (haze - .5)*.5, 0., 1.)), mix(vec3(1., .66, .46), vec3(1., .86, .60), sun), L)*(.70 + .60*haze);
+  // holes that grow as the sheet moves down, by a leap with every rush
+  float a = rough(m*1.35 + 70.), h2 = noise(rot(1.)*m*7.3), d = 9.; vec2 g = vec2(0., 1.), cell = m/1.55, id0 = floor(cell);
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 id = id0 + vec2(float(i), float(j)); float me = hash(id + 9.), you = fract(me*57.3), it = fract(me*21.7);
+    vec2 at = (id + .5 + .52*(vec2(me, you) - .5))*1.55, e = (m - at)*vec2(.85 + .4*it, 1.15 - .3*it); float old = (H.y*1.15 - (at.y + mod(P*v, 400.)))/v;
+    float big = min((now - eaten(P - max(old, 0.)))*(5.*v/(2.*H.y)), 1.)*(.33 + .62*it) - .09 + .20*(1. - step(it, .5)), l = length(e), one = l - big;
+    if (one < d) { g = e/(l + .001); } d = smin(d, one, .30);
+  }
+  d += (a - .5)*.95 + (h2 - .5)*.15; g = normalize(g + 2.2*vec2(rough((m + vec2(.05, 0.))*1.35 + 70.) - a, rough((m + vec2(0., .05))*1.35 + 70.) - a)/.05*.5);  // d: how far the edge of the sheet is
+  float on = smoothstep(-1./U, 1./U, d), thick = smoothstep(-.085, -.070, d + .055*g.y);
+  float fine = noise(m*11.)*.5 + noise(rot(.6)*m*25.)*.5, h1 = noise(m*3.1 + 3.);
+  vec2 dent = vec2(noise(m*3.1 + vec2(3.06, 3.)) - h1, noise(m*3.1 + vec2(3., 3.06)) - h1)*7. + vec2(noise(rot(1.)*m*7.3 + vec2(.08, 0.)) - h2, noise(rot(1.)*m*7.3 + vec2(0., .08)) - h2)*2.8;
+  vec3 N = normalize(vec3(dent - g*.9*smoothstep(.18, 0., d), 1.)); float lit = dot(N, normalize(vec3(-.55, .80, .75))), glint = pow(max(dot(N, normalize(vec3(-.42, .62, 1.05))), 0.), 22.);
+  vec3 c = mix(vec3(.040, .042, .058), vec3(.165, .165, .205), fine*.6 + .4*h1)*(.30 + 1.30*max(lit, 0.)) + vec3(.42, .50, .66)*glint*(.25 + .55*fine);
+  if (L > .5) c = mix(vec3(.42, .40, .49), vec3(.70, .67, .74), fine*.6 + .4*h1)*(.66 + .50*max(lit, 0.)) + vec3(.22)*glint;
+  c = mix(c, rust(.34 + .5*fine + (h2 - .5)*.5, fine)*(.50 + .80*max(lit, 0.)), smoothstep(.36, .04, d + .30*(h2 - .5))*.88);             // rust eats inward from every edge
+  c += mix(vec3(1.1, .46, .12), vec3(.16, .06, 0.), L)*exp(-max(d, 0.)*13.)*(.30 + .5*sun + .5*fresh);                                 // the light creeps round the edge
+  c += film(d*4. + a*2.)*smoothstep(.24, .06, d)*smoothstep(0., .06, d)*mix(.14, .06, L);
+  vec3 side = mix(vec3(.30, .105, .045), vec3(.72, .44, .32), L)*(.5 + .9*fine);                                                       // the broken edge, seen from the side
+  float bits = smoothstep(.60, .64, (noise(rot(.5)*m*9. + vec2(0., P*.8)) *.6 + .4*noise(rot(1.3)*m*17. + 4.)) + .35*(1. + d*4.5))*smoothstep(-.34, -.10, d);           // crumbs that come loose along it
+  c = mix(mix(back, side, max(thick, bits*.95)), c, on);
   for (int i = 0; i < 2; i++) { // flakes break off and fall
     float z = .95 + .75*float(i); vec2 w = vec2(q.x + .10*sin(q.y*2. + z), q.y + P*(.62 - .2*float(i)))*z, id = floor(w); float me = hash(id + z*7.), you = fract(me*47.);
-    vec2 o = rot(me*6.3 + P*(me - .5)*1.8)*(fract(w) - .5 - .45*(vec2(me, you) - .5)); float flip = sin(P*(.5 + you) + me*9.); o.y *= 1. + 1.6*abs(flip);
-    float sh = max(max(o.x*.9 + o.y*.5, -o.x*.7 + o.y*.8), max(-o.y*1.1 - o.x*.2, -o.x*.8 - o.y*.4)) - .045 - .06*you, f = smoothstep(1.5*z/U, -1.5*z/U, sh)*step(.62, fract(me*13.));
-    c = mix(c, mix(vec3(.13, .10, .12), vec3(.66, .54, .54), L) + mix(vec3(.50, .20, .08), vec3(.15, .08, .04), L)*(.5 + .5*flip), f);
+    vec2 u = rot(me*6.3 + P*(me - .5)*1.8)*(fract(w) - .5 - .45*(vec2(me, you) - .5)); float flip = sin(P*(.5 + you) + me*9.); u.y *= 1. + 1.6*abs(flip);
+    float sh = max(max(u.x*.9 + u.y*.5, -u.x*.7 + u.y*.8), max(-u.y*1.1 - u.x*.2, -u.x*.8 - u.y*.4)) - .045 - .06*you, f = smoothstep(1.5*z/U, -1.5*z/U, sh)*step(.62, fract(me*13.));
+    c = mix(c, mix(vec3(.13, .10, .12), vec3(.58, .46, .46), L) + mix(vec3(.50, .20, .08), vec3(.15, .08, .04), L)*(.5 + .5*flip), f);
   }
   return vec4(c, 1.);
 }` };
