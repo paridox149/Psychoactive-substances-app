@@ -26,7 +26,7 @@ vec3 steel(vec2 q, vec2 b, vec2 sun, float me, vec3 k) { // q: place on a plate 
 // Rows of plates that slide lengthwise. Returns the distance to the plate, the plate's number, and the place on it
 vec4 rows(vec2 q, float i, vec2 cell, float full, out vec2 at) {
   float row = floor(q.y/cell.y), way = mod(row + i, 2.)*2. - 1., me = hash(vec2(row, i + 3.));
-  q.x += way*stiff(P*(.17 + .05*me) + me*7.)*cell.x*.42 + me*9.;
+  q.x += way*stiff(P*(.125 + .035*me) + me*7.)*cell.x*.42 + me*9.;
   float n = floor(q.x/cell.x);
   at = q - (vec2(n, row) + .5)*cell;
   float id = hash(vec2(mod(n, 97.), row + i*13.));

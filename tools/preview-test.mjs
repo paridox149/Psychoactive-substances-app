@@ -333,7 +333,7 @@ const tests = {
             for (const phase of [9 + turn * 13, 47 + turn * 7]) {
               // the picture is held while it is photographed, so the page must not have moved under it: on a busy computer it may still be settling.
               // The head slides a moment after the scrolling, so it must stand still from before the photograph until the letters have been measured
-              const where = () => page.evaluate(() => [scrollY, ...[...document.querySelectorAll("main h2,main h3,main .btn-t,.top,.bar,.bar *")].map(e => e.getBoundingClientRect().top)].join());
+              const where = () => page.evaluate(() => [scrollY, ...[...document.querySelectorAll("main h2,main h3,main .btn-t,.chrome,.chrome *,.top,.bar")].map(e => e.getBoundingClientRect().top)].join());
               let r;
               for (let old = "", now = "", k = 0; k < 9 && (!k || old !== now); k++) {
                 await page.evaluate(p => BACKDROP.at(p), phase);

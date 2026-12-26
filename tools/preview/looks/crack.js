@@ -29,7 +29,7 @@ vec3 ground(vec2 q, float hor, vec2 spot, float fire, float glow, vec2 ring, vec
 }
 // One steep flame standing at the origin, h high and w wide: its heat, 0 to 1
 float flame(vec2 e, float h, float w, float me) {
-  float v = e.y/h, t = P*1.05 + me*7.; if (v < -.06 || v > 1.1 || abs(e.x) > w*2.) return 0.;
+  float v = e.y/h, t = P*mix(1.05, .88, L) + me*7.; if (v < -.06 || v > 1.1 || abs(e.x) > w*2.) return 0.;
   float x = (e.x + (noise(vec2(e.y*.75 - t*.95, me*9.)) - .5)*w*.75*smoothstep(0., .7, v))/w, s = .5/w;
   float n = noise(vec2(x*2.4 + me*5., e.y*.50*s - t*1.15))*.58 + noise(vec2(x*5.4 + 3., e.y*.95*s - t*1.5))*.42;
   float d = smoothstep(-.06, .10, v)*pow(max(1. - v, 0.), .9)*1.08 - abs(x);
@@ -88,7 +88,7 @@ vec4 mid(vec2 p) {
   float r = dot(e, e); c = mix(c, heat(.66 + .2*big), clamp(exp(-r*mix(5200., 1500., big))*1.5 + exp(-r*160.)*.14, 0., 1.)*step(.42, fract(me*7.7))*smoothstep(1., .3, y0));
   float ash_ = .22 + .30*noise(vec2(q.x*1.6, 3.)) + .09*noise(vec2(q.x*6., 8.)) - y, on = smoothstep(-1.2/U, 1.2/U, ash_); // black ash in front
   c = mix(c, mix(vec3(.018, .014, .026), vec3(.80, .77, .82), L) + heat(.45)*smoothstep(.09, 0., ash_)*.7*(1. - L), on);
-  return vec4(c, 1. + .3*L);
+  return vec4(c, mix(.87, 1.3, L)); // a little of the dark page stays, for the small texts
 }
 vec2 round_(float n) { return vec2((n < .5 ? -.42 : n < 1.5 ? .56 : n < 2.5 ? -.08 : n < 3.5 ? .80 : n < 4.5 ? -.74 : .24), n < .5 ? 1. : n < 1.5 ? .76 : n < 2.5 ? .55 : n < 3.5 ? .38 : n < 4.5 ? .24 : .13); } // where each flare stands, how high it gets
 vec4 high(vec2 p) {

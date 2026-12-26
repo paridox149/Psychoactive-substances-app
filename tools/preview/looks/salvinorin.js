@@ -21,12 +21,12 @@ vec3 band(float n, float w, float lit) { // one stripe: a ribbon with a round ba
   return c*mix(.55, 1., smoothstep(0., w, min(f, 1. - f)));
 }
 vec4 low(vec2 p) {
-  float right = (R.x - C.x)/U, pull = .5 + .5*sin(P*.55), heave = pull*pull*(3. - 2.*pull);
+  float right = (R.x - C.x)/U, pull = .5 + .5*sin(P*.50), heave = pull*pull*(3. - 2.*pull);
   vec2 s = vec2(right + .75, -1.1 + 1.0*sin(P*.17)), o = p - s; float r = length(o), v = atan(o.y, -o.x);
   p += .10*vec2(sin(p.y*1.4 + P*.5), sin(p.x*1.2 - P*.4));
   // still stripes that hang down, and a place at the side that draws them all in
-  float n = p.x*(.95 + .10*heave) + p.y*(.16 + .34*heave) + v*(1.15 + 1.05*heave) - P*.10, w = fwidth(n)*1.4;
-  float along = r + .9*v, fold = .5 + .5*sin(along*2.3 + n*.8 + P*.9);      // creases that run towards it
+  float n = p.x*(.95 + .10*heave) + p.y*(.16 + .34*heave) + v*(1.20 + .85*heave) - P*.10, w = fwidth(n)*1.4;
+  float along = r + .9*v, fold = .5 + .5*sin(along*2.3 + n*.8 + P*.7);      // creases that run towards it
   vec3 c = band(n, w, .25 + .75*fold)*(.70 + .42*fold);
   c *= mix(1., .28, exp(-r*.85));                                 // it gets dark where they vanish
   return vec4(day(c*.95, vec3(.46, .38, .74)), .96);

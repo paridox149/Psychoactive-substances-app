@@ -10,7 +10,7 @@ vec3 water(vec2 s, vec2 p) { // the clear liquid, lit from the upper right
   return c + vec3(.40, .62, .50)*exp(-dot(p, p)*.30)*mix(.55, .2, L);
 }
 vec4 low(vec2 p) {
-  vec2 s = gl_FragCoord.xy/R, q = vec2(p.x + (R.x > R.y ? -2.4 : 1.6), p.y - 2.6); float t = P*.42;
+  vec2 s = gl_FragCoord.xy/R, q = vec2(p.x + (R.x > R.y ? -2.4 : 1.6), p.y - 2.6); float t = P*.34;
   vec3 c = water(s, p), blue = mix(vec3(.03, .10, .74), vec3(.10, .20, .84), L), glow = vec3(.18, .46, 1.);
   // the thread is a straight line in water that gets more and more restless on its way down, so it folds into loops and veils
   float down = max(-q.y, 0.), wild = smoothstep(.2, 5.5, down), ink_ = 0., lit = 0.;
@@ -22,7 +22,7 @@ vec4 low(vec2 p) {
   float wide = .030 + .060*wild, veil = .13 + .52*wild, body = smoothstep(veil, veil*.15, abs(x));
   ink_ = max(ink(abs(x) - wide*.55, g), .0);
   float sheet = .5 + .5*sin(x*(26. - 9.*wild) + sin(z.y*1.7)*2.); // fine layers in the veil
-  ink_ = max(ink_, body*(.20 + .50*sheet*sheet)*smoothstep(.02, .5, wild + .08));
+  ink_ = max(ink_, body*mix(.20 + .50*sheet*sheet, .28 + .34*sheet*sheet, L)*smoothstep(.02, .5, wild + .08));
   ink_ = max(ink_, ink(abs(x + .30*wild) - .012, g)*wild*.8);
   ink_ = max(ink_, ink(abs(x - .42*wild) - .009, g)*wild*.65);
   lit = exp(-abs(x)*(9. - 5.*wild));
