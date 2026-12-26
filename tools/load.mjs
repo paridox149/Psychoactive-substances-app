@@ -3,9 +3,11 @@ import fs from "fs";
 import path from "path";
 import vm from "vm";
 
-export function load(dir) {
+// more: files to load as well, for something that index.html does not have yet.
+export function load(dir, more = []) {
   const html = fs.readFileSync(path.join(dir, "index.html"), "utf8"),
     files = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]);
+  files.push(...more.filter(f => !files.includes(f)));
   const noop = () => {},
     el = () => ({
       style: { setProperty: noop },
