@@ -41,7 +41,10 @@ it points back here.
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
-| bars, tabs, layouts, keyboard, Back button | `js/ui/app.js` |
+| what the app does: which tab is open, what the reader chose, the keyboard, the Back button | `js/ui/app.js` |
+| the lists the app is built on, and the screen given when something breaks | `js/ui/shell.js` |
+| where the reader is on the page: heights of the bars, the section being read, swiped pages | `js/ui/screen.js` |
+| what the bars look like, the message at the foot, the button back to the top | `js/ui/chrome.js` |
 | what puts the app on the page, and the notice naming a file that did not arrive | `js/ui/start.js` |
 | the opening animation | `js/intro.js`, `css/intro.css` |
 | the living background of one substance | `js/backgrounds/<id>.js`; what all share: `js/backgrounds/shared.js` |

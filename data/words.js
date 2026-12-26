@@ -149,7 +149,7 @@ const WORDS = {
   dangerFull:
     "overdose|overdosed|overdosing|emergency|unconscious|unresponsive|fainted|collapsed|seizure|convulsion|breathing|naloxone|poisoning|ambulance|suicide|suicidal|suicidio|emergencia|inconsciente|desmaiou|convulsao|respirando|respiracao|naloxona|intoxicacao|ambulancia",
 
-  // Parts of a page. to: its section (NAV in js/ui/app.js); label: its name there (js/text.js).
+  // Parts of a page. to: its section (NAV in js/ui/shell.js); label: its name there (js/text.js).
   parts: [
     { to: "look", label: "reagTitle", w: "reagent*|test kit*|testing kit*|test strip*|marquis|mecke|mandelin|ehrlich|froehde|reagente*" },
     {

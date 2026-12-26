@@ -1,137 +1,9 @@
-/* ===== If something breaks ===== */
-class Safety extends React.Component {
-  constructor(p) {
-    super(p);
-    this.state = { broken: false };
-  }
-  static getDerivedStateFromError() {
-    return { broken: true };
-  }
-  componentDidCatch(e) {
-    console.error(e);
-  }
-  componentDidUpdate(p) {
-    if (this.state.broken && p.on !== this.props.on) this.setState({ broken: false });
-  }
-  render() {
-    if (!this.state.broken) return this.props.children;
-    const l = PREFS.lang === "pt" || document.documentElement.lang === "pt-BR" ? "pt" : "en",
-      say = x => (typeof x === "string" ? x : x[l]),
-      order = countries(l);
-    return h(
-      "div",
-      { className: "broken", role: "alert" },
-      h("p", { className: "h3" }, UI[l].oops),
-      h("p", { className: "note" }, this.props.on === undefined ? UI[l].oopsR : UI[l].oopsN),
-      h("button", { type: "button", className: "btn-t", onClick: () => location.reload() }, UI[l].reload),
-      h(
-        "div",
-        { className: "calls" },
-        order.map(p =>
-          h(
-            "div",
-            { key: p, className: "call-p" },
-            h("span", { className: "call-w" }, PLACES[p][l]),
-            CALLS[p].map(c =>
-              h(
-                "a",
-                { key: c[0], className: "call", href: "tel:" + c[0].replace(/[^0-9]/g, "") },
-                h("span", null, h("strong", null, c[0]), h("small", null, say(c[1])))
-              )
-            )
-          )
-        )
-      )
-    );
-  }
-}
+/* ===== The app =====
+   App() is the guide itself: what it is showing, what the reader has chosen, and what happens when they choose something else. It is one
+   function because almost every part of it depends on the rest; the parts that do not are in three files of their own.
 
-/* ===== App ===== */
-const NAV = [
-  ["look", "navLook"],
-  ["fx", "navFx"],
-  ["risk", "navRisk"],
-  ["mix", "navMix"],
-  ["time", "navTime"],
-  ["pharma", "navPharma"],
-  ["met", "navMet"],
-  ["src", "navSrc"]
-];
-const MODES = [
-  ["explore", "explore"],
-  ["compare", "compare"],
-  ["mix", "mixShort"],
-  ["durations", "durations"]
-];
-const FRESH = { query: "", cat: "all", sort: "default" };
-const FRAMED = (function () {
-  try {
-    return window.top !== window.self;
-  } catch (e) {
-    return true;
-  }
-})();
-/* When the site is updated while someone has it open, the page reloads by itself. window.claude.hot carries the reader's place over;
-   it lives in the open page only and is never stored. */
-const PLACE = {};
-function comeBack(d) {
-  const at = d && typeof d === "object" ? d : {},
-    c = at.cmp || {};
-  if (MODES.some(m => m[0] === at.mode)) PLACE.mode = at.mode;
-  if (byId(at.selId)) PLACE.selId = at.selId;
-  PLACE.chose = !!at.chose;
-  if (Array.isArray(at.mixIds)) PLACE.mixIds = at.mixIds.filter((id, i, a) => entById(id) && a.indexOf(id) === i).slice(0, MIX_MAX);
-  if (byId(c.a) && byId(c.b) && c.a !== c.b && DOSES.indexOf(c.dose) >= 0)
-    PLACE.cmp = { a: c.a, b: c.b, dose: c.dose, turns: 0, own: !!c.own };
-  if (at.at && at.y > 0) PLACE.back = { y: +at.y, at: { id: String(at.at.id || ""), f: +at.at.f || 0 } };
-}
-function useViewport() {
-  const [w, setW] = useState(window.innerWidth);
-  useEffect(() => {
-    const f = () => setW(window.innerWidth);
-    window.addEventListener("resize", f);
-    f();
-    return () => window.removeEventListener("resize", f);
-  }, []);
-  return w;
-}
-// Night or day for the automatic theme: as the page around this one says (data-theme, set by Claude's viewer), otherwise as the device says.
-function useNight() {
-  const m = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null,
-    e = document.documentElement,
-    now = () => (/^(dark|light)$/.test(e.dataset.theme) ? e.dataset.theme === "dark" : !m || m.matches),
-    [d, setD] = useState(now);
-  useEffect(() => {
-    const f = () => setD(now()),
-      o = window.MutationObserver && new MutationObserver(f);
-    if (o) o.observe(e, { attributes: true, attributeFilter: ["data-theme"] });
-    if (m && m.addEventListener) m.addEventListener("change", f);
-    return () => {
-      if (o) o.disconnect();
-      if (m && m.removeEventListener) m.removeEventListener("change", f);
-    };
-  }, []);
-  return d;
-}
-// Moves the marker under the tab at pos. pos is fractional while a page is being swiped, so the marker follows the finger.
-function moveInk(nav, pos, live) {
-  if (!nav) return;
-  const b = nav.querySelectorAll(".nav-b"),
-    ink = nav.querySelector(".ink");
-  if (!b.length || !ink) return;
-  const i = Math.max(0, Math.min(b.length - 1, Math.floor(pos))),
-    j = Math.min(b.length - 1, i + 1),
-    t = Math.max(0, Math.min(1, pos - i)),
-    mid = (p, q) => p + (q - p) * t,
-    l = mid(b[i].offsetLeft, b[j].offsetLeft),
-    w = mid(b[i].offsetWidth, b[j].offsetWidth),
-    x = l + w / 2 - nav.clientWidth / 2;
-  ink.style.transitionDuration = live ? "0s" : "";
-  ink.style.width = w + "px";
-  ink.style.transform = "translateX(" + l + "px)";
-  if (live) nav.scrollLeft = x;
-  else nav.scrollTo({ left: x, behavior: calm() ? "auto" : "smooth" });
-}
+   The lists it is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. Where the reader is on the
+   page is in js/ui/screen.js. What the bars look like is in js/ui/chrome.js. */
 function App() {
   const [prefs, setPrefs] = useState(PREFS),
     lang = prefs.lang,
@@ -512,7 +384,7 @@ function App() {
     } else {
       const s = m === "explore" && g.at.id && document.getElementById("sec-" + g.at.id),
         r = s && s.getBoundingClientRect(),
-        y = r && g.y > 0 ? Math.max(0, window.scrollY + r.top + g.at.f * r.height - readLine()) : g.y;
+        y = r && g.y > 0 ? Math.max(0, window.scrollY + r.top + g.at.f * r.height - readLine(bars.current, wide, rem)) : g.y;
       window.scrollTo({ top: y, behavior: "instant" });
       settle(y > bars.current.mast * 0.5 ? 1 : 0);
     }
@@ -771,241 +643,34 @@ function App() {
     return () => window.removeEventListener("popstate", back);
   }, []);
 
-  /* Heights of the bars, so the page starts below them and headings stop under them. */
-  useLayoutEffect(() => {
-    const c = wide ? top.current : chrome.current,
-      s = root.style;
-    if (!c) return;
-    const hOf = q => {
-      const e = c.querySelector(q);
-      return e ? e.offsetHeight : 0;
-    };
-    const f = () => {
-      if (wide) {
-        const bar = document.querySelector(".bar");
-        bars.current = { mast: 0, pick: 0, nav: 0, safe: 0, head: c.offsetHeight, top: c.offsetHeight + (bar ? bar.offsetHeight : 0) };
-        s.setProperty("--foot", "0px");
-        s.setProperty("--toph", c.offsetHeight + "px");
-        s.setProperty("--clear", bars.current.top + "px");
-        return;
-      }
-      const row = c.querySelector(".bar-row"),
-        nv = c.querySelector(".nav-w"),
-        side = row && nv && row.offsetTop < nv.offsetTop + nv.offsetHeight && nv.offsetTop < row.offsetTop + row.offsetHeight,
-        safe = parseFloat(getComputedStyle(c).paddingTop) || 0;
-      bars.current = {
-        mast: side ? 0 : hOf(".mast"),
-        pick: side ? 0 : hOf(".bar-row"),
-        nav: side ? Math.max(hOf(".nav-w"), hOf(".bar-row")) : hOf(".nav-w"),
-        safe,
-        top: 0
-      };
-      const tb = document.querySelector(".tabs");
-      s.setProperty("--foot", (tb && tb.offsetWidth > tb.offsetHeight ? tb.offsetHeight : 0) + "px");
-      s.setProperty("--chrome", c.offsetHeight + "px");
-      s.setProperty("--mast", bars.current.mast + "px");
-      s.setProperty("--pick", bars.current.pick + "px");
-      s.setProperty("--clear", bars.current.pick + bars.current.nav + safe + "px");
-    };
-    f();
-    if (!window.ResizeObserver) return;
-    const ob = new ResizeObserver(f);
-    ob.observe(c);
-    return () => ob.disconnect();
-  }, [wide, mode]);
-
-  // The height on the screen at which a section counts as the one being read.
-  const readLine = () => {
-    const b = bars.current,
-      from = wide ? b.top : b.nav + b.safe;
-    return from + Math.max(rem * (wide ? 3 : 5), (window.innerHeight - from) * 0.24);
-  }; // about where the eyes are: a quarter of the way down the free part of the screen
-  /* Reading down tucks the bars away, scrolling up brings them back. Also tracks which section is being read. */
-  const glide = (y, max) => {
-    y = Math.max(0, Math.min(y, max));
-    const g = turn.current,
-      d = y - g.y;
-    if (!d) return;
-    const dir = d > 0 ? 1 : -1;
-    if (dir !== g.dir) {
-      g.dir = dir;
-      g.from = g.y;
-    }
-    g.y = y;
-    if (hold.current > Date.now()) return;
-    if (y <= bars.current.mast * 0.5) setTuck(0);
-    else if (Math.abs(y - g.from) < (dir > 0 ? 16 : 34)) setTuck(t => t || 1);
-    else setTuck(dir > 0 ? 2 : 1);
-  };
-  useEffect(() => {
-    if (pager && ex) return;
-    let due = 0,
-      last = window.scrollY;
-    const run = () => {
-      due = 0;
-      const y = window.scrollY,
-        max = root.scrollHeight - window.innerHeight;
-      if (wide) {
-        if (Math.abs(y - last) > 6) {
-          setFar(y > 900 && y < last);
-          last = y;
-        }
-      } else glide(y, max);
-      if (!ex || hold.current > Date.now()) return;
-      const line = readLine();
-      let cur = NAV[0][0],
-        r = null;
-      NAV.forEach(n => {
-        const el = document.getElementById("sec-" + n[0]),
-          b = el && el.getBoundingClientRect();
-        if (b && b.top < line) {
-          cur = n[0];
-          r = b;
-        }
-      });
-      reading.current = r ? { id: cur, f: (line - r.top) / r.height } : { id: "", f: 0 };
-      // At the very end several short sections share the screen: the one asked for wins, otherwise the last.
-      if (max > 0 && y >= max - 4) {
-        const el = asked.current && document.getElementById("sec-" + asked.current);
-        cur =
-          el &&
-          el.getBoundingClientRect().top < window.innerHeight * 0.8 &&
-          NAV.findIndex(n => n[0] === asked.current) >= NAV.findIndex(n => n[0] === cur)
-            ? asked.current
-            : "src";
-      } else asked.current = "";
-      setActive(cur);
-    };
-    const f = () => {
-      if (!due) due = requestAnimationFrame(run);
-    };
-    f();
-    window.addEventListener("scroll", f, { passive: true });
-    window.addEventListener("scrollend", f);
-    return () => {
-      window.removeEventListener("scroll", f);
-      window.removeEventListener("scrollend", f);
-      cancelAnimationFrame(due);
-    };
-  }, [mode, selId, pager, wide, rem]);
-  useEffect(() => {
-    const box = pages.current;
-    if (!pager || !ex || !box) return;
-    let due = 0,
-      idle = 0,
-      finger = false,
-      cur = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0;
-    setActive((NAV[cur] || NAV[0])[0]);
-    jump.current = -1;
-    const land = () => {
-      if (!box.clientWidth || finger) return;
-      const pos = box.scrollLeft / box.clientWidth,
-        k = jump.current >= 0 ? jump.current : Math.round(pos);
-      jump.current = -1;
-      if (Math.abs(pos - k) > 0.01) box.scrollTo({ left: k * box.clientWidth, behavior: calm() ? "instant" : "smooth" });
-    };
-    const swipe = () => {
-      due = 0;
-      if (!box.clientWidth) return;
-      const pos = box.scrollLeft / box.clientWidth,
-        k = Math.round(pos),
-        far = jump.current;
-      if (far < 0) moveInk(nav.current, pos, true);
-      else if (Math.abs(pos - far) < 0.02) jump.current = -1;
-      if (k !== cur && NAV[k]) {
-        cur = k;
-        if (far < 0) setActive(NAV[k][0]);
-        const y = box.children[k].scrollTop;
-        turn.current = { y, from: y, dir: 0 };
-        setTuck(t => (y <= bars.current.mast * 0.5 ? 0 : t || 1));
-      }
-    };
-    const f = e => {
-      const t = e.target;
-      if (t === box) {
-        if (!due) due = requestAnimationFrame(swipe);
-        clearTimeout(idle);
-        idle = setTimeout(land, 160);
-      } else if (t.classList && t.classList.contains("page") && t === box.children[cur]) {
-        glide(t.scrollTop, t.scrollHeight - t.clientHeight);
-        reading.current = { id: NAV[cur][0], f: t.scrollTop / t.scrollHeight };
-      }
-    };
-    const down = () => {
-        finger = true;
-        jump.current = -1;
-      },
-      up = e => {
-        finger = e.touches.length > 0;
-        clearTimeout(idle);
-        idle = setTimeout(land, 260);
-      };
-    box.addEventListener("scroll", f, { capture: true, passive: true });
-    box.addEventListener("touchstart", down, { passive: true });
-    box.addEventListener("touchend", up, { passive: true });
-    box.addEventListener("touchcancel", up, { passive: true });
-    return () => {
-      box.removeEventListener("scroll", f, true);
-      box.removeEventListener("touchstart", down);
-      box.removeEventListener("touchend", up);
-      box.removeEventListener("touchcancel", up);
-      clearTimeout(idle);
-      cancelAnimationFrame(due);
-    };
-  }, [pager, mode]);
-  // Turning the phone, or changing the text size or the language, keeps the same lines on screen.
-  const shape = useRef(""),
-    form = [vw, prefs.size, lang].join("|");
-  useLayoutEffect(() => {
-    const was = shape.current;
-    if (was === form) return;
-    shape.current = form;
-    if (!was || !ex) return;
-    hold.current = Date.now() + 250;
-    const g = reading.current;
-    if (pager) {
-      const b = pages.current,
-        k = NAV.findIndex(n => n[0] === active),
-        p = b && b.children[k];
-      if (!p) return;
-      b.scrollTo({ left: k * b.clientWidth, behavior: "instant" });
-      if (g.id === active && was.split("|")[0] === form.split("|")[0]) p.scrollTop = g.f * p.scrollHeight;
-      return;
-    }
-    const el = g.id && document.getElementById("sec-" + g.id);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    window.scrollTo({
-      top: Math.max(0, window.scrollY + r.top + Math.max(0, Math.min(1, g.f)) * r.height - readLine()),
-      behavior: "instant"
-    });
-  }, [form]);
-  const [fonts, setFonts] = useState(false),
-    inked = useRef("");
-  useEffect(() => {
-    let on = true;
-    if (document.fonts && document.fonts.ready)
-      document.fonts.ready.then(() => {
-        if (on) setFonts(true);
-      });
-    return () => {
-      on = false;
-    };
-  }, []);
-  useLayoutEffect(() => {
-    if (!ex) {
-      inked.current = "";
-      return;
-    }
-    const k = [lang, mode, pager, vw, prefs.size, fonts].join();
-    moveInk(
-      nav.current,
-      NAV.findIndex(n => n[0] === active),
-      (pager && jump.current < 0) || inked.current !== k
-    );
-    inked.current = k;
-  }, [active, lang, mode, pager, vw, prefs.size, fonts]);
-  useEdges(nav, lang + mode + wide);
+  /* Where the reader is on the page: the heights of the bars, the section being read, the bars tucking away while reading down, the
+     pages swiped sideways, and the marker under the section names. All of it is in js/ui/screen.js. */
+  usePlace({
+    wide,
+    mode,
+    ex,
+    pager,
+    rem,
+    vw,
+    lang,
+    size: prefs.size,
+    selId,
+    active,
+    root,
+    top,
+    chrome,
+    nav,
+    pages,
+    bars,
+    turn,
+    hold,
+    asked,
+    reading,
+    jump,
+    setTuck,
+    setActive,
+    setFar
+  });
 
   /* Pieces */
   const [main] = splitName(sub.name[lang]),
@@ -1026,78 +691,23 @@ function App() {
       Finder,
       Object.assign({ u, lang, theme, sel: [selId], f: find, setF: findSet, saved: prefs.saved, recent, act, onPick: pickItem }, x)
     );
-  const tool = (k, label, fn, body) =>
-    h("button", { key: k, type: "button", className: "tool tool-" + k, "aria-label": label, title: label, onClick: fn }, body);
-  const tools = h(
-    "div",
-    { className: "tools" },
-    wide && tool("emg", u.emgBtn, help, h(Frag, null, h(Icon, { n: "alert" }), words && u.emgBtn)),
-    (!wide || split) &&
-      tool(
-        "lay",
-        horiz ? u.toV : u.toH,
-        () => setLayout(horiz ? "v" : "h"),
-        h("span", { className: "turn", key: horiz }, h(Icon, { n: horiz ? "h" : "v" }))
-      ),
-    tool(
-      "set",
-      u.setT + ": " + u.sizeT.toLowerCase(),
-      () => show("set"),
-      h("span", { className: "aa", "aria-hidden": true }, "A", h("small", null, "A"))
-    ),
-    tool(
-      "theme",
-      theme === "dark" ? u.toLight : u.toDark,
-      () => set({ theme: theme === "dark" ? "light" : "dark" }),
-      h("span", { className: "turn", key: theme }, h(Icon, { n: theme === "dark" ? "sun" : "moon" }))
-    ),
-    tool(
-      "lang",
-      words ? u.langName : (lang === "en" ? "PT" : "EN") + ": " + u.langName,
-      () => set({ lang: lang === "en" ? "pt" : "en" }),
-      words ? h(Frag, null, h(Icon, { n: "globe" }), u.langBtn) : h("b", null, lang === "en" ? "PT" : "EN")
-    )
-  );
-  const picker = h(
-    "button",
-    {
-      type: "button",
-      className: "pick",
-      style: { "--pl": main.length },
-      "aria-haspopup": "dialog",
-      "aria-label": u.choose + ": " + sub.name[lang],
-      onClick: () => show("find")
-    },
-    h(Dish, { form: sub.look.forms[0], ring: tn.c, small: true }),
-    h("span", { className: "pick-n" }, h("span", { key: selId }, main)),
-    h(Icon, { n: "search" })
-  );
-  const arrows = [-1, 1].map(d =>
-    h(
-      "button",
-      {
-        key: d,
-        type: "button",
-        className: "sq sq-step",
-        "aria-label": d < 0 ? u.prev : u.next,
-        title: d < 0 ? u.prev : u.next,
-        onClick: () => step(d)
-      },
-      h(Icon, { n: d < 0 ? "left" : "right" })
-    )
-  );
-  const tabs = h(
-    "nav",
-    { className: "nav slides", ref: nav, "aria-label": main },
-    NAV.map(n =>
-      h(
-        "button",
-        { key: n[0], type: "button", className: "nav-b", "aria-current": active === n[0] ? "true" : undefined, onClick: () => goTo(n[0]) },
-        u[n[1]]
-      )
-    ),
-    h("i", { className: "ink", "aria-hidden": true })
-  );
+  const tools = h(Tools, {
+    u,
+    wide,
+    split,
+    horiz,
+    words,
+    theme,
+    lang,
+    onEmergency: help,
+    onLayout: setLayout,
+    onSettings: () => show("set"),
+    onTheme: t => set({ theme: t }),
+    onLang: l => set({ lang: l })
+  });
+  const picker = h(Picker, { u, sub, id: selId, lang, main, ring: tn.c, onOpen: () => show("find") });
+  const arrows = h(Arrows, { u, onStep: step });
+  const tabs = h(SectionTabs, { u, inner: nav, label: main, active, onGo: goTo });
   const part = {
     look: () =>
       h(
@@ -1264,31 +874,7 @@ function App() {
                 { id: "main", className: "flow", key: ex ? "ex" : mode },
                 safe(ex ? NAV.map(n => h(Frag, { key: n[0] }, part[n[0]]())) : other())
               ),
-          h(
-            "nav",
-            { className: "tabs", "aria-label": u.title, style: { "--i": at } },
-            h("i", { className: "tabs-i" + (backw ? " back" : ""), "aria-hidden": true }),
-            MODES.map(m =>
-              h(
-                "button",
-                {
-                  key: m[0],
-                  type: "button",
-                  className: "tab",
-                  "aria-current": mode === m[0] ? "page" : undefined,
-                  onClick: () => go(m[0])
-                },
-                h("i", null, h(TabIcon, { n: m[0] })),
-                h("span", null, u[m[1]])
-              )
-            ),
-            h(
-              "button",
-              { type: "button", className: "tab tab-emg", onClick: help },
-              h("i", null, h(Icon, { n: "alert" })),
-              h("span", null, u.emgBtn)
-            )
-          )
+          h(ModeTabs, { u, mode, at, backw, onGo: go, onEmergency: help })
         ),
     panel &&
       panel.id === "find" &&
@@ -1374,39 +960,7 @@ function App() {
         h(EmergencyBody, { lang, u, id: emgId, setId: setEmgId })
       ),
     zoom && h(Zoom, { sub, i: zoom.i, setI: i => setZoom({ i }), lang, u, out: zoom.out, onClose: unzoom }),
-    h(
-      "div",
-      { className: "toast" + (toast.on ? " is-on" : ""), role: "status" },
-      toast.t,
-      toast.a &&
-        h(
-          "button",
-          {
-            type: "button",
-            tabIndex: toast.on ? 0 : -1,
-            onClick: () => {
-              const f = toast.fn;
-              setToast(x => Object.assign({}, x, { on: false }));
-              if (f) f();
-            }
-          },
-          toast.a
-        )
-    ),
-    far &&
-      wide &&
-      ex &&
-      !panel &&
-      h(
-        "button",
-        {
-          type: "button",
-          className: "up",
-          "aria-label": u.top,
-          title: u.top,
-          onClick: () => window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" })
-        },
-        h(Icon, { n: "up" })
-      )
+    h(Toast, { toast, setToast }),
+    far && wide && ex && !panel && h(UpButton, { u })
   );
 }
