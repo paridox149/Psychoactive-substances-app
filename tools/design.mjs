@@ -85,6 +85,7 @@ pics.forEach(f => {
   const m = f.match(/^(.+)-(\d+)\.webp$/);
   if (m) count[m[1]] = Math.max(count[m[1]] || 0, +m[2] + 1);
 });
+for (const id in count) for (let i = 0; i < count[id]; i++) for (const size of ["", "s"]) if (!pics.includes(`${id}-${i}${size}.webp`)) throw new Error(`tools/design/img/${id}-${i}${size}.webp is missing`);
 const look = done.find(d => d[0] === "js/ui/design.js");
 look[1] = `const PICTURES = ${JSON.stringify(count)};\n` + look[1];
 fs.rmSync(out, { recursive: true, force: true });
