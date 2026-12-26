@@ -10,7 +10,7 @@ function tapTerm(e) {
 }
 // The text as children for h(), with its terms marked. seen: a Set for one section, so that each term is marked where it is first met.
 // idle: the terms cannot be reached with Tab, for text that is partly cut off.
-function plain(text, lang, seen, idle) {
+function marked(text, lang, seen, idle) {
   return splitTerms(text, lang, seen).map((p, i) =>
     typeof p === "string"
       ? p
@@ -77,7 +77,7 @@ function TermCard({ lang, u, at }) {
       },
       // Inside a page that scrolls by itself (horizontal layout) the card would stay behind.
       move = e => {
-        if (e.target !== document && !card.contains(e.target)) shut();
+        if (e.target !== document && e.target.contains(el)) shut();
       },
       // Only a new width: on a phone the height also changes when the browser hides its bars.
       width = window.innerWidth,

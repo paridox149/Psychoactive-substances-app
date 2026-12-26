@@ -950,7 +950,7 @@ term(
 term(
   "toxicity",
   ["Toxicity", "Toxicidade"],
-  ["toxicity", "toxicidade"],
+  ["acute toxicity|toxicity", "toxicidade aguda|toxicidade"],
   "How poisonous a substance is to the body. Acute toxicity is the danger of being poisoned by a single use.",
   "Quão venenosa a substância é para o corpo. Toxicidade aguda é o perigo de intoxicação em um único uso."
 );
