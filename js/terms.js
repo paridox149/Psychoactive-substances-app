@@ -1,50 +1,44 @@
-/* Finds the technical terms of data/terms.js in a text. Where a found term is shown and explained: js/ui/terms.js. */
-const TERM_OF = { en: {}, pt: {} };
-// One pattern per language, the longest spelling first, so that "partial agonist" is not read as "agonist". Made once, when first needed.
-function termPattern(lang) {
-  const of = TERM_OF[lang];
-  if (of.pattern) return of.pattern;
-  of.id = {};
-  of.any = {};
+/* Finds the technical terms of data/terms.js in a text. How a found term is shown and explained: js/ui/terms.js. */
+const TERM_BY = {};
+// Every spelling under its first word, the longest first, so that "partial agonist" is not read as "agonist". Made once per language.
+function termIndex(lang) {
+  if (TERM_BY[lang]) return TERM_BY[lang];
+  const by = (TERM_BY[lang] = new Map());
   const add = (w, id) => {
+    const k = /[\p{L}\p{N}]+/u.exec(w)[0].toLowerCase();
+    if (!by.has(k)) by.set(k, []);
     // Small letters match any case. A word written with a capital matches only as it is written.
-    if (w === w.toLowerCase()) of.any[w] = id;
-    else of.id[w] = id;
+    by.get(k).push({ w, id, any: w === w.toLowerCase() });
   };
   NOT_TERMS[lang].split("|").forEach(w => add(w, ""));
   TERMS.forEach(t => t.words[lang].split("|").forEach(w => add(w, t.id)));
-  const letter = c => {
-    const up = c.toUpperCase();
-    return up !== c && up.length === 1 ? "[" + c + up + "]" : c;
-  };
-  const source = w => (w in of.any ? w.replace(/\p{L}/gu, letter) : w).replace(/ /g, "[ \u00a0]");
-  of.pattern = Object.keys(of.any)
-    .concat(Object.keys(of.id))
-    .sort((a, b) => b.length - a.length)
-    .map(source)
-    .join("|");
-  return of.pattern;
+  by.forEach(l => l.sort((a, b) => b.w.length - a.w.length));
+  return by;
 }
 // The text in pieces: plain strings, and { id, text } for each term. seen: the terms already marked nearby; each is marked once and added.
 function splitTerms(text, lang, seen) {
-  const find = new RegExp("(?:" + termPattern(lang) + ")(?![\\p{L}\\p{N}])", "gu"),
-    of = TERM_OF[lang],
+  const by = termIndex(lang),
+    word = /[\p{L}\p{N}]+/gu,
+    flat = text.replace(/\u00a0/g, " "),
     out = [];
   let from = 0,
     m;
-  while ((m = find.exec(text))) {
-    const word = m[0].replace(/\u00a0/g, " "),
-      id = word in of.id ? of.id[word] : of.any[word.toLowerCase()];
-    // Inside a longer word it is not the term: neither "tolerant" in "intolerant" nor "anaesthetic" in "sub-anaesthetic".
-    if (/[\p{L}\p{N}]-?$/u.test(text.slice(Math.max(0, m.index - 3), m.index))) {
-      find.lastIndex = m.index + 1;
-      continue;
-    }
-    if (!id || (seen && seen.has(id))) continue;
-    if (seen) seen.add(id);
+  while ((m = word.exec(flat))) {
+    // Behind a hyphen it is another word: "anaesthetic" in "sub-anaesthetic".
+    const near = by.get(m[0].toLowerCase());
+    if (!near || /[\p{L}\p{N}]-$/u.test(flat.slice(Math.max(0, m.index - 3), m.index))) continue;
+    const hit = near.find(s => {
+      const end = m.index + s.w.length,
+        here = flat.slice(m.index, end);
+      return (s.any ? here.toLowerCase() : here) === s.w && !/^[\p{L}\p{N}]/u.test(flat.slice(end, end + 2));
+    });
+    if (!hit) continue;
+    word.lastIndex = m.index + hit.w.length;
+    if (!hit.id || (seen && seen.has(hit.id))) continue;
+    if (seen) seen.add(hit.id);
     if (m.index > from) out.push(text.slice(from, m.index));
-    out.push({ id, text: m[0] });
-    from = m.index + m[0].length;
+    from = m.index + hit.w.length;
+    out.push({ id: hit.id, text: text.slice(m.index, from) });
   }
   if (from < text.length || !out.length) out.push(text.slice(from));
   return out;
