@@ -25,12 +25,12 @@ vec4 cap(vec2 q, float tilt, float px, float seed, vec3 red, vec3 rim, vec3 flec
     vec3 crumb = fleck*mix(mix(vec3(.16, .10, .15), vec3(.60, .50, .54), L), vec3(1.06), sun*sun)*(.46 + .60*lit);
     k = mix(k, crumb, ink(o, e*3.3));
   }
-  float gloss = clamp(dot(n, normalize(vec3(.30, .62, .72))), 0., 1.); k += vec3(1., .80, .70)*(pow(gloss, 80.)*.95 + pow(gloss, 12.)*.14); // wet and shiny
+  float gloss = clamp(dot(n, normalize(vec3(.30, .62, .72))), 0., 1.); k += vec3(1., .80, .70)*(pow(max(gloss, 0.), 80.)*.95 + pow(max(gloss, 0.), 12.)*.14); // wet and shiny
   return vec4(k, on);
 }
 vec4 stalk(vec2 q, float px, vec3 pale, vec3 shade) { // below the cap, with a skirt and a thick foot
   if (q.y > .2 || abs(q.x) > .7 || q.y < -2.4) return vec4(0.);
-  float w = .19 + .05*smoothstep(-.4, -1.7, q.y) + .15*exp(-pow((q.y + 2.05)*3.4, 2.)), x = q.x/w, on = ink(abs(q.x) - w, px)*ink(-2.30 - q.y + .10*x*x, px);
+  float w = .19 + .05*smoothstep(-.4, -1.7, q.y) + .15*exp(-sq((q.y + 2.05)*3.4)), x = q.x/w, on = ink(abs(q.x) - w, px)*ink(-2.30 - q.y + .10*x*x, px);
   vec3 k = mix(shade, pale, smoothstep(-1.0, .8, x + .1))*(1. - .55*smoothstep(-.75, .0, q.y)); k *= 1. - mix(.08, .03, L)*(1. - sin(q.x*70.)*smoothstep(.02, .005, px));
   k *= 1. - .22*smoothstep(.5, 1., sin(q.y*16.))*smoothstep(-1.75, -2.0, q.y);
   float y = q.y + .52, ws = mix(.20, .43, smoothstep(.16, -.14, y)), skirt = max(abs(q.x) - ws, abs(y) - .15 + .03*sin(q.x*38.)), so = ink(skirt, px);
@@ -40,7 +40,7 @@ vec4 stalk(vec2 q, float px, vec3 pale, vec3 shade) { // below the cap, with a s
 vec3 wood(vec2 p, float t, vec3 a, vec3 b, vec3 glow) { // dusk between trees, out of focus
   vec2 s = gl_FragCoord.xy/R; vec3 c = mix(a, b, smoothstep(-.05, 1., s.y));
   c += glow*exp(-dot(p, p)*.10)*.55;
-  float w = R.x/U, x = s.x*w, tree = smoothstep(.62, .80, noise(vec2(x*1.1 + .1*sin(s.y*3.), 4.)))*.6 + smoothstep(.60, .74, noise(vec2(x*2.3, 9.)))*.35;
+  float w = R.x/U, x = s.x*w, tree = smoothstep(.40, 1., noise(vec2(x*1.1 + .1*sin(s.y*3.), 4.)))*.7 + smoothstep(.45, 1., noise(vec2(x*2.3, 9.)))*.4;
   c = mix(c, a*.8, tree*smoothstep(.25, .6, s.y)*.75);
   for (int i = 0; i < 2; i++) { // spores that drift
     float f = float(i); vec2 z = p*(.9 + .7*f) + vec2(.4*sin(t*.15 + p.y*.6 + f), 0.); z.y -= mod(t*(.10 + .05*f), 83.); vec2 id = floor(z); id.y = mod(id.y, 83.); float h = hash(id + f*17.);
@@ -69,14 +69,15 @@ vec4 mid(vec2 p) {
   float tip = .05*sin(P*.31); q = rot(tip)*q;
   vec3 c = wood(p, P, mix(vec3(.10, .05, .17), vec3(.94, .82, .90), L), mix(vec3(.05, .22, .26), vec3(.80, .95, .92), L), mix(vec3(1., .46, .36), vec3(1., .78, .62), L));
   vec3 red = mix(K, vec3(.98, .08, .12), .75), rim = vec3(1., .46, .10), pale = vec3(1., .94, .82), shade = mix(vec3(.40, .28, .44), vec3(.80, .68, .78), L);
+  vec3 air = mix(mix(vec3(.10, .05, .17), vec3(.94, .82, .90), L), mix(vec3(.05, .22, .26), vec3(.80, .95, .92), L), s.y); // the haze in front of the ones behind
   for (int i = 0; i < 7; i++) { // from the back to the front
     float f = float(i), h = rand(f*3.3 + 1.), swell = sin(P*.145 + f*2.45), big = more*.62*exp(1.05*swell);
     float foot = up*(.18 - .105*f), x = w*(fract(f*.382 + .12) - .5)*1.05 + .30*sin(P*.13 + f*1.9);
     vec2 z = (q - vec2(x, foot))/big; z = rot(.10*sin(P*.27 + f*2.)*(1. - .5*swell))*z; z.y -= 2.28;
-    if (abs(z.x) > 1.1 || z.y > 1. || z.y < -2.45) continue;
+    if (abs(z.x) > 1.6 || z.y > 1.6 || z.y < -2.45) continue;
     float e = px/big; vec4 a = stalk(z, e, pale, shade), k = cap(z*vec2(1., 1.25), .34 + .10*sin(P*.23 + f), e, f + 2., mix(red, vec3(1., .24, .08), .35*h), rim, pale);
-    c *= 1. - .30*exp(-max(length(z) - .95, 0.)*7.)*(1. - .6*L);
-    float back = .62 + .38*f/6.; c = mix(c, mix(c, a.rgb, back*.6 + .4), a.a); c = mix(c, mix(c, k.rgb, back*.5 + .5), k.a);
+    c *= 1. - .30*exp(-max(length(z) - .95, 0.)*7.)*smoothstep(1.6, 1.2, length(z))*(1. - .6*L);
+    float back = .62 + .38*f/6.; c = mix(c, mix(air, a.rgb, back*.6 + .4), a.a); c = mix(c, mix(air, k.rgb, back*.5 + .5), k.a);
   }
   return vec4(c, 1.);
 }

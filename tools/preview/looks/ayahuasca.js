@@ -32,7 +32,7 @@ vec4 twine(vec2 q, float seed, float t, float w) {
     float b = asin(clamp(u, -1., 1.)), l = q.y/w, bark = noise(vec2(b*4.5 + l*.9 + me*9., l*.55 - b*.4))*.6 + noise(vec2(b*11. + l*2.1, l*1.1 + me*5.))*.4;
     float lit = max(dot(vec2(u, sqrt(max(1. - u*u, 0.))), vec2(-.62, .78)), 0.), groove = smoothstep(.36, .55, bark);
     vec3 k = mix(vec3(.46, .20, .08), vec3(.86, .50, .18), groove); k = mix(k, vec3(.98, .72, .34), smoothstep(.62, .85, bark)*.7);
-    vec3 c = dim(k, .10 + 1.05*lit)*(.75 + .25*z0) + vec3(1., .74, .38)*pow(lit, 9.)*.30*groove + vec3(.10, .42, .34)*smoothstep(.55, 1., u)*.55;
+    vec3 c = dim(k, .10 + 1.05*lit)*(.75 + .25*z0) + vec3(1., .74, .38)*pow(max(lit, 0.), 9.)*.30*groove + vec3(.10, .42, .34)*smoothstep(.55, 1., u)*.55;
     o = mix(o, vec4(c, 1.), on);
   }
   return o;
@@ -59,7 +59,7 @@ vec3 skin(float s, float b, float lit, float kind, float px) {
   k = mix(k, k*vec3(.55, .40, .60), step(m, .22));
   float tip = (f.x + f.y)*.5, edge = min(min(f.x, f.y), min(1. - f.x, 1. - f.y));
   k = dim(k, .16 + .62*lit + .42*lit*tip)*(.62 + .38*smoothstep(0., .10 + px*6., edge));
-  return k + mix(vec3(.6, 1., .9), vec3(1., .9, .7), .5)*pow(lit, 7.)*.42*smoothstep(.2, .8, tip);
+  return k + mix(vec3(.6, 1., .9), vec3(1., .9, .7), .5)*pow(max(lit, 0.), 7.)*.42*smoothstep(.2, .8, tip);
 }
 vec4 mid(vec2 p) {
   // bodies that glide along their own path; where they meet, one goes over the other and further on under it
@@ -76,7 +76,7 @@ vec4 mid(vec2 p) {
     float b = asin(clamp(u, -1., 1.))/1.5708, s = (y + .32*dx*(p.x - x0)*k)/(.62 + .1*sin(me)) - P*.42*way;
     float lit = clamp(dot(vec3(u*k, -u*dx*k, h), vec3(-.45, .50, .74)), 0., 1.);
     vec3 c = skin(mod(s, 226.), b, lit, mod(me, 3.), 7./(U*w));
-    c += vec3(.05, .55, .50)*pow(1. - h, 3.)*.55;
+    c += vec3(.05, .55, .50)*pow(max(1. - h, 0.), 3.)*.55;
     float wg = on*exp(min(hi, 3.)*16.);
     sum += c*wg; all += wg; top = max(top, on);
   }
@@ -101,10 +101,10 @@ vec4 high(vec2 p) {
     float near = 6. - float(i) + part, id = mod(base - 6. + float(i), 60.) , size = .115*exp((near + 1.)*.60), y = r/size;
     if (y < .42) continue;
     float px = 1./(U*size), h0 = rand(id), turn_ = (mod(id, 2.) - .5)*P*.05 + h0*6., many = 7. + floor(h0*3.), w = TAU/many, v = v0 + turn_;
-    float wave = .5 + .5*sin(near*1.5 - P*1.05), deep = smoothstep(6.4, 1.2, near), seen = smoothstep(7., 5.6, near);
-    if (y > 1.95 && seen > .99) { left *= .06; break; }
+    float wave = .5 + .5*sin(near*1.5 - P*1.05), deep = smoothstep(6.4, 1.2, near), seen = smoothstep(7., 5.6, near)*smoothstep(0., .7, near);
     vec3 k = five(id*.23, vec3(.06, .56, .26), vec3(.02, .46, .52), vec3(.42, .54, .06), vec3(.52, .08, .40), vec3(.10, .26, .60));
     vec3 inside = five(id*.23 + .45, vec3(1., .62, .12), vec3(1., .30, .30), vec3(.16, 1., .72), vec3(.85, .30, 1.), vec3(1., .80, .30));
+    if (y > 1.95 && seen > .99) { col += dim(k, .1)*.25*left; left = 0.; break; }
     vec4 o = vec4(0.);
     // a serpent winds through the wreath
     float path = 1.34 + .20*sin(3.*v + id + P*.22) + .07*sin(5.*v - P*.3), dy = .60*cos(3.*v + id + P*.22) + .35*cos(5.*v - P*.3), th = .150, u = (y - path)/th/sqrt(1. + dy*dy/(y*y));
@@ -120,7 +120,7 @@ vec4 high(vec2 p) {
       float av = v - a*w; vec2 q = vec2(sin(av), -cos(av))*y + vec2(0., 2.05);       // the root is on the rim, the tip points inward
       q = rot(-lean)*q; q.x += .10*q.y*q.y*(me - .5);
       float len = 1.25 + .42*me, t = q.y/len; if (t <= 0. || t >= 1.) continue;
-      float ax = abs(q.x), rib = t*7. - ax*4.2, cut = smoothstep(.0, .22, abs(fract(rib) - .5)*1.0 - .02), wide = 1.06*pow(t, .55)*pow(1. - t, .62)*.80;
+      float ax = abs(q.x), rib = t*7. - ax*4.2, cut = smoothstep(.0, .22, abs(fract(rib) - .5)*1.0 - .02), wide = 1.06*pow(max(t, 0.), .55)*pow(max(1. - t, 0.), .62)*.80;
       float d = ax - wide*mix(.50, 1., cut), o2 = ink(d, px*2.4); if (o2 <= 0.) continue;
       float vein = smoothstep(.10, .0, abs(fract(rib + .5) - .5) - .01), rim = smoothstep(.05, .0, abs(d));
       float light = .30 + .42*smoothstep(-.35, .35, q.x*cos(a*w - turn_ + 2.4)) + .30*fract(rib);

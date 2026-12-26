@@ -42,11 +42,11 @@ vec4 low(vec2 p) {
     float l = max(dot(vec3(l2, n.z), normalize(vec3(.35, -.45, .75))), 0.), kind = rand(mod(id, 173.));
     vec3 tone = kind < .5 ? vec3(1., .46, .08) : kind < .78 ? vec3(1., .92, .80) : vec3(.18, .48, 1.);
     c += tone*exp(-bd*.9)*.34*(1. - on)*here*(1. - L);
-    c = mix(c, tone*(.42 + 1.0*l) + pow(l, 24.)*.7, on);
+    c = mix(c, tone*(.42 + 1.0*l) + pow(max(l, 0.), 24.)*.7, on);
   }
   // the capsule: clear at the open end, so the beads inside can be seen
   float cap = box(vec2(s, side), vec2(1.12, .44), .44), px = 1.3/U;
-  float z = sqrt(max(1. - side*side/.1936, 0.)), shine = smoothstep(.10, .0, abs(side + .20))*smoothstep(1.0, .7, abs(s)), edge = pow(1. - z, 2.);
+  float z = sqrt(max(1. - side*side/.1936, 0.)), shine = smoothstep(.10, .0, abs(side + .20))*smoothstep(1.0, .7, abs(s)), edge = sq(1. - z);
   vec2 g = vec2(s, side)*7.2 + vec2(-P*.18, 0.); g.x += .5*mod(floor(g.y), 2.); vec2 gi = floor(g), gf = fract(g) - .5; float gk = hash(vec2(mod(gi.x, 131.), gi.y));
   float gd = length(gf)/.46; vec3 bt = gk < .5 ? vec3(1., .50, .12) : gk < .8 ? vec3(1., .93, .82) : vec3(.25, .52, .95);
   vec3 inside = mix(c*.72 + vec3(.10, .07, .08), bt*(.35 + .65*clamp(1. - length(gf - vec2(.12, .10))*1.6, 0., 1.)), smoothstep(1.05, .92, gd)*smoothstep(.98, .60, s));

@@ -6,7 +6,7 @@
 LOOKS.nitrous = { lift: 0.5, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .24), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .24), pow(max(t, 0.), .75)) : c;
 }
 vec3 film(float t) { return five(t, vec3(.45, .92, 1.), vec3(.70, .66, 1.), vec3(1., .66, .86), vec3(1., .92, .72), vec3(.55, 1., .86)); } // silver with a breath of every colour
 vec4 low(vec2 p) {
@@ -27,7 +27,7 @@ vec4 low(vec2 p) {
     float on = ink(d - r0, w);
     if (on > 0.) {
       vec2 u = g/r0; float rim = smoothstep(.62, 1., e), v = atan(u.y, u.x), lit = dot(u, vec2(-.55, .83));
-      vec3 b = c*(.80 + .10*lit) + film(v/TAU + e*.8 + me + P*.05)*(.10 + .62*pow(rim, 2.4))*(.55 + .45*abs(lit));
+      vec3 b = c*(.80 + .10*lit) + film(v/TAU + e*.8 + me + P*.05)*(.10 + .62*pow(max(rim, 0.), 2.4))*(.55 + .45*abs(lit));
       b += vec3(.95, 1., 1.)*(smoothstep(.17, .08, length((u - vec2(-.40, .48))*vec2(1., 1.5)))*(.80 - .3*L) + smoothstep(.10, .03, length(u - vec2(.38, -.50)))*.30);
       b += vec3(.9, .97, 1.)*smoothstep(w/r0*2.2, 0., abs(e - .975))*.65;
       c = mix(c, b, on*(.45 + .275*l));
@@ -42,8 +42,8 @@ vec4 mid(vec2 p) {
     float f = float(i);
     vec2 o = p - (f < .5 ? vec2(1.0, 1.2) : f < 1.5 ? vec2(-3.5, -4.7) : f < 2.5 ? vec2(-3.7, 1.7) : f < 3.5 ? vec2(1.3, -4.2) : vec2(-1.7, 3.5)) - .16*vec2(sin(P*.21 + f), cos(P*.17 + f*2.));
     float r = length(o), gap = 1.42 - .08*f, x = (r - P*.31)/gap + f*.37, k = mod(floor(x), 8.), g = fract(x), lit = .60 + .40*dot(o/(r + .01), vec2(-.55, .83));
-    float loud = (.45 + .55*pow(.5 + .5*cos(k*TAU/8. + f*1.3), 2.))*exp(-r*.17)*smoothstep(.25, 1.5, r);        // every eighth ring is the same again
-    float d = (1. - g)*gap, body = pow(g, 4.)*smoothstep(0., w*1.6, d), front = smoothstep(.055, .018, abs(d - .045));
+    float loud = (.45 + .55*sq(.5 + .5*cos(k*TAU/8. + f*1.3)))*exp(-r*.17)*smoothstep(.25, 1.5, r);        // every eighth ring is the same again
+    float d = (1. - g)*gap, body = pow(max(g, 0.), 4.)*smoothstep(0., w*1.6, d), front = smoothstep(.055, .018, abs(d - .045));
     float echo = smoothstep(.030, .006, abs(d - .24))*.55 + smoothstep(.024, .006, abs(d - .40))*.30;
     vec3 t = film(f*.21 + k*.125 + P*.01);
     sum += (t*(body*.46 + echo*.75) + mix(t, vec3(1.), .45)*front*1.05)*loud*lit;
@@ -59,17 +59,17 @@ float arc(vec2 o, float gap, float speed, float seed, out float lit) { // a wide
   return (smoothstep(.115, .02, abs(d)) + .22*exp(-abs(d)*5.))*worn;
 }
 vec4 high(vec2 p) {
-  vec2 q = (gl_FragCoord.xy - vec2(.46, .52)*R)/U, b = R/U*.5; float breath = .5 + .5*sin(P*.42), l1, l2;   // slower than anyone should breathe
+  vec2 q = (gl_FragCoord.xy - vec2(.46, .52)*R)/U, b = R/U*.5; float breath = .5 + .5*sin(P*.42), span = 2.*b.y + 1.4, l1, l2;   // slower than anyone should breathe
   vec3 silver = mix(K, vec3(.40, .52, .66), .82), c = mix(vec3(.030, .050, .105), vec3(.075, .125, .20), .5 + .5*sin(q.x*.8 - q.y*.6 + P*.15));
   float one = arc(q + vec2(min(b.x, 3.)*1.05, b.y*.50), 1.02, .10, 3., l1), two = arc(q - vec2(min(b.x, 3.)*1.25, b.y*.75), 1.45, .065, 11., l2);   // the last echoes, from outside
   c += silver*two*(.12 + .40*l2); c = mix(c, silver*(.16 + 1.25*l1*l1), min(one, 1.)*.90);
   c += mix(K, vec3(.35, .55, .75), .5)*.10*breath*exp(-dot(q, q)*.35);        // a rest of colour
   for (int i = 0; i < 4; i++) {                                 // the bubbles no longer rise
-    float f = float(i), r0 = .24 + .22*rand(f + 2.); vec2 g = q - vec2(min(b.x, 3.)*.85*sin(f*2.3 + P*.03), mod(f*1.35 + 2. - P*.07, 6.) - 3.); float d = length(g), l = dot(g/r0, vec2(-.55, .83));
+    float f = float(i), r0 = .24 + .22*rand(f + 2.); vec2 g = q - vec2(min(b.x, 3.)*.85*sin(f*2.3 + P*.03), mod(f*span*.29 + 2. - P*.07, span) - span*.5); float d = length(g), l = dot(g/r0, vec2(-.55, .83));
     c = mix(c, c*.75 + silver*(.06 + .75*smoothstep(.028, .004, abs(d - r0))*(.35 + .65*max(l, 0.))) + silver*smoothstep(.16, .06, length(g/r0 - vec2(-.38, .46)))*.7, ink(d - r0 - .015, 1./U)*.9);
   }
   // and the dark comes in from every side
-  vec2 k = abs(q + .18*vec2(sin(q.y*1.3 + P*.13), cos(q.x*1.6 - P*.11)))/(vec2(min(b.x, 3.4), b.y)*(.90 + .20*breath)); float edge = pow(pow(k.x, 3.) + pow(k.y, 3.), .3333), see = smoothstep(1.12, .30, edge);
+  vec2 k = abs(q + .18*vec2(sin(q.y*1.3 + P*.13), cos(q.x*1.6 - P*.11)))/(vec2(min(b.x, 3.4), b.y)*(.90 + .20*breath)); float edge = pow(max(pow(max(k.x, 0.), 3.) + pow(max(k.y, 0.), 3.), 0.), .3333), see = smoothstep(1.12, .30, edge);
   c = mix(vec3(.006, .010, .026), c, see);
   return vec4(day(c*(1. + 1.1*L), vec3(.30, .37, .54)), 1.);
 }` };

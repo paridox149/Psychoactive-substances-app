@@ -15,10 +15,11 @@ vec4 low(vec2 p) {
   for (int i = 0; i < 4; i++) {
     float k = k0 + float(i) - 1.5 + .5, at = (k + go)*gap, me = mod(k, 40.); // the ring's own number and how far it has come
     if (at < .05) continue;
-    float many = 3. + mod(me*3., 5.) + floor(at*.8), swing = sin(many*v + me*1.7 + P*.10), life = smoothstep(.1, 1., at)*exp(-at*.12);
+    float many = 3. + mod(me*3., 5.) + floor(at*.8), more = smoothstep(.35, 1., fract(at*.8)); // the farther out, the more bellies: a new one grows in slowly
+    float swing = mix(sin(many*v + me*1.7 + P*.10), sin((many + 1.)*v + me*1.7 + P*.10), more), life = smoothstep(.1, 1., at)*exp(-at*.12);
     float A = (.05 + .24*abs(swing))*life, d = r - at - .05*sin(3.*v + me)*at*.3, e = abs(d)/A;
     vec3 k_ = mix(vec3(1., .42, .30), vec3(1., .82, .52), .5 + .5*sin(me*2.1)), rose = mix(k_, vec3(1., .45, .58), .5 + .5*sin(v*2. + me));
-    float veil = smoothstep(1.06, .92, e)*(.16 + .62*pow(min(e, 1.), 5.));       // where it swings so fast that only a veil is left
+    float veil = smoothstep(1.06, .92, e)*(.16 + .62*pow(max(min(e, 1.), 0.), 5.));       // where it swings so fast that only a veil is left
     c = mix(c + rose*veil*life*1.1, mix(c, rose, veil*life*.8), L); a += veil*life;
     for (int j = 0; j < 3; j++) {                                               // and the string itself, three moments of it
       float s = d - swing*.29*life*sin(P*3.1 + me*2. - float(j)*.42);
@@ -65,7 +66,7 @@ vec4 mid(vec2 p) {
     vec3 k = mix(vec3(.52, .07, .40), vec3(1., .22, .42), smoothstep(.05, .75, up + .25*inner - .1));
     k = mix(k, vec3(1., .50, .42), smoothstep(.45, 1.15, up*.8 + inner*.5));
     k = mix(k, vec3(1., .74, .52), exp(-dot(n - vec2(-.05, .05), n - vec2(-.05, .05))*2.6)*.6);           // it has a light of its own
-    k += vec3(1., .70, .52)*pow(1. - h, 2.5)*(1. - open)*.8;                    // the rim, where there still is one
+    k += vec3(1., .70, .52)*pow(max(1. - h, 0.), 2.5)*(1. - open)*.8;                    // the rim, where there still is one
     c = mix(c, c*vec3(.80, .45, .50), exp(-out_*7.)*(1. - open)*.6*(1. - body));
     c = mix(c, mix(vec3(1., .30, .40), vec3(1., .62, .44), smoothstep(0., 1.3, out_)), stream*.90*(1. - body));
     c = mix(c, k, body);

@@ -14,7 +14,7 @@ vec4 low(vec2 p) {
   vec3 c = mix(vec3(1., .56, .10), vec3(.96, .30, .26), smoothstep(.25, .95, h));
   c = mix(c, vec3(.50, .52, .10), smoothstep(.55, 1., g)*.55);
   c = mix(c, vec3(.62, .16, .42), smoothstep(.45, .0, g)*.55);
-  float light = .20 + .56*pow(.35*h + .65*g, 1.5)*(1. + .22*breath);
+  float light = .20 + .56*pow(max(.35*h + .65*g, 0.), 1.5)*(1. + .22*breath);
   float grain = noise(vec2(q.x*5. + q.y*3., (q.y - q.x*.4)*46.));  // the grain of a surface seems closer than usual
   if (L > .5) return vec4(mix(vec3(1., .93, .80), c, .15 + .75*light)*(.94 + .06*grain), .92);
   return vec4(c*light*(.80 + .32*grain), .92);

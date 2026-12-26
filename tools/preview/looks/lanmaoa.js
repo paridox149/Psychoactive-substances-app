@@ -20,12 +20,14 @@ vec4 person(vec2 q, float t, float seed, float px) {
   return vec4(k, on);
 }
 // people in a row. q.x along the line they walk on, q.y up from it; gap between them, h their height, v their speed, many: how full the row is, wave: how high the line goes up and down
+float END = 1e3; // how far from the middle of the line they still walk; there each one fades as a whole
 vec4 march(vec2 q, float gap, float h, float v, float seed, float many, float wave, float px) {
   if (q.y < -.1*h - wave || q.y > 1.3*h + wave) return vec4(0.); float way = v < 0. ? -1. : 1., x = (q.x - v*P)*way, n = floor(x/gap), id = mod(n, 89.) + seed*7.3, me = rand(id); if (rand(id + 40.) > many) return vec4(0.);
-  float big = h*(.84 + .28*rand(id + 9.)), at = (n + .5 + .16*(me - .5))*gap, y = wave > 0. ? q.y - wave*cos((at*way + v*P)*10.472) : q.y; return person(vec2(x - at, y)/big, abs(v)*P/big*7. + me*TAU, me, px/big);
+  float big = h*(.84 + .28*rand(id + 9.)), at = (n + .5 + .16*(me - .5))*gap, y = wave > 0. ? q.y - wave*cos((at*way + v*P)*10.472) : q.y; vec4 k = person(vec2(x - at, y)/big, abs(v)*P/big*7. + me*TAU, me, px/big);
+  k.a *= smoothstep(END, END - .4*h, abs(at*way + v*P)); return k;
 }
 vec4 pores(vec2 q, out vec2 g, out float id) { // the spongy underside: round, uneven holes in rows. Returns colour and height
-  vec2 r = vec2(.60, 1.0392), a = mod(q, r) - .5*r, b = mod(q - .5*r, r) - .5*r; g = dot(a, a) < dot(b, b) ? a : b; id = hash(floor((q - g)*vec2(3.4, 1.93) + .5) + 7.);
+  vec2 r = vec2(.60, 1.0392), a = mod(q, r) - .5*r, b = mod(q - .5*r, r) - .5*r; g = dot(a, a) < dot(b, b) ? a : b; id = hash(floor((q - g)/vec2(.30, .5196) + .5) + 7.);
   vec2 z = g*vec2(1., 1.06 + .22*(id - .5)); float l = length(z), R_ = .150 + .075*id + .012*sin(atan(z.y, z.x)*3. + id*20.) + .012*sin(z.x*17. + z.y*13. + id*9.), d = l - R_; vec2 n = z/max(l, .001); float lamp = dot(n, vec2(-.62, .78));
   vec3 wall = mix(vec3(.92, .62, .10), vec3(1., .90, .36), smoothstep(-.4, .6, lamp*smoothstep(.12, .0, d) + .2)); wall *= .90 + .10*smoothstep(.0, .07, d) + .13*lamp*smoothstep(.12, .0, d);
   float deep = smoothstep(.05, -.75*R_, d); vec3 dip = mix(vec3(.78, .55, .12), vec3(.68, .47, .13), noise(q*5.)); dip *= 1. - .16*lamp*smoothstep(-.9*R_, .0, d); // a shallow dimple with a floor like velvet
@@ -53,11 +55,14 @@ vec4 mid(vec2 p) {
     float e = length(vec2(q.x, q.y*3.1))/R_; on = ink((e - 1.)*R_*.33, px)*step(q.y, .02); if (on > 0.) { vec2 g = vec2(q.x*8./(1. + .30*q.y), q.y*19.); g.x += .5*mod(floor(g.y), 2.); g = fract(g) - .5; float hole = smoothstep(.40, .22, length(g*vec2(1., 1.1))); vec3 k = mix(vec3(1., .80, .24), vec3(.62, .32, .05), hole)*(.40 + .60*smoothstep(1., .3, e))*(1. - .35*q.x/R_); c = mix(c, mix(k, mist, far*.35), on); }
     // the red cap
     on = ink(r - R_, px)*smoothstep(-.02 - px, -.02 + px, q.y + .05*(1. - q.x*q.x/R_/R_)); vec2 n = q/R_; float z = sqrt(max(1. - dot(n, n), 0.)), lamp = clamp(dot(vec3(n, z), vec3(-.52, .62, .59)), 0., 1.);
-    if (on > 0.) { vec3 k = mix(vec3(.26, .02, .12), vec3(.94, .17, .12), lamp*lamp*.55 + lamp*.45); k = mix(k, vec3(1., .54, .30), pow(lamp, 10.)*.60); k *= 1. + .20*(noise(rot(.7)*vec2(v*3.4, r*1.3) + me*9.) - .5)*smoothstep(.2, .8, r/R_); k += vec3(1., .42, .16)*smoothstep(.10, .0, R_ - r)*.35*(.3 + .7*lamp); c = mix(c, mix(k, mist, far*.40), on); }
+    if (on > 0.) { vec3 k = mix(vec3(.26, .02, .12), vec3(.94, .17, .12), lamp*lamp*.55 + lamp*.45); k = mix(k, vec3(1., .54, .30), pow(max(lamp, 0.), 10.)*.60); k *= 1. + .20*(noise(rot(.7)*vec2(v*3.4, r*1.3) + me*9.) - .5)*smoothstep(.2, .8, r/R_); k += vec3(1., .42, .16)*smoothstep(.10, .0, R_ - r)*.35*(.3 + .7*lamp); c = mix(c, mix(k, mist, far*.40), on); }
     // and the people who march over it: along the top, and on a path across the red
     if (q.y > -.05) {
-      float R2 = R_*.60; vec4 k = march(vec2(v*R2, r - R2) + vec2(-.05, .06), h*.82, h*.92, -way*.17, f + 9., .90, 0., .07); k.a *= smoothstep(0., .12, q.y); c *= 1. - .45*k.a; k = march(vec2(v*R2, r - R2), h*.82, h*.92, -way*.17, f + 9., .90, 0., px); k.a *= smoothstep(0., .12, q.y); c = mix(c, mix(k.rgb, mist, far*.35), k.a);
-      k = march(vec2(v*R_, r - R_ + .02), h*.80, h, way*.21, f + cell*.31, .94, 0., px); c = mix(c, mix(k.rgb, mist, far*.35), k.a);
+      float R2 = R_*.60; END = 1.27*R2; vec4 k = march(vec2(v*R2, r - R2) + vec2(-.05, .06), h*.82, h*.92, -way*.17, f + 9., .90, 0., .07); k.a *= smoothstep(0., .12, q.y); c *= 1. - .45*k.a; k = march(vec2(v*R2, r - R2), h*.82, h*.92, -way*.17, f + 9., .90, 0., px); k.a *= smoothstep(0., .12, q.y); c = mix(c, mix(k.rgb, mist, far*.35), k.a);
+    }
+    for (int j = 0; j < 2; j++) { // along the rims of the two nearest caps, always in the same order, because their people reach into each other's place
+      float n2 = floor(x/step_), k2 = n2 + abs(float(j) - mod(n2, 2.)), me2 = rand(k2*3.7 + f*11.), R3 = (1.20 + .38*f)*(.94 + .10*me2); vec2 z2 = vec2(x - k2*step_, p.y - y0 - .25*(me2 - .5));
+      float r3 = length(z2); if (z2.y < -.05 || r3 < R3 - .2 || r3 > R3 + 1.2*h) continue; END = 1.28*R3; vec4 k = march(vec2(atan(z2.x, z2.y)*R3, r3 - R3 + .02), h*.80, h, (mod(k2 + f, 2.) < .5 ? 1. : -1.)*.21, f + k2*.31, .94, 0., px); c = mix(c, mix(k.rgb, mist, far*.35), k.a);
     }
   }
   return vec4(day(c), 1.);

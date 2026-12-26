@@ -41,7 +41,7 @@ vec4 mid(vec2 p) {
     if (i > 0) at.x += .30*sin(t*1.7); float R_ = (i == 0 ? 1.15 : i == 1 ? .95 : i == 2 ? 1.10 : i == 3 ? 1.35 : 1.6)*(1. + .05*sin(P*.4 + f*2.));
     vec2 z = q - at; float rz = length(z)/R_; if (rz > 1.55) continue; z = rot(t*1.6)*z;
     vec3 k = neon(f*.4 + P*.012), k2 = neon(f*.4 + .4 + P*.012); float d = stars(z, n, m, R_), d2 = rz < 1. ? stars(rot(-t*.9)*z, n, m, R_*.52) : 9., d3 = abs(rz - 1.)*R_, core = exp(-rz*rz*(i == 0 ? 60. : 22.));
-    float glass = smoothstep(1., .92, rz), w = .030; // the facets between the lines are panes of coloured glass
+    float glass = smoothstep(1., L > .5 ? .45 : .92, rz), w = .030; // the facets between the lines are panes of coloured glass
     if (L > .5) { float o = clamp(smoothstep(w*1.2, w*.5, d) + .35*exp(-d*7.), 0., 1.), o2 = clamp(smoothstep(w, w*.4, d2) + .3*exp(-d2*8.), 0., 1.); c = mix(c, k, glass*.16); c = mix(c, k, o); c = mix(c, k2, max(o2, core*.8)); }
     else c = max(c*(1. - .3*glass), k*glass*(.10 + .16*exp(-d*2.4)) + tube(d, k, w)) , c = max(c, tube(d2, k2, w*.75)*.95 + k2*core*.75), c = max(c, k2*smoothstep(.018, .004, d3)*.6);
   }

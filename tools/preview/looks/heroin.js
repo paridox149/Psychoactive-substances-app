@@ -20,8 +20,8 @@ vec4 low(vec2 p) {
   for (int i = 0; i < 4; i++) {
     float f = float(i), near = f/3., x = p.x*(1.05 - .16*f) + f*1.7;
     float mid_ = .85*sin(x*.62 - P*.34 + f*.5) + .26*sin(x*1.37 - P*.21 + f) + (f - 1.5)*.62;
-    float wide = .30 + (1.15 + .1*f)*sqrt(.012 + .988*pow(cos(x*.42 - P*.13 + f*.8), 2.)), y = (p.y - mid_)/wide, k = abs(y);
-    float veil = smoothstep(1.03, .94, k)*(.20 + .60*pow(k, 5.) + .25*(.5 + .5*sin(y*9. + x*1.6 + f*2.)))/(.55 + .55*wide);
+    float wide = .30 + (1.15 + .1*f)*sqrt(.012 + .988*sq(cos(x*.42 - P*.13 + f*.8))), y = (p.y - mid_)/wide, k = abs(y);
+    float veil = smoothstep(1.03, .94, k)*(.20 + .60*pow(max(k, 0.), 5.) + .25*(.5 + .5*sin(y*9. + x*1.6 + f*2.)))/(.55 + .55*wide);
     float glow = exp(-k*k*1.4);
     vec3 tone = mix(vec3(1., .40, .10), vec3(1., .66, .22), .5 + .5*sin(x*.8 + f*2.1 - P*.2));
     tone = mix(tone, vec3(.92, .26, .30), smoothstep(-.2, 1., y)*.6);
@@ -38,9 +38,9 @@ vec3 coal(vec2 q, float r, float seed, float hot, float ash, out float on) {
   if (on < .001) return vec3(0.);
   vec2 s = q*(1.5 - .5*z)*2.1 + seed*7.;
   float n = noise(s)*.62 + noise(rot(.6)*s*2.3 + 7.1)*.38, crust = smoothstep(.30, .72, n), crack = exp(-abs(n - .56)*34.), flick = noise(s*.5 + P*.22);
-  float h = hot*(.06 + .30*crack + 1.02*pow(1. - crust, 1.25)*(.40 + .85*flick) + .20*(1. - z)*(1. - .5*q.y));
+  float h = hot*(.06 + .30*crack + 1.02*pow(max(1. - crust, 0.), 1.25)*(.40 + .85*flick) + .20*(1. - z)*(1. - .5*q.y));
   vec3 cold = mix(vec3(.10, .12, .19), vec3(.52, .58, .74), ash*(.25 + .75*crust))*(.20 + .85*clamp(dot(vec3(q, z), vec3(-.42, .62, .55)), 0., 1.));
-  return heat(h)*(.22 + 1.05*h) + cold*ash + vec3(1., .40, .12)*pow(l, 6.)*hot*.34;
+  return heat(h)*(.22 + 1.05*h) + cold*ash + vec3(1., .40, .12)*pow(max(l, 0.), 6.)*hot*.34;
 }
 float nod(float t) { t = fract(t); return t < .68 ? smoothstep(0., .68, t) : 1. - smoothstep(.68, 1., t); } // sinks slowly, catches itself quickly
 vec4 mid(vec2 p) {

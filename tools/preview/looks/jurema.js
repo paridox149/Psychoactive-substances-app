@@ -62,11 +62,12 @@ vec4 mid(vec2 p) {
   return vec4(day(c), 1.);
 }
 float tree(vec2 q, float seed, float wind) { // a thorn tree with its foot at 0. Each branch parts in two, and each of them again. Returns how far q is from it
-  float d = 9., s = 1., me = seed;
+  float d = 9., s = 1., me = seed, room = 9., next = 9.; // room: how far it is to the middle line of an older branch. A twig that gets there ends in a point
   for (int n = 0; n < 6; n++) {
-    me = fract(me*7.31 + .37); float y = clamp(q.y, n == 0 ? -7. : 0., 1.), f = fract(y*4. + step(0., q.x)*.5 + seed) - .3, spine = max(0., 1. - abs(f)*(f < 0. ? 3.6 : 2.1));
-    d = min(d, (length(vec2(q.x, q.y - y)) - .092 + .030*max(y, 0.) - .15*spine*spine*spine*step(n == 0 ? -7. : .02, q.y)*step(q.y, .98))*s);
-    q.y -= .95; q += vec2(-q.y, q.x)*((me - .5)*.36 + wind); float hand = step(0., q.x); q.x = abs(q.x); q = mat2(.888, .460, -.460, .888)*q/.75; q += vec2(-q.y, q.x)*(fract(me*3.7 + hand*.47) - .5)*.50; s *= .75; if (dot(q, q) > 9.8 - 2.05*float(n)) break; // the rest of the tree ends before it gets here // .46 = the sine of the angle between two branches
+    float slim = smoothstep(.0, .06, room); room = min(room, next);
+    me = fract(me*7.31 + .37); float y = clamp(q.y, n == 0 ? -7. : 0., 1.), f = fract(y*4. + step(0., q.x)*.5 + seed) - .3, spine = max(0., 1. - abs(f)*(f < 0. ? 3.6 : 2.1))*(n == 0 ? 1. : smoothstep(.10, .34, next/s)); // no thorns in the fork
+    d = min(d, (length(vec2(q.x, q.y - y)) - (.092 - .030*max(y, 0.) + .15*spine*spine*spine*(n == 0 ? 1. : smoothstep(0., .14, q.y))*smoothstep(1., .84, q.y))*slim)*s + .05*(1. - slim));
+    q.y -= .95; q += vec2(-q.y, q.x)*((me - .5)*.36 + wind); float hand = step(0., q.x), out_ = smoothstep(.1, .8, length(q)); q.x = abs(q.x); next = q.x*s; q = mat2(.888, .460, -.460, .888)*q/.75; q += vec2(-q.y, q.x)*(fract(me*3.7 + hand*.47) - .22)*.46*out_; s *= .75; if (dot(q, q) > 9.8 - 2.05*float(n)) break; // the rest of the tree ends before it gets here // .46 = the sine of the angle between two branches
   }
   return d;
 }

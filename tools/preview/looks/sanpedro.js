@@ -33,11 +33,11 @@ vec4 slice(vec2 q, float R_, float n, float spin, float seed) { // the cut: waxy
 vec4 low(vec2 p) {
   vec2 s = gl_FragCoord.xy/R; float y = s.y + .04*sin(p.x*.6 + P*.1);
   vec3 c = mix(vec3(.01, .12, .22), vec3(.10, .22, .50), smoothstep(-.1, .40, y)); c = mix(c, vec3(.74, .22, .46), smoothstep(.34, .66, y)); c = mix(c, vec3(1., .52, .30), smoothstep(.60, .86, y)); c = mix(c, vec3(1., .78, .40), smoothstep(.84, 1.1, y));
-  float ray = noise(vec2(atan(p.y - 2.6, p.x + 1.)*5.5, P*.09)); c += vec3(1., .72, .38)*ray*ray*.24*smoothstep(-.2, 1., y);
+  vec2 dawn = vec2(p.x + 1., 3.6 - p.y); float ray = noise(vec2(atan(dawn.x, dawn.y)*5.5 + 9., P*.09)); c += vec3(1., .72, .38)*ray*ray*.24*smoothstep(-.2, 1., y)*smoothstep(.6, 3.6, length(dawn));
   float hush = 0.; vec4 o = vec4(0.);
   for (int i = 0; i < 8; i++) {
     float f = float(i); vec3 a = i == 0 ? vec3(-3.3, -2.05, 1.25) : i == 1 ? vec3(-.05, -4.3, 1.45) : i == 2 ? vec3(0., 0., 1.85) : i == 3 ? vec3(-3.0, 1.9, .82) : i == 4 ? vec3(-2.6, -5.2, .95) : i == 5 ? vec3(3.9, -1.5, 1.7) : i == 6 ? vec3(6.9, .7, 1.25) : vec3(6.6, -3.4, 1.4);
-    a.xy += .10*vec2(sin(P*.23 + f*2.), cos(P*.19 + f*3.)); vec2 q = p - a.xy; float r = length(q); if (r > a.z*1.7) continue;
+    a.xy += .10*vec2(sin(P*.23 + f*2.), cos(P*.19 + f*3.)); vec2 q = p - a.xy; float r = length(q); if (r > a.z*1.56 + .32) continue;
     hush = max(hush, smoothstep(1.55, .85, length(q + vec2(-.16, .24))/a.z)*.6);
     vec4 b = slice(q, a.z, i == 2 ? 7. : 6. + mod(f, 3.), (mod(f, 2.)*2. - 1.)*P*.085 + f, f);
     c = mix(c*(1. - hush*(1. - b.a)*.8), b.rgb, b.a); hush = 0.;
@@ -51,7 +51,7 @@ vec4 bloom(vec2 q, float R_, float open, float seed) { // a flower that opens at
     float wide = (k == 0 ? .085 : .150)*mix(.6, 1., open)*sqrt(clamp(y*1.7, 0., 1.))*(1. - pow(clamp(y, 0., 1.), 5.)), d = max(abs(x) - wide, r - len), on = ink(d, px); if (on <= 0.) continue;
     float lit = .5 + .5*cos(id*w - v + v - seed - 2.1), crease = smoothstep(.03, .0, abs(x))*.22;
     vec3 k_ = k == 0 ? mix(vec3(.50, .26, .16), vec3(.62, .66, .30), y) : mix(vec3(.60, .86, .34), vec3(1., .98, .90), smoothstep(.05, .55, y));
-    float sh = clamp(.10 + .50*lit + .55*smoothstep(-wide, wide, x) - crease - (k == 1 ? .18 : 0.), 0., 1.); vec3 c = k == 0 ? k_*(.45 + .6*sh) : mix(k_*vec3(.46, .56, .78), k_, sh);
+    float sh = clamp(.10 + .50*lit + .55*smoothstep(-wide - .001, wide + .001, x) - crease - (k == 1 ? .18 : 0.), 0., 1.); vec3 c = k == 0 ? k_*(.45 + .6*sh) : mix(k_*vec3(.46, .56, .78), k_, sh);
     o = vec4(mix(o.rgb*(1. - .45*on), c, on), max(o.a, on));
   }
   float a = fract(v*26./TAU) - .5, many = smoothstep(.34, .10, abs(a))*smoothstep(.40, .34, r/mix(.5, 1., open))*smoothstep(.06, .12, r); // stamens
@@ -72,7 +72,7 @@ vec4 mid(vec2 p) {
   // the two kinds of gaps, above and below: one flower each
   for (int i = 0; i < 6; i++) {
     float t = (float(i)*60. + 30.)*TAU/360.; vec2 at = g*.57735*vec2(cos(t), sin(t)), z = q - at; if (dot(z, z) > 1.1) continue;
-    vec2 w = p - z; float h = hash(floor(w*7. + .5)), up = smoothstep(-.55, .65, sin(P*.27 + h*TAU*3.));
+    vec2 w = p - z; float h = hash(floor(w/vec2(g*.5, g*.28867513) + .5)), up = smoothstep(-.55, .65, sin(P*.27 + h*TAU*3.));
     if (h < .30) continue;
     float R2 = .84, sh = smoothstep(1.25, .6, length(z + vec2(-.06, .09))/R2/mix(.6, 1., up)); vec4 fl = bloom(z, R2, up, h*20. + .05*sin(P*.4));
     c = mix(c*(1. - .5*sh*(1. - fl.a)), fl.rgb, fl.a);
@@ -98,7 +98,7 @@ vec4 high(vec2 p) {
     float f = float(i), rise = (.10 - .115*f)*tall, amp = (.62 - .05*f)*(1. + .10*beat); if (q.y > rise + amp*1.75) continue;
     float x = p.x*(.42 + .10*f) + f*7.3 + P*.012*(f + 1.), h = rise + amp*((noise(vec2(x, f)) - .5)*2.3 + (noise(vec2(x*2.6, f + 9.)) - .5)*.8 + (noise(vec2(x*7., f + 3.)) - .5)*.16), d = q.y - h, on = ink(d, 1./U); if (on <= 0.) continue;
     float down = -d, fold = noise(vec2(x*4.2 + down*.7, down*.55 + f*3.)) + .5*noise(vec2(x*9. - down*1.2, down*1.3)), m = down*2.1 + fold*1.5 + P*.20, g = fract(m);
-    vec3 far = mix(vec3(.84, .22, .46), vec3(.02, .18, .24), pow(f/4., .7)), k = mix(vec3(1., .60, .36), vec3(.16, .80, .50), f/4.);
+    vec3 far = mix(vec3(.84, .22, .46), vec3(.02, .18, .24), pow(max(f/4., 0.), .7)), k = mix(vec3(1., .60, .36), vec3(.16, .80, .50), f/4.);
     vec3 e = mix(far*.50, far, smoothstep(.45, 1.0, fold)) + k*smoothstep(.0, .8, g)*smoothstep(1., .86, g)*(.26 + .10*beat)*exp(-down*.35) + k*exp(-down*16.)*.55;
     col += e*on*left; left *= 1. - on;
   }

@@ -30,7 +30,7 @@ vec4 sand(vec2 p, float mood) {
   float lit = max(dot(n, sun), 0.), side = smoothstep(.16, .78, lit);
   vec3 gold = mix(vec3(1., .66, .26), vec3(1., .50, .34), mood), dark = mix(vec3(.30, .12, .24), vec3(.34, .09, .26), mood);
   if (L > .5) dark = mix(vec3(.80, .52, .56), vec3(.82, .46, .60), mood);
-  vec3 c = mix(dark, gold, side)*(.52 + .62*lit + .06*rip*soft) + vec3(1., .82, .52)*pow(lit, 6.)*.30;
+  vec3 c = mix(dark, gold, side)*(.52 + .62*lit + .06*rip*soft) + vec3(1., .82, .52)*pow(max(lit, 0.), 6.)*.30;
   c += mix(vec3(.10, .06, .16), vec3(.14, .05, .12), mood)*(1. - side);
   if (mood > .5) { // dots that run in swarms, stop short and turn
     for (int i = 0; i < 2; i++) {
@@ -54,9 +54,9 @@ vec4 high(vec2 p) {
     float id = n + float(j), m = rand(mod(id, 61.) + 11.), kind = mod(id, 3.);     // 0 = dry, 1 = a little, 2 = far too much
     float t = P/(26. + 7.*m) + m, w = fract(t), fill = kind < .5 ? 0. : smoothstep(0., .45, w)*smoothstep(1., .80, w);
     float head = tall*(1.15 - 1.5*smoothstep(.0, .42, w)), here = smoothstep(-.15, 1.6, s.y - head);
-    float half_ = sqrt(clamp((s.y - head)*1.6, 0., 1.))*(kind < 1.5 ? .10 : .20 + .62*fill*(.72 + .28*sin(s.y*1.1 + id*2. + P*.12)))*step(.5, kind);
-    float u = f - float(j), edge = half_ + .035*sin(s.y*3.3 + id*4.) *here - abs(u);
-    if (half_ > .02) { deep = max(deep, smoothstep(0., .30, edge)); wet = max(wet, smoothstep(-.012, .012, edge)); d0 = min(d0, abs(edge)); shade = max(shade, exp(-max(-edge, 0.)*9.)*min(here*3., 1.)); }
+    float half_ = sqrt(clamp((s.y - head)*1.6, 0., 1.))*(kind < 1.5 ? .10 : .20 + .62*fill*(.72 + .28*sin(s.y*1.1 + id*2. + P*.12)))*step(.5, kind)*smoothstep(1., .84, w); // it runs dry before the next flood
+    float u = f - float(j), edge = half_ + .035*sin(s.y*3.3 + id*4.)*here*min(half_*8., 1.) - .013*smoothstep(.06, 0., half_) - abs(u);
+    if (half_ > .001) { deep = max(deep, smoothstep(0., .30, edge)); wet = max(wet, smoothstep(-.012, .012, edge)); d0 = min(d0, abs(edge)); shade = max(shade, exp(-max(-edge, 0.)*9.)*min(here*3., 1.)*smoothstep(0., .08, half_)); }
   }
   float cut = smoothstep(.30, .05, abs(f)), slope = f*smoothstep(.40, .12, abs(f))*2.6;
   float grain = noise(vec2(s.x*3. + bend*3., s.y*9.)), rip = sin((s.y*2.2 + .6*sin(x*TAU) + grain*.5)*5.);
@@ -73,7 +73,7 @@ vec4 high(vec2 p) {
     sandy *= 1. + dry*cut*(.42*smoothstep(.02, .30, gapd) - .62*smoothstep(.13, .03, gapd));
   }
   float flow = noise(vec2(x*5., s.y*.9 + P*.55)), flow2 = noise(vec2(x*11. + 3., s.y*1.6 + P*.80));
-  vec3 juice = mix(vec3(.06, .42, .44), vec3(.01, .10, .20), deep) + vec3(.05, .46, .52)*pow(flow, 3.)*.8;
+  vec3 juice = mix(vec3(.06, .42, .44), vec3(.01, .10, .20), deep) + vec3(.05, .46, .52)*pow(max(flow, 0.), 3.)*.8;
   if (L > .5) juice = mix(vec3(.30, .74, .76), vec3(.14, .52, .66), deep) + vec3(.05, .15, .15)*flow;
   juice += vec3(1., .84, .58)*(smoothstep(.62, .80, flow*.6 + flow2*.4)*.75 + smoothstep(.07, .0, abs(d0 - .055))*.45);
   sandy *= 1. - .45*shade;

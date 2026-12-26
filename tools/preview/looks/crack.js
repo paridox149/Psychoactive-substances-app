@@ -41,7 +41,7 @@ float sparks(vec2 q, vec2 foot, float age, float high) { // sparks thrown up by 
     float f = float(i), me = rand(f*7.3), you = rand(f*3.1 + 50.), t = age - me*1.9; if (t < 0.) continue;
     float up = high*(.45 + .75*you)*(1. - exp(-t*1.25)) + .10*t, life = 4.0 + 3.0*me;
     vec2 at = foot + vec2((you*7.1 - floor(you*7.1) - .5)*(.7 + 2.1*(1. - exp(-t*.8))) + .10*sin(t*3. + f), up);
-    vec2 e = q - at; e.y *= .55; s += exp(-dot(e, e)*2600.*(1. + me))*1.05*smoothstep(life, life*.5, t) + exp(-dot(e, e)*160.)*.16*smoothstep(life, life*.5, t);
+    vec2 e = q - at; e.y *= .55; s += exp(-dot(e, e)*2600.*(1. + me))*1.05*smoothstep(life, life*.5, t)*smoothstep(0., .15, t) + exp(-dot(e, e)*160.)*.16*smoothstep(life, life*.5, t)*smoothstep(0., .15, t);
   }
   return s;
 }

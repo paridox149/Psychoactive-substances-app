@@ -29,7 +29,7 @@ vec4 low(vec2 p) {
 vec4 mid(vec2 p) {
   vec2 q = rot(.80)*(p + vec2(1.3, 1.4)); q.y += .35*sin(q.x*.8 - P*.12);
   vec4 w = stream(q*.62, P*.46, 2.);
-  vec3 c = mix(vec3(.26, .08, .06), vec3(.96, .54, .10), pow(w.y, 1.3)*.8 + .15*w.z) + vec3(1., .62, .28)*w.x*.38;
+  vec3 c = mix(vec3(.26, .08, .06), vec3(.96, .54, .10), pow(max(w.y, 0.), 1.3)*.8 + .15*w.z) + vec3(1., .62, .28)*w.x*.38;
   if (L > .5) c = mix(vec3(.98, .66, .32), vec3(1., .88, .58), w.y);
   c *= .74 + .5*exp(-length(p)*.35)*(1. - L) + .26*L;
   // sparks: each follows its own thread
@@ -72,7 +72,7 @@ vec4 high(vec2 p) {
   for (int i = 0; i < 3; i++) {
     float f = float(i), t = P/(9.5 + 1.7*f) + f*.37, one = mod(floor(t), 173.), h = fract(t), seed = mod(one + f*57., 61.);
     vec2 at = all*(vec2(.12, .10) + vec2(.76, .80)*vec2(rand(seed + 1.), rand(seed + 2.)));
-    float grown = 3.3*(1. - pow(1. - min(h/.60, 1.), 2.2)), fade = smoothstep(0., .05, h)*smoothstep(1., .62, h);
+    float grown = 3.3*(1. - pow(max(1. - min(h/.60, 1.), 0.), 2.2)), fade = smoothstep(0., .05, h)*smoothstep(1., .62, h);
     if (fade < .004) continue;
     vec2 z = rot(rand(seed + 3.)*TAU)*(s - at); float r = length(z); if (r > grown) continue;
     float d = branch(z, r, seed), tip = exp(-(grown - r)*3.4), front = smoothstep(0., .35, grown - r);

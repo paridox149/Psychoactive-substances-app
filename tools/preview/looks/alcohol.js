@@ -24,7 +24,7 @@ void beads(inout vec3 c, vec2 q, float size, float seed, float go, float soft, v
   if (on <= 0.) return;
   float up = dot(z, vec2(.50, .866)), rim = smoothstep(.45, 1., d);
   vec3 b = c*(1.12 - .62*rim*smoothstep(-.35, .8, up)) + lit*(.10 + .95*rim*rim*smoothstep(.15, -.95, up));
-  b += vec3(1., .93, .74)*(exp(-dot(z - vec2(.34, .50), z - vec2(.34, .50))*(26. - 60.*min(soft, .3)))*1.1 + .55*exp(-pow((d - .93)*13., 2.))*smoothstep(.1, 1., up));
+  b += vec3(1., .93, .74)*(exp(-dot(z - vec2(.34, .50), z - vec2(.34, .50))*(26. - 60.*min(soft, .3)))*1.1 + .55*exp(-sq((d - .93)*13.))*smoothstep(.1, 1., up));
   c = mix(c, b, on*(1. - 1.2*soft));
 }
 vec4 low(vec2 p) {
@@ -55,7 +55,7 @@ vec3 glass(vec2 q) { // the drink seen from the side: lamps above, a foam edge t
     vec2 z = vec2(q.x - .25*tip, d)*5.6; z.x += .5*mod(floor(z.y), 2.); vec2 k = fract(z) - .5; // froth
     vec3 f = mix(vec3(.96, .60, .24), vec3(1.1, .92, .66), smoothstep(.42, .0, d))*(.74 + .34*smoothstep(.50, .15, length(k)));
     b = mix(b, f, foam);
-    b += vec3(1., .80, .40)*.5*exp(-pow((d - thick)*9., 2.));
+    b += vec3(1., .80, .40)*.5*exp(-sq((d - thick)*9.));
     c = mix(c, b, smoothstep(-1.2/U, 1.2/U, d));
   }
   return c;

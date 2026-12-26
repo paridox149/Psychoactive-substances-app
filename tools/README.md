@@ -27,7 +27,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | `node tools/pictures.mjs` | compares pictures of every screen before and after a change: [below](#comparing-pictures) |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
 | `node tools/preview.mjs` | puts the preview of the living backgrounds (`PLAN.md`) together in `tools/out/preview`: the guide as it is, plus the files of `tools/preview` |
-| `node tools/look.mjs sheet\|page\|check\|all <substance>` | shows and tests one living background alone while it is being made; `tools/preview/BRIEF.md` says how to make one |
+| `node tools/look.mjs sheet\|page\|check\|all <substance>` | shows and tests one living background alone while it is being made: movement, flickering lines, jumps, flashing, speed; `tools/preview/BRIEF.md` says how to make one |
 | `node tools/preview-test.mjs [same,scroll,still,flash,read,hands]` | tests that preview: every element where it is in the guide, the art unmoved by scrolling, standing still, flashing, contrast over the real pixels, touch and keyboard. The guide's own tests run on it too: `node tools/preview.mjs mescaline`, then for example `node tools/behave.mjs tools/out/preview` |
 | `node tools/icon.mjs` | draws the icons again; only when the icon should look different |
 

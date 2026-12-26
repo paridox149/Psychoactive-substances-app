@@ -39,7 +39,7 @@ vec4 mid(vec2 p) {
   if (on > 0.) {
     float dx = max(d, 0.), h = sqrt(1. - exp(-1.5*dx) + .002); vec3 N = normalize(vec3(-slope*exp(-1.5*dx)/h*.75, 1.));  // the hill the drops make together
     vec3 lamp = normalize(vec3(-.50, .68, .62)); float lit = clamp(dot(N, lamp), 0., 1.), back = clamp(dot(N, normalize(vec3(.6, -.7, .25))), 0., 1.);
-    vec3 e = dim(k, .24 + .80*lit) + k*back*.38 + k*pow(1. - h, 2.)*.18;
+    vec3 e = dim(k, .24 + .80*lit) + k*back*.38 + k*sq(1. - h)*.18;
     float shine = pow(clamp(dot(reflect(-lamp, N), vec3(0., 0., 1.)), 0., 1.), 26.), soft = pow(clamp(dot(N, normalize(vec3(-.35, .62, .7))), 0., 1.), 5.);
     e += vec3(1., .96, .98)*(smoothstep(.25, .75, shine)*.85 + soft*.16); e += vec3(.7, .95, 1.)*smoothstep(.72, .98, back)*.28;
     c = mix(c, e, on);
@@ -48,7 +48,7 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   // a heart that pounds: two thuds and a pause, and the push runs outward through everything
-  float r0 = length(p), beat = fract(P*.92 - r0*.085), thud = exp(-pow((beat - .16)*8.5, 2.)) + .65*exp(-pow((beat - .42)*8.5, 2.));
+  float r0 = length(p), beat = fract(P*.92 - r0*.085), thud = exp(-sq((beat - .16)*8.5)) + .65*exp(-sq((beat - .42)*8.5));
   p -= normalize(p + 1e-4)*thud*.085; vec2 g = p*.62 + .12*vec2(sin(p.y*.9 + P*.4), cos(p.x*.8 - P*.36)), base = floor(g);
   // drops that crowd each other out: every one wants more room, some far too much
   float d1 = 9., d2 = 9., d3 = 9., d4 = 9., size1 = 1.; vec2 at1 = vec2(0.), at2 = vec2(9.), at3 = vec2(9.), at4 = vec2(9.), id1 = vec2(0.);
@@ -67,7 +67,7 @@ vec4 high(vec2 p) {
   float ring = sin(length(z)*9. - P*1.7 + me*20.), tight = .5 + .5*ring;
   k = mix(k, k.rbg*.6 + k*.4, .40*tight*hot);
   vec3 c = dim(k, .08 + .88*lit)*(.86 + .16*tight) + k*back*.30 + vec3(1., .30, .12)*thud*.10*h;
-  float shine = pow(clamp(dot(reflect(-lamp, N), vec3(0., 0., 1.)), 0., 1.), 30.); c += vec3(1., .94, .92)*(smoothstep(.2, .8, shine)*.80 + .14*pow(lit, 4.));
+  float shine = pow(clamp(dot(reflect(-lamp, N), vec3(0., 0., 1.)), 0., 1.), 30.); c += vec3(1., .94, .92)*(smoothstep(.2, .8, shine)*.80 + .14*pow(max(lit, 0.), 4.));
   c = mix(vec3(.10, .0, .10), c, smoothstep(.0, .055 + px, wall)); c *= .62 + .38*smoothstep(0., .22, wall);
   vec2 e = abs(gl_FragCoord.xy/R - .5)*2.; c *= 1. - (.30 + .16*thud)*smoothstep(.5, 1.25, length(e*e));     // it presses in from the sides
   return vec4(day(c), 1.);

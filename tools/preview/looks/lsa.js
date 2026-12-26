@@ -32,7 +32,7 @@ vec4 low(vec2 p) {
   return vec4(day(c), .98);
 }
 vec4 blade(vec2 q, float size, float seed) { // a heart-shaped leaf, its tip down
-  q /= size; q.y += .15; float w = abs(q.x), t = clamp((.62 - q.y)/1.55, 0., 1.), wide = .80*sqrt(t)*pow(1. - t, .85)*1.5, cleft = .42 - .9*w, d = max(w - wide, q.y - cleft*step(w, .5) - .25), on = ink(d, 1.6/(U*size)); if (on <= 0.) return vec4(0.);
+  q /= size; q.y += .15; float w = abs(q.x), t = clamp((.62 - q.y)/1.55, 0., 1.), wide = .80*sqrt(t)*pow(max(1. - t, 0.), .85)*1.5, cleft = .42 - .9*w, d = max(w - wide, q.y - cleft*step(w, .5) - .25), on = ink(d, 1.6/(U*size)); if (on <= 0.) return vec4(0.);
   float rib = fract((t*4.2 - w*1.6)), vein = smoothstep(.10, .0, abs(rib - .5) - .01)*.7 + smoothstep(.035, .0, w);
   vec3 c = dim(mix(vec3(.05, .34, .36), vec3(.20, .46, .30), seed), .35 + .5*smoothstep(-.6, .6, q.y - q.x) + .15*rib) + vec3(.35, .75, .62)*vein*.28; return vec4(c, on);
 }
@@ -63,19 +63,19 @@ vec4 high(vec2 p) {
     float f = float(k), sc = k == 0 ? .50 : k == 1 ? .74 : 1.12, haze = k == 0 ? .30 : k == 1 ? .58 : 1., gx = 1.42*sc, gy = 3.7*sc; vec2 z = p + vec2(f*.83 + .10*sin(p.y*.5 + P*.16 + f*2.), f*1.3); z = rot((f - 1.)*.10)*z;
     float col = floor(z.x/gx), me = hash(vec2(col, f + 3.)), y0 = z.y/gy + me*5. + mod(col, 2.)*.5, row = floor(y0), h1 = hash(vec2(col + 7., row + f*9.)), grip = .5 + .5*sin(P*.62 + me*9.);
     vec2 q = vec2(z.x - (col + .5 + .20*(me - .5))*gx, (fract(y0) - .5)*gy)/sc; float yy = z.y/sc; q.x += .05*sin(yy*2. + P*.3 + me*8.);
-    float t = clamp((q.y + 1.52)/3.04, 0., 1.), body = .47*pow(max(sin(3.14159*pow(t, .74)), 0.), .72)*(.92 + .16*h1), way = h1 > .5 ? 1. : -1.;
+    float t = clamp((q.y + 1.52)/3.04, 0., 1.), body = .47*pow(max(sin(3.14159*pow(max(t, 0.), .74)), 0.), .72)*(.92 + .16*h1), way = h1 > .5 ? 1. : -1.;
     // the vine is a screw line round the flower; where it passes in front it cuts in
-    float pitch = .57, th = yy*TAU/pitch*.5 + grip*2.6 + me*20., W = body + .075, sn = sin(th), cs = cos(th), xv = W*sn, dv = (q.x - xv)/sqrt(1. + pow(W*cs*TAU/pitch*.5, 2.)), vw = .062 + .010*grip;
-    float cut = smoothstep(.20, .02, abs(dv))*step(0., cs)*(.030 + .045*grip), bw = max(body - cut, .015), d = abs(q.x) - bw, px = 1.3/(U*sc), on = ink(d*.92, px);
+    float pitch = .57, th = yy*TAU/pitch*.5 + grip*2.6 + me*20., W = body + .075, sn = sin(th), cs = cos(th), xv = W*sn, dv = (q.x - xv)/sqrt(1. + sq(W*cs*TAU/pitch*.5)), vw = .062 + .010*grip;
+    float near = smoothstep(0., .45, cs), cut = smoothstep(.20, .02, abs(dv))*near*(.030 + .045*grip), bw = max(body - cut, .015), d = abs(q.x) - bw, px = 1.3/(U*sc), on = ink(d*.92, px)*smoothstep(.018, .055, body);
     c *= 1. - .55*smoothstep(.34, -.05, abs(q.x - .08) - bw)*haze;
     if (cs < 0.) { float o = ink(abs(dv) - vw, px); c = mix(c, vec3(.03, .07, .17)*haze, o); }                               // the part of the vine that runs behind
     if (on > 0.) {
       float n = clamp(q.x/bw, -1., 1.), hh = sqrt(max(1. - n*n, 0.)), a = asin(n), pleat = t*3.3 - a*.42*way + h1*7. + grip*.14, w = fract(pleat), edge = smoothstep(.86, .985, w)*smoothstep(1., .99, w), lit = clamp(.55*hh - .60*n + .06, 0., 1.);
       vec3 deep = mix(vec3(.030, .030, .16), vec3(.05, .02, .15), h1), k_ = mix(vec3(.15, .20, .62), vec3(.30, .16, .60), h1), e = mix(deep, k_, lit*(.35 + .75*w)); e *= .55 + .45*smoothstep(0., .25, w);
-      e += vec3(.72, .86, 1.)*edge*(.30 + .75*lit) + vec3(.50, .70, 1.)*pow(1. - hh, 3.)*(n < 0. ? .55 : .16); e *= .62 + .38*smoothstep(0., .5, t);
-      e *= 1. - .62*smoothstep(.17, .05, abs(dv - .02))*step(0., cs); c = mix(c, e*haze + vec3(.02, .04, .11)*(1. - haze), on);
+      e += vec3(.72, .86, 1.)*edge*(.30 + .75*lit) + vec3(.50, .70, 1.)*pow(max(1. - hh, 0.), 3.)*(n < 0. ? .55 : .16); e *= .62 + .38*smoothstep(0., .5, t);
+      e *= 1. - .62*smoothstep(.17, .05, abs(dv - .02))*near; c = mix(c, e*haze + vec3(.02, .04, .11)*(1. - haze), on);
     }
-    if (cs >= 0.) { float o = ink(abs(dv) - vw, px); if (o > 0.) { float m = -clamp(dv/vw, -1., 1.), hh = sqrt(max(1. - m*m, 0.)), side = clamp(.50*hh + .50*m + .22*-sn + .1, 0., 1.); vec3 e = mix(vec3(.02, .06, .13), vec3(.12, .40, .52), side) + vec3(.75, .95, 1.)*pow(side, 5.)*.75; c = mix(c, e*haze + vec3(.02, .04, .11)*(1. - haze), o); } }
+    if (cs >= 0.) { float o = ink(abs(dv) - vw, px); if (o > 0.) { float m = -clamp(dv/vw, -1., 1.), hh = sqrt(max(1. - m*m, 0.)), side = clamp(.50*hh + .50*m + .22*-sn + .1, 0., 1.); vec3 e = mix(vec3(.02, .06, .13), vec3(.12, .40, .52), side) + vec3(.75, .95, 1.)*pow(max(side, 0.), 5.)*.75; c = mix(c, mix(vec3(.03, .07, .17)*haze, e*haze + vec3(.02, .04, .11)*(1. - haze), near), o); } }
     if (k < 2) { vec2 m = p*vec2(.45, .7) + vec2(P*.06*(f + 1.), 3. + f*5.); c = mix(c, vec3(.07, .13, .32), .55*noise(m)*noise(m*2.1 + 3.)*1.4); }  // a cold breath between the rows
   }
   vec2 e = abs(s - .5)*2.; c *= .86 - .35*smoothstep(.6, 1.4, length(e*e));

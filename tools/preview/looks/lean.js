@@ -17,9 +17,9 @@ vec4 low(vec2 p) {
   vec2 q = p*.50 + vec2(3., 1.); float t = P*.17, e = .012, h = folds(q, t);
   vec2 g = vec2(folds(q + vec2(e, 0.), t) - h, folds(q + vec2(0., e), t) - h)/e;
   vec3 n = normalize(vec3(-g*.44, 1.)); float thin = smoothstep(.55, -.75, h), lit = clamp(dot(n, normalize(vec3(-.5, .65, .6))), 0., 1.);
-  vec3 c = mix(vec3(.20, .04, .42), vec3(.66, .16, .74), thin)*(.22 + .95*lit*lit) + vec3(.95, .26, .60)*pow(1. - n.z, 2.)*.42*smoothstep(-.4, .4, -n.y);
+  vec3 c = mix(vec3(.20, .04, .42), vec3(.66, .16, .74), thin)*(.22 + .95*lit*lit) + vec3(.95, .26, .60)*sq(1. - n.z)*.42*smoothstep(-.4, .4, -n.y);
   c += K*.10*exp(-length(p)*.5);
-  if (L > .5) c = mix(vec3(.64, .46, .94), vec3(.96, .66, .96), thin)*(.74 + .30*lit) + vec3(.10, .02, .05)*pow(1. - n.z, 2.);
+  if (L > .5) c = mix(vec3(.64, .46, .94), vec3(.96, .66, .96), thin)*(.74 + .30*lit) + vec3(.10, .02, .05)*sq(1. - n.z);
   return vec4(c + gloss(n), 1.);
 }
 float drop(float y, float foot, float big, float thin, float wet) { // how thick a thread is at height y (0 = the top edge, down is less)
@@ -46,14 +46,14 @@ vec4 mid(vec2 p) {
       float grow = smoothstep(0., .80, h)*smoothstep(1., .90, h), foot = -(.7 + 5.2*m*m + (1.1 + 1.1*m2)*grow), big = .10 + .11*m2 + .05*grow, thin = mix(.040, .022, grow) + .012*m;
       float cx = id + .5 + .46*(m2 - .5) + .03*sin(y*.8 + P*.23 + m*9.), o = abs(x - cx), wet = .30 + .16*m; if (o > .30 + wet*exp(y*1.9)) continue;
       float a = drop(y, foot, big, thin, wet), round_ = 0.;
-      float bead = -1.7 - 3.*fract(P*.035 + m*3.); a += .05*exp(-pow((y - bead)*5., 2.))*step(foot + .3, bead); 
-      float gone = foot - .15 - pow(clamp((h - .86)/.14, 0., 1.), 1.6)*9., bd = .085 + .04*m2, fall = step(.86, h)*sqrt(max(bd*bd - (y - gone)*(y - gone)*.8, 0.));
+      float way = fract(P*.035 + m*3.), bead = -1.7 - 3.*way; a += .05*exp(-sq((y - bead)*5.))*smoothstep(0., .14, way)*smoothstep(1., .80, way)*smoothstep(foot + .2, foot + .7, bead);
+      float let_ = smoothstep(.86, .885, h), gone = foot + .20 - .35*let_ - pow(clamp((h - .87)/.13, 0., 1.), 1.6)*9., bd = (.085 + .04*m2)*let_ + .001, fall = step(.86, h)*sqrt(max(bd*bd - (y - gone)*(y - gone)*.8, 0.));
       if (fall > a) { a = fall; round_ = 1.; }
       if (a - o > R1 - dx) { R1 = a; dx = o; wide = x - cx; it = vec4(foot, big, thin, wet); low_ = round_; }
     }
     float on = smoothstep(-px, px, R1 - dx)*smoothstep(.002, .03, R1); if (on < .002) continue;
     float dR = low_ > .5 ? 0. : (drop(y + .015, it.x, it.y, it.z, it.w) - drop(y, it.x, it.y, it.z, it.w))/.015, u = clamp(wide/max(R1, .001), -1., 1.); vec3 nrm = normalize(vec3(u, clamp(-dR, -1.5, 1.5)*.8, sqrt(max(1. - u*u, 0.)) + .08));
-    float lit = clamp(dot(nrm, normalize(vec3(-.55, .55, .62))), 0., 1.), back_ = pow(1. - abs(nrm.z), 1.6), foot_ = smoothstep(.1, -.9, nrm.y);
+    float lit = clamp(dot(nrm, normalize(vec3(-.55, .55, .62))), 0., 1.), back_ = pow(max(1. - abs(nrm.z), 0.), 1.6), foot_ = smoothstep(.1, -.9, nrm.y);
     vec3 k_ = mix(vec3(.24, .05, .40), vec3(.62, .16, .72), .25 + .75*lit)*(.40 + .70*lit) + vec3(.95, .30, .74)*(foot_*.42 + back_*.30);
     k_ += vec3(1., .92, 1.)*smoothstep(.13, .05, abs(u + .46))*smoothstep(-.5, .2, nrm.y)*.50*near;
     if (L > .5) k_ = mix(vec3(.58, .36, .88), vec3(.88, .60, .96), .2 + .8*lit) + vec3(.2, .1, .1)*foot_ + vec3(.3)*smoothstep(.13, .05, abs(u + .46))*near;
@@ -65,7 +65,7 @@ vec4 high(vec2 p) {
   vec2 q = p*.34 + vec2(1., 4.); float t = P*.055, e = .012, h = folds(q, t);
   vec2 g = vec2(folds(q + vec2(e, 0.), t) - h, folds(q + vec2(0., e), t) - h)/e;
   vec3 n = normalize(vec3(-g*.36, 1.)); float lit = clamp(dot(n, normalize(vec3(-.5, .65, .6))), 0., 1.);
-  vec3 c = mix(vec3(.030, .012, .065), vec3(.16, .045, .24), lit*lit) + vec3(.32, .07, .30)*pow(1. - n.z, 2.)*.40;
+  vec3 c = mix(vec3(.030, .012, .065), vec3(.16, .045, .24), lit*lit) + vec3(.32, .07, .30)*sq(1. - n.z)*.40;
   if (L > .5) c = mix(vec3(.50, .42, .68), vec3(.68, .56, .82), lit);
   vec2 s = gl_FragCoord.xy/U;
   for (int i = 0; i < 4; i++) { // bubbles, deep ones first. They push up a little and get nowhere

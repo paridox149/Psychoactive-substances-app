@@ -53,7 +53,7 @@ vec4 mid(vec2 p) {
     if (level_ < 4.) { float edge = level_ < 1. ? d/open : dd; c = dim(jewel(me*.98 + .1*sin(P*.12 + id.x*.4) - .035*level_), .20 + .62*lit + .10*level_*(1. - lit))*(1.08 - .13*level_); c += mix(k, vec3(1., .85, .6), .6)*smoothstep(.93, 1., edge)*.7*(.4 + .6*lit); }
     else { // the stone: a table and six facets that shimmer
       float fac = floor(v/TAU*12. + .5), sh = .5 + .5*sin(fac*2.4 + P*.9 + me*30.), tab = step(dd, .52);
-      c = mix(dim(k, .62 + .45*sh), dim(k*.6 + .45, .75 + .3*sin(P*.6 + me*40. + (gg.x + gg.y)*3.)), tab) + vec3(1., .95, .85)*pow(sh, 8.)*.35*(1. - tab);
+      c = mix(dim(k, .62 + .45*sh), dim(k*.6 + .45, .75 + .3*sin(P*.6 + me*40. + (gg.x + gg.y)*3.)), tab) + vec3(1., .95, .85)*pow(max(sh, 0.), 8.)*.35*(1. - tab);
       c += vec3(1., .9, .7)*smoothstep(.07, .0, abs(dd - .52))*.35;
     }
   }
@@ -81,7 +81,7 @@ vec4 high(vec2 p) {
   c *= 1. - .72*max(sa, sb);
   for (int i = 0; i < 2; i++) {
     bool first = (i == 0) == (over_ > .5); float f = first ? fa : fb, w = first ? wa : wb, s = (first ? fract(a) : fract(b)) - .5, along = first ? b : a, on = smoothstep(w + ga, w - ga, f); if (on <= 0.) { if (i == 0) c *= 1. - .5*(first ? sa : sb)*(first ? smoothstep(wb + ga, wb - ga, fb) : smoothstep(wa + ga, wa - ga, fa)); continue; }
-    vec3 k = first ? mix(vec3(.92, .05, .22), vec3(1., .42, .12), .5 + .5*sin(ia*2. + u)) : mix(vec3(.05, .20, .95), vec3(.02, .70, .72), .5 + .5*sin(ib*2. + u));
+    vec3 k = first ? mix(vec3(.92, .05, .22), vec3(1., .42, .12), .5 + .5*sin(mod(ia, 9.)*2. + u)) : mix(vec3(.05, .20, .95), vec3(.02, .70, .72), .5 + .5*sin(mod(ib, 9.)*2. + u));
     vec3 q = dim(k, .38 + .75*smoothstep(-w, w, s)) + k*.35*smoothstep(.25, .0, abs(fract(along*2.) - .5)); q += vec3(1., .78, .36)*smoothstep(w - .05, w - .015, f)*.65;
     if (i == 0) q *= 1. - .75*smoothstep(.16, .02, (first ? fb : fa) - (first ? wb : wa));                                                     // dives under the other one
     c = mix(c, q, on);

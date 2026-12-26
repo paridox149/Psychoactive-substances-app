@@ -24,12 +24,12 @@ vec4 low(vec2 p) {
   p = rot(.42 + .10*sin(P*.13) + .22*exp(-r*.5)*sin(P*.17))*p;                // the cup turns a little
   p += .10*vec2(sin(p.y*1.3 + P*.21), sin(p.x*1.5 - P*.17));
   float x = abs(p.x), y = p.y;
-  float leaf = 2.05*sqrt(max(0., 1. - pow(abs(y + .4)/3.9, 2.)))*(.72 + .10*y);   // half the width of the fern
-  float n = y*1.55 + pow(x, 1.25)*1.15 - 1.5*exp(-x*7.) - P*.20, f = fract(n);
-  vec2 g = vec2(sign(p.x)*(1.44*pow(x, .25) + 10.5*exp(-x*7.)), 1.55); float steep = length(g), w = min(steep*1.6/U, .4);
+  float leaf = 2.05*sqrt(max(0., 1. - sq(abs(y + .4)/3.9)))*(.72 + .10*y);   // half the width of the fern
+  float n = y*1.55 + pow(max(x, 0.), 1.25)*1.15 - 1.5*exp(-x*7.) - P*.20, f = fract(n);
+  vec2 g = vec2(sign(p.x)*(1.44*pow(max(x, 0.), .25) + 10.5*exp(-x*7.)), 1.55); float steep = length(g), w = min(steep*1.6/U, .4);
   float in_ = smoothstep(.10, -.10, x - leaf*(1. + .07*sin(n*TAU)));
   // each leaf of milk is sharp in front and runs out into the crema behind
-  float milk = smoothstep(0., w + .03, f)*pow(1. - f, .85);
+  float milk = smoothstep(0., w + .03, f)*pow(max(1. - f, 0.), .85);
   float side = clamp(x/max(leaf, .3), 0., 1.);
   // the crema around it: dark streams drawn out by the pouring
   float stream = noise(vec2(p.x*1.1 + .8*sin(p.y*.7), p.y*.45 - P*.05) + 1.2*noise(p*.6 + 4.));
@@ -42,7 +42,7 @@ vec4 low(vec2 p) {
   // steam: sheets that curl on their way up, bright at one edge and running out at the other
   float sy = o.y*.42 - P*.15, bend = 1.1*sin(sy*1.3 + 1.) + .5*sin(sy*2.7 + o.x*.5);
   float s1 = o.x*.30 + .30*bend + .5*noise(vec2(o.x*.5, sy*1.4) + 3.), v1 = fract(s1);
-  float veil = pow(v1, 5.)*smoothstep(1., .93, v1)*smoothstep(.25, .8, noise(vec2(o.x*.4 + 5., sy*.9)));
+  float veil = pow(max(v1, 0.), 5.)*smoothstep(1., .93, v1)*smoothstep(.25, .8, noise(vec2(o.x*.4 + 5., sy*.9)));
   c = mix(c, vec3(1., .84 + .12*L, .62 + .28*L), veil*.62);
   vec2 l = o - vec2(-1.6, .6);
   return vec4(c*mix(.60 + .62*exp(-dot(l, l)*.075), 1., L*.8), 1.);
@@ -53,7 +53,7 @@ vec4 mid(vec2 p) {
   vec2 q = rot(turn)*p;
   float wob = .55*noise(q*.9 + 3.) + .25*noise(q*2.1);
   float n = (a + turn)*3./TAU + lr*1.55 + wob*.40, f = fract(n), steep = 3./TAU/r + 1.55/(r + .25), w = min(steep*1.5/U, .3);
-  float arm = smoothstep(0., .06 + w, f)*pow(1. - f, 1.35);
+  float arm = smoothstep(0., .06 + w, f)*pow(max(1. - f, 0.), 1.35);
   float n2 = (a + turn)*9./TAU + lr*5.2 + wob*2.6, fine = pow(.5 + .5*sin(n2*TAU), 6.)*smoothstep(.15, .7, r);
   float t = .07 + .93*arm*(.62 + .38*exp(-r*.22)) + .055*fine*(1. - arm)*(1. - .6*L);
   t = mix(t, .95, exp(-r*r*5.));
@@ -67,7 +67,7 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   // looking across the coffee: a ray from above meets the surface, and the ripples break the mirrored lamps into trembling pieces
-  float t = fract(P*.92), beat = exp(-pow((t - .15)*7., 2.)) + .6*exp(-pow((t - .48)*7., 2.));
+  float t = fract(P*.92), beat = exp(-sq((t - .32)*7.)) + .6*exp(-sq((t - .65)*7.));
   vec2 s = (gl_FragCoord.xy - vec2(.5, .5)*R)/U + .010*vec2(sin(P*11.6), cos(P*9.7)); // the hand
   s.y *= 3.9*U/(R.y*.5); s = rot(.16)*s;
   vec3 rd = normalize(vec3(s.x, s.y*.48 - 4.9, -(s.y*.85 + 3.0)));

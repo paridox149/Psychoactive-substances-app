@@ -16,14 +16,14 @@ vec4 plant(vec2 q, float t, float open, float px, float who) { // seen from abov
     vec2 z = rot(a)*q; float side = step(0., z.y); z.y = abs(z.y); if (abs(z.x) > w*len + .32) continue;
     vec2 u = z/len; u.x += .10*sin(u.y*2. + f)*u.y*(side*2. - 1.); float d = leaf(vec2(u.x, u.y), w)*len, on = ink(d, px); if (d > .32) continue;
     if (on > .004) {
-    float deep = clamp(-d/(w*len*.8), 0., 1.), round_ = sqrt(clamp(1. - pow(u.x/w, 2.)*.9, 0., 1.)), tip = smoothstep(.55, 1., u.y);
+    float deep = clamp(-d/(w*len*.8), 0., 1.), round_ = sqrt(clamp(1. - sq(u.x/w)*.9, 0., 1.)), tip = smoothstep(.55, 1., u.y);
     vec2 n = rot(-a)*vec2(u.x/w, (side*2. - 1.)*(.25 + .5*tip)); float lit = clamp(.52 + .42*dot(n, normalize(vec2(-.55, .8))) , 0., 1.);
     vec3 green = mix(vec3(.10, .36, .30), vec3(.52, .78, .46), lit), pink = mix(vec3(.86, .22, .42), vec3(1., .58, .56), lit);
     if (L > .5) { green = mix(vec3(.42, .72, .58), vec3(.76, .93, .68), lit); pink = mix(vec3(.96, .48, .60), vec3(1., .74, .70), lit); }
     vec3 k = mix(green, pink, clamp(tip*.75 + (1. - smoothstep(.0, .22, deep))*.70, 0., 1.));
     k *= mix(.26, 1., smoothstep(.02, .55, u.y + .12*gate))*mix(1., .80, age*(1. - L)); // dark where the pair grows together
     float dots = hash(floor(z*17./(.6 + .4*len) + f*7.)); vec2 g = fract(z*17./(.6 + .4*len) + f*7.) - .5; k += mix(vec3(.9, 1., .8), vec3(1.), .5)*smoothstep(.22, .10, length(g))*step(.72, dots)*.10*round_;
-    k += vec3(1., .92, .80)*pow(clamp(1. - abs(u.x/w + .38)*2.4, 0., 1.), 2.)*smoothstep(.25, .6, u.y)*smoothstep(1., .75, u.y)*.16; // a soft shine
+    k += vec3(1., .92, .80)*sq(clamp(1. - abs(u.x/w + .38)*2.4, 0., 1.))*smoothstep(.25, .6, u.y)*smoothstep(1., .75, u.y)*.16; // a soft shine
     o.rgb += k*on*(1. - o.a); o.a += on*(1. - o.a); if (on > .99) continue;
     }
     float sh = exp(-max(d, 0.)*9.)*smoothstep(.32, .12, d)*.55*(1. - o.a); o.a += sh*(1. - .45*L); o.rgb += vec3(.42, .56, .58)*sh*.55*L; // the shadow it throws on the pair below
@@ -47,8 +47,8 @@ vec4 ring(float r, float angle, float n, float len, float w, float gate, float s
   float v = angle*n + seed; vec4 o = vec4(0.);
   for (int j = 0; j < 2; j++) { // two that overlap
     float k = floor(v + .5*float(j)), h = hash(vec2(mod(k, n), seed)), x = v - (k + .5 - .5*float(j)) + .28*(h - .5);
-    float l = len*(.72 + .28*h)*grown, y = r/l; if (y > 1.05) continue; float half_ = w*sqrt(max(sin(clamp(y*.93 + .07, 0., 1.)*3.1), 0.))*(.8 + .35*y)*mix(.7, 1., gate);
-    float across = (x + .10*sin(y*3. + h*9.)*y)*TAU/n*r; if (abs(across) > half_ + .22) continue; float d = max(abs(across) - half_, (r - l)*.6), on = ink(d, px); o.a += exp(-max(d, 0.)*16.)*.42*(1. - o.a)*(1. - on)*(1. - .55*L)*step(r, l*1.02); if (on < .004) continue;
+    float l = len*(.72 + .28*h)*grown, y = r/l; if (y > 1.05) continue; float half_ = w*sqrt(max(sin(clamp(y*.93 + .07, 0., 1.)*3.1415), 0.))*(.8 + .35*y)*mix(.7, 1., gate);
+    float across = (x + .10*sin(y*3. + h*9.)*y)*TAU/n*r; if (abs(across) > half_ + .22) continue; float d = max(abs(across) - half_, (r - l)*.6), on = ink(d, px); o.a += exp(-max(d, 0.)*16.)*.42*(1. - o.a)*(1. - on)*(1. - .55*L)*smoothstep(l*1.03, l*.80, r); if (on < .004) continue;
     float u = across/max(half_, .001), lit = .60 + .28*u*(h > .5 ? 1. : -1.) + .20*sin(h*40.); vec3 c = mix(mix(root, body, smoothstep(.10, .48, y)), tip, smoothstep(.55, 1., y));
     c *= (.60 + .60*lit)*mix(.62, 1., smoothstep(.02, .34, y)); c *= 1. - .14*smoothstep(.30, .0, abs(u)); c += .10*tip*smoothstep(.45, .95, abs(u))*on;
     o.rgb += c*on*(1. - o.a); o.a += on*(1. - o.a);
@@ -89,23 +89,23 @@ vec4 mid(vec2 p) {
 vec4 high(vec2 p) {
   vec2 s = gl_FragCoord.xy/R; float w = R.x/U, up = R.y/U, px = 1.3/U; vec2 q = vec2((s.x - .5)*w, (s.y - 1.)*up); // from the upper edge
   vec3 c = mix(mix(vec3(.30, .12, .12), vec3(1., .86, .78), L), mix(vec3(.06, .04, .13), vec3(.84, .80, .92), L), smoothstep(.0, .75, s.y));
-  c += mix(vec3(.55, .20, .10), vec3(.0), L)*exp(-pow((s.y - .06 + .02*sin(P*.1))*4.2, 2.))*.55; // the last light, far below
+  c += mix(vec3(.55, .20, .10), vec3(.0), L)*exp(-sq((s.y - .06 + .02*sin(P*.1))*4.2))*.55; // the last light, far below
   for (int i = 0; i < 3; i++) { // three rows of hanging stems, one behind the other
     float f = float(i), gap = i == 0 ? 1.25 : i == 1 ? 1.75 : 2.15, far = 1. - f*.5, sway = .10*sin(P*.27 + f*2.1);
-    float x0 = q.x + (i == 1 ? .5 : .1)*gap, id = floor(x0/gap - .5);
-    for (int j = 0; j < 2; j++) {
+    float x0 = q.x + (i == 1 ? .5 : .1)*gap, id = floor((x0 - sway*q.y*q.y*.10)/gap) - 1.;
+    for (int j = 0; j < 3; j++) {
       float n = id + float(j), h = hash(vec2(n + 31., f)), long_ = up*(.46 + .34*h)*(1. - .16*f) + .22*sin(P*.21 + h*20.); // it sinks a little and comes back
-      float y = -q.y, bend = (sway + .16*(h - .5))*y*y*.10, x = x0 - (n + .5 + .3*(h - .5))*gap - bend; if (y > long_ + 1.3 || abs(x) > 1.35 - .5*far) continue;
+      float y = -q.y, bend = (sway + .16*(h - .5))*y*y*.10, x = x0 - (n + .5 + .3*(h - .5))*gap - bend; if (y > long_ + 1.6 || abs(x) > 1.5 - .42*far) continue;
       float step_ = 1.18 - .28*far, big = (1.02 + .22*h)*(1. - .40*far);
       vec3 stem = mix(vec3(.30, .13, .16), vec3(.80, .62, .64), L), dusk = mix(vec3(.12, .08, .16), vec3(.90, .84, .92), L);
-      float on = ink(abs(x) - .045 - .015*sin(y*5.), px*1.5)*step(y, long_); c = mix(c, mix(stem, dusk, far*.7), on);
+      float on = ink(abs(x) - (.045 + .015*sin(y*5.))*smoothstep(long_, long_ - .35, y), px*1.5)*step(y, long_); c = mix(c, mix(stem, dusk, far*.7), on); // it ends in a point
       float m = floor((y + .1)/step_);
-      for (int k = -1; k <= 0; k++) { // a pair of leaves at each knot; they hang down from it
-        float a = m + float(k), top = a*step_ + .1*h; if (top < -.5 || top > long_ - .1) continue;
-        float grow = .72 + .35*smoothstep(0., 3., a), droop = .66 + .14*sin(P*.27 - a*.35 + h*9.) - .06*a; vec2 z = vec2(x, y - top); float side = z.x < 0. ? -1. : 1.; z.x = abs(z.x);
-        z = rot(max(droop, .24))*z/(big*grow); vec2 u = vec2(z.x + .10*z.y*z.y, z.y); if (u.y < -.05 || u.y > 1.3) continue;
-        float wd = .20, d = leaf(u, wd)*big*grow, cover = ink(d, px*(1.4 + 2.*far)); if (d > .45) continue;
-        c *= 1. - .35*exp(-max(d, 0.)*7.)*smoothstep(.45, .15, d)*(1. - .7*L)*(1. - cover); if (cover < .004) continue;
+      for (int k = -1; k <= 1; k++) { // a pair of leaves at each knot; they hang down from it
+        float a = m + float(k), top = a*step_ + .1*h; float sprout = smoothstep(.05, .30, long_ - top); if (top < -.5 || sprout < .03) continue;
+        float grow = (.72 + .35*smoothstep(0., 3., a))*sprout, droop = .66 + .14*sin(P*.27 - a*.35 + h*9.) - .06*a; vec2 z = vec2(x, y - top); float side = z.x < 0. ? -1. : 1.; z.x = abs(z.x);
+        z = rot(max(droop, .24))*z/(big*grow); vec2 u = vec2(z.x + .10*z.y*z.y, z.y); if (u.y < -.35 || u.y > 1.4) continue;
+        float wd = .20, d = leaf(u, wd)*big*grow, cover = ink(d, px*(1.4 + 2.*far)); if (d > .33) continue;
+        c *= 1. - .35*sprout*exp(-max(d, 0.)*7.)*smoothstep(.33, .10, d)*(1. - .7*L)*(1. - cover); if (cover < .004) continue;
         float lit = clamp(.5 + .5*side*(-.5) + .45*u.x/wd*-side, 0., 1.), low_ = smoothstep(.35, 1., u.y);
         vec3 g = mix(vec3(.10, .15, .17), vec3(.26, .36, .30), lit), r = mix(vec3(.42, .13, .20), vec3(.86, .40, .34), .35 + .65*lit); if (L > .5) { g = mix(vec3(.40, .58, .56), vec3(.62, .78, .64), lit); r = mix(vec3(.80, .42, .50), vec3(.96, .62, .58), lit); }
         vec3 col = mix(g, r, low_*.75 + .35*smoothstep(-.05, .0, d)); col *= mix(.45, 1., smoothstep(-.05, .4, u.y)); col += mix(vec3(.80, .34, .20), vec3(.1), L)*smoothstep(-.07, -.01, d)*low_*.5; // a rim of the last light

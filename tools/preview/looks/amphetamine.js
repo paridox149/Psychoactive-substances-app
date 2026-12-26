@@ -19,7 +19,7 @@ vec4 needles(vec2 q, float t, float seed) { // colour and cover of one layer of 
   float up = dot(vec2(-s, c)*sign(a.y), normalize(vec2(-.5, .85)));              // two flanks, one in the light
   vec3 col = mix(BLUE, ORANGE, smoothstep(-.02, .02, a.x));
   col = col*(.62 + .55*max(up, 0.)) + vec3(1., .95, .85)*(.50*pow(max(up, 0.), 3.) + .35*smoothstep(.02, .0, abs(a.y))*.6);
-  col = mix(col*.42, col, .55 + .45*step(0., up));
+  col = mix(col*.42, col, .55 + .45*smoothstep(-.14, .14, up));
   float pin = length(f); col = mix(col, GOLD*1.1, smoothstep(.036 + px, .036 - px, pin));
   return vec4(col, on - shade*(1. - on)*.6);                                     // below 0: only a shadow
 }
@@ -37,7 +37,7 @@ vec3 bead(vec2 q, float r, vec3 tone, out float on) { // a glossy bead, lit from
   float l = clamp(dot(n, normalize(vec3(-.5, .65, .62))), 0., 1.);                // never above 1, also far away from the bead: the power below would overflow
   on = smoothstep(1. + 1.5/(r*U), 1. - 1.5/(r*U), d);
   tone = mix(tone, vec3(1.), .22*L);                                             // on a light page paler and flatter, so that a passing bead does not flicker
-  return tone*mix(.40 + .72*l, .88 + .14*l, L) + vec3(1.)*pow(l, 28.)*mix(.8, .22, L) + tone*pow(1. - n.z, 3.)*.35*(1. - L);
+  return tone*mix(.40 + .72*l, .88 + .14*l, L) + vec3(1.)*pow(max(l, 0.), 28.)*mix(.8, .22, L) + tone*pow(max(1. - n.z, 0.), 3.)*.35*(1. - L);
 }
 vec4 mid(vec2 p) {
   vec2 q = rot(-1.12)*p;                                                        // the lanes run the way the needles point
@@ -46,7 +46,7 @@ vec4 mid(vec2 p) {
   for (int i = 1; i < 4; i++) { // first the lanes, from the far ones to the near ones
     float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, h = (fract(y) - .5)*wide, me = rand(floor(y) + f*17.);
     vec3 own = me < .5 ? BLUE : me < .85 ? ORANGE : GOLD;
-    float rail = smoothstep(wide*.5 - .035, wide*.5 - .004, abs(h)), groove = pow(clamp(1. - abs(h + .10*wide)/(wide*.42), 0., 1.), 2.), rim = smoothstep(2.4*px, .3*px, abs(abs(h) - wide*.5 + 2.*px));
+    float rail = smoothstep(wide*.5 - .035, wide*.5 - .004, abs(h)), groove = sq(clamp(1. - abs(h + .10*wide)/(wide*.42), 0., 1.)), rim = smoothstep(2.4*px, .3*px, abs(abs(h) - wide*.5 + 2.*px));
     c = mix(c*(1. - .22*rail) + own*(groove*.060 + rim*.10)*(.4 + .3*f), mix(c, own, groove*.10 + rim*.14), L);
   }
   for (int i = 0; i < 4; i++) { // then the beads, so that no line ever crosses one

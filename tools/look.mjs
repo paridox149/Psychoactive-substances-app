@@ -3,7 +3,7 @@
 //   node tools/look.mjs sheet thc dark 1     one dose only, larger: ten moments, half a second apart, to judge the movement
 //   SIZE=1440x900 node tools/look.mjs sheet thc   the same on a computer screen
 //   node tools/look.mjs page thc             the same background behind the real page, all three doses, dark and light
-//   node tools/look.mjs check thc            compiles, moves, differs between the doses, does not flash, is not too slow; ends with 0 or 1
+//   node tools/look.mjs check thc            compiles, moves, differs between the doses, does not jump or flash, is not too slow; ends with 0 or 1
 //   node tools/look.mjs all [thc dmt ...]    one small picture of each background, to compare them with each other; MOMENT=30 DOSE=2 THEME=light
 import fs from "fs";
 import path from "path";
@@ -177,6 +177,58 @@ if (task === "check") {
     return said;
   }, base);
   seams.forEach(([line, all, t], i) => ok(line < 45 && all < 2500, `dose ${i + 1}: no flickering line`, `${line} pixels in one line, ${all} in all, at second ${t}`));
+  // Jumps: a value that starts over (fract, floor, mod) and takes the picture with it. The two minutes are looked through in steps of a fifth of a
+  // second; where most changes, the step is halved twelve times. Movement gets smaller with it, a jump does not. An edge that moves on by one row
+  // of pixels is still a change, but a thin one: so only pixels count that change together with all their neighbours, 8 or more in a spot of 36
+  const jumps = await page.evaluate(o => {
+    const gl = document.getElementById("c").getContext("webgl"), k = 0.36, W = Math.round(o.w * k), H = Math.round(o.h * k), B = 6, bw = (W / B) | 0, bh = (H / B) | 0;
+    const grab = (dose, t) => {
+      const px = new Uint8Array(W * H * 4);
+      paint({ ...o, k, dose, t });
+      gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      return px;
+    };
+    const spots = (a, b) => { // of every spot: how much it changed; and how many of its pixels did together with all their neighbours
+      const sum = new Float32Array(bw * bh), other = new Uint8Array(W * H), whole = new Uint8Array(bw * bh * 4);
+      for (let y = 0; y < bh * B; y++)
+        for (let x = 0; x < bw * B; x++) {
+          const i = (y * W + x) * 4, d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+          sum[((y / B) | 0) * bw + ((x / B) | 0)] += d;
+          other[y * W + x] = d > 3;
+        }
+      for (let y = 1; y < H - 1; y++)
+        for (let x = 1; x < W - 1; x++) {
+          const i = y * W + x;
+          if (!other[i] || !other[i - 1] || !other[i + 1] || ![i - W, i + W].every(k => other[k] && other[k - 1] && other[k + 1])) continue;
+          for (const [q, dx, dy] of [0, 1, 2, 3].map(q => [q, (q & 1) * 3, (q >> 1) * 3])) { // four grids of spots, half a spot apart
+            const sx = ((x + dx) / B) | 0, sy = ((y + dy) / B) | 0;
+            if (sx < bw && sy < bh) whole[q * bw * bh + sy * bw + sx]++;
+          }
+        }
+      const at = whole.indexOf(Math.max(...whole)) % (bw * bh);
+      return { most: Math.max(...sum), all: sum.reduce((n, v) => n + v, 0), jumped: whole.filter(v => v >= 8).length, at: [((at % bw) + 0.5) / bw, 1 - (((at / bw) | 0) + 0.5) / bh].map(v => +v.toFixed(2)) };
+    };
+    return [0, 1, 2].map(dose => {
+      const steps = [], found = [];
+      for (let i = 0, a = grab(dose, 6); i < 620; i++) {
+        const b = grab(dose, 6 + (i + 1) / 5);
+        steps.push({ t: 6 + i / 5, ...spots(a, b) });
+        a = b;
+      }
+      for (const { t } of new Set(["most", "all", "jumped"].flatMap(by => steps.slice().sort((x, y) => y[by] - x[by]).slice(0, 12)))) {
+        let lo = t, hi = t + 0.2, a = grab(dose, lo), b = grab(dose, hi);
+        for (let i = 0; i < 12; i++) {
+          const m = (lo + hi) / 2, c = grab(dose, m);
+          if (spots(a, c).all >= spots(c, b).all) (hi = m), (b = c);
+          else (lo = m), (a = c);
+        }
+        const end = spots(a, b);
+        if (end.jumped) found.push(`second ${lo.toFixed(3)} at ${end.at.join(" ")} of the width and height`);
+      }
+      return found;
+    });
+  }, base);
+  jumps.forEach((found, i) => ok(!found.length, `dose ${i + 1}: nothing jumps`, found.slice(0, 6)));
   // Flashing. WCAG 2.3.1 allows three flashes in a second. Here no spot of 8 px may get lighter by 0.1 of relative luminance more than twice in
   // a second, nor turn to a saturated red; three times is accepted in at most 4 spots of the 4656 on the screen, more than three nowhere
   const flash = await page.evaluate(

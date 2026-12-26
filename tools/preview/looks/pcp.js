@@ -6,7 +6,7 @@
 LOOKS.pcp = { lift: 0.4, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .20), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .20), pow(max(t, 0.), .75)) : c;
 }
 float stiff(float t) { float f = fract(t); return floor(t) + f*.15 + .85*smoothstep(.22, .78, f); } // stands, gives way, stands again
 vec3 tint(float t) { return five(t, mix(K, vec3(.62, .40, 1.), .4), vec3(.30, .44, .98), vec3(.64, .66, 1.), vec3(.78, .30, .86), vec3(.42, .60, .92)); }

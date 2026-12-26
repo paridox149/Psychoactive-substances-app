@@ -30,6 +30,7 @@ vec3 five(float t, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e) { // a ring of five c
   return mix(o, a, smoothstep(4.1, 4.9, t));
 }
 vec3 dim(vec3 c, float k) { return mix(c*vec3(.30, .08, .42), c, clamp(k, 0., 1.)); } // shadow that stays rich instead of going grey
+float sq(float x) { return x*x; } // instead of pow(x, 2.): that has no result where x is below 0, and an iPhone may draw spots there
 float ink(float d, float px) { return smoothstep(px, -px, d); }
 float seg(vec2 p, vec2 a, vec2 b) { p -= a; b -= a; return length(p - b*clamp(dot(p, b)/dot(b, b), 0., 1.)); } // how far p is from a line
 float box(vec2 p, vec2 b, float r) { p = abs(p) - b + r; return length(max(p, 0.)) + min(max(p.x, p.y), 0.) - r; } // from a box with round corners

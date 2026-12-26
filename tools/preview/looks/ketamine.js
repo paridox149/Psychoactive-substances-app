@@ -14,7 +14,7 @@ vec3 ice(float h) { // from the valley to the top
 }
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(max(t, 0.), .75)) : c;
 }
 vec4 low(vec2 p) {
   vec2 s = vec2(-.62, .78);                                    // the light comes from the upper left
@@ -59,7 +59,7 @@ vec4 mid(vec2 p) {
   } else {
     bool side = abs(v.x)/size.x > abs(v.y)/size.y;
     vec2 g = side ? vec2(v.y/size.y*3., z*.62) : vec2(v.x/size.x*3., z*.62);
-    vec2 w = vec2(px*1.6*3./(side ? size.y : size.x), px*1.6*z*.62/(side ? size.x : size.y)) + .012, f = abs(fract(g + .5) - .5), l = smoothstep(w + .015, w*.35, f), t = fract(g);
+    vec2 w = vec2(px*1.6*3./(side ? size.y : size.x), px*1.6*z*.62/(.5*size.x + .5*size.y)) + .012, f = abs(fract(g + .5) - .5), l = smoothstep(w + .015, w*.35, f), t = fract(g);
     float up = v.y > 0. ? 1. : 0., tone = side ? .55 : mix(1., .30, up);
     vec3 wall = mix(vec3(.07, .15, .46), vec3(.30, .16, .56), side ? .15 : .85*(1. - up));
     c = wall*(.35 + .75*tone)*(.55 + .75*t.x*t.y + .25*mod(floor(g.x) + floor(g.y), 2.));

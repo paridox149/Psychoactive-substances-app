@@ -7,7 +7,7 @@ vec4 low(vec2 p) {
   float r = length(p), v = atan(p.y, p.x);
   // light from behind the flower; every petal it passes takes some of it away, so two layers are deeper than one
   vec2 lamp = vec2(-1.2 + 1.1*sin(P*.23), -1.6 + 1.3*cos(P*.19));
-  vec3 c = vec3(1., .93, .74)*(.50 + .95*exp(-pow(length(p - lamp)*.40, 2.)));
+  vec3 c = vec3(1., .93, .74)*(.50 + .95*exp(-sq(length(p - lamp)*.40)));
   float shine = 0., any = 0., fold = 0.;
   for (int i = 0; i < 6; i++) {
     float f = float(i), way = f*TAU*.4 + step(4.5, f)*.63 + .4 + .06*sin(P*.42 + f*1.9), a = mod(v - way + TAU*.5, TAU) - TAU*.5;
@@ -15,7 +15,8 @@ vec4 low(vec2 p) {
     if (abs(a) > w*1.33) continue;
     if (r > big + 1.2) continue;
     float wave = noise(vec2(a*3.4 + f*9., P*.10 + f)) + .17 + .10*sin(a*13. + f*5. + P*.11)*sin(a*7.3 + f*2.);
-    float edge = big*pow(max(cos(a/w*1.18), 0.), .34)*(.84 + .18*wave), d = (edge - r)*clamp(1.35 - abs(a/w), .22, 1.), on = smoothstep(-1./U, 1./U, d);
+    float edge = big*pow(max(cos(a/w*1.18), 0.), .34)*(.84 + .18*wave), d = (edge - r)*clamp(1.35 - abs(a/w), .22, 1.); d = min(d, (w*1.3312 - abs(a))*r); // near the foot the two sides of a petal are straight lines
+    float on = smoothstep(-1./U, 1./U, d);
     c *= 1. - .42*exp(-max(r - edge, 0.)*2.4)*(1. - on)*smoothstep(1.3, .8, abs(a/w));                     // the shadow a petal lays on the next one
     if (on < .001) continue;
     if (max(c.r, max(c.g, c.b)) < .02) continue;
@@ -27,8 +28,9 @@ vec4 low(vec2 p) {
     shine += on*(exp(-d*26.)*.42 + smoothstep(.62, .9, crepe)*.12*s);
     any = max(any, on);
   }
-  c = pow(c, vec3(1.18))*1.12 + vec3(1., .70, .50)*shine*.7;
+  c = pow(max(c, 0.), vec3(1.18))*1.12 + vec3(1., .70, .50)*shine*.7;
   c += vec3(1., .74, .40)*exp(-abs(r - .78)*9.)*(.5 + .5*sin(v*34.))*.30;
+  c = mix(c, mix(vec3(.30, .09, .30), vec3(.74, .44, .64), L), exp(-r*r*3.4));                           // where all petals meet they are one dark spot
   vec3 dusk = mix(vec3(.40, .12, .30), vec3(.12, .07, .24), smoothstep(3., 6.5, r));
   return vec4(mix(dusk, c, any), 1.);
 }
@@ -37,12 +39,12 @@ vec4 mid(vec2 p) {
   vec3 col = vec3(0.);
   p = rot(.10*sin(P*.2))*p;
   for (int i = 0; i < 14; i++) { // from the innermost petal to the outermost, until nothing behind can be seen
-    float f = float(i) + 1. - go, id = n0 - float(i), size = .20*exp(f*.262), way = id*2.39996;
+    float f = float(i) + 1. - go, id = n0 + float(i), size = .20*exp(f*.262), way = id*2.39996;
     vec2 dir = vec2(cos(way), sin(way)), q = p - dir*size*.42;
     if (dot(q, q) > size*size*1.5) continue;
     float x = dot(q, vec2(-dir.y, dir.x))/size, y = dot(q, dir)/size, turn = atan(x, y);
     float rag = noise(vec2(turn*2.2 + 20., mod(id, 91.)*3.1)) - .5, r = length(vec2(x*.92, y)) + .13*rag + .05*sin(turn*3. + id);
-    float d = (1. - r)*size, on = smoothstep(-.8/U, .8/U + .012*size, d);
+    float d = (1. - r)*size, on = smoothstep(-.8/U, .8/U + .012*size, d)*smoothstep(0., .7, f)*smoothstep(14., 13., f);
     if (on < .001) continue;
     float rim = exp(-d/size*13.), depth = clamp(d/size*1.4, 0., 1.);
     float crepe = noise(vec2(turn*15. + mod(id, 37.)*7., r*2.6)), vein = noise(vec2(turn*36., r*1.2 + mod(id, 53.)));
@@ -83,8 +85,8 @@ vec4 high(vec2 p) {
       vec3 green = mix(vec3(.10, .17, .20), mist*1.25, air*.7)*(1. + L);
       c = mix(c, green*(1. + 1.2*smoothstep(-.01, .03, tube)), smoothstep(.034 + px, .034 - px, hook)*sink);
       vec2 e = q - vec2(0., .18); float wide = .34*(1. - .34*e.y), body = length(e/vec2(wide, .50)) - 1., on = smoothstep(px*3., -px*3., body);
-      float dead = step(.72 - .34*w, hash(vec2(id*3. + 1., f + 11.))), beat = .5 - .5*cos(TAU*(breaths - .12*m - .06*f)), glow = beat*fade*(1. - dead);
-      float across = e.x/wide, slit = exp(-abs(e.x + .06*sin(e.y*5.))*mix(34., 10., glow)), moon = pow(clamp(.62 - .5*across + .35*e.y, 0., 1.), 2.);
+      float dead = smoothstep(-.014, .014, hash(vec2(id*3. + 1., f + 11.)) - .72 + .34*w), beat = .5 - .5*cos(TAU*(breaths - .12*m - .06*f)), glow = beat*fade*(1. - dead);
+      float across = e.x/wide, slit = exp(-abs(e.x + .06*sin(e.y*5.))*mix(34., 10., glow)), moon = sq(clamp(.62 - .5*across + .35*e.y, 0., 1.));
       vec3 k = mix(vec3(.07, .13, .15), mist*.9, air*.6)*(.55 + .25*L) + mix(vec3(.30, .38, .52), mist*1.5, air*.5)*moon*(.55 + .4*L);
       k += (vec3(1., .52, .24)*(slit*1.15 + .30*(1. - across*across)))*glow*(1. - .35*air) + vec3(.42, .20, .34)*slit*.35;
       c = mix(c, k, on);

@@ -6,7 +6,7 @@
 LOOKS.diphenhydramine = { lift: 0.35, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(max(t, 0.), .75)) : c;
 }
 float bug(vec2 q, float gait, float kind) { // a small animal that looks to the right, about 1 long with its legs. kind 0 a beetle, 1 a spider
   float back = length((q + vec2(.10 + .04*kind, 0.))*vec2(1., 1.55 - .45*kind)) - (.21 - .06*kind), head = length(q - vec2(.13 - .02*kind, 0.)) - (.085 - .01*kind);
@@ -31,10 +31,14 @@ vec4 low(vec2 p) {
     float fog = smoothstep(-.16, .75, deep)*.93; vec3 white = mix(mix(sage, vec3(.80, .74, .72), .42)*.74, mix(pink, vec3(1., .84, .80), .42)*.90, smoothstep(1.7, .1, deep));
     white *= .90 + .20*sin(x*.8 - t*2.6 + deep*2.4 + f*2.)*smoothstep(0., .6, deep);
     sum += white*fog*(1. - a)*(.70 + .06*f); a += fog*(1. - a);
-    float W = .66*s, n = floor(x/W), me = hash(vec2(mod(n, 251.), f)), h = (1.35 + 1.0*me)*s, u = (fract(x/W) - .5)*W - (me - .5)*.22*W, v = q.y - y0 + .25;
-    float tier = fract(v/h*7. + me), wide = max(h - v, 0.)*.155*(1.15 - .62*tier)*step(0., v) + .02*s, fir = min((wide - abs(u))*.9, h - v), ground = y0 - q.y - .12;
+    float W = .66*s, v = q.y - y0 + .25, u = 0., fir = -9., ground = y0 - q.y - .12;
+    for (int j = 0; j < 2; j++) { // the two nearest trees: their branches reach into each other
+      float n = floor(x/W - .5) + float(j), me = hash(vec2(mod(n, 251.), f)), h = (1.35 + 1.0*me)*s, u1 = x - (n + .5 + (me - .5)*.22)*W;
+      float tier = fract(v/h*7. + me), wide = max(h - v, 0.)*.155*(1.15 - .62*tier)*step(0., v) + .02*s, d = min((wide - abs(u1))*.9, h - v);
+      if (d > fir) { fir = d; u = u1; }
+    }
     float on = smoothstep(-.012, .012 + .012*f, max(fir, ground));
-    vec3 k = mix(vec3(.025, .10, .085), mix(sage, pink, .30)*.60, pow(far, .85)); k *= .80 + .45*smoothstep(-.02, .10, u)*step(0., fir);
+    vec3 k = mix(vec3(.025, .10, .085), mix(sage, pink, .30)*.60, pow(max(far, 0.), .85)); k *= .80 + .45*smoothstep(-.02, .10, u)*step(0., fir);
     sum += k*on*(1. - a); a += on*(1. - a); if (a > .995) break;
   }
   return vec4(day(sum + c*(1. - a), vec3(.52, .62, .60)), 1.);
@@ -70,7 +74,7 @@ vec3 web(vec2 p, float many, float gap, float me, float wide) { // threads, dew 
   float sag = r*(1. + .085*(1. - 4.*(f - .5)*(f - .5))), n = sag/gap + own*.10, x = abs(fract(n) - .5)*gap, ring = floor(n);
   float gone = step(.16, hash(vec2(ring, mod(id, many) + me*7.))), w = wide + .7/U;
   float line_ = max(smoothstep(w*1.25, w*.35, arc_), smoothstep(w, w*.3, x)*gone*smoothstep(.14, .30, r));
-  float a = f*r*TAU/many/.115, dew = length(vec2((fract(a) - .5)*.115, x)) - .020*step(.45, hash(vec2(floor(a), ring + id*5.)));
+  float a = f*r*TAU/many/.115, dew = length(vec2((fract(a) - .5)*.115, x)) - .020*step(.45, hash(vec2(floor(a), ring + mod(id, many)*5.)));
   return vec3(line_, smoothstep(.012, -.006, dew)*gone*step(.3, r), exp(-r*.8));
 }
 vec4 high(vec2 p) {

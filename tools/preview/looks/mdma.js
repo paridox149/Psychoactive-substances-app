@@ -39,9 +39,9 @@ vec4 mid(vec2 p) {
   for (int i = 0; i < 8; i++) { // sheets of light, one behind the other, all moving to the same beat
     float f = float(i), y0 = half_.y*1.18*(1. - f/3.5), k = q.x*.80/more + f*.20;
     float amp = .42 + .13*beat, wave = amp*sin(k*1.25 - t) + .24*sin(k*2.1 - t*1.0 + .8) , y = y0 + wave*1.25, slope = cos(k*1.25 - t);
-    float d = y - q.y; if (d < -.75 || d > 3.7) continue; // out of reach
+    float d = y - q.y; if (d < -1.3 || d > 3.7) continue; // out of reach
     vec3 tone = warm(f*.115 + .05*q.x + .02*P), high_ = mix(tone, vec3(1., .88, .62), .62);
-    float sheet = smoothstep(-.02, .02, d)*exp(-max(d, 0.)*(1.05 - .25*slope)), rim = exp(-d*d*620.) , near = exp(-abs(d)*5.);
+    float sheet = smoothstep(-.02, .02, d)*exp(-max(d, 0.)*(1.05 - .25*slope))*smoothstep(3.7, 2.2, d), rim = exp(-d*d*620.), near = exp(-abs(d)*5.)*smoothstep(.75, .4, abs(d));
     float fold = .5 + .5*sin(q.x*5.2/more + f*1.3 + 1.2*sin(q.x*1.7 + t*.5) - t*.6); // threads hang in it, like in a curtain
     if (L < .5) c = mix(c, tone*(.46 + .34*fold + .10*beat), sheet*.62) + high_*(rim*.62 + near*.22)*(.80 + .20*beat);
     else c = mix(mix(c, mix(tone, vec3(1.), .30 + .22*fold), sheet*.66), vec3(1., .97, .84), clamp(rim*.8 + near*.25, 0., 1.));
@@ -49,7 +49,7 @@ vec4 mid(vec2 p) {
     float gap = 1.45*more, n = q.x/gap + .5*mod(f, 2.) - P*.05, j = floor(n), x = (j + .5 - .5*mod(f, 2.) + P*.05)*gap, kx = x*.80/more + f*.20;
     float by = y0 + 1.25*(amp*sin(kx*1.25 - t) + .24*sin(kx*2.1 - t + .8)) + .10, r = (.15 + .12*rand(mod(j, 97.) + f*9.))*more*(.92 + .16*beat), o = length(q - vec2(x, by));
     vec3 ball = mix(tone, vec3(1., .74, .48), .45); float body = smoothstep(r*1.15, r*.35, o);
-    if (L < .5) c += ball*(exp(-o*o/(r*r)*.42)*.40 + body*.75); else c = mix(c, mix(tone, vec3(1., .95, .80), .45*smoothstep(r*.8, 0., o)), smoothstep(r*1.25, r*.45, o)*.92);
+    if (L < .5) c += ball*(exp(-o*o/(r*r)*.42)*.40*smoothstep(.70, .25, o) + body*.75); else c = mix(c, mix(tone, vec3(1., .95, .80), .45*smoothstep(r*.8, 0., o)), smoothstep(r*1.25, r*.45, o)*.92);
   }
   return vec4(c, 1.);
 }

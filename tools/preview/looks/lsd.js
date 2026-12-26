@@ -28,11 +28,12 @@ vec4 mid(vec2 p) {
   vec2 q = flow(p*.80 + .05*vec2(sin(p.y*7. + P*1.1), cos(p.x*7. - P)), t, .78);
   float h = q.x*.55 + q.y*.5, n = h*4.2 + .30*sin(r*3.2 - P*.9) - P*.10, f = fract(n), id = floor(n), w = fwidth(n)*1.2;
   vec3 a = pal(mod(id, 50.)*.14 + h*.10 + t*.10), b = pal(mod(id, 50.)*.14 + .16 + h*.10 + t*.10);
-  vec3 c = mix(a, b, f);
-  c = dim(c, .10 + .95*pow(f, 1.3));                          // each band is lit at one side, like a fold
+  float thin = smoothstep(.28, .75, w);                        // where bands are pressed thinner than a pixel or two they melt into one another
+  vec3 c = mix(mix(a, b, f), pal(mod(n, 50.)*.14 + .01 + h*.10 + t*.10), thin);
+  c = dim(c, mix(.10 + .95*pow(max(f, 0.), 1.3)*smoothstep(1., 1. - w, f), .52, thin));  // each band is lit at one side, like a fold
   float m = n*5., g = fract(m);
-  c *= .78 + .34*smoothstep(0., .5, g)*smoothstep(1., .5, g);  // and finer ripples run inside it
-  c += vec3(1., .94, .88)*.75*smoothstep(1. - w - .06, 1. - w*.3, f)*smoothstep(1., 1. - w*.6, f)*(.35 + .8*noise(p*2.5 + P*.2));
+  c *= mix(.78 + .34*smoothstep(0., .5, g)*smoothstep(1., .5, g), .91, smoothstep(.08, .20, w)); // and finer ripples run inside it
+  c += vec3(1., .94, .88)*.66*smoothstep(1. - w*1.9 - .05, 1. - w*.9, f)*smoothstep(1., 1. - w*.9, f)*(.35 + .8*noise(p*2.5 + P*.2))*(1. - thin);
   return vec4(c, 1.);
 }
 vec4 high(vec2 p) {
@@ -55,18 +56,18 @@ vec4 high(vec2 p) {
   float h = q.x*1.2 + q.y*.9 + .11*sin(q.y*5. + P*.5) + dot(o_, vec2(.10, -.14)), n = h*2.7 - P*.12, f = fract(n), w = fwidth(n)*1.2;
   w = min(w, .45);
   vec3 c = mix(pal(tone + floor(n)*.15 + P*.03), pal(tone + floor(n)*.15 + .15 + P*.03), f);
-  c = dim(c, .06 + 1.05*pow(f, 1.2));
+  c = dim(c, .06 + 1.05*pow(max(f, 0.), 1.2));
   c += vec3(1., .95, .88)*.8*smoothstep(1. - w - .08, 1. - w*.3, f)*smoothstep(1., 1. - w*.6, f);
   float seam = min(abs(q.x), abs(q.y))/k;
   c += pal(tone + .5 + P*.05)*exp(-seam*95.)*.42;
   // now and then the middle of one of them opens like an eye, and closes again
-  float turn = P/9. + hash(floor(id*2. + .5) + 5.), one = step(.97, hash(floor(id*2. + .5) + floor(mod(turn, 64.))*1.7)), open = .085*sin(3.14159*fract(turn))*one;
+  float turn = P/9. + hash(floor(id*2. + .5) + 5.), one = step(.97, hash(floor(id*2. + .5) + floor(mod(turn, 64.))*1.7)), open = .085*sin(3.14159*fract(turn))*one, seen = smoothstep(.004, .030, open);
   if (open > .004) {
     float a_ = (.0256 + open*open)/(2.*open), d = length(vec2(g.x, abs(g.y) + a_ - open)) - a_, e = 1.2*fwidth(p.x), z = length(g);
     vec3 i_ = mix(vec3(.02, .01, .05), mix(pal(tone + .6), pal(tone + .3), z*14.)*(.6 + .4*sin(v*40.)), smoothstep(.026, .032, z));
     i_ = mix(mix(vec3(1., .97, .93), pal(tone + .5), .30)*(.6 + .4*smoothstep(0., .03, -d)), i_, ink(z - .066, e));
-    c = mix(c, vec3(.03, .01, .07), smoothstep(.03, .0, d)*.75);
-    c = mix(c, i_ + ink(length(g - vec2(-.02, .024)) - .010, e), ink(d, e));
+    c = mix(c, vec3(.03, .01, .07), smoothstep(.03, .0, d)*.75*seen);
+    c = mix(c, i_ + ink(length(g - vec2(-.02, .024)) - .010, e), ink(d, e)*seen);
   }
   return vec4(c, 1.);
 }` };

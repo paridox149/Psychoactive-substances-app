@@ -7,7 +7,7 @@
 LOOKS.thc = { lift: 0.4, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(max(t, 0.), .75)) : c;
 }
 vec3 leaf(vec2 q) { // seven serrated fingers, the longest one 1 long and straight up. How far, the veins, the lit side of each finger
   float v = atan(q.x, q.y), m = abs(v), n = m < .27 ? 0. : m < .82 ? 1. : m < 1.42 ? 2. : 3., at = n*.55 + step(2.5, n)*.12, len = n < .5 ? 1. : n < 1.5 ? .90 : n < 2.5 ? .66 : .36;
@@ -23,7 +23,7 @@ vec4 low(vec2 p) {
   vec3 c = mix(moss, vec3(.30, .28, .06), lamp) + gold*.16*lamp*lamp;
   for (int i = 0; i < 6; i++) {                                 // from the far veils to the near ones
     float f = float(i), near = f/5., t = T*(.8 + .12*f) + f*3.1; vec2 g = q;
-    vec2 e = g - vec2(1.5*sin(f*2.3 + t*.5), mod(f*1.9 + t*1.1, 2.*b.y + 3.) - b.y - 1.5);                 // a slow whirl that rises with it
+    vec2 e = g - vec2(1.5*sin(f*2.3 + t*.5), mod(f*2.5 + t*1.5, 2.*b.y + 6.4) - b.y - 3.2);                 // a slow whirl that rises with it
     g = g - e + rot(1.5*(f*.5 - floor(f*.5) > .2 ? 1. : -1.)*exp(-dot(e, e)*.55))*e;
     float y = g.y + b.y, path = b.x*(-.72 + 1.45*fract(f*.382 + .1)) + (.35 + .05*y)*sin(y*.52 - t*1.3 + f) + .22*sin(y*1.15 - t*2.1 + f*2.);
     float w = .38 + .075*y + (.20 + .04*y)*sin(y*.80 - t*1.7 + f*1.7), u = (g.x - path)/w; if (abs(u) > 1.) continue;
@@ -63,7 +63,7 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   vec2 b = R/U*.5, q = gl_FragCoord.xy/U - b*vec2(1.10, 1.25), H = vec2(1.50, 2.05), o = vec2(.10, -.16); float s = .62, Z = P*.085, f = fract(Z), turn = .27 + .10*sin(P*.11);
-  q = rot(turn*(f - 2.6))*q*pow(s, f)*1.05/length(b)*.94; float px = pow(s, f)/U/length(b), a = 0., dusk = 1.; vec3 sum = vec3(0.);
+  q = rot(-turn*(f + 2.6))*q*pow(max(s, 0.), f)*1.05/length(b)*.94; float px = pow(max(s, 0.), f)/U/length(b), a = 0., dusk = 1.; vec3 sum = vec3(0.);
   vec3 lime = vec3(.40, .62, .16), pale = vec3(.74, .84, .72), wood = vec3(.40, .24, .07), gilt = vec3(.96, .78, .34);
   for (int i = 0; i < 12; i++) {                                // from the picture in front to the ones deep inside
     float n = float(i) - f, far = clamp(n*.13 + .06 + .10*sin(P*.4 - n*.8), 0., 1.), blur_ = 1.4*px; vec2 g = q - o;

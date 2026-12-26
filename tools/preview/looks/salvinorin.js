@@ -7,7 +7,7 @@
 LOOKS.salvinorin = { lift: 0.45, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .20), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .20), pow(max(t, 0.), .75)) : c;
 }
 vec3 pal(float n) { // flat colours, as in an old cartoon
   n = mod(n, 5.);
@@ -38,7 +38,7 @@ vec3 world(float id, vec2 q, float px) { // one world is as flat and as real as 
   if (kind < 1.5) { vec2 g = q*.95 + vec2(P*.05, 0.), k = floor(g), f = fract(g) - .5; float d = box(f, vec2(.44), .10), odd = mod(k.x + k.y, 2.);
     return mix(A*.16, mix(A, B, odd)*(.62 + .5*(f.y - f.x*.5) + .30*smoothstep(-.09, -.02, d)*step(0., f.y - f.x)), ink(d, px)); }
   if (kind < 2.5) { // the leaves of the plant, in rows
-    float y = q.y*.80 - P*.05, k = floor(y); vec2 g = vec2(fract(q.x*1.05 + mod(k, 2.)*.5) - .5, fract(y) - .5)*vec2(.952, 1.25); float t = clamp(g.y/1.16 + .5, 0., 1.), wide = .40*pow(sin(3.14159*pow(t, .8)), .8), d = (abs(g.x) - wide)*.8;
+    float y = q.y*.80 - P*.05, k = floor(y); vec2 g = vec2(fract(q.x*1.05 + mod(k, 2.)*.5) - .5, fract(y) - .5)*vec2(.952, 1.25); float t = clamp(g.y/1.16 + .5, 0., 1.), wide = .40*pow(max(sin(3.14159*pow(max(t, 0.), .8)), 0.), .8), d = (abs(g.x) - wide)*.8;
     float vein = min(abs(g.x)*1.4, abs(fract((g.y - abs(g.x)*.75)*5.5) - .5)/5.5 + .012), half_ = step(0., g.x);
     vec3 m = mix(vec3(.16, .48, .22), vec3(.34, .70, .28), .5 + .5*sin(id + k))*(.62 + .36*half_ + .25*t); m += vec3(.60, .85, .45)*.45*smoothstep(.022 + px, .006, vein);
     return mix(D*.34*(1. - .5*smoothstep(.14, -.02, d)), m, ink(d, px)); }
@@ -54,13 +54,13 @@ vec4 mid(vec2 p) {
     if (x < -.10 && d > .0) { dusk *= 1. - .70*exp((x + .10)*(3.2 - .8*min(g, 2.))); continue; }    // open: the next world shows, in the shadow of this one
     vec2 at = vec2(q.x - side*open, q.y); float curl = open > .001 ? exp(-max(x, 0.)*2.6)*smoothstep(0., .5, open) : 0.;
     vec3 m = world(id, at*(1. + .16*curl), px); m *= 1. - .55*curl*smoothstep(.0, .55, x) + .35*curl*side*-.6; m = mix(m, m*.4 + vec3(1., .95, .86)*.30, curl*smoothstep(.30, .05, x)*.6);
-    if (g > -.02 && x < .5) { // the zipper itself
+    if (x < .5) { // the zipper itself
       float tape = ink(x - .13, px), y = q.y/.17, tooth = abs(fract(y + side*.25) - .5), metal = ink(max(abs(x + .02) - .085, (tooth - .29)*.17), px*.8);
       m = mix(m*(1. - .5*smoothstep(.30, .12, x)), pal(id*2.)*.42*(.8 + .3*step(.5, fract(q.y*9.))), tape);
       m = mix(m, mix(vec3(.62, .50, .30), vec3(.95, .82, .58), .5 + .5*side*sin(fract(y)*TAU))*(.50 + .4*smoothstep(-.10, .06, x)), metal);
       vec2 z = vec2(q.x, d + .06); float s = min(box(z, vec2(.17 + .10*smoothstep(-.2, .2, z.y), .20), .08), box(z + vec2(.10*sin(P*2.), .42), vec2(.075, .24), .07)), hole = box(z + vec2(.10*sin(P*2.), .54), vec2(.03, .07), .03);
       m *= 1. - .5*smoothstep(.16, -.05, s); m = mix(m, vec3(1., .86, .52)*(.55 + .55*smoothstep(-.10, .0, s)*step(0., z.y*.6 - z.x) + .25*sin(z.x*12. + 1.)), ink(max(s, -hole), px));
-    } else if (x < 0.) { dusk *= .8; continue; }
+    }
     c = m*dusk; break;
   }
   return vec4(day(c*.95, vec3(.44, .38, .72)), 1.);

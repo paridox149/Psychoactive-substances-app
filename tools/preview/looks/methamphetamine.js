@@ -78,7 +78,7 @@ vec4 mid(vec2 p) {
     if (L > .5) c = vec3(.74, .88, 1.) - deep*vec3(.10, .07, .03) + (c - .36)*.70;
   }
   c *= 1. - .55*smoothstep(.13, .0, near_)*(1. - .6*L);
-  float sweep = dot(p, vec2(.5, .86)) - mod(P*.42, 13.) + 6.; c += vec3(.55, .85, 1.)*exp(-sweep*sweep*1.6)*.22*(1. - L); // a cold light passes over all of them
+  float sweep = dot(p, vec2(.5, .86)) - mod(P*.50, 21.) + 11.; c += vec3(.55, .85, 1.)*exp(-sweep*sweep*1.6)*.22*(1. - L); // a cold light passes over all of them
   return vec4(c, 1.);
 }
 vec4 high(vec2 p) {
@@ -94,17 +94,19 @@ vec4 high(vec2 p) {
   float under = y + tall*.5; c *= 1. - .5*smoothstep(.10, 0., under)*(1. - .6*L); // the shelf each row stands on
   c += vec3(.30, .55, .75)*smoothstep(1.6/U + .006, 0., abs(under - .035))*.5*(1. - L);
   float A = 0., B = 0., LEN = 1., W_ = 1., ME = 0.;
-  for (int i = -3; i <= 3; i++) {
+  for (int i = -4; i <= 4; i++) {
     float id = id0 + float(i), n = mod(id, 7.), grp = floor(id/7.), me = hash(vec2(id, row + 3.)), you = hash(vec2(id, row + 31.));
     float ph = fract(P/16. + own*3.1 + hash(vec2(grp, row))*.35);                              // each group of seven has its own time
     float mess = smoothstep(.0, .09, ph)*(1. - smoothstep(0., .075, ph - .22 - n*.055));       // thrown about at once, then put back one by one
     float len = mix(.42, 1.28, n/6.), w = .100 + .045*you, v = mess*(me - .5)*3.4, tip = w*2.4;
     vec2 e = vec2(q.x - ((id + .5 - own*7.) + mess*(you - .5)*2.6)*gap, y - mix(-tall*.5 + .05 + len*.5, (me - .5)*.35, mess));
+    if (dot(e, e) > (len*.5 + .30)*(len*.5 + .30)) continue;                                   // too far away
     float cs = cos(v), sn = sin(v); vec2 z = vec2(cs*e.y - sn*e.x, cs*e.x + sn*e.y);           // along, across
     float a = z.x + len*.5, inside = min(w*min(1., min((len - a)/tip, (a + w*.8)/w)) - abs(z.y), a);
     vec2 o = z - vec2(-cs*.09 - sn*.08, cs*.08 - sn*.09); float a2 = o.x + len*.5;             // and its shadow on the wall
     shade = max(shade, smoothstep(-.05, .04, min(w*min(1., (len - a2)/tip) - abs(o.y), a2))*.70);
-    if (inside > 0. && me + mess > best) { best = me + mess; A = a; B = z.y; LEN = len; W_ = w; ME = me; cover = 1.; }
+    if (inside > 0. && me > best) { best = me; // which one lies in front never changes, so none of them jumps forward
+      A = a; B = z.y; LEN = len; W_ = w; ME = me; cover = 1.; }
   }
   c *= 1. - shade*(1. - .62*L);
   if (cover > .5) {

@@ -6,9 +6,9 @@
 LOOKS.ibogaine = { pace: 1, lift: 0.4, code: `
 vec3 day(vec3 c) { float m = max(c.r, max(c.g, c.b)); return L > .5 ? c*mix(.42, 1., min(m, 1.))/max(m, .04) : c; } // on a light page shadows stay deep colours instead of going white
 vec4 low(vec2 p) {
-  float plant = floor((p.x + 1.45)/6. + .5); p -= vec2(plant*6. - 1.45, plant*1.7); p.x *= 1. - 2.*mod(plant, 2.); float x0 = .22*sin(p.y*.55 + 1.) + .08*sin(p.y*1.7), wide = .34 + .055*(p.y + 2.) + .05*noise(vec2(p.y*1.6, 3.)) , x = p.x - x0;
-  vec3 c = mix(vec3(.05, .022, .035), vec3(.13, .055, .05), noise(p*.55 + 3.)); c += vec3(.34, .17, .03)*exp(-abs(x)*.62)*(.6 + .4*sin(P*.35 + p.y*.4));
-  float grit = noise(p*9.); c *= .82 + .36*grit;                                     // earth
+  vec2 soil = p; float plant = floor((p.x + 1.45)/6. + .5); p -= vec2(plant*6. - 1.45, plant*1.7); p.x *= 1. - 2.*mod(plant, 2.); float x0 = .22*sin(p.y*.55 + 1.) + .08*sin(p.y*1.7), wide = .34 + .055*(p.y + 2.) + .05*noise(vec2(p.y*1.6, 3.)) , x = p.x - x0;
+  vec3 c = mix(vec3(.05, .022, .035), vec3(.13, .055, .05), noise(soil*.55 + 3.)); c += vec3(.34, .17, .03)*exp(-abs(x)*.62)*smoothstep(3., 1.8, abs(p.x))*(.6 + .4*sin(P*.35 + p.y*.4));
+  float grit = noise(rot(.6)*soil*8.)*.5 + noise(rot(1.7)*soil*17.)*.5; c *= .78 + .44*grit;                                     // earth
   // root hairs: from both sides of the root, thin, hanging, each with a length of its own
   float side = x < 0. ? 0. : 1., ax = abs(x) - wide;
   for (int k = 0; k < 3; k++) {
@@ -34,7 +34,7 @@ vec4 low(vec2 p) {
   // the root: a round body with bark that runs along it
   float t = x/wide, on = ink(abs(x) - wide, 1.5/U); if (on > 0.) {
     float z = sqrt(max(1. - t*t, 0.)), bark = fbm(vec2(asin(clamp(t, -1., 1.))*3.6 + noise(p*1.3)*1.6, p.y*.55 + 9.)*vec2(2.2, 1.6)), crack = smoothstep(.34, .52, bark), lamp = clamp(-.55*t + .75*z, 0., 1.);
-    vec3 k = mix(vec3(.16, .06, .04), mix(vec3(.62, .30, .10), vec3(.96, .62, .22), lamp), .18 + .82*lamp*crack); k += vec3(1., .66, .20)*pow(1. - z, 2.)*.30;
+    vec3 k = mix(vec3(.16, .06, .04), mix(vec3(.62, .30, .10), vec3(.96, .62, .22), lamp), .18 + .82*lamp*crack); k += vec3(1., .66, .20)*sq(1. - z)*.30;
     c = mix(c, k, on);
   }
   c = L > .5 ? mix(c, vec3(1., .80, .30), clamp(front.r, 0., 1.)) : max(c, front) + front*.35;

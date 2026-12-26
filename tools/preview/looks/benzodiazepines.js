@@ -11,7 +11,7 @@ vec4 silk(vec2 p, float rise, float pace, float soft, float weight, float dusky)
     float f = float(5 - i), x = p.x*(.44 + .05*f) + f*1.7, w1 = x + t*(.16 + .015*f), w2 = x*1.9 - t*.11 + f;
     float top = rise + 1.2 - f*.62 + .36*sin(w1) + .15*sin(w2), lean = .36*cos(w1) + .28*cos(w2), over_ = top - p.y, on = smoothstep(-px, px, over_), d = max(over_, 0.);
     if (on < .001) continue;
-    float fold = sin(d*2.1 + 1.9*sin(x*1.2 + d*.6 - t*.09) + f*2.1 + lean*1.5), shine = pow(.5 + .5*fold, 4.);
+    float fold = sin(d*2.1 + 1.9*sin(x*1.2 + d*.6 - t*.09) + f*2.1 + lean*1.5), shine = pow(max(.5 + .5*fold, 0.), 4.);
     vec3 c = mix(deep, mix(high, dusk, .5 + .5*sin(f*1.9 + x*.7 + d*.4)), clamp(.10 + .62*shine + .22*lean, 0., 1.));
     c *= mix(.42 + .80*shine + .20*exp(-d*1.4), .88 + .18*shine, L);
     c += high*(exp(-d/(.03 + soft))*.50 + exp(-d*5.)*.12)*(.6 + .8*lean)*(1. - .5*L);
@@ -42,6 +42,6 @@ vec4 high(vec2 p) {
   float lid = smoothstep(-.35, .55, d);
   vec3 dark = mix(vec3(.030, .040, .085), vec3(.46, .52, .66), L);
   vec3 rim = mix(K, vec3(.35, .45, .95), .6)*exp(-max(d, 0.)*1.5)*.30;
-  float crease = exp(-pow((d - .75*up)*1.3, 2.))*.10;
+  float crease = exp(-sq((d - .75*up)*1.3))*.10;
   return vec4(mix(c.rgb, dark + (rim + crease*vec3(.4, .5, .9))*(1. - .6*L), lid), max(c.a, lid));
 }` };

@@ -37,7 +37,7 @@ float honey(vec2 q) { // how thick it is: long tongues that run down slowly and 
   return a*.84 + b*.44 - .655;
 }
 vec3 blind(vec2 q, float glow) {
-  float y = q.y/1.12 + .10*sin(P*.17), n = floor(y), f = fract(y), slat = smoothstep(.40, .46, f)*smoothstep(1.02, .97, f), u = clamp((f - .43)/.57, 0., 1.);
+  float y = q.y/1.12 + .10*sin(P*.17), n = floor(y), f = fract(y), slat = smoothstep(.40, .46, f)*smoothstep(1., .94, f), u = clamp((f - .43)/.57, 0., 1.);
   vec3 light = mix(vec3(1., .66, .36), vec3(1., .88, .62), f*2.3)*(.60 + .60*glow), wood = mix(vec3(.08, .09, .20), vec3(.26, .22, .36), u*u*.8 + .2*noise(vec2(q.x*.8 + n*9., f*20.)))*(.66 + .60*glow);
   if (L > .5) { light = vec3(1., .94, .76); wood = mix(vec3(.66, .70, .88), vec3(.82, .82, .94), u); }
   return mix(light, wood, slat) + vec3(1., .50, .20)*(exp(-u*18.)*.26 + exp(-(1. - u)*18.)*.34)*slat*(1. - L);
@@ -57,14 +57,14 @@ vec4 mid(vec2 p) {
   float side = dot(nrm.xy, vec2(-.78, .62));
   c += vec3(1., .68, .14)*smoothstep(.0, -.75, side)*.58;                                      // light gathers on the far side
   c *= 1. - .38*smoothstep(.05, .7, side);
-  c += vec3(1., .90, .66)*exp(-pow((side - .46)*9., 2.))*.62;                                  // and one clear reflection of the window
-  if (L > .5) c = mix(vec3(1., .80, .34), vec3(1., .66, .18), h*1.3)*mix(vec3(1.), seen, .30) - .14*smoothstep(.05, .7, side)*vec3(.2, 1., 1.) + vec3(.0, .14, .30)*exp(-pow((side - .46)*9., 2.)) + vec3(.0, .10, .06)*smoothstep(.0, -.75, side);
+  c += vec3(1., .90, .66)*exp(-sq((side - .46)*9.))*.62;                                  // and one clear reflection of the window
+  if (L > .5) c = mix(vec3(1., .80, .34), vec3(1., .66, .18), h*1.3)*mix(vec3(1.), seen, .30) - .14*smoothstep(.05, .7, side)*vec3(.2, 1., 1.) + vec3(.0, .14, .30)*exp(-sq((side - .46)*9.)) + vec3(.0, .10, .06)*smoothstep(.0, -.75, side);
   return vec4(mix(bare, c, on), 1.);
 }
 vec4 high(vec2 p) {
   vec2 s = gl_FragCoord.xy/U; float tall = R.y/U, rows = floor(tall/.84), gap = tall/rows, y = s.y/gap, n = floor(y), f = fract(y);
   // from the top down, one after the other; at the end it opens again slowly, and starts over
-  float w = fract(P/52.), back_ = smoothstep(.90, 1., w), wave = 1.5 + smoothstep(0., .52, w)*rows - (rows - 1. - n), shut = smoothstep(0., 1.5, wave)*(1. - back_);
+  float w = fract(P/52.), back_ = smoothstep(.90, 1., w), wave = smoothstep(0., .52, w)*(rows + 1.5) - (rows - 1. - n), shut = smoothstep(0., 1.5, wave)*(1. - back_);
   float all = smoothstep(.0, .46, w)*(1. - back_), half_ = mix(.085, .488 - .012*rand(n + 2.), shut), z = (f - .5)/half_, d = (abs(f - .5) - half_)*gap;
   // outside: the last of the sun, then night
   float sun = exp(-dot(p, p)*.16); vec3 out_ = mix(vec3(.62, .16, .28), vec3(1., .56, .26), clamp(sun*1.1 + .15*sin(s.y*.6), 0., 1.))*(.50 + .55*sun);

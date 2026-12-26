@@ -3,7 +3,7 @@
    two and three times, and none of them holds still.
    Source: the guide's text for each dose. The leaf is simplified and not drawn after a botanical source */
 LOOKS.kratom = { lift: 0.40, code: `
-float half_(float u) { return u <= 0. || u >= 1. ? 0. : .33*pow(sin(3.14159*pow(u, .74)), .80)*(1. - .22*u); } // half the width of the leaf at u, 0 = stem, 1 = tip
+float half_(float u) { return u <= 0. || u >= 1. ? 0. : .33*pow(max(sin(3.14159*pow(max(u, 0.), .74)), 0.), .80)*(1. - .22*u); } // half the width of the leaf at u, 0 = stem, 1 = tip
 // The veins: x = distance to the nearest one, y = the way the light has gone to get here, z = 1 on a side vein, w = place between two of them
 vec4 veins(vec2 q, float gap) {
   float side = step(0., q.y), a = abs(q.y), b = q.x - a*.62 - a*a*.55 + side*gap*.5, n = floor(b/gap + .5), off = b - n*gap;

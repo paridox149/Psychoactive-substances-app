@@ -8,7 +8,7 @@
 LOOKS.datura = { lift: 0.4, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(max(t, 0.), .75)) : c;
 }
 vec2 two(vec2 k) { vec3 q = fract(vec3(k.xyx)*vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return .12 + .76*fract((q.xx + q.yz)*q.zy); }
 vec4 mud(vec2 w) { // dried mud: how far it is to the nearest crack, the number of the piece, and where on the piece we are
@@ -90,7 +90,7 @@ vec4 mid(vec2 p) {
     float z = .56 + .36*f, foot = -.10 - .40*f - .07*f*f; vec2 u = (q - vec2((fract(rand(k*3. + f) + f*.41) - .5)*wide*.98, foot))/z;
     bool under = u.y < 0.; if (under) { vec2 s = normalize(vec2(u.x*z + (q.x - u.x*z) + .10*wide, .0) + vec2(0., 3.)); u = vec2(u.x + u.y*s.x*1.6, -u.y*1.25); }   // its shadow falls away from the moon
     bool wood = mod(f + k, 3.) < 1.5;
-    if (late < .01 || (!under && on < .01) || u.y > (wood ? 1.7 : 1.1) || abs(u.x) > (wood ? 1.2 : 1.4)) continue;
+    if ((under ? late : on) < .01 || u.y > (wood ? 1.7 : 1.1) || abs(u.x) > (wood ? 1.2 : 1.4)) continue;
     float d;
     if (wood) d = tree(u, k*.31 + f, .025*sin(P*.8 + f))*z;
     else { float a = abs(mod(u.x + .45, .9) - .45), row = step(abs(u.x), 1.35); d = min(max(a - .045, u.y - .86 - .05*sin(floor((u.x + .45)/.9)*7.)), min(abs(u.y - .66 + .05*cos(u.x*6.98)), abs(u.y - .40 + .05*cos(u.x*6.98))) - .008)*z + (1. - row)*9.; }
@@ -99,7 +99,7 @@ vec4 mid(vec2 p) {
     body += vec3(.55, .62, .52)*.55*smoothstep(-.022*z, .0, d)*step(u.x*z + (q.x - u.x*z), 9.)*(.4 + .3*sin(u.y*9. + u.x*4.)); // moonlight on the bark
     c = mix(c, body, on*ink(d, e));
   }
-  c += vec3(.30, .40, .40)*.30*exp(-pow((q.y + .15)*1.5, 2.))*(.55 + .45*sin(q.x*.7 + P*.22));             // ground mist
+  c += vec3(.30, .40, .40)*.30*exp(-sq((q.y + .15)*1.5))*(.55 + .45*sin(q.x*.7 + P*.22));             // ground mist
   for (int i = 0; i < 3; i++) {
     float f = float(i), T = P*.058 + f*.36, k = mod(floor(T), 40.), g = fract(T), on = smoothstep(.02, .16, g)*smoothstep(.94, .76, g), a, me = rand(k + f*5.), side = mod(k + f, 2.)*2. - 1.;
     vec2 u = vec2(q.x - side*wide*(.36 + .10*me), R.y/U*.58 - q.y + (f - 1.)*.7); if (on < .01 || abs(u.x) > 1.2 || u.y > 4.8) continue; vec3 m = cloth(u, 1.0 + .5*me, me, a); c = mix(c, m*.86, a*on);

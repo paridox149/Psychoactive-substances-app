@@ -7,7 +7,7 @@
 LOOKS.spice = { lift: 0.42, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .22), pow(max(t, 0.), .75)) : c;
 }
 float tri(float x) { return 1. - 4.*abs(fract(x/TAU + .25) - .5); } // a wave with corners
 vec3 fume(vec2 q, float t, vec3 c, float many, float wide) { // sheets of creased smoke in front of c
@@ -28,7 +28,7 @@ vec4 low(vec2 p) {
   vec2 b = R/U*.5, q = gl_FragCoord.xy/U - b; float beat = fract(P*.9), t = P*.20 + .05*smoothstep(0., .12, beat)*(1. - beat);
   vec2 o = q/b - vec2(-.4, .5);
   vec3 c = vec3(.050, .030, .070) + vec3(.20, .21, .02)*exp(-dot(o, o)*1.1) + vec3(.13, .03, .17)*exp(-dot(q/b - vec2(.6, -.7), q/b - vec2(.6, -.7))*.9);
-  c = fume(q + vec2(.04*tri(P*5.6)*(1. - beat)*(1. - beat), 0.), t, c, 9., b.x);
+  c = fume(q + vec2(.04*tri(P*5.6)*smoothstep(0., .12, beat)*(1. - beat)*(1. - beat), 0.), t, c, 9., b.x);
   return vec4(day(c, vec3(.60, .56, .62)), 1.);
 }
 vec4 pane(vec2 q, vec2 b, float seed, float deep) { // a pane in splinters. How far the nearest crack is, the number of the shard, its middle
@@ -49,7 +49,7 @@ vec4 mid(vec2 p) {
   g = rot((at - .5)*.9)*g + s.zw + (at - .5)*vec2(.9, 1.5); float push = .5 + .5*sin(at*TAU);
   vec3 c = mix(vec3(.050, .030, .070), vec3(.38, .06, .46), push*.75) + vec3(.26, .30, .02)*smoothstep(-.6, 1., g.y/b.y + at - .5);
   c = fume(g, (floor(own) + go)*.9*(.4 + me) + 3., c, 6., b.x);
-  float ice = smoothstep(.12, .5, fract(own));                                                             // the longer it waits, the colder it gets
+  float ice = max(smoothstep(.12, .5, fract(own)), 1. - go);                                                             // the longer it waits, the colder it gets
   c = mix(c, vec3(dot(c, vec3(.3, .5, .2)))*vec3(.86, 1.08, .86), .32*ice);
   float lit = dot(normalize(q - s.zw + 1e-3), vec2(-.6, .8)), px = 1./U;
   c *= .72 + .46*push; c += vec3(.90, .98, .60)*(.42 + .40*lit)*smoothstep(.055, .012, s.x); c += vec3(.8, .9, .4)*.10*smoothstep(.30, .0, s.x)*max(lit, 0.);

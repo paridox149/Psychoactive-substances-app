@@ -34,7 +34,7 @@ vec4 mid(vec2 p) {
   float ex = 3./w*(1./(r*U) + fwidth(twist)), e = min(max(fwidth(y), ex)*1.2, .4), // not fwidth(x): where atan starts over, that draws a flickering line
     tone = mod(ring, 60.)*.09 + mod(id, 3.)*.13 + P*.05;
   vec2 k = abs(q); if (k.y > k.x) k = k.yx;
-  float turn = .5 + .5*sin(P*.55 + ring*.6 + id), d = mix(k.x + k.y, k.x*1.45, turn) + .10*sin(k.y*18. + P)*turn;
+  float turn = .5 + .5*sin(P*.55 + ring*.6 + mod(id, 18.)), d = mix(k.x + k.y, k.x*1.45, turn) + .10*sin(k.y*18. + P)*turn;
   float m = d*5. - P*.15, f = fract(m);
   vec3 c = mix(pal(tone + floor(m)*.19), pal(tone + floor(m)*.19 - .19), smoothstep(e*5., 0., f));
   c *= sqrt(.20/(dot(c*c, vec3(.2126, .7152, .0722)) + .05));  // all equally bright, so that the speed does not flicker
@@ -52,7 +52,7 @@ vec4 high(vec2 p) {
   for (int i = 0; i < 8; i++) { // from the furthest vault to the nearest
     float near = float(i) + part, id = base - float(i), size = .16*exp(near*.62), odd = mod(id, 2.), n = 8., w = TAU/n;
     float v = v0 + (odd - .5)*P*.06 + odd*w*.5, k = floor(v/w), x = (fract(v/w) - .5)*w; // x from the middle of an arch
-    float bow = 1. - .30*pow(abs(x)/(.5*w) + 1e-4, 1.6) + .025*cos(x*n*4.);       // a pointed arch, scalloped
+    float bow = 1. - .30*pow(max(abs(x)/(.5*w) + 1e-4, 0.), 1.6) + .025*cos(x*n*4.);       // a pointed arch, scalloped
     float d = r/size - bow, px = 1.3/(U*size), on = ink(-d, px);
     if (r/size > 2.6) continue;                                             // hidden by the next one
     if (on <= 0.) continue;

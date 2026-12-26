@@ -30,7 +30,7 @@ vec4 low(vec2 p) {
     float a = fbm(s), a2 = fbm(s + vec2(-.12, .17)), fluff = noise(s*3.1 + 5.)*.6 + noise(rot(1.)*s*6.7)*.4, left = 1.; vec3 dust = vec3(0.);
     for (int i = 0; i < 12; i++) { // from the front to the back
       float f = float(i), me = rand(f*3.3 + mod(n0, 97.)*7.), v = f*2.4 + me, big = .25 + .19*me; vec2 at2 = vec2(cos(v), sin(v)*.92 + .08)*(.10 + .205*sqrt(f))*vec2(1., .95), e = (z - at2)/big; if (dot(e, e) > 3.2) continue;
-      float d = length(e) + (a - .5)*1.15 + (fluff - .5)*.42, on = smoothstep(1.06, .60 - .35*(1. - thin), d)*smoothstep(0., .45, thin + (fluff - .5)*.35*(1. - thin)); if (on*left < .01) continue;
+      float d = length(e) + (a - .5)*1.15 + (fluff - .5)*.42, on = smoothstep(1.06, .60 - .35*(1. - thin), d)*smoothstep(0., .45, thin + (fluff - .5)*.35*(1. - thin))*smoothstep(0., .15, thin); if (on*left < .01) continue;
       float lit = clamp(.52 + .34*dot(e, vec2(-.45, .80)) + (a - a2)*1.9 + (fluff - .5)*.30, 0., 1.), kind = rand(f*5.7 + mod(n0, 97.)*3.);
       vec3 k = kind < .36 ? mix(vec3(.40, .56, .34), vec3(.44, .70, .32), L) : kind < .70 ? mix(vec3(.98, .84, .60), vec3(.99, .80, .50), L) : mix(vec3(.80, .52, .24), vec3(.96, .54, .22), L);
       lit = mix(lit, .62, exp(-ph*1.1)); k *= mix(.24 + 1.10*lit, 0.58 + .52*lit, L); on *= .92; dust += k*on*left; left *= 1. - on;

@@ -24,7 +24,7 @@ vec4 low(vec2 p) {
     if (h2 < .62 - .07*f) continue;
     vec2 e = fract(g) - .5 - .42*(vec2(hash(me + 2.1), hash(me + 4.7)) - .5); float turn = P*(.7 + .8*h) + h*40., tilt = cos(turn); e = rot(h*6.3 + .5*sin(P*.7 + h*20.))*e; e.y /= max(abs(tilt), .10);
     float size = .20 + .06*h2, e2 = px*k*(1. + (3. - f)*.9), d = h2 > .80 ? length(e) - size : box(e, vec2(size*.92), .03), on = ink(d, e2/max(abs(tilt), .35));
-    vec3 k3 = party(h*1.7 + f*.13); k3 = mix(k3, vec3(1.), .26*L); k3 *= tilt > 0. ? .80 + .30*tilt : mix(.62, .86, L) + .10*tilt; k3 += vec3(1.)*pow(max(tilt, 0.), 14.)*.22;
+    vec3 k3 = party(h*1.7 + f*.13); k3 = mix(k3, vec3(1.), .26*L); k3 *= mix(mix(.62, .86, L) + .10*tilt, .80 + .30*tilt, smoothstep(-.14, .14, tilt)); k3 += vec3(1.)*pow(max(tilt, 0.), 14.)*.22;
     float far = 1. - f/3.; c *= 1. - .28*smoothstep(.10, -.06, (h2 > .80 ? length(e + vec2(.0, -.05)) - size : box(e + vec2(0., -.05), vec2(size), .03)))*(1. - L)*(1. - far);
     c = mix(c, mix(k3, c, far*.45), on);
   }
@@ -49,13 +49,13 @@ vec4 mid(vec2 p) {
   for (int i = 0; i < 2; i++) { float f = float(i), r = length(q - (i == 0 ? o1 : vec2(half_.x*1.2, half_.y*1.1))), n = r*.62 - P*.36 + f*.4, e = fract(n) - .5; wave += exp(-e*e*70.)*exp(-r*.12); }
   c += mix(vec3(.24, .16, .42), vec3(-.05, -.04, .0), L)*wave*.8;
   for (int i = 0; i < 3; i++) { // back to front: the late pale echo, the nearer one, the streamers themselves
-    float back = 2. - float(i), t = P - back*.42;
+    float back = 2. - float(i), t = P*.86 - back*.42;
     for (int j = 0; j < 5; j++) {
       float f = float(j), h = fract(f*.382 + .37), lean = .15*sin(t*.75 + f*1.7) + .10*sin(t*1.22 + f*2.9 + 1.), y = half_.y*1.12 - q.y, len = half_.y*(1.05 + .85*fract(f*.618 + .2));
-      float x0 = half_.x*2.2*((f + .5)/5. - .5) + .15*sin(f*5.), x = q.x - x0 - lean*y*(.35 + .13*y) - .16*sin(y*1.6 - t*1.4 + f*2.)*smoothstep(0., 2., y) - wave*.05*sin(P*2.4);
+      float x0 = half_.x*2.2*((f + .5)/5. - .5) + .15*sin(f*5.), x = q.x - x0 - lean*y*(.35 + .13*y) - .16*sin(y*1.6 - t*1.4 + f*2.)*smoothstep(0., 2., y) - wave*.05*sin(P*1.7);
       if (y > len + .3) continue;
-      float w = (.25 + .11*h)*min(more, 1.4)*mix(1., .55, smoothstep(len*.55, len, y)); if (abs(x) > w + .05) continue; vec3 tone = party(f*.2 + .03);
-      vec4 k = curl(vec2(x, y), w, 7.4 - 2.2*h, t*(.36 + .22*h)*(h > .5 ? 1. : -1.), px*(1. + back*2.5), tone); k *= smoothstep(len + .02, len - .10, y);
+      float w = (.25 + .11*h)*min(more, 1.4)*mix(1., .40, smoothstep(len*.45, len, y)); if (abs(x) > w + .05) continue; vec3 tone = party(f*.2 + .03);
+      vec4 k = curl(vec2(x, y), w, 7.4 - 2.2*h, t*(.36 + .22*h)*(h > .5 ? 1. : -1.), px*(1. + back*2.5), tone); k *= smoothstep(len + .02, len - .55, y);
       c = mix(c, back > .5 ? mix(c, k.rgb/max(k.a, .01), .55) : k.rgb/max(k.a, .01), k.a*(back > 1.5 ? .28 : back > .5 ? .46 : 1.)*(back > .5 ? 1. - .60*L : 1.));
     }
   }
@@ -75,7 +75,7 @@ float fern(vec2 q, float long_, float grow, float px, float seed) {
 vec4 high(vec2 p) {
   vec2 q = field(p), half_ = R/U*.5; float px = 1.1/U, more = clamp(half_.x/2.05, 1., 1.9);
   // a beat that is late, comes weaker, or does not come at all
-  float t = P*.92, n = mod(floor(t), 512.), f = fract(t), h = rand(n*1.7 + 3.), miss = step(.30, h)*step(.17, rand(floor(n/5.) + 40.)), late = .30*rand(n + 9.), b = max(f - late, 0.), beat = miss*smoothstep(0., .20, b)*exp(-max(b - .20, 0.)*3.4)*(.45 + .55*rand(n + 5.));
+  float t = P*.92, n = mod(floor(t), 512.), f = fract(t), h = rand(n*1.7 + 3.), miss = step(.30, h)*step(.17, rand(floor(n/5.) + 40.)), late = .30*rand(n + 9.), b = max(f - late, 0.), beat = miss*smoothstep(0., .20, b)*exp(-max(b - .20, 0.)*3.4)*(.45 + .55*rand(n + 5.))*smoothstep(1., .82, f);
   vec3 cold = mix(vec3(.035, .07, .15), vec3(.88, .93, .98), L), c = cold; float out_ = 0.;
   for (int i = 0; i < 9; i++) { // the confetti hangs still behind the ice, out of focus, and loses its colour
     float g = float(i), r = (.34 + .34*fract(g*.618 + .4))*more; vec2 z = q - half_*vec2(1.6*(fract(g*.755 + .2) - .5), 1.6*(fract(g*.570 + .4) - .5)); if (dot(z, z) > r*r*2.2) continue;
@@ -83,7 +83,7 @@ vec4 high(vec2 p) {
     if (L < .5) c += k*on*(.16 + .34*beat); else c = mix(c, mix(k, vec3(1.), .30), on*(.30 + .34*beat));
   }
   float edge = min(half_.x - abs(q.x), half_.y - abs(q.y)), film = smoothstep(1.5*more, .0, edge + .9*(fbm(q*1.1 + 5.) - .45)), ice = 0.;
-  c = mix(c, mix(vec3(.22, .36, .54), vec3(.66, .80, .93), L), film*.72*(.80 + .20*noise(q*9.)));
+  c = mix(c, mix(vec3(.22, .36, .54), vec3(.66, .80, .93), L), film*.72*(.80 + .10*noise(rot(.6)*q*9.) + .10*noise(rot(2.0)*q*8.)));
   vec2 dir = vec2(.983, .185);
   for (int i = 0; i < 12; i++) { // ferns of frost, grown in from all sides
     float g = float(i); dir = mat2(.8660, .5, -.5, .8660)*dir; vec2 at = dir/max(abs(dir.x), abs(dir.y))*(half_ + .08), z = q - at; float long_ = (1.5 + 1.0*fract(g*.618 + .15))*more; if (dot(z, z) > long_*long_*1.15) continue; // too far away

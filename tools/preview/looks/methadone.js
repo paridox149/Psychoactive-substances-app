@@ -10,7 +10,7 @@ vec4 low(vec2 p) {
   vec2 q = rot(-.20)*(gl_FragCoord.xy - .5*R)/U;
   // light through it makes folds that wander, and here and there a bright line where they meet
   vec2 w = q*.62; for (int i = 1; i < 4; i++) { float f = float(i); w += .42/f*vec2(sin(f*1.7*w.y + P*.24 + f), cos(f*1.5*w.x - P*.21 + 2.*f)); }
-  float fold = .5 + .5*sin(w.x*2.2 + w.y*1.4), net = pow(1. - abs(sin(w.x*1.3 - w.y*1.1)), 6.), grain = weave(q) - .5, r = length(p);
+  float fold = .5 + .5*sin(w.x*2.2 + w.y*1.4), net = pow(max(1. - abs(sin(w.x*1.3 - w.y*1.1)), 0.), 6.), grain = weave(q) - .5, r = length(p);
   vec3 k = mix(vec3(.05, .34, .28), vec3(.50, .74, .34), .12 + .60*fold)*(.52 + .34*fold + .15*grain)*(.72 + .55*exp(-r*.30));
   k += vec3(.90, .90, .46)*net*.32*(.55 + .6*exp(-r*.25)) + vec3(.80, .66, .26)*exp(-r*.75)*.24;
   if (L > .5) k = mix(vec3(.36, .80, .62), vec3(.80, .94, .58), .2 + .6*fold) + .12*net + .06*grain;
@@ -37,7 +37,7 @@ vec4 mid(vec2 p) {
   }
   return vec4(c, 1.);
 }
-float thud(float t, float at) { return exp(-pow((t - at)*2.6, 2.)); }
+float thud(float t, float at) { return exp(-sq((t - at)*2.6)); }
 vec4 high(vec2 p) {
   // the same pile from the side: sheet upon sheet, up to the top. Beats that come too early, too late or not at all, four in eleven seconds
   float r = length(p), t = mod(P - r*.30, 11.), beat = thud(t, 1.2) + .75*thud(t, 3.6) + .45*thud(t, 5.1) + thud(t, 8.6);

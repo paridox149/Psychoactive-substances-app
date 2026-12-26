@@ -28,7 +28,7 @@ vec4 low(vec2 p) {
     vec3 dark = mix(mix(vec3(.10, .09, .30), vec3(.13, .15, .40), f/4.), vec3(.60, .66, .95), L), half_ = mix(mix(K, vec3(.26, .30, .78), .70)*.86, vec3(.80, .84, 1.), L), high_ = mix(mix(vec3(.80, .78, .98), vec3(1., .86, .84), exp(-r*.35)), vec3(1., .97, .95), L);
     lit = mix(lit, smoothstep(-.55*size, .75*size, y), .42);                                    // soft like cotton, not hard like a stone
     vec3 b = mix(dark, half_, lit*(.40 + .60*seam)*(.20 + .80*deep));
-    b = mix(b, mix(high_, vec3(.98, .70, .78), .55*(1. - lit)), pow(lit, 4.)*(.55 + .45*seam)*deep*mix(.34 + .85*exp(-r*.30), .85, L));
+    b = mix(b, mix(high_, vec3(.98, .70, .78), .55*(1. - lit)), pow(max(lit, 0.), 4.)*(.55 + .45*seam)*deep*mix(.34 + .85*exp(-r*.30), .85, L));
     b += moon*exp(-(1. - length(at))*(7. + f))*open*smoothstep(-.1, .9, dot(at, normalize(to + vec2(0., .6))))*(.16 + .75*exp(-r*.30))*mix(1., .3, L); // moonlight along the edge
     col += b*on*(1. - a); a += on*(1. - a);
     if (a > .99) break;
@@ -90,7 +90,7 @@ vec4 high(vec2 p) {
     float x = at.x, steps = step(.5, rand(id + 5.)), k = fract(f/.30), rise = smoothstep(.0, px/.30 + .02, k)*smoothstep(1., .55, k);
     c = mix(cold*(.50 + .10*step(.5, fract(f*1.25 + step(0., x)*.5))), cold*(.30 + .95*rise), steps);
     c = mix(c, vec3(.34, .10, .16)*(.7 + .8*mix(1., rise, steps)), ink(abs(x) - .26, px)); c = mix(c, warm*.55, ink(abs(abs(x) - .235) - .010, px)*.8);
-    float fall = exp(-pow((f - room*.5)*2.2, 2.))*sideDoor*smoothstep(-side, side, left > .5 ? -x : x);
+    float fall = exp(-sq((f - room*.5)*2.2))*sideDoor*smoothstep(-side, side, left > .5 ? -x : x);
     c += warm*fall*.55*(.3 + open);
   } else { // the ceiling, with a dim lamp in each room
     c = cold*.36 + warm*exp(-dot(vec2(at.x, f - room*.5), vec2(at.x, f - room*.5))*9.)*.75*step(.45, rand(id + 3.));

@@ -62,7 +62,7 @@ vec4 high(vec2 p) {
   for (int j = 0; j < 2; j++) {
     float n = k + float(j); if (n < 1.) continue;
     float here = 1. - step(.5, abs(n - chosen)), slow = .5 + .5*sin(s.x*.60 - P*.30 + n*2.1);
-    float rise = here*pow(sin(3.14159*smoothstep(.08, .80, at)), 2.)*exp(-pow((s.x - where)*(1.2 + .5*n), 2.));
+    float rise = here*sq(sin(3.14159*smoothstep(.08, .80, at)))*exp(-sq((s.x - where)*(1.2 + .5*n)));
     float d = sky - many/n + .62*rise/n*2. - s.y, on = smoothstep(-.8/U, .8/U, d);
     if (on < .001) continue;
     vec3 body = mix(vec3(.030, .040, .080), vec3(.70, .75, .85), L), edge = mix(cold*(.40 + .60*slow), mix(vec3(1., .58, .44), vec3(.92, .36, .32), L), min(rise*1.3, 1.));

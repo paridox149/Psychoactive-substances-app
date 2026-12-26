@@ -30,15 +30,15 @@ vec4 low(vec2 p) {
   c = mix(c, c*vec3(.45, .62, 1.12), lit*.42*(1. - ink_));
   return vec4(c, .97);
 }
-vec2 wind(vec2 q, float t, float force) { // eddies side by side, each turning against its neighbours, roll up what lies between them
-  vec2 b = floor(q/1.8), o = vec2(0.);
-  for (int j = -1; j < 2; j++) for (int i = -1; i < 2; i++) {
-    vec2 c = b + vec2(float(i), float(j)); float h = hash(mod(c, 64.) + 3.), way = mod(c.x + c.y, 2.)*2. - 1.;
-    vec2 z = q - (c + .5 + .24*vec2(sin(t*.5 + h*40.), cos(t*.4 + h*70.)))*1.8; float s = .62 + .42*h, r = dot(z, z)/(s*s);
-    if (r > 5.5) continue;
-    o += rot(way*force*(3.0 + 1.5*sin(t*.45 + h*TAU*3.))*exp(-r)*smoothstep(5.5, 3.5, r))*z - z;
+// Eddies side by side roll up what lies between them. They turn one after the other, and each only turns a round piece of the picture. So a line
+// is bent but never torn into closed rings: rings look like eyes, and two of them like a face. start, full: the heights where they begin and are at full strength
+vec2 wind(vec2 q, float t, float start, float full, float force) {
+  for (int n = 0; n < 4; n++) {
+    float f = float(n); vec2 o = vec2(mod(f, 2.), floor(f*.5)), c = floor((q/1.8 - o)*.5 + .5)*2. + o; float h = hash(mod(c, 64.) + 3.), way = mod(c.x + c.y, 2.)*2. - 1.;
+    c = (c + .24*vec2(sin(t*.5 + h*40.), cos(t*.4 + h*70.)))*1.8; vec2 z = q - c; float r = dot(z, z)/1.87; if (r > 1.) continue; // 1.87 = (1.8*.76)^2: no two of the same round touch
+    q = c + rot(way*force*smoothstep(start, full, c.y)*(2.9 + 1.4*sin(t*.45 + h*TAU*3.))*(1. - r)*(1. - r)*(1. - r))*z;
   }
-  return q + o;
+  return q;
 }
 vec4 mid(vec2 p) {
   vec2 s = gl_FragCoord.xy/R; float up = R.y/U, t = P*.62;
@@ -46,7 +46,7 @@ vec4 mid(vec2 p) {
   for (int i = 0; i < 2; i++) { // a cloud bank in front and one behind
     float f = 1. - float(i), size = .72 + .34*f; vec2 q = (vec2(p.x, (s.y - .5)*up) + f*vec2(2.3, 0.))*size, fall = vec2(0., mod(t*(.24 + .10*f), 115.2));
     float front = up*size*(-.02 - .20*f + .035*sin(P*.13 + f*2.)); // how deep the dye has come
-    vec2 w = wind(q + fall, t, smoothstep(-2.0, -.1, q.y - front)*(.75 + .25*f)) - fall;
+    vec2 w = wind(q + fall, t, front - 2.0 + fall.y, front - .1 + fall.y, .75 + .25*f) - fall;
     float d = w.y - front - .42*sin(w.x*.9 + f*2. + P*.09) - .18*sin(w.x*2.1 - P*.12), g = max(fwidth(d), 1./U), on = smoothstep(-g, g, d);
     if (on <= 0.) { left *= 1. - .34*smoothstep(-.7, 0., d)*(1. - .6*L); continue; }
     float n = d*.64, k = fract(n), e = min(fwidth(n)*1.5, .5), edge = smoothstep(0., e, k), thin = exp(-d*2.2); // bank over bank, each with a bright lower rim
@@ -63,7 +63,7 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   vec2 s = gl_FragCoord.xy/R; float up = R.y/U, t = P*.30;
-  vec2 q = vec2(p.x, (s.y - .5)*up)*.56, fall = vec2(0., mod(t*.13, 115.2)), w = wind(q + fall, t, .62) - fall;
+  vec2 q = vec2(p.x, (s.y - .5)*up)*.56, fall = vec2(0., mod(t*.13, 115.2)), w = wind(q + fall, t, -99., -98., .62) - fall;
   float n = w.y*.80 + .22*sin(w.x*1.2 + 1.), k = fract(n), e = min(fwidth(n)*2., .5), high_ = smoothstep(-.15, 1., s.y);
   float fold = (exp(-k*2.6) + .55*exp(-k*12.))*smoothstep(0., e, k);
   vec3 night = mix(vec3(.006, .014, .070), vec3(.44, .52, .84), L), lit = mix(vec3(.030, .085, .36), vec3(.62, .72, .98), L);

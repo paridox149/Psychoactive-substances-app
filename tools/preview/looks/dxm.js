@@ -7,7 +7,7 @@
 LOOKS.dxm = { lift: 0.45, code: `
 vec3 day(vec3 c, vec3 shade) { // on a light page the darkest parts become this colour, so that light and shadow keep their order
   float t = clamp(max(c.r, max(c.g, c.b)), .001, 1.);
-  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .20), pow(t, .75)) : c;
+  return L > .5 ? mix(shade, mix(c/t, vec3(1.), .20), pow(max(t, 0.), .75)) : c;
 }
 vec3 syrup(float red, float bright) { // cherry red or blue-green, from deep to light
   vec3 a = mix(vec3(.26, .01, .10), vec3(.95, .10, .20), smoothstep(0., .6, bright)), b = mix(vec3(.01, .10, .20), vec3(.02, .58, .60), smoothstep(0., .6, bright));
@@ -24,7 +24,7 @@ vec4 low(vec2 p) {
     float d = length(q), on = ink(d - 1., 1./(U*r)), other = 1. - red;
     if (on > 0.) {                                             // a ball: thick, clear and shiny
       float z = sqrt(max(1. - d*d, 0.)), lit = dot(vec3(q, z), normalize(vec3(-.5, .7, .55))), back = max(dot(q, normalize(vec2(.55, -.75))), 0.);
-      float b = .14 + .20*max(lit, 0.) + .70*pow(back, 1.5)*smoothstep(1.04, .55, d) + .10*z;   // the light falls through and gathers opposite
+      float b = .14 + .20*max(lit, 0.) + .70*pow(max(back, 0.), 1.5)*smoothstep(1.04, .55, d) + .10*z;   // the light falls through and gathers opposite
       vec3 m = syrup(red, b)*(.50 + .85*b);
       m = mix(m, syrup(red, .12)*.5, smoothstep(.80, 1., d)*.35*smoothstep(-.6, .5, lit));
       m += vec3(1., .96, .94)*(smoothstep(.17, .10, length((q - vec2(-.36, .44))*vec2(1., 1.5)))*(.65 - .35*L) + .16*smoothstep(.07, .0, abs(d - .90))*max(back - .35, 0.));
@@ -37,7 +37,7 @@ vec4 low(vec2 p) {
       float b = .10 + .42*exp(-deep*1.15) + .17*sin(x*1.1 + deep*2.2 + P*.35)*exp(-deep*.6);
       vec3 m = syrup(red, b + .06)*(.38 + .72*b);
       m += syrup(red, .85)*near*exp(-deep*2.6)*.42;               // the light of the ball in the syrup
-      m += syrup(red, 1.)*(exp(-deep*30.)*.60 + exp(-pow((deep - .10)*22., 2.))*.16*(.5 + .5*sin(x*2.1 - P*.5)));
+      m += syrup(red, 1.)*(exp(-deep*30.)*.60 + exp(-sq((deep - .10)*22.))*.16*(.5 + .5*sin(x*2.1 - P*.5)));
       c += m*body*(1. - a); a += body*(1. - a);
     }
     if (a > .995) break;
@@ -95,14 +95,14 @@ vec4 high(vec2 p) {
   vec3 c = mix(vec3(.012, .02, .06), vec3(.10, .015, .06), smoothstep(1.5, -6., p.y + .8*sin(p.x*.4 + P*.1)))*.8; float a = 0.; vec3 sum = vec3(0.);
   for (int i = 0; i < 7; i++) {                                 // flights of stairs, each with an up of its own
     float l = float(i), me = rand(l + 5.), size = l < .5 ? .50 : .46 - .045*l, turn = floor(l*2.5)*1.0471976 + .30*sin(P*.09 + l*1.7) + P*.018*(mod(l, 2.)*2. - 1.);
-    vec2 mid_ = vec2(-1.4 + 2.2*sin(l*2.1 + 1. + P*.031), -1.5 + 3.1*sin(l*1.37 + .4 - P*.027)), q = rot(turn)*(p - mid_)/size; float A = q.x/.8660254, far = 4.5 + 3.*me;
+    vec2 mid_ = vec2(-1.4 + 2.2*sin(l*2.1 + 1. + P*.031), -1.5 + 3.1*sin(l*1.37 + .4 - P*.027)), q = rot(turn)*(p - mid_)/size; float A = q.x/.8660254, far = 4.5 + 3.*me, end = floor(far);
     if (abs(q.x*.866 + q.y*.5) > 2.5 || abs(q.y*.866 - q.x*.5) > far*1.732 + 8.) continue; // not on these stairs
     vec2 o = vec2(-q.y + .5*A, -q.y - .5*A);
     float n0 = floor(-.5*o.x), best = -1e5, side = 0., red = 0., here = 0.; vec3 at = vec3(0.);
-    float T = P*.6 + me*9., f = fract(T), up = smoothstep(0., .25, f), go = smoothstep(.15, .45, f), m = mod(floor(T), 2.*far) - far;
+    float T = P*.6 + me*9., f = fract(T), up = smoothstep(0., .25, f), go = smoothstep(.15, .45, f), m = mod(floor(T), 2.*end) - end, grown = smoothstep(1., 1.8, m + f + end)*smoothstep(1., 1.8, end - m - f);
     for (int j = 0; j < 5; j++) {
       float n = n0 + 1.5 - float(j) + .5, loose = max(abs(n) - far, 0.), r = 0.; vec3 lo = vec3(-n, -1., n - 1.), hi = vec3(-n + 1., 1., n);
-      if (j == 4) { lo = vec3(-m - go + .2, -.3, m + up); hi = lo + .6; r = 1.; loose = 0.; if (abs(m + .5) > far - 1.) continue; } // someone is still climbing there
+      if (j == 4) { lo = vec3(-m - go + .2, -.3, m + up); lo.xy += .3 - .3*grown; hi = lo + .6*grown; r = 1.; loose = 0.; if (grown < .01) continue; } // someone is still climbing there
       if (loose > 4.) continue;
       float s = loose*(.16 + .05*sin(P*.4 + n)); lo += vec3(s*.5, s, 0.); hi -= vec3(s*.5, s, s); // at the ends the steps come loose and get lost
       vec3 w = vec3(sin(n*2.7), cos(n*1.9), sin(n*3.1 + P*.25))*loose*.30; hi += w - vec3(o, 0.); lo += w - vec3(o, 0.);

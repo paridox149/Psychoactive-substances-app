@@ -22,7 +22,7 @@ vec3 spread(vec2 at, float t, vec3 deep) {
 vec4 low(vec2 p) {
   vec2 s = gl_FragCoord.xy/R; float z = 1./(1.24 - s.y), far = smoothstep(1.3, 4.0, z); // the floor runs away from the viewer
   vec2 q = vec2((s.x - .5)*R.x/U*.46*z, z*2.3);
-  float dune = q.y*6.5 + 1.1*sin(q.x*1.1 + .6) + .5*sin(q.x*2.9 + q.y*1.3), ripple = .5 + .5*sin(dune), crest = pow(ripple, 4.);
+  float dune = q.y*6.5 + 1.1*sin(q.x*1.1 + .6) + .5*sin(q.x*2.9 + q.y*1.3), ripple = .5 + .5*sin(dune), crest = pow(max(ripple, 0.), 4.);
   vec3 sand = mix(mix(vec3(.05, .27, .34), vec3(.66, .62, .42), ripple*.60 + .30*crest), mix(vec3(.70, .92, .90), vec3(1., .94, .80), ripple), L);
   vec3 blue = mix(mix(K, vec3(.02, .42, .52), .55), mix(K, vec3(.58, .94, .96), .7), L);
   vec2 w = q*2.1 + vec2(P*.08, .06*sin(dune));
