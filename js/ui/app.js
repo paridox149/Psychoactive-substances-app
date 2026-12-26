@@ -1201,6 +1201,7 @@ function App() {
     ),
     h("p", { className: "vh", role: "status" }, ex ? sub.name[lang] : ""),
     h(SpecimenDefs),
+    ex && h(Backdrop, { sub, dose, theme }),
     !ex && h("div", { className: "stain stain-app", "aria-hidden": true }),
     wide
       ? h(

@@ -83,4 +83,5 @@ if (!edit("index.html", t => t.replace(line(place), line(place) + line(id))))
 for (const f of ["index.html", "README.md", "NOTES.md"])
   edit(f, t => t.replace(/\d+(\s+(?:psychoactive substances|substâncias psicoativas))/g, known.length + 1 + "$1"));
 console.log(`data/substances/${id}.js, after ${place} in the list; the texts now say ${known.length + 1} substances.
-Still by hand, where it applies: cross-tolerance groups in data/shared.js; pairs that need their own verdict in js/combinations.js.`);
+Still by hand, where it applies: cross-tolerance groups in data/shared.js; pairs that need their own verdict in js/combinations.js.
+Its page has a still glow until it gets a living background, js/backgrounds/${id}.js: tools/backgrounds.md.`);

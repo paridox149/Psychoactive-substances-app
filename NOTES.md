@@ -44,6 +44,8 @@ it points back here.
 | bars, tabs, layouts, keyboard, Back button | `js/ui/app.js` |
 | what puts the app on the page, and the notice naming a file that did not arrive | `js/ui/start.js` |
 | the opening animation | `js/intro.js`, `css/intro.css` |
+| the living background of one substance | `js/backgrounds/<id>.js`; what all share: `js/backgrounds/shared.js` |
+| how the backgrounds are shown, and what lets them through | `js/ui/backdrop.js`, `css/backdrop.css` |
 | use without internet, new versions, "Without internet" in Settings | `sw.js`, `js/ui/offline.js` (with its texts) |
 | name and icon on the home screen | `manifest.webmanifest`, `manifest.pt.webmanifest`, `icons/` (drawn by `tools/icon.mjs`) |
 | colours, page, pressed states | `css/base.css` |
@@ -111,6 +113,22 @@ Settings. It covers the loading time: the app calls `OPENING.ready()` once it is
 button goes straight to the emergency steps. Keep three things when changing it: brightness at any point rises and falls at most twice a
 second (people with photosensitive epilepsy), the site is never covered for long if something fails, and nothing but its own files is needed.
 `window.INTRO = false`, set before it runs, leaves it out in tests. Everything it promises is written in `tools/opening.md`.
+
+## The living backgrounds
+
+Behind the page of a substance one canvas (WebGL) draws a moving picture that stands for what people report at the chosen dose: one file per
+substance in `js/backgrounds/`, with `low`, `mid` and `high`. `tools/backgrounds.md` says how to make or change one and lists every trap met
+so far; `node tools/look.mjs check <id>` tests one alone, `node tools/backdrop.mjs` tests them behind the real page. Keep these when
+changing them:
+
+- They take no room. Nothing in `css/backdrop.css` may give anything a size, a margin or a place. They do not follow the mouse or a finger,
+  and nothing on the canvas depends on where the page stands: a phone scrolls the page ahead of every script.
+- No spot gets lighter by a tenth of full brightness more than twice a second, and none turns to a saturated red (photosensitive epilepsy).
+- Every text keeps its contrast. With Animations off or reduced motion they stand still; under a panel, after two minutes without a touch
+  and in a hidden tab they rest. A slow device gets a coarser picture by itself.
+- The guide never waits for them: their files come last in `index.html`. Without WebGL, or when a file does not arrive, the substance keeps
+  the still glow it had before 6.9, without a message. A new substance has that glow until it gets a file of its own and a line there.
+- A high dose is never made attractive as a goal. Where the guide's text says overdose, the picture gets darker, slower or emptier.
 
 ## Without internet
 
@@ -184,8 +202,8 @@ and a source supports may do that.
 A test that is wrong because the site changed on purpose is changed together with the site. When a mistake slips through all of them, add a
 test or a rule in `js/check.js` that would have found it.
 
-A file that does not load is named at the bottom of the screen; if the guide cannot open at all, the page says so and shows the
-emergency numbers.
+A file that does not load is named at the bottom of the screen, except a background; if the guide cannot open at all, the page says so and
+shows the emergency numbers.
 
 For a copy that works without internet, in one file: `node tools/single.mjs`.
 
@@ -214,6 +232,9 @@ would not show. Opioids and benzodiazepines matter most.
 
 ## History
 
+- 6.9, December 2026. Living backgrounds. Every substance has a moving picture of its own behind its page, another one for each dose level.
+  They stand still with Animations off or reduced motion, and nothing on the page moved to make room for them. No dose, warning, verdict or
+  source changed.
 - 6.8, December 2026. Emergency names the crisis lines (188 in Brazil, 988 in the USA and Canada, 1411 in Portugal, 116 123 in the UK and
   Ireland) and the police in Brazil, 190. Searching for words about suicide shows the crisis line at once.
 - 6.7, December 2026. The guide works without internet after the first visit, emergency steps included, and can be put on the home screen with

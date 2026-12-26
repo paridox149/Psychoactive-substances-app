@@ -1,0 +1,24 @@
+/* ===== The living background =====
+   It lies behind the page and takes no room: nothing here may give anything a size, a margin or a place (only the box of a heading ends where
+   its words end). While it runs (html[data-alive]), the glow of the substance is hidden, the surfaces of the page let a little of it
+   through, and every text that stands outside a surface gets a soft shadow in the colour of the page. The shadows are part of the page, so
+   they stay with the text however it is scrolled or pulled. */
+.alive{position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;opacity:0}
+html[data-alive] .stain{visibility:hidden}
+html[data-alive]{--shade:rgba(15,11,25,.86);--mist:rgba(15,11,25,.68);--deep:#0f0b19}
+html[data-alive][data-look="light"]{--shade:rgba(245,243,250,.84);--mist:rgba(245,243,250,.68);--deep:#f5f3fa}
+html[data-alive] main{--s1:rgba(21,16,34,.87);--s2:rgba(27,21,43,.87);--well:rgba(14,10,24,.6)}
+html[data-alive][data-look="light"] main{--s1:rgba(255,255,255,.84);--s2:rgba(247,245,252,.84);--well:rgba(224,217,240,.6)}
+/* These have only a breath of colour for a surface, so the shade lies under it */
+html[data-alive] main :is(.rules,.btn-t){background:linear-gradient(var(--acc-soft) 0 0),var(--shade)}
+html[data-alive] main :is(.pill,.act[data-on]){background:linear-gradient(var(--c-soft) 0 0),var(--shade)}
+html[data-alive] main .sos{background:linear-gradient(var(--danger-bg) 0 0),var(--shade)}
+html[data-alive] .side{background:var(--shade)}
+/* Text without a surface gets a soft-edged patch; a heading a lighter one that is no wider than its words, and a halo round its letters */
+html[data-alive] main :is(.hero-sub,.hero-desc,.look .read,.spec>span:not(.dish),.facts,.scale,.srcs,.sec-g>.note,.foot){background:var(--shade);border-radius:.4rem;box-shadow:0 0 .8rem .75rem var(--shade)}
+html[data-alive] main :is(.hero-name,.h2){width:fit-content;background:var(--mist);border-radius:.4rem;box-shadow:0 0 .8rem .7rem var(--mist);text-shadow:0 0 .1em var(--deep),0 0 .35em var(--deep),0 0 .7em var(--deep)}
+/* These lie on top of lines or open over the page, so they stay closed */
+html[data-alive] main :is(.web,select,option,.tip){--s1:#191427;--s2:#221b34}
+html[data-alive][data-look="light"] main :is(.web,select,option,.tip){--s1:#fff;--s2:#f3f0f9}
+@media (forced-colors:active){ .alive{display:none} }
+@media print{ .alive{display:none} html[data-alive] main{--s1:#fff;--s2:#fff;--well:#eee;--shade:transparent;--mist:transparent;--deep:transparent} }

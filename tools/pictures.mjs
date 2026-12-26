@@ -255,7 +255,11 @@ fs.mkdirSync(dir, { recursive: true });
 const said = e => String(e.message || e).split("\n")[0];
 const sleep = ms => new Promise(f => setTimeout(f, ms));
 const soon = p => Promise.race([p, sleep(15000).then(() => Promise.reject(new Error("nothing after 15 seconds")))]);
-const settle = page => page.evaluate(() => new Promise(f => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 40)))));
+// The living background stands still here, but a new one fades in first. The version before may have none.
+const settle = async page => {
+  await page.evaluate(() => new Promise(f => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 40)))));
+  await page.waitForFunction(() => typeof BACKDROP === "undefined" || !BACKDROP.busy, null, { timeout: 8000 });
+};
 const snap = page => page.screenshot({ animations: "disabled" });
 
 async function visit(browser, lab, { view, group }) {

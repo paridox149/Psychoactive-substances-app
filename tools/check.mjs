@@ -75,6 +75,17 @@ if (S) {
     const id = path.basename(f, ".js");
     if (listed.includes(f) && !ids.includes(id)) bad.push(f + " holds no substance with the id " + id);
   }
+  // Living backgrounds: each belongs to a substance and has three pictures. One without is no mistake, it keeps a still glow.
+  const alive = present.filter(f => f.startsWith("js/backgrounds/") && f !== "js/backgrounds/shared.js").map(f => path.basename(f, ".js")),
+    plain = ids.filter(i => !alive.includes(i));
+  for (const id of alive) {
+    const code = fs.readFileSync(path.join(dir, "js/backgrounds", id + ".js"), "utf8");
+    if (!ids.includes(id)) bad.push(`js/backgrounds/${id}.js belongs to no substance`);
+    if (!new RegExp(`LOOKS(\\.${id}|\\["${id}"\\]) = \\{`).test(code)) bad.push(`js/backgrounds/${id}.js does not add itself to LOOKS`);
+    for (const level of ["low", "mid", "high"])
+      if (!new RegExp(`vec4 ${level}\\(vec2 \\w+\\)`).test(code)) bad.push(`js/backgrounds/${id}.js has no picture ${level}()`);
+  }
+  if (alive.length && plain.length) console.log("without a living background, so with a still glow: " + plain.join(", "));
   // The version is the same everywhere
   const v = S.get("VERSION"),
     title = /<title>.* v([\d.]+)<\/title>/.exec(html);

@@ -1,43 +1,35 @@
 # Plan: what will be built next
 
-Decided on 25 December 2026: every idea below will be built. No more substances are planned. Mark an idea as done here, with its version,
-in the same commit that adds it. How the site is organised, its rules and how to change it: [NOTES.md](NOTES.md). Read that first.
+Decided on 25 December 2026: every idea below will be built, except those marked as not wanted. No more substances are planned. Mark an idea
+as done here, with its version, in the same commit that adds it. How the site is organised, its rules and how to change it:
+[NOTES.md](NOTES.md). Read that first.
 
-Where things stand: version 6.8. The copy as a Claude artifact has everything except use without internet and the icon of its own, which work at
-the public address only. Sizes: S small, M medium, L large.
+Where things stand: version 6.9. The copy as a Claude artifact has everything except use without internet and the icon of its own, which
+work at the public address only. Sizes: S small, M medium, L large.
 
-## First task: a combined preview of the visual ideas
+## The living backgrounds: how they came about
 
-One page of its own that shows ideas 1 to 5 together, so the owner can judge the look before anything enters the site. Not yet built.
+Several previews were made on 25 and 26 December 2026, none of them in the site. What the owner decided, so that nothing is built twice:
 
-- A Claude artifact, separate from the guide's own. Nothing in the live site changes.
-- Made for an iPhone first, vertical, never moving sideways; it must also work on a computer.
-- In the guide's own look (`css/base.css`, its two fonts, the drawings in `js/drawings.js`) and with its real data (`tools/load.mjs` reads
-  all of it), not invented numbers.
-- Each idea can be tried by hand, not only watched: drag and zoom the galaxy, change the dose level behind a living background, tap a pair.
-- Two or three substances are enough for the living backgrounds and the brain animations.
-- With reduced motion, everything stands still and stays readable. No flashing: at most two changes of brightness a second, as in
-  `tools/opening.md`.
-- Afterwards ask which look to keep or change, then build the ideas one by one.
+- From the first, a combined preview of ideas 1 to 5: keep only the living backgrounds. The other four ideas are not wanted.
+- From the second: the layout of the guide stays as it is, hardly any eyes, clear differences between the doses, closer to real accounts.
+- From the third, the guide itself with one canvas behind the page: a background of its own for every substance, no trace of the mouse in
+  the art, and a check of every single one by someone who did not draw it. That check found faults three times; all were corrected.
+- **Approved on 26 December 2026**, with a few calm eyes for psilocybin. In the site since 6.9. How they work: NOTES.md, "The living
+  backgrounds"; how to make one: [tools/backgrounds.md](tools/backgrounds.md).
+- A separate preview of a new design for the whole site was **not approved** on the same day: the current design stays.
 
 ## Ideas
 
 ### Visual
 
-- [ ] 1. **Substance galaxy (L).** All 50 as stars that can be dragged and zoomed; a tap opens the substance. The more alike the effects, the
-  closer the stars. Distance comes from the 21 metrics of the dose levels, with the same measure as "Profile similarity" in Compare
-  (`js/ui/compare.js`). Say on screen that the ratings are estimates and that near does not mean equally safe. A list does the same for
-  keyboard and screen readers.
-- [ ] 2. **Living backgrounds (M).** Each group has its own slow motion behind the picture of the substance, for example patterns for
-  psychedelics and waves for depressants. It follows the dose level chosen. It stays behind the text, keeps the contrast, stops when it is
-  out of view, and is off with Animations off. The shader in `js/intro.js` is a starting point.
-- [ ] 3. **Brain animations (L).** What a substance does between two nerve cells, as a short animation with captions in both languages,
-  next to the technical name of its mechanism. One animation per kind of mechanism serves several substances. Each needs a source; where
-  the mechanism is not known, say so.
-- [ ] 4. **Combination map (M).** All 1,540 pairs in one coloured grid that can be zoomed; a tap shows the verdict and the reason. It only
-  shows what `comboFor` already says. Colour is never the only sign: use the symbols of Mix as well.
-- [ ] 5. **Animated recovery position (S).** A figure that carries out the five steps of `RECOVERY`, one at a time, with pause and step
-  buttons. Today it is text only. The drawing must match the steps exactly and be checked against a first-aid source.
+- [x] 2. **Living backgrounds (M).** Done in 6.9, for all 50 substances. A moving background behind the page of a substance, without any
+  change to the layout. It has its own picture for each dose level, makes way for the text and keeps its contrast, pauses under a panel, and
+  stands still with Animations off or reduced motion. No spot gets lighter more than twice a second, as in `tools/opening.md`, and none
+  turns to a saturated red. Not tested on a real iPhone, only in Safari's engine on a computer.
+
+Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. substance galaxy, 3. brain animations, 4. combination map,
+5. animated recovery position. Their code can still be found in pull request 1 (commit b0c67d0).
 
 ### Safety and function
 
@@ -72,13 +64,11 @@ One page of its own that shows ideas 1 to 5 together, so the owner can judge the
 
 ## Order
 
-1. The combined preview.
-2. 10, 9 and 5: they close real gaps. 16 with them, because the rest changes the look.
-3. 2, then 4 and 12.
-4. 6, 7, 8, 11, 13, 14, 15.
-5. 1 and 3, each as a project of its own.
+1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16).
+2. 12, the short view.
+3. 6, 7, 8, 11, 13, 14, 15.
 
-The order may change with what the owner says about the preview.
+The order may change with what the owner says.
 
 ## Left out on purpose
 

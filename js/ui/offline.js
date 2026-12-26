@@ -99,6 +99,8 @@ const OFFLINE = { state: "", install: null, look() {}, seen: new Set() };
           first.addEventListener("statechange", () => {
             if (first.state === "redundant" && !reg.active) tell({ state: "failed" });
           });
+        // Is there a newer sw.js? Chrome asks by itself only while the page has nothing to draw, and a living background always moves.
+        else reg.update().catch(() => {});
         sw.ready.then(OFFLINE.look);
       },
       // Refused by the browser's settings, or only not reached this time?
