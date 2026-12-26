@@ -5,8 +5,10 @@
 //   still   it stands still when it should; ONLY=lsd limits this and same, scroll, flash and read to some substances, separated by a plus
 //   flash   nothing flashes (SECONDS=20 looks longer, START=90 at another moment)
 //   read    every text can be read over what is really behind it
-//   hands   real fingers and keys, a slow phone, no WebGL
+//   hands   real fingers and keys, a slow phone, no WebGL, a graphics chip that refuses a picture, waiting under the opening
 // The guide's own tests run on the preview too: node tools/preview.mjs mescaline, then node tools/behave.mjs tools/out/preview, and so on.
+// In opening.mjs twelve checks then fail that expect no WebGL on the page at all: seven "nothing was started", four "WebGL given back", one
+// "nothing falls back to the page". What they count is the background itself.
 import fs from "fs";
 import path from "path";
 import { launch, phone, PREF, ROOT, axeSource, counter } from "./lib.mjs";
@@ -491,24 +493,51 @@ const tests = {
     await low.waitForFunction(() => BACKDROP.now && BACKDROP.now.phase > 12, null, { timeout: 90000 });
     ok((await low.evaluate(() => BACKDROP.scale)) === 1, "at 30 pictures a second it stays sharp", await low.evaluate(() => BACKDROP.scale));
     await z.close();
-    // Without WebGL the page is the guide's, glow and all
-    const seen = [];
-    for (const f of [file, guide]) {
-      const q = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
-      await q.addInitScript(() => {
+    // Without WebGL, or with a graphics chip that refuses a picture, the page is the guide's, glow and all
+    const plain = async (f, no) => {
+      const q = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }), said = [];
+      await q.addInitScript(no => {
         window.INTRO = false;
-        const old = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : old.call(this, k, ...a); };
-      });
+        const old = HTMLCanvasElement.prototype.getContext, give = WebGLRenderingContext.prototype.shaderSource;
+        if (no === "webgl") HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : old.call(this, k, ...a); };
+        else WebGLRenderingContext.prototype.shaderSource = function (s, text) { give.call(this, s, text.includes(no) ? "refused" : text); };
+      }, no);
       const p = await q.newPage();
+      p.on("pageerror", e => said.push(e.message));
       await p.goto("file://" + f);
       await p.waitForSelector(".hero-name");
       await pick(p, "lsd", 2);
       await wait(p, 600);
-      seen.push(await p.screenshot());
+      const pic = await p.screenshot();
       await q.close();
+      return { pic, said };
+    };
+    const today = await plain(guide, "webgl");
+    for (const [no, what] of [["webgl", "without WebGL"], ["vec4 high(", "with a picture that the graphics chip refuses"], ["sampler2D", "with the smoothing refused"]]) {
+      const r = await plain(file, no);
+      ok(r.pic.equals(today.pic), what + " every pixel is as in the guide");
+      ok(!r.said.length, what + " there is no error", r.said.slice(0, 2));
     }
-    ok(seen[0].equals(seen[1]), "without WebGL every pixel is as in the guide");
+    // Under the opening nobody sees the background: it draws one picture and waits. When the opening makes way, it moves
+    const o = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await o.addInitScript(() => {
+      window.drawn = 0;
+      const old = WebGLRenderingContext.prototype.drawArrays;
+      WebGLRenderingContext.prototype.drawArrays = function (...a) { if (this.canvas.className === "alive") window.drawn++; return old.apply(this, a); };
+    });
+    const first = await o.newPage(), state = () => first.evaluate(() => ({ drawn, opening: document.documentElement.classList.contains("is-opening"), there: document.documentElement.dataset.alive === "" }));
+    await first.goto("file://" + file);
+    await first.waitForFunction(() => window.drawn > 1, null, { timeout: 60000 });
+    await wait(first, 500);
+    const one = await state();
+    await wait(first, 700);
+    const two = await state();
+    ok(one.opening && two.opening && two.there && two.drawn === one.drawn, "under the opening it draws one picture and waits", [one, two]);
+    await first.waitForFunction(() => !document.documentElement.classList.contains("is-opening"), null, { timeout: 60000 });
+    await wait(first, 1500);
+    const then = await state();
+    ok(then.there && then.drawn > two.drawn + 10, "after the opening it moves", [two, then]);
+    await o.close();
   }
 };
 for (const t of parts) {

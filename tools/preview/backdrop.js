@@ -77,8 +77,9 @@ function backdropPainter(canvas) {
       if (l.at) return true;
       if (l.bad) return false;
       if (later && !gl.getProgramParameter(l.prog, later.COMPLETION_STATUS_KHR) && !gl.isContextLost()) return null;
-      if (!gl.getProgramParameter(l.prog, gl.LINK_STATUS)) {
-        if (!gl.isContextLost()) console.warn(look, gl.getAttachedShaders(l.prog).map(s => gl.getShaderInfoLog(s)).join("\n"));
+      const no = [l.prog, smooth].find(p => !gl.getProgramParameter(p, gl.LINK_STATUS));
+      if (no) {
+        if (!gl.isContextLost()) console.warn(look, gl.getAttachedShaders(no).map(s => gl.getShaderInfoLog(s)).join("\n"));
         l.bad = true;
         return false;
       }
@@ -134,6 +135,9 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       settled = false,
       lost = false,
       touched = performance.now(), // the last sign of a reader
+      slid = -1e4, // when the page last moved
+      aim = null, // the look that is wanted, and since when
+      since = 0,
       hand = null, // where the page was last pressed: a new dose spreads from there. The art does not follow the mouse
       held = false;
 
@@ -149,13 +153,16 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       }
       N.mid = [Math.min(w * 0.9, Math.max(w * 0.1, x)), Math.min(h * 0.8, Math.max(h * 0.2, y)), w];
     };
+    const under = () => html.classList.contains("is-opening"); // the opening lies over the page: one picture is made, and that waits
     const paint = dt => {
       const seen = () => (c.style.display = N.shown || goal.current.look ? "" : "none"); // without a look the canvas is not there at all
       seen();
       const w = c.clientWidth || innerWidth,
         h = c.clientHeight || innerHeight,
         G = goal.current,
-        still = calm() || held;
+        still = calm() || held || under(),
+        now = performance.now();
+      if (aim !== G.look) [aim, since] = [G.look, now];
       const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt((w > 900 ? 1.3e6 : 9e5) / Math.max(1, w * h))) * scale,
         W = Math.max(1, Math.round(w * k)),
         H = Math.max(1, Math.round(h * k));
@@ -164,8 +171,9 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       // Another substance: the old art goes out, the new one comes up
       if (N.look !== G.look) {
         N.shown = still || !N.look ? 0 : Math.max(0, N.shown - dt * 4);
-        const ready = G.look ? art.prepare(G.look) : true;
-        if (ready === false) goal.current = G.look = null;
+        // Preparing a new look can hold the page up for a moment. So it waits until the page has stopped sliding, but not for long
+        const ready = now - slid < 200 && now - since < 1500 ? null : G.look ? art.prepare(G.look) : true;
+        if (ready === false) G.look = null; // the glow of today
         if (!N.shown && ready) {
           Object.assign(N, { look: G.look, color: G.color, from: G.dose, to: G.dose, wave: 1 });
           middle(w, h);
@@ -203,7 +211,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       N.speed = Math.min(1, Math.max(0, N.speed + ((rest ? -1 : 1) * Math.min(50, wait)) / 2500));
       last = t;
       paint(Math.min(50, wait) / 1000);
-      if (wait && !settled && N.look && !calm()) waits.push(wait); // a picture that stands still can stay sharp
+      if (wait && !settled && N.look && !calm() && !document.getElementById("opening")) waits.push(wait); // a picture that stands still can stay sharp
       if (waits.length > 24) {
         const mid = waits.sort((x, y) => x - y)[12];
         if (before && mid > before * 0.9) {
@@ -217,7 +225,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         waits = [];
       }
       const busy = N.look !== G.look || (N.look && (N.shown < 1 || N.to !== G.dose || N.wave < 1)),
-        covered = html.classList.contains("is-locked") && !busy; // a panel lies over the page
+        covered = (html.classList.contains("is-locked") || under()) && !busy; // a panel lies over the page, or the opening
       if (!document.hidden && (busy || (N.look && !held && !calm() && !covered && (N.speed > 0 || !rest)))) due = requestAnimationFrame(step);
       else last = 0;
     };
@@ -248,6 +256,10 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         touched = performance.now();
         ask();
       },
+      slide = () => {
+        slid = performance.now();
+        sign();
+      },
       press = e => {
         hand = [e.clientX, e.clientY];
         sign();
@@ -261,7 +273,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
     fit.observe(c);
     sees.observe(html, { attributes: true, attributeFilter: ["class", "data-motion", "data-look", "style"] });
     const quiet = { passive: true, capture: true };
-    [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", sign], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.addEventListener(k, f, quiet));
+    [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", slide], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.addEventListener(k, f, quiet));
     c.addEventListener("webglcontextlost", gone);
     ask();
     return () => {
@@ -269,7 +281,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       lost = true;
       fit.disconnect();
       sees.disconnect();
-      [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", sign], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.removeEventListener(k, f, quiet));
+      [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", slide], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.removeEventListener(k, f, quiet));
       delete html.dataset.alive;
       const e = c.getContext("webgl").getExtension("WEBGL_lose_context");
       if (e) e.loseContext();
