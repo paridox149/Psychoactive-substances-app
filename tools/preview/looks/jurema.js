@@ -81,8 +81,8 @@ vec4 high(vec2 p) {
   for (int i = 0; i < 4; i++) { // the trees, from far to near, each row of them larger than the last. Every second row hangs from above
     float f = float(i), age = fract(go + f/4.), id = mod(floor(go + f/4.)*4. + f, 41.), z = exp(-age*2.3)*1.45, down = mod(f, 2.); vec2 q = v*z; q.y *= 1. - 2.*down;
     float show = smoothstep(0., .16, age)*smoothstep(1., .80, age); if (show < .01) continue;
-    float step_ = 3.0, x = q.x + step_*rand(id + 3.), cell = floor(x/step_), me = rand(cell*3.1 + id*1.7), px = 1.3*z/U; vec2 b = vec2(x - (cell + .5 + .16*(me - .5))*step_, q.y + 1.55 - .25*down); b.x *= me > .5 ? 1. : -1.;
-    float d = tree(b*1.15, me, .03*sin(P*.33 + me*6.))/1.15, on = smoothstep(px + .02*age*age, -px, d);
+    float step_ = 3.0, x = q.x + step_*rand(id + 3.), way = x/step_ + .07*sin(q.y*1.9 + id), cell = floor(way), slim = smoothstep(.20, .0, .5 - abs(way - cell - .5)), me = rand(cell*3.1 + id*1.7), px = 1.3*z/U; vec2 b = vec2(x - (cell + .5 + .16*(me - .5))*step_, q.y + 1.55 - .25*down); b.x *= me > .5 ? 1. : -1.;
+    float d = tree(b*1.15, me, .03*sin(P*.33 + me*6.))/1.15 + .18*slim*slim, on = smoothstep(px + .02*age*age, -px, d); // where the next tree begins, the branches end in a point
     if (on*show < .003) { c += shine*.10*show; continue; }
     vec3 deep = mix(fog*(.42 - .22*L), vec3(.022, .006, .05), smoothstep(.0, .5, age)) + L*vec3(.07, .0, .15); float rim = smoothstep(.045, .0, -d)*smoothstep(3.8, .2, r);
     c = mix(c, deep + mix(vec3(.62, .30, 1.), vec3(1., .40, .66), me)*rim*(.95 - .45*age), on*show) + shine*.10*show;

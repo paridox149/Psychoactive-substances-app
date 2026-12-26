@@ -47,7 +47,7 @@ vec4 mid(vec2 p) {
       float cx = id + .5 + .46*(m2 - .5) + .03*sin(y*.8 + P*.23 + m*9.), o = abs(x - cx), wet = .30 + .16*m; if (o > .30 + wet*exp(y*1.9)) continue;
       float a = drop(y, foot, big, thin, wet), round_ = 0.;
       float way = fract(P*.035 + m*3.), bead = -1.7 - 3.*way; a += .05*exp(-sq((y - bead)*5.))*smoothstep(0., .14, way)*smoothstep(1., .80, way)*smoothstep(foot + .2, foot + .7, bead);
-      float let_ = smoothstep(.86, .885, h), gone = foot + .20 - .35*let_ - pow(clamp((h - .87)/.13, 0., 1.), 1.6)*9., bd = (.085 + .04*m2)*let_ + .001, fall = step(.86, h)*sqrt(max(bd*bd - (y - gone)*(y - gone)*.8, 0.));
+      float let_ = smoothstep(.86, .885, h), gone = foot + .20 - .35*let_ - pow(clamp((h - .87)/.13, 0., 1.), 1.6)*R.y/U*mix(1.35, .92, near), bd = (.085 + .04*m2)*let_ + .001, fall = step(.86, h)*sqrt(max(bd*bd - (y - gone)*(y - gone)*.8, 0.));
       if (fall > a) { a = fall; round_ = 1.; }
       if (a - o > R1 - dx) { R1 = a; dx = o; wide = x - cx; it = vec4(foot, big, thin, wet); low_ = round_; }
     }

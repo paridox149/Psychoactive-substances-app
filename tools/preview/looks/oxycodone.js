@@ -38,7 +38,7 @@ float honey(vec2 q) { // how thick it is: long tongues that run down slowly and 
 }
 vec3 blind(vec2 q, float glow) {
   float y = q.y/1.12 + .10*sin(P*.17), n = floor(y), f = fract(y), slat = smoothstep(.40, .46, f)*smoothstep(1., .94, f), u = clamp((f - .43)/.57, 0., 1.);
-  vec3 light = mix(vec3(1., .66, .36), vec3(1., .88, .62), f*2.3)*(.60 + .60*glow), wood = mix(vec3(.08, .09, .20), vec3(.26, .22, .36), u*u*.8 + .2*noise(vec2(q.x*.8 + n*9., f*20.)))*(.66 + .60*glow);
+  vec3 light = mix(vec3(1., .66, .36), vec3(1., .88, .62), min(f*2.3, 1.)*smoothstep(1., .94, f))*(.60 + .60*glow), wood = mix(vec3(.08, .09, .20), vec3(.26, .22, .36), u*u*.8 + .2*noise(vec2(q.x*.8 + n*9., f*20.)))*(.66 + .60*glow);
   if (L > .5) { light = vec3(1., .94, .76); wood = mix(vec3(.66, .70, .88), vec3(.82, .82, .94), u); }
   return mix(light, wood, slat) + vec3(1., .50, .20)*(exp(-u*18.)*.26 + exp(-(1. - u)*18.)*.34)*slat*(1. - L);
 }

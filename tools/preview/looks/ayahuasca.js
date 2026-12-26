@@ -64,7 +64,7 @@ vec3 skin(float s, float b, float lit, float kind, float px) {
 vec4 mid(vec2 p) {
   // bodies that glide along their own path; where they meet, one goes over the other and further on under it
   p = rot(-.30)*p; p.x += .22*sin(p.y*.5 + P*.23);
-  vec3 sum = vec3(0.); float all = 1e-9, top = 0.;
+  vec3 sum = vec3(0.); float all = 1e-9, own = 1e-20, top = 0.;
   float base = floor(p.x/1.25);
   for (int i = 0; i < 6; i++) {
     float id = base + float(i) - 2.5 + .5, me = mod(id, 12.), way = mod(id, 2.)*2. - 1., t = P*.11*way;
@@ -78,10 +78,10 @@ vec4 mid(vec2 p) {
     vec3 c = skin(mod(s, 226.), b, lit, mod(me, 3.), 7./(U*w));
     c += vec3(.05, .55, .50)*pow(max(1. - h, 0.), 3.)*.55;
     float wg = on*exp(min(hi, 3.)*16.);
-    sum += c*wg; all += wg; top = max(top, on);
+    sum += c*wg; all += wg; own += wg; top = max(top, on);
   }
-  // the shadow of the bodies above on those below
-  vec3 c = sum/all; float hi = log(all)/16., dark = 0.;
+  // the shadow of the bodies above on those below. A body deep down is almost black, and on a light page black would turn white
+  vec3 c = sum/(L > .5 ? own : all); float hi = log(all)/16., dark = 0.;
   for (int i = 0; i < 6; i++) {
     float id = base + float(i) - 2.5 + .5, me = mod(id, 12.), way = mod(id, 2.)*2. - 1., t = P*.11*way;
     float A = .95 + .35*sin(me*1.9), fr = .62 + .10*sin(me*2.7), ph = me*2.2, w = .50 + .12*sin(me*4.1), y = p.y + .10, x = p.x + .10;

@@ -21,7 +21,7 @@ vec4 low(vec2 p) {
   vec3 c = vec3(0.); float a = 0., dusk = 1., w = .8/U;
   for (int i = 0; i < 8; i++) {                                // from the top layer down, until nothing more can be seen below
     float f = 7. - float(i), at = .26 + .072*f, lag = sin(P*.75 - f*.55);
-    vec2 q = p - vec2(.05*sin(P*.4 - f*.4), (.045 + .022*f)*lag); // every layer floats by itself, the high ones most
+    vec2 q = p + vec2(5.6, 1.3) - vec2(.05*sin(P*.4 - f*.4), (.045 + .022*f)*lag); // every layer floats by itself, the high ones most
     float h = hill(q) - at, under = hill(q + s*(.14 + .05*lag)) - at, on = smoothstep(-w, w, h);
     if (on > 0.) {
       float lit = clamp((h - under)*11., -1., 1.);
