@@ -1,6 +1,6 @@
-/* Rapé (snuff). Low: a puff of powder bursts up, hangs, and sifts down until everything is still. Medium: one strong burst after another pushes
-   bands of earth colours outward, first fast, then calm. High: a cold whirl of ash that tilts and sways, seen through a pane covered with drops
-   like cold sweat, which gather and run down.
+/* Rapé (snuff). Low: a puff of powder bursts up, hangs, and sifts down until only a thin veil drifts by; then a smaller one follows. Medium: one
+   strong burst after another pushes bands of earth colours outward, first fast, then calm. High: a cold whirl of ash that tilts and sways, seen
+   through a pane covered with drops like cold sweat, which gather and run down.
    Sources: the guide's text for each dose (a sharp sting, then focus and stillness; a stronger hit, intense alertness that turns into calm;
    nicotine overload with dizziness, cold sweat and trembling) and its description of the powder: pale grey and beige to green and dark brown.
    Nothing here shows the ceremonies, the tools or the designs of the peoples who make it: that is left out on purpose */
@@ -14,8 +14,9 @@ vec3 earth(float n) { // ash, sage, ochre, clay, tobacco, moss, bone
 }
 float puffs(vec2 p) { float a = noise(p), b = noise(rot(.7)*p*2.1 + 5.), c = noise(rot(1.9)*p*4.6 + 3.); return .56*(1. - abs(2.*a - 1.)) + .29*(1. - abs(2.*b - 1.)) + .15*c; } // round heads, like powder in the air
 vec4 low(vec2 p) {
-  vec2 q = stage(p), H = .5*R/U; float T = 13., now = P/T + .42, n0 = floor(now), ph = (now - n0)*T, y0 = .5 + .5*q.y/H.y;
-  vec3 c = mix(mix(vec3(.070, .155, .120), vec3(.018, .050, .058), smoothstep(.1, .95, y0)), mix(vec3(.93, .92, .82), vec3(.80, .90, .88), smoothstep(.1, 1., y0)), L);
+  vec2 q = stage(p), H = .5*R/U; float T = 7.6, now = P/T + .42, n0 = floor(now), ph = (now - n0)*T, small = mod(n0, 2.), // every other puff is a small one
+     y0 = .5 + .5*q.y/H.y;
+  vec3 c = mix(mix(vec3(.070, .155, .120), vec3(.018, .050, .058), smoothstep(.1, .95, y0)), mix(vec3(.93, .91, .74), vec3(.62, .84, .78), smoothstep(.1, 1., y0)), L);
   float beam = q.x*.80 + q.y*.42; c += mix(vec3(.16, .22, .13), vec3(.07, .05, .0), L)*exp(-(beam - .9)*(beam - .9)*.55)*smoothstep(0., .9, y0)*(.75 + .25*noise(vec2(beam*3., P*.12)));      // still light
   // motes that hang in the light, hardly moving
   for (int i = 0; i < 2; i++) {
@@ -23,31 +24,32 @@ vec4 low(vec2 p) {
     c += mix(vec3(.62, .60, .40), vec3(-.10, -.12, -.16), L)*smoothstep(.055 + .03*y, .0, length(o))*exp(-(beam - .9)*(beam - .9)*.45)*(.35 + .65*y)*smoothstep(.1, .4, y0);
   }
   // the puff: round heads of powder that roll outward, thin out and sink
-  float open = 1. - exp(-ph*1.6), wide = (.50 + .74*min(H.x, 2.7))*open + .10*ph*open + .02, thin = 1. - smoothstep(2.6, 9., ph);
-  vec2 at = vec2(.0, -H.y*.62 + H.y*.70*open - .013*ph*ph), z = (q - at)/wide; float rr = length(z); vec2 s = z*2.6 + vec2(mod(n0, 97.)*3.7, -ph*.05);
+  float open = 1. - exp(-ph*1.6), wide = (.50 + .74*min(H.x, 2.7))*open + .10*ph*open + .02, thin = 1. - smoothstep(2.4, 7.3, ph);
+  wide *= 1. - .42*small; vec2 at = vec2(small*(rand(n0*.37) < .5 ? -.42 : .42)*min(H.x, 2.6), -H.y*.62 + H.y*(.70 - .20*small)*open - .016*ph*ph), z = (q - at)/wide; float rr = length(z); vec2 s = z*2.6 + vec2(mod(n0, 97.)*3.7, -ph*.05);
   if (rr < 1.7 && thin > 0. && ph > .02) {
     float a = fbm(s), a2 = fbm(s + vec2(-.12, .17)), fluff = noise(s*3.1 + 5.)*.6 + noise(rot(1.)*s*6.7)*.4, left = 1.; vec3 dust = vec3(0.);
     for (int i = 0; i < 12; i++) { // from the front to the back
       float f = float(i), me = rand(f*3.3 + mod(n0, 97.)*7.), v = f*2.4 + me, big = .25 + .19*me; vec2 at2 = vec2(cos(v), sin(v)*.92 + .08)*(.10 + .205*sqrt(f))*vec2(1., .95), e = (z - at2)/big; if (dot(e, e) > 3.2) continue;
       float d = length(e) + (a - .5)*1.15 + (fluff - .5)*.42, on = smoothstep(1.06, .60 - .35*(1. - thin), d)*smoothstep(0., .45, thin + (fluff - .5)*.35*(1. - thin)); if (on*left < .01) continue;
       float lit = clamp(.52 + .34*dot(e, vec2(-.45, .80)) + (a - a2)*1.9 + (fluff - .5)*.30, 0., 1.), kind = rand(f*5.7 + mod(n0, 97.)*3.);
-      vec3 k = kind < .36 ? mix(vec3(.40, .56, .34), vec3(.72, .84, .62), L) : kind < .70 ? mix(vec3(.98, .84, .60), vec3(1., .93, .78), L) : mix(vec3(.80, .52, .24), vec3(1., .80, .54), L);
-      lit = mix(lit, .62, exp(-ph*1.1)); k *= mix(.24 + 1.10*lit, .72 + .34*lit, L); on *= .92; dust += k*on*left; left *= 1. - on;
+      vec3 k = kind < .36 ? mix(vec3(.40, .56, .34), vec3(.44, .70, .32), L) : kind < .70 ? mix(vec3(.98, .84, .60), vec3(.99, .80, .50), L) : mix(vec3(.80, .52, .24), vec3(.96, .54, .22), L);
+      lit = mix(lit, .62, exp(-ph*1.1)); k *= mix(.24 + 1.10*lit, 0.58 + .52*lit, L); on *= .92; dust += k*on*left; left *= 1. - on;
     }
     c = c*left + dust*(.92 + .16*noise(q*31.));
   }
   float r = rr; // grains use it too
   // it sifts down in fine veils
-  float fall = smoothstep(1.5, 4., ph)*(1. - smoothstep(8., 12.5, ph)), veil = noise(vec2(q.x*5.5 + .5*sin(q.y*.8), q.y*.50 + P*.42))*.6 + noise(vec2(q.x*17., q.y*1.1 + P*.8))*.4;
-  c = mix(c, mix(vec3(.62, .60, .40), vec3(.86, .80, .58), L), smoothstep(.50, .86, veil)*fall*exp(-q.x*q.x*.32)*smoothstep(.75, .25, y0)*.50);
+  float fall = smoothstep(1.2, 3., ph)*(1. - smoothstep(5.6, 7.6, ph)), veil = noise(vec2(q.x*5.5 + .5*sin(q.y*.8), q.y*.50 + P*.42))*.6 + noise(vec2(q.x*17., q.y*1.1 + P*.8))*.4;
+  c = mix(c, mix(vec3(.62, .60, .40), vec3(.86, .80, .58), L), smoothstep(.50, .86, veil)*fall*exp(-(q.x - at.x)*(q.x - at.x)*.32/(wide + .2))*smoothstep(.75, .25, y0)*.50);
+  float drift = fbm(vec2(q.x*.42 - P*.10, q.y*.85 + .3*sin(q.x*.6 + P*.13)) + 20.); c = mix(c, mix(vec3(.42, .46, .30), vec3(.90, .80, .54), L), smoothstep(.36, .66, drift)*smoothstep(1.05, .35, y0)*.62); // and some of it always drifts by
   // grains thrown out by the puff: fast at first, then they hang and sink
   vec2 g = (q - at)/(.30 + open*1.15 + .10*ph)*4.6, id = floor(g); float me = hash(id + mod(n0, 97.)), you = fract(me*57.); vec2 e = fract(g) - .5 - .6*(vec2(me, you) - .5);
-  float grain = smoothstep(.10 + .06*you, .03, length(e))*step(.45, fract(me*13.))*smoothstep(0., .2, ph)*(1. - smoothstep(4., 8., ph))*smoothstep(2.1, .8, r);
+  float grain = smoothstep(.10 + .06*you, .03, length(e))*step(.45, fract(me*13.))*smoothstep(0., .2, ph)*(1. - smoothstep(3.6, 7.2, ph))*smoothstep(2.1, .8, r);
   c = mix(c, earth(.18 + .8*you)*mix(1., 1., L), grain*.7);
   // the bed of powder that has settled, layer on layer
   for (int i = 0; i < 4; i++) {
     float f = float(i), top = -H.y*(.60 + .115*f) + .20*sin(q.x*(.75 + .17*f) + f*2.3 + 1.) + .05*sin(q.x*2.3 + f*4.), d = top - q.y; if (d < -.02) continue;
-    vec3 k = f < .5 ? earth(.22) : f < 1.5 ? earth(.93) : f < 2.5 ? earth(.36) : earth(.64); float ripple = .5 + .5*sin((d*1.6 + .10*sin(q.x*1.3 + f))*(17. - 2.*f));
+    vec3 k = f < .5 ? earth(.22) : f < 1.5 ? earth(.93) : f < 2.5 ? earth(.36) : earth(.64); if (L > .5) k *= k; float ripple = .5 + .5*sin((d*1.6 + .10*sin(q.x*1.3 + f))*(17. - 2.*f));
     k *= mix(.34 + .50*exp(-d*3.2) + .10*ripple*exp(-d*1.2), .90 + .12*exp(-d*4.) - .06*ripple, L)*(.86 + .28*noise(q*27.));
     c = mix(c, k, smoothstep(-.8/U, .8/U, d));
   }
