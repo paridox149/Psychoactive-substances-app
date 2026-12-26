@@ -31,10 +31,10 @@ vec4 cap(vec2 q, float tilt, float px, float seed, vec3 red, vec3 rim, vec3 flec
 vec4 stalk(vec2 q, float px, vec3 pale, vec3 shade) { // below the cap, with a skirt and a thick foot
   if (q.y > .2 || abs(q.x) > .7 || q.y < -2.4) return vec4(0.);
   float w = .19 + .05*smoothstep(-.4, -1.7, q.y) + .15*exp(-pow((q.y + 2.05)*3.4, 2.)), x = q.x/w, on = ink(abs(q.x) - w, px)*ink(-2.30 - q.y + .10*x*x, px);
-  vec3 k = mix(shade, pale, smoothstep(-1.0, .8, x + .1))*(1. - .55*smoothstep(-.75, .0, q.y)); k *= .92 + .08*sin(q.x*70.)*smoothstep(.02, .005, px);
+  vec3 k = mix(shade, pale, smoothstep(-1.0, .8, x + .1))*(1. - .55*smoothstep(-.75, .0, q.y)); k *= 1. - mix(.08, .03, L)*(1. - sin(q.x*70.)*smoothstep(.02, .005, px));
   k *= 1. - .22*smoothstep(.5, 1., sin(q.y*16.))*smoothstep(-1.75, -2.0, q.y);
   float y = q.y + .52, ws = mix(.20, .43, smoothstep(.16, -.14, y)), skirt = max(abs(q.x) - ws, abs(y) - .15 + .03*sin(q.x*38.)), so = ink(skirt, px);
-  k = mix(k*(1. - .45*smoothstep(.22, .0, skirt)), mix(shade, pale, .55 + .45*smoothstep(-.4, .4, q.x))*(.80 + .20*sin(q.x*46.)*smoothstep(.02, .005, px)), so);
+  k = mix(k*(1. - .45*smoothstep(.22, .0, skirt)), mix(shade, pale, .55 + .45*smoothstep(-.4, .4, q.x))*(1. - mix(.20, .07, L)*(1. - sin(q.x*46.)*smoothstep(.02, .005, px))), so);
   return vec4(k, max(on, so));
 }
 vec3 wood(vec2 p, float t, vec3 a, vec3 b, vec3 glow) { // dusk between trees, out of focus
@@ -82,16 +82,16 @@ vec4 mid(vec2 p) {
 }
 vec4 high(vec2 p) {
   vec2 q = p + (R.x > R.y ? vec2(-3.2, .6) : vec2(1.45, 1.9)); q += .18*vec2(sin(P*.23), cos(P*.19));
-  float r = max(length(q), .03), v = atan(q.y, q.x), l = log(r) + .10*sin(P*.31) + mod(P*.085, TAU*34.); // the spiral runs inward and never arrives
+  float r = max(length(q), .03), v = atan(q.y, q.x), l = log(r) + .10*sin(P*.31) + mod(P*.072, TAU*34.); // the spiral runs inward and never arrives
   vec2 m = vec2(5.*v - 4.*l, 4.*v + 5.*l)/TAU, id = floor(m), f = fract(m) - .5;
   float size = r*TAU/6.4, px = 1.2/(U*size), far = smoothstep(.25, 2.4, r), one = mod(5.*id.y - 4.*id.x, 1394.);           // its number along the spiral
   vec3 dark = mix(vec3(.020, .024, .045), vec3(.70, .70, .78), L), c = mix(dark, mix(vec3(.05, .10, .10), vec3(.76, .82, .80), L), .5 + .5*sin(v*2. + l*3.));
   float turn = 2.246 + .16*sin(P*.4 + one*.7); vec2 z = rot(-turn)*f*2.15; z = vec2(z.x, z.y);
   float again = sin(l*1.3 - P*.42), wake = smoothstep(-.9, .5, again);                      // a wave of falling asleep and starting over
   float grow = .84 + .16*wake; z = (z - vec2(0., .16))/grow; float e = px*2.15/grow;
-  vec3 red = mix(mix(K, vec3(.60, .05, .10), .6), mix(K, vec3(.86, .52, .56), .7), L), rim = vec3(.72, .34, .20), pale = mix(vec3(.72, .72, .66), vec3(.96), L), shade = mix(vec3(.16, .14, .24), vec3(.70, .68, .78), L);
+  vec3 red = mix(mix(K, vec3(.60, .05, .10), .6), mix(K, vec3(.88, .60, .62), .75), L), rim = vec3(.72, .34, .20), pale = mix(vec3(.72, .72, .66), vec3(.96), L), shade = mix(vec3(.16, .14, .24), vec3(.70, .68, .78), L);
   vec4 a = stalk(z*vec2(1.3, 1.9), e*1.6, pale*.8, shade), k = cap(z*vec2(1.06, 1.36) , .42, e, 3., red, rim, pale);
-  c *= 1. - .4*exp(-max(length(z) - .9, 0.)*6.)*(1. - .6*L);
+  c *= 1. - .4*exp(-max(length(z) - .9, 0.)*6.)*(1. - .6*L)*smoothstep(0., .16, .5 - max(abs(f.x), abs(f.y))); // the shadow ends before the next one begins
   c = mix(c, a.rgb, a.a); c = mix(c, k.rgb, k.a);
   c = mix(dark, c, (.74 + .30*wake)*(.62 + .38*far)*mix(1., 1.15, L));
   return vec4(c, 1.);

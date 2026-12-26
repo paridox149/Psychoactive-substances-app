@@ -331,66 +331,73 @@ const tests = {
             await page.evaluate(y => scrollTo(0, y), y);
             await wait(page, 60);
             for (const phase of [9 + turn * 13, 47 + turn * 7]) {
-              // the picture is held while it is photographed, so the page must not have moved under it: on a busy computer it may still be settling
+              // the picture is held while it is photographed, so the page must not have moved under it: on a busy computer it may still be settling.
+              // The head slides a moment after the scrolling, so it must stand still from before the photograph until the letters have been measured
               const where = () => page.evaluate(() => [scrollY, ...[...document.querySelectorAll("main h2,main h3,main .btn-t,.top,.bar,.bar *")].map(e => e.getBoundingClientRect().top)].join());
-              let png;
+              let r;
               for (let old = "", now = "", k = 0; k < 9 && (!k || old !== now); k++) {
                 await page.evaluate(p => BACKDROP.at(p), phase);
                 old = await where();
-                png = (await page.screenshot({ style: "*{color:transparent!important;-webkit-text-fill-color:transparent!important}svg{visibility:hidden!important}" })).toString("base64");
+                const png = (await page.screenshot({ style: "*{color:transparent!important;-webkit-text-fill-color:transparent!important}svg{visibility:hidden!important}" })).toString("base64");
+                r = await page.evaluate(
+                  async ([png, LARGE, NORMAL]) => {
+                    const LIN = i => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4),
+                      lum = c => 0.2126 * LIN(c[0]) + 0.7152 * LIN(c[1]) + 0.0722 * LIN(c[2]),
+                      img = new Image();
+                    img.src = "data:image/png;base64," + png;
+                    await img.decode();
+                    const x = Object.assign(document.createElement("canvas"), { width: innerWidth, height: innerHeight }).getContext("2d", { willReadFrequently: true });
+                    x.drawImage(img, 0, 0, innerWidth, innerHeight);
+                    const one = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true }),
+                      rgba = color => {
+                        one.clearRect(0, 0, 1, 1);
+                        one.fillStyle = color;
+                        one.fillRect(0, 0, 1, 1);
+                        const d = one.getImageData(0, 0, 1, 1).data;
+                        return [d[0], d[1], d[2], d[3] / 255];
+                      };
+                    let worst = [99], n = 0;
+                    const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), range = document.createRange();
+                    for (let t; (t = walker.nextNode()); ) {
+                      const e = t.parentElement;
+                      if (!t.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest("svg,.vh,select,[disabled]")) continue;
+                      range.selectNodeContents(t);
+                      const s = getComputedStyle(e), size = parseFloat(s.fontSize), need = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? LARGE : NORMAL,
+                        c = rgba(s.color);
+                      for (const r of range.getClientRects()) {
+                        if (r.width < 2 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) continue;
+                        const under = y => { // something that stays in place while the page moves, such as the head, covers this spot
+                          let at = document.elementFromPoint(r.left + r.width / 2, y);
+                          while (at && !at.contains(e) && !/sticky|fixed/.test(getComputedStyle(at).position)) at = at.parentElement;
+                          return at && !at.contains(e);
+                        };
+                        if (under(r.top - 3)) continue; // the edge of the head would be measured with it
+                        const free = [r.top + 1, r.top + r.height / 2, r.bottom - 1].every(y => {
+                          const at = document.elementFromPoint(r.left + r.width / 2, y);
+                          return at && (e.contains(at) || at.contains(e));
+                        });
+                        if (!free) continue; // under the head of the page
+                        const d = x.getImageData(r.left, r.top, Math.max(1, r.width), Math.max(1, r.height)).data;
+                        n++;
+                        // a letter is read against what surrounds it: the worst of all spots of 3 x 3 px
+                        const W = Math.max(1, Math.floor(r.width)), H = Math.max(1, Math.floor(r.height));
+                        for (let j = 1; j < H - 1; j += 2)
+                          for (let i = 1; i < W - 1; i += 2) {
+                            let b = [0, 0, 0];
+                            for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const p = ((j + v) * Math.max(1, Math.trunc(r.width)) + i + u) * 4; b[0] += d[p]; b[1] += d[p + 1]; b[2] += d[p + 2]; }
+                            b = b.map(z => z / 9);
+                            const a = c[3] ?? 1, ink = lum([0, 1, 2].map(k => c[k] * a + b[k] * (1 - a))), l = lum(b),
+                              k = ((Math.max(l, ink) + 0.05) / (Math.min(l, ink) + 0.05)) * (NORMAL / need);
+                            if (k < worst[0]) worst = [+k.toFixed(2), e.className || e.tagName + " in ." + e.parentElement.className, t.data.slice(0, 40), Math.round(r.left + i), Math.round(r.top + j)];
+                          }
+                      }
+                    }
+                    return [worst, n];
+                  },
+                  [png, LARGE, NORMAL]
+                );
                 now = await where();
               }
-              const r = await page.evaluate(
-                async ([png, LARGE, NORMAL]) => {
-                  const LIN = i => ((i /= 255) <= 0.04045 ? i / 12.92 : ((i + 0.055) / 1.055) ** 2.4),
-                    lum = c => 0.2126 * LIN(c[0]) + 0.7152 * LIN(c[1]) + 0.0722 * LIN(c[2]),
-                    img = new Image();
-                  img.src = "data:image/png;base64," + png;
-                  await img.decode();
-                  const x = Object.assign(document.createElement("canvas"), { width: innerWidth, height: innerHeight }).getContext("2d", { willReadFrequently: true });
-                  x.drawImage(img, 0, 0, innerWidth, innerHeight);
-                  const one = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true }),
-                    rgba = color => {
-                      one.clearRect(0, 0, 1, 1);
-                      one.fillStyle = color;
-                      one.fillRect(0, 0, 1, 1);
-                      const d = one.getImageData(0, 0, 1, 1).data;
-                      return [d[0], d[1], d[2], d[3] / 255];
-                    };
-                  let worst = [99], n = 0;
-                  const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), range = document.createRange();
-                  for (let t; (t = walker.nextNode()); ) {
-                    const e = t.parentElement;
-                    if (!t.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest("svg,.vh,select,[disabled]")) continue;
-                    range.selectNodeContents(t);
-                    const s = getComputedStyle(e), size = parseFloat(s.fontSize), need = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? LARGE : NORMAL,
-                      c = rgba(s.color);
-                    for (const r of range.getClientRects()) {
-                      if (r.width < 2 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) continue;
-                      const free = [r.top + 1, r.top + r.height / 2, r.bottom - 1].every(y => {
-                        const at = document.elementFromPoint(r.left + r.width / 2, y);
-                        return at && (e.contains(at) || at.contains(e));
-                      });
-                      if (!free) continue; // under the head of the page
-                      const d = x.getImageData(r.left, r.top, Math.max(1, r.width), Math.max(1, r.height)).data;
-                      n++;
-                      // a letter is read against what surrounds it: the worst of all spots of 3 x 3 px
-                      const W = Math.max(1, Math.floor(r.width)), H = Math.max(1, Math.floor(r.height));
-                      for (let j = 1; j < H - 1; j += 2)
-                        for (let i = 1; i < W - 1; i += 2) {
-                          let b = [0, 0, 0];
-                          for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const p = ((j + v) * Math.max(1, Math.trunc(r.width)) + i + u) * 4; b[0] += d[p]; b[1] += d[p + 1]; b[2] += d[p + 2]; }
-                          b = b.map(z => z / 9);
-                          const a = c[3] ?? 1, ink = lum([0, 1, 2].map(k => c[k] * a + b[k] * (1 - a))), l = lum(b),
-                            k = ((Math.max(l, ink) + 0.05) / (Math.min(l, ink) + 0.05)) * (NORMAL / need);
-                          if (k < worst[0]) worst = [+k.toFixed(2), e.className || e.tagName + " in ." + e.parentElement.className, t.data.slice(0, 40), Math.round(r.left + i), Math.round(r.top + j)];
-                        }
-                    }
-                  }
-                  return [worst, n];
-                },
-                [png, LARGE, NORMAL]
-              );
               n += r[1];
               if (r[0][0] < worst[0]) worst = [...r[0], "scrolled " + y, "phase " + phase];
             }
