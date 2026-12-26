@@ -120,6 +120,17 @@ function checkData(everything) {
       PAIR_FLOOR_RAW.flatMap(p => p.a.concat(p.b)),
       "pair minimums"
     );
+    // The numbers of Emergency: the one for a medical emergency first and in view, and a crisis line in every place.
+    Object.keys(CALLS).forEach(p => {
+      const l = CALLS[p],
+        w = "data/emergency.js, " + p;
+      need(PLACES[p], w, "no name of the place");
+      need(l[0][2] === "now" && l.some(c => c[2] === "talk"), w, "a number that stays in view first, and a crisis line");
+      l.forEach(c => {
+        need(/^[\d -]+$/.test(c[0]) && (typeof c[1] === "string" || (filled(c[1].en) && filled(c[1].pt))), w, c[0] + ": who answers?");
+        need([undefined, "now", "talk"].indexOf(c[2]) >= 0, w, c[0] + ": unknown kind " + c[2]);
+      });
+    });
     // The words of the search: ids, groups and sections exist, and what is compared without accents is written without them.
     refer(Object.keys(WORDS.more), "data/words.js, more");
     WORDS.absent.forEach(a => {
@@ -133,7 +144,7 @@ function checkData(everything) {
     WORDS.parts.forEach(p =>
       need(NAV.some(n => n[0] === p.to) && filled(UI.en[p.label]), "data/words.js, " + p.w, "unknown section or label")
     );
-    [WORDS.danger, WORDS.dangerFull, WORDS.skip]
+    [WORDS.danger, WORDS.crisis, WORDS.dangerFull, WORDS.skip]
       .concat(WORDS.parts.map(p => p.w))
       .flatMap(split1)
       .forEach(t => need(/^[a-z0-9 ]+\*?$/.test(t), "data/words.js, " + t, "small letters without accents only, a star at the end"));

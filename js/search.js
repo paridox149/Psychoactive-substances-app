@@ -151,7 +151,8 @@ function phraseAt(list, words) {
   return at;
 }
 const phrases = t => split1(t).map(p => p.split(" "));
-const DANGER = phrases(WORDS.danger),
+const CRISIS = phrases(WORDS.crisis),
+  DANGER = phrases(WORDS.danger).concat(CRISIS),
   DANGER_FULL = split1(WORDS.dangerFull),
   PARTS = WORDS.parts.map(p => ({ to: p.to, label: p.label, w: phrases(p.w) })),
   SKIP = new Set(split1(WORDS.skip)),
@@ -186,16 +187,31 @@ function nearest(w, until, many) {
   return from.filter(x => x.c <= from[0].c + 0.5).map(x => x.o);
 }
 let READ = { key: null };
-/* {q, score, guess, why, danger, about, mixes, parts, absent, unknown}
+/* {q, score, guess, why, danger, crisis, about, mixes, parts, absent, unknown}
    score: {id: closeness} of everything to list; guess: ids that rest on a guess; why: {id: the name that led there}
    danger: a word of danger was typed; about: the one substance it was typed with, "" for something else, null for nothing
+   crisis: the words were about suicide or self-harm, or asked for a crisis line; danger is then true as well,
+   and there are no guesses, mixes or parts of a page
    mixes: [{ids, guess}], the most dangerous first; parts: [{id or null, to, label, guess}]
    absent: [{en, pt, t, cat, guess}], names without an entry, t as it was typed; unknown: words nobody could place */
 function readQuery(query, lang) {
   const q = plain((query || "").trim()),
     key = lang + "|" + q;
   if (READ.key === key) return READ;
-  const r = { key, q, score: {}, guess: [], why: {}, danger: false, about: null, mixes: [], parts: [], absent: [], unknown: [] };
+  const r = {
+    key,
+    q,
+    score: {},
+    guess: [],
+    why: {},
+    danger: false,
+    crisis: false,
+    about: null,
+    mixes: [],
+    parts: [],
+    absent: [],
+    unknown: []
+  };
   READ = r;
   if (!q) return r;
   const all = SUBSTANCES.concat(MEDS),
@@ -236,6 +252,7 @@ function readQuery(query, lang) {
           });
           if (parts.indexOf(x.p) < 0) parts.push(x.p);
         });
+  r.crisis = phraseAt(CRISIS, words).length > 0;
   danger(DANGER.filter(p => p.length > 1));
   part(true);
 
@@ -257,9 +274,10 @@ function readQuery(query, lang) {
   if (!r.danger)
     words.forEach((w, i) => {
       if (used[i] || w.length < 6 || SKIP.has(w)) return;
-      const near = DANGER_FULL.some(d => slips(w, d)[0] <= (w.length > 8 && d.length > 8 ? 2 : 1));
+      const near = DANGER_FULL.find(d => slips(w, d)[0] <= (w.length > 8 && d.length > 8 ? 2 : 1));
       if (near && !nearest(w).some(o => slips(w, o.k)[0] < 2)) {
         r.danger = true;
+        r.crisis = r.crisis || phraseAt(CRISIS, [near]).length > 0;
         used[i] = "danger";
       }
     });
@@ -277,7 +295,8 @@ function readQuery(query, lang) {
       groups.push(GROUP[w]);
     }
   });
-  if (!direct)
+  // Nobody in a crisis is asked back, or told which of their words were not understood.
+  if (!direct && !r.crisis)
     for (let i = 0; i < n; i++) {
       if (used[i]) continue;
       // With its neighbours it may be one name of several words: "magic mushrums", "synthetc weed"
@@ -335,7 +354,7 @@ function readQuery(query, lang) {
 
   // Several names: every reading of them, at most six
   const own = slots.filter((s, i) => !slots.slice(0, i).some(z => z.ids.join() === s.ids.join()));
-  if (own.length > 1 && own.every(s => s.ids.length < 5)) {
+  if (!r.crisis && own.length > 1 && own.every(s => s.ids.length < 5)) {
     let sets = [[]];
     own.slice(0, 6).forEach(s => (sets = sets.flatMap(x => s.ids.map(id => (x.indexOf(id) < 0 ? x.concat(id) : x)))));
     const seen = {};
@@ -358,7 +377,7 @@ function readQuery(query, lang) {
         : slots.length || r.absent.length || groups.length
           ? ""
           : null;
-  if (parts.length && (one ? pages.length : !own.length && !r.absent.length && !groups.length && !r.unknown.length))
+  if (parts.length && !r.crisis && (one ? pages.length : !own.length && !r.absent.length && !groups.length && !r.unknown.length))
     r.parts = (one ? pages.slice(0, 3) : [null]).flatMap(id =>
       parts.slice(0, 2).map(p => ({ id, to: p.to, label: p.label, guess: !!one && one.guess }))
     );

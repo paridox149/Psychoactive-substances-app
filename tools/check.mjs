@@ -1,7 +1,7 @@
 // Is everything complete and in its place? A second or two, no browser.   node tools/check.mjs [folder]
 import fs from "fs";
 import path from "path";
-import { load } from "./load.mjs";
+import { load, kept } from "./load.mjs";
 
 const dir = path.resolve(process.argv[2] || path.join(import.meta.dirname, "..")),
   html = fs.readFileSync(path.join(dir, "index.html"), "utf8"),
@@ -15,6 +15,50 @@ const listed = [...html.matchAll(/<(?:script|link)[^>]*\s(?:src|href)="([^"]+)"/
 for (const f of listed) if (!fs.existsSync(path.join(dir, f))) bad.push("index.html names " + f + ", which does not exist");
 for (const f of new Set(listed)) if (listed.filter(x => x === f).length > 1) bad.push("index.html names " + f + " more than once");
 for (const f of present) if (!listed.includes(f)) bad.push(f + " is not in index.html, so the guide never loads it");
+
+// Without internet: sw.js keeps what index.html and the styles name. Every other file of the site would be missing then, without a word.
+const manifests = fs.readdirSync(dir).filter(f => f.endsWith(".webmanifest")),
+  icons = [];
+for (const f of manifests) {
+  let m = {};
+  try {
+    m = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+  } catch (e) {
+    bad.push(f + " cannot be read: " + e.message);
+  }
+  for (const k of ["name", "short_name", "description", "lang", "start_url", "display"]) if (!m[k]) bad.push(f + " has no " + k);
+  for (const i of m.icons || []) {
+    icons.push(i.src);
+    const at = path.join(dir, i.src),
+      png = fs.existsSync(at) ? fs.readFileSync(at) : null;
+    if (!png) bad.push(`${f} names ${i.src}, which does not exist`);
+    else if (`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}` !== i.sizes) bad.push(`${f}: ${i.src} is not ${i.sizes}`);
+  }
+  if (!html.includes(`"${f}"`)) bad.push(f + " is not in index.html");
+}
+let offline = [];
+if (!fs.existsSync(path.join(dir, "sw.js"))) bad.push("sw.js is missing: the guide would not work without internet");
+else {
+  offline = kept(dir);
+  // Everything in the folder belongs to the site, except what is only for whoever changes it.
+  const site = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter(f => !/^\.|^tools$|^node_modules$|\.md$|^LICENSE/.test(f.name))
+    .flatMap(f => (f.isDirectory() ? under(f.name) : [f.name]));
+  for (const f of site)
+    if (!offline.includes(f) && !icons.includes(f) && !manifests.includes(f) && !present.includes(f) && f !== "sw.js")
+      bad.push(f + " would be missing without internet: neither index.html nor a style names it (NOTES.md, Without internet)");
+  for (const f of offline)
+    if (!listed.includes(f) && !fs.existsSync(path.join(dir, f)))
+      bad.push(f + " is named by the site but does not exist; sw.js could not finish its copy");
+}
+for (const f of ["index.html", ...listed.filter(f => f.endsWith(".css"))]) {
+  if (!fs.existsSync(path.join(dir, f))) continue;
+  const far = fs
+    .readFileSync(path.join(dir, f), "utf8")
+    .match(/(?:<(?:script|link|img)\b[^>]*?\s(?:src|href)="|url\(\s*["']?|@import\s+["'])(?:https?:)?\/\/[^"')\s]+/i);
+  if (far) bad.push(`${f} loads something from another address, which is missing without internet: ${far[0].slice(0, 120)}`);
+}
 
 let S = null;
 try {
@@ -46,7 +90,9 @@ if (S) {
     for (const m of text.matchAll(/(\d+)\s+(?:psychoactive substances|substâncias psicoativas)/g))
       if (+m[1] !== n) bad.push(`${f} says "${m[0].replace(/\s+/g, " ")}", there are ${n}`);
   }
-  console.log(`version ${v}: ${n} substances, ${S.get("MEDS.length")} medicines, ${listed.length} files`);
+  console.log(
+    `version ${v}: ${n} substances, ${S.get("MEDS.length")} medicines, ${listed.length} files, ${offline.length} kept for use without internet`
+  );
 }
 console.log(bad.length ? bad.length + " problem(s)\n  " + bad.join("\n  ") : "everything is complete");
 process.exit(bad.length ? 1 : 0);

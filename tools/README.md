@@ -6,7 +6,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 
 | Command | What it does |
 | --- | --- |
-| `node tools/check.mjs` | is every entry complete, in both languages, every file listed, the version and the count of substances the same everywhere? |
+| `node tools/check.mjs` | is every entry complete, in both languages, every file listed and kept for use without internet, the version and the count of substances the same everywhere? |
 | `node tools/changes.mjs [commit or folder] [--all]` | what changed in amounts, texts, warnings, all pair verdicts and risk bars, compared with the last commit; an error if anything got milder |
 | `node tools/search.mjs` | does the search understand typing mistakes, medicines, two names, words of danger and names the guide lacks? `--ask "words"` shows how it reads something |
 | `node tools/new.mjs <id> <group> --after <id>` | starts a new substance |
@@ -21,12 +21,13 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, search, sideways, behave, behave2, keys, site, places |
+| `node tools/run.mjs` | the quick round: check, changes, search, sideways, behave, behave2, keys, site, places, offline |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, webkit, firefox, opening |
 | `node tools/run.mjs lint,axe` | only the ones named |
 | `node tools/design.mjs`, `node tools/design-test.mjs` | the preview of a new look in `tools/out/design`, and its test: see `tools/design/README.md` |
 | `node tools/pictures.mjs` | compares pictures of every screen before and after a change: [below](#comparing-pictures) |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
+| `node tools/icon.mjs` | draws the icons again; only when the icon should look different |
 
 | Test | What it looks at |
 | --- | --- |
@@ -35,6 +36,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | keys | keyboard only: every stop in view, with a whole ring, and the focus after actions |
 | site | a missing or broken file is named, and one more substance needs one file and one line |
 | places | the emergency numbers of each country, for every substance, in both languages |
+| offline | everything opens without internet, the emergency part for every substance; a new version arrives by itself, and a failed one does no harm. Uses the small server in `serve.mjs`; groups can be named: `node tools/offline.mjs . without,update` |
 | lint, collide | nothing cut off, outside its box or overlapping, on every substance page |
 | axe, contrast | accessibility rules (WCAG 2.2 AA) and the contrast of every text |
 | webkit, firefox | the same journey in the other two browser engines |

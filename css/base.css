@@ -58,6 +58,10 @@ a{color:var(--acc);text-underline-offset:.18em;-webkit-tap-highlight-color:trans
 mark{background:var(--acc-soft);color:var(--acc);border-radius:.2rem;box-shadow:0 0 0 .1rem var(--acc-soft)}
 #err{display:none;max-width:40rem;margin:0 auto;padding:1.5rem;color:var(--danger);white-space:pre-wrap}
 #err.is-note{position:fixed;z-index:90;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));width:min(40rem,calc(100vw - 2rem));max-height:60vh;overflow:auto;transform:translateX(-50%);padding:.8rem 1.1rem;border-radius:1rem;background:var(--t1);color:var(--page);font-weight:600;font-size:.96rem;line-height:1.4}
+#fresh{position:fixed;z-index:39;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 2rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem .6rem;padding:.7rem .8rem .7rem 1.1rem;border-radius:1rem;background:var(--t1);color:var(--page);font-weight:600;font-size:.96rem;line-height:1.35;transform:translateX(-50%);box-shadow:var(--shadow)}   /* a new version is ready */
+.is-locked #fresh{display:none}   /* waits until a panel is closed, so that it never covers the emergency steps */
+#fresh span{flex:1 1 12rem} #fresh button{min-height:2.7rem;padding:.3rem .8rem;border-radius:.6rem;font-weight:700} #fresh button:last-child{box-shadow:inset 0 0 0 1.5px currentColor} #fresh :focus-visible{outline-color:currentColor}
+@media (min-width:1000px){ #fresh{bottom:1.8rem} } @media print{ #fresh{display:none} } @media (forced-colors:active){ #fresh,#fresh button{border:1px solid} }
 .boot{min-height:90vh;display:grid;place-content:center;justify-items:center;gap:1rem;color:var(--t3);font-family:var(--serif)}
 .boot::after{content:"Loading…"} :lang(pt) .boot::after{content:"Carregando…"}
 .boot::before{content:"";width:3.4rem;height:3.4rem;border-radius:50%;background:radial-gradient(circle at 38% 28%,var(--dish-1),var(--dish-2) 78%);box-shadow:0 0 0 .14rem var(--acc);animation:boot 1.1s ease-in-out infinite alternate}
