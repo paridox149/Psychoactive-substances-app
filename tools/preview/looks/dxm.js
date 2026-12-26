@@ -56,11 +56,11 @@ vec3 face(float side, float red, float t) { // 0 the top, 1 the right, 2 the lef
 vec4 mid(vec2 p) {
   vec2 q = p/.56 + vec2(1.2, 40.); float A = q.x/.8660254;
   vec2 o = vec2(-q.y + .5*A, -q.y - .5*A);                       // the ray: x = z + o.x, y = z + o.y, from high to low
-  float T = P*.85, f = fract(T), z = (4.6 - .5*o.x - .3333*o.y)/1.8333, best = -1e5, kind = 0., side = 0., step_ = floor(T);
+  float T = P*.85, f = fract(T), z = (6.5 - .5*o.x - .3333*o.y)/1.8333 /* above the highest cube there can be */, best = -1e5, kind = 0., side = 0., step_ = floor(T);
   float up = smoothstep(0., .22, f), go = smoothstep(.14, .40, f); // first it lifts, then it moves, then it waits
   vec2 c = floor(z + o), here = vec2(0.); vec3 at = vec3(0.);
   float s = 0.;
-  for (int i = 0; i < 16; i++) {
+  for (int i = 0; i < 19; i++) {
     float h = stair(c), n = -c.x;
     if (mod(c.y, 3.) == 1.) {                                    // one lane in three carries cubes, five cells apart
       float w = mod(c.y*7., 5.), m = floor((n - step_ - w + 2.)/5.)*5. + step_ + w, x = -m - go, h0 = stair(vec2(-m, c.y)), h1 = stair(vec2(-m - 1., c.y)), base = mix(h0, h1, up);
