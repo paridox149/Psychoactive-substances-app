@@ -4,6 +4,9 @@ js/vendor/
 # The styles are written compactly by hand, several declarations to a line. A formatter would rewrite every one of them.
 css/
 
+# Drawings written by hand, wrapped to keep one thought to a line.
+js/backgrounds/
+
 # Not part of the repository.
 tools/node_modules/
 tools/out/

@@ -1,7 +1,7 @@
 /* ===== The living backgrounds: what all of them share =====
-   Each substance has a file of its own in looks/, with one picture for each dose level: low(), mid() and high(). Each is a shader that returns
-   a colour and how much of the page it covers. BRIEF.md says how to make one. LOOK_HEAD stands before it: the tools it can use.
-   LOOK_FOOT comes after it: the change from one level to the next and the limits of brightness and red, which no picture can break.
+   Each substance has a file of its own in this folder, with one picture for each dose level: low(), mid() and high(). Each is a shader that
+   returns a colour and how much of the page it covers. tools/backgrounds.md says how to make one. LOOK_HEAD stands before it: the tools it
+   can use. LOOK_FOOT comes after it: the change from one level to the next and the limits of brightness and red, which no picture can break.
    In a picture p is the place, in units of about 2.5 cm, from its middle (the round photo of the substance), y up; P is the time in seconds. */
 const LOOKS = {};
 const LOOK_HEAD = `

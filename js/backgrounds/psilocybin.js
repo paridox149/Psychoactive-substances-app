@@ -1,5 +1,6 @@
 /* Psilocybin. Low: colours look warmer, the mood is soft and dreamy. Medium: walls and patterns breathe and flow.
-   High: the ordinary world drops away and everything grows into everything.
+   High: the ordinary world drops away and everything grows into everything. Now and then a calm eye opens in the wood (medium) or in a
+   leaf (high), looks past the reader and closes again: few, slow and friendly.
    Sources: the guide's text for each dose; Hirschfeld 2021 (doi 10.1177/0269881121992676): changes in perception grow with the dose;
    breathing and flowing surfaces: PsychonautWiki, TripSit */
 LOOKS.psilocybin = { pace: 0.85, code: `

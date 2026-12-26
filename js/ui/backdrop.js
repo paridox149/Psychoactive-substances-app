@@ -1,9 +1,10 @@
 /* ===== The living background =====
    One canvas behind the page of a substance. It takes no room and answers no touch, so the page stays exactly as it is. Which picture it
-   shows depends on the substance and on the dose chosen under "Effects and side effects". The pictures are in looks/.
+   shows depends on the substance and on the dose chosen under "Effects and side effects". The pictures are in js/backgrounds/.
    The shadows behind the text belong to the page (backdrop.css), not to the canvas: a phone scrolls the page ahead of every script, so
    nothing on the canvas may depend on where the page stands.
-   Substances without a look keep the glow they have today, and so does everything when the browser has no WebGL. */
+   A substance without a look keeps the still glow (.stain in css/base.css), and so does every one when the browser has no WebGL or the file
+   of the look has not arrived. */
 const BACKDROP = {}; // for the tests
 const between = (a, b, k) => a + (b - a) * k;
 
@@ -79,7 +80,14 @@ function backdropPainter(canvas) {
       if (later && !gl.getProgramParameter(l.prog, later.COMPLETION_STATUS_KHR) && !gl.isContextLost()) return null;
       const no = [l.prog, smooth].find(p => !gl.getProgramParameter(p, gl.LINK_STATUS));
       if (no) {
-        if (!gl.isContextLost()) console.warn(look, gl.getAttachedShaders(no).map(s => gl.getShaderInfoLog(s)).join("\n"));
+        if (!gl.isContextLost())
+          console.warn(
+            look,
+            gl
+              .getAttachedShaders(no)
+              .map(s => gl.getShaderInfoLog(s))
+              .join("\n")
+          );
         l.bad = true;
         return false;
       }
@@ -118,9 +126,9 @@ function backdropPainter(canvas) {
 const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
   const canvas = useRef(null),
     goal = useRef(null),
-    api = useRef(null),
-    look = LOOKS[sub.id] ? sub.id : null;
-  goal.current = { look, dose, color: sub.color, theme };
+    api = useRef(null);
+  const here = id => (LOOKS[id] ? id : null); // the files of the looks arrive after the guide has opened
+  goal.current = { id: sub.id, look: here(sub.id), dose, color: sub.color, theme };
   useEffect(() => {
     const c = canvas.current,
       art = backdropPainter(c),
@@ -155,6 +163,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
     };
     const under = () => html.classList.contains("is-opening"); // the opening lies over the page: one picture is made, and that waits
     const paint = dt => {
+      goal.current.look = here(goal.current.id);
       const seen = () => (c.style.display = N.shown || goal.current.look ? "" : "none"); // without a look the canvas is not there at all
       seen();
       const w = c.clientWidth || innerWidth,
@@ -173,7 +182,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         N.shown = still || !N.look ? 0 : Math.max(0, N.shown - dt * 4);
         // Preparing a new look can hold the page up for a moment. So it waits until the page has stopped sliding, but not for long
         const ready = now - slid < 200 && now - since < 1500 ? null : G.look ? art.prepare(G.look) : true;
-        if (ready === false) G.look = null; // the glow of today
+        if (ready === false) G.look = null; // the still glow
         if (!N.shown && ready) {
           Object.assign(N, { look: G.look, color: G.color, from: G.dose, to: G.dose, wave: 1 });
           middle(w, h);
@@ -197,15 +206,24 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         far = Math.hypot(Math.max(N.at[0], w - N.at[0]), Math.max(N.at[1], h - N.at[1])) + 2 * unit,
         go = N.wave * N.wave * (3 - 2 * N.wave) * 0.75 + N.wave * 0.25;
       art.draw({
-        look: N.look, color: N.color, page: N.page || (N.page = getComputedStyle(html).getPropertyValue("--page").trim()), light: G.theme === "light", phase: N.phase, unit: unit * k, x: x * k, y: y * k,
-        wave: [N.at[0] * k, N.at[1] * k, N.wave >= 1 ? 1e5 : (go * far - unit) * k, unit * 0.6 * k], to: N.to, from: N.from
+        look: N.look,
+        color: N.color,
+        page: N.page || (N.page = getComputedStyle(html).getPropertyValue("--page").trim()),
+        light: G.theme === "light",
+        phase: N.phase,
+        unit: unit * k,
+        x: x * k,
+        y: y * k,
+        wave: [N.at[0] * k, N.at[1] * k, N.wave >= 1 ? 1e5 : (go * far - unit) * k, unit * 0.6 * k],
+        to: N.to,
+        from: N.from
       });
     };
+    const busy = () => N.look !== goal.current.look || !!(N.look && (N.shown < 1 || N.to !== goal.current.dose || N.wave < 1)); // a change is under way
     const step = t => {
       due = 0;
       if (lost) return;
-      const wait = last ? t - last : 0,
-        G = goal.current;
+      const wait = last ? t - last : 0;
       // Nobody has touched the page for two minutes: the art comes to rest, and the battery with it
       const rest = performance.now() - touched > 120000 && !held;
       N.speed = Math.min(1, Math.max(0, N.speed + ((rest ? -1 : 1) * Math.min(50, wait)) / 2500));
@@ -224,29 +242,40 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
         } else before = 0;
         waits = [];
       }
-      const busy = N.look !== G.look || (N.look && (N.shown < 1 || N.to !== G.dose || N.wave < 1)),
-        covered = (html.classList.contains("is-locked") || under()) && !busy; // a panel lies over the page, or the opening
-      if (!document.hidden && (busy || (N.look && !held && !calm() && !covered && (N.speed > 0 || !rest)))) due = requestAnimationFrame(step);
+      const covered = (html.classList.contains("is-locked") || under()) && !busy(); // a panel lies over the page, or the opening
+      if (!document.hidden && (busy() || (N.look && !held && !calm() && !covered && (N.speed > 0 || !rest))))
+        due = requestAnimationFrame(step);
       else last = 0;
     };
     const ask = () => {
       if (!due && !lost && !document.hidden) due = requestAnimationFrame(step);
     };
     api.current = ask;
-    Object.assign(BACKDROP, {
+    const forTests = {
       now: N,
       hold(on) {
         held = on;
         if (!on) ask();
       },
-      at(phase, o) { // paints one picture, for the tests
-        Object.assign(N, { phase, look: goal.current.look, color: goal.current.color, shown: 1, wave: 1, from: goal.current.dose, to: goal.current.dose }, o);
+      at(phase, o) {
+        // paints one picture, for the tests
+        Object.assign(
+          N,
+          { phase, look: goal.current.look, color: goal.current.color, shown: 1, wave: 1, from: goal.current.dose, to: goal.current.dose },
+          o
+        );
         while (N.look && art.prepare(N.look) === null);
         held = true;
         paint(0);
       },
-      get scale() { return scale; }
-    });
+      get scale() {
+        return scale;
+      },
+      get busy() {
+        return !lost && busy();
+      }
+    };
+    Object.defineProperties(BACKDROP, Object.getOwnPropertyDescriptors(forTests)); // so that scale and busy are asked anew each time
     const fit = new ResizeObserver(ask),
       sees = new MutationObserver(() => {
         N.page = "";
@@ -272,8 +301,18 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       };
     fit.observe(c);
     sees.observe(html, { attributes: true, attributeFilter: ["class", "data-motion", "data-look", "style"] });
-    const quiet = { passive: true, capture: true };
-    [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", slide], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.addEventListener(k, f, quiet));
+    const quiet = { passive: true, capture: true },
+      hears = [
+        ["pointerdown", press],
+        ["pointermove", sign],
+        ["touchmove", sign],
+        ["scroll", slide],
+        ["keydown", sign],
+        ["visibilitychange", ask],
+        ["load", ask], // the file of a look has arrived
+        ["DOMContentLoaded", ask]
+      ];
+    hears.forEach(([k, f]) => document.addEventListener(k, f, quiet));
     c.addEventListener("webglcontextlost", gone);
     ask();
     return () => {
@@ -281,7 +320,7 @@ const Backdrop = React.memo(function Backdrop({ sub, dose, theme }) {
       lost = true;
       fit.disconnect();
       sees.disconnect();
-      [["pointerdown", press], ["pointermove", sign], ["touchmove", sign], ["scroll", slide], ["keydown", sign], ["visibilitychange", ask]].forEach(([k, f]) => document.removeEventListener(k, f, quiet));
+      hears.forEach(([k, f]) => document.removeEventListener(k, f, quiet));
       delete html.dataset.alive;
       const e = c.getContext("webgl").getExtension("WEBGL_lose_context");
       if (e) e.loseContext();

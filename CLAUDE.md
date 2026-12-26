@@ -30,5 +30,5 @@ already done; mark an idea there, with its version, in the commit that finishes 
 
 Prettier with the settings in `.prettierrc`: 140 columns, no parentheses around a single arrow argument, no trailing commas.
 Not every file matches it exactly: `data/substances/` and the CSS are wrapped by hand, and `.prettierignore` keeps the
-formatter away from the CSS and from `js/vendor/`. Format only what you touch. Never run a formatter over the whole
+formatter away from the CSS, `js/backgrounds/` and `js/vendor/`. Format only what you touch. Never run a formatter over the whole
 repository: it would rewrite files nobody changed and bury the real change.

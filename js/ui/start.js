@@ -18,7 +18,10 @@
     const files = Array.from(document.scripts, s => /data\/substances\/([^/?#]+)\.js/.exec(s.src))
       .filter(Boolean)
       .map(m => m[1]);
-    const gone = (window.LOST || []).filter(f => /\.(js|css)$/.test(f) && !f.includes("substances/")).concat(files.filter(id => !byId(id)));
+    // A background that did not arrive takes nothing from the guide: that substance keeps its still glow, and nobody is alarmed.
+    const gone = (window.LOST || [])
+      .filter(f => /\.(js|css)$/.test(f) && !/(substances|backgrounds)\//.test(f))
+      .concat(files.filter(id => !byId(id)));
     if (gone.length)
       lines.push(
         put1(

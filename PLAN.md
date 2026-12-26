@@ -4,35 +4,29 @@ Decided on 25 December 2026: every idea below will be built, except those marked
 as done here, with its version, in the same commit that adds it. How the site is organised, its rules and how to change it:
 [NOTES.md](NOTES.md). Read that first.
 
-Where things stand: version 6.8. The copy as a Claude artifact has everything except use without internet and the icon of its own, which work at
-the public address only. Sizes: S small, M medium, L large.
+Where things stand: version 6.9. The copy as a Claude artifact has everything except use without internet and the icon of its own, which
+work at the public address only. Sizes: S small, M medium, L large.
 
-## First task: a preview of the living backgrounds
+## The living backgrounds: how they came about
 
-A combined preview of ideas 1 to 5 was built on 25 December 2026. The owner's verdict on the same day: keep only the living backgrounds, with
-more style but still professional, and the psychedelic ones more vivid, with changing shapes and eyes for example. The other four ideas are
-not wanted.
+Several previews were made on 25 and 26 December 2026, none of them in the site. What the owner decided, so that nothing is built twice:
 
-The second version had only the backgrounds. The owner's verdict, also on 25 December 2026: the layout of the guide must stay as it is, there
-were far too many eyes, the dose levels hardly differed, and it should be closer to real accounts of trips.
-
-**The third version is the guide itself with one canvas behind the page**, so nothing moves or changes its size; only the surfaces of the cards
-let some of it through. The owner tried it on 25 December 2026 and asked for a background of its own for every substance, for no trace of the
-mouse in the art, and for a check of every single one by someone who did not draw it. **All 50 now have one**, each with three separate pictures
-for low, medium and high, after the guide's own text for that dose and the studies and reports named at the top of its file in
-`tools/preview/looks/`. `tools/preview/BRIEF.md` holds the rules they follow. The preview is a Claude artifact of its own, separate from the
-guide's. `node tools/preview.mjs` puts it together from the guide's files and `tools/preview`; `node tools/preview-test.mjs` tests it, and
-`node tools/look.mjs` shows and tests one background alone. The site was not changed. The separate check is done: every fault it found
-is corrected, and on 26 December 2026 it found nothing more. Still to come: the owner's verdict.
+- From the first, a combined preview of ideas 1 to 5: keep only the living backgrounds. The other four ideas are not wanted.
+- From the second: the layout of the guide stays as it is, hardly any eyes, clear differences between the doses, closer to real accounts.
+- From the third, the guide itself with one canvas behind the page: a background of its own for every substance, no trace of the mouse in
+  the art, and a check of every single one by someone who did not draw it. That check found faults three times; all were corrected.
+- **Approved on 26 December 2026**, with a few calm eyes for psilocybin. In the site since 6.9. How they work: NOTES.md, "The living
+  backgrounds"; how to make one: [tools/backgrounds.md](tools/backgrounds.md).
+- A separate preview of a new design for the whole site was **not approved** on the same day: the current design stays.
 
 ## Ideas
 
 ### Visual
 
-- [ ] 2. **Living backgrounds (M).** A moving background behind the page of a substance, without any change to the layout. It has its own
-  picture for each dose level, makes way for the text and keeps its contrast, pauses under a panel, and stands still with Animations off or
-  reduced motion. No spot gets lighter more than twice a second, as in `tools/opening.md`, and none turns to a saturated red. Built as a
-  preview for all 50 substances. Only after the owner's yes does it enter the site.
+- [x] 2. **Living backgrounds (M).** Done in 6.9, for all 50 substances. A moving background behind the page of a substance, without any
+  change to the layout. It has its own picture for each dose level, makes way for the text and keeps its contrast, pauses under a panel, and
+  stands still with Animations off or reduced motion. No spot gets lighter more than twice a second, as in `tools/opening.md`, and none
+  turns to a saturated red. Not tested on a real iPhone, only in Safari's engine on a computer.
 
 Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. substance galaxy, 3. brain animations, 4. combination map,
 5. animated recovery position. Their code can still be found in pull request 1 (commit b0c67d0).
@@ -70,12 +64,11 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 
 ## Order
 
-1. The preview of the living backgrounds.
-2. 10 and 9: they close real gaps. 16 with them, because the rest changes the look.
-3. 2, then 12.
-4. 6, 7, 8, 11, 13, 14, 15.
+1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16).
+2. 12, the short view.
+3. 6, 7, 8, 11, 13, 14, 15.
 
-The order may change with what the owner says about the preview.
+The order may change with what the owner says.
 
 ## Left out on purpose
 

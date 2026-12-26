@@ -1,8 +1,15 @@
 # How to make a living background
 
-Every one of the 50 substances gets an animation of its own behind its page, with one picture for a low, one for a medium and one for a high dose.
-All 50 are done. The table at the end has the idea of 45 of them; LSD, psilocybin, DMT, cocaine and benzodiazepines were made before it.
-This is a preview: nothing here is in the live guide.
+Behind the page of every substance runs an animation of its own, with one picture for a low, one for a medium and one for a high dose. All
+50 have one since version 6.9. Read this before changing one or making another. The table at the end has the idea of 45 of them; LSD,
+psilocybin, DMT, cocaine and benzodiazepines were made before it.
+
+| File | What is in it |
+| --- | --- |
+| `js/backgrounds/<id>.js` | the three pictures of one substance; its line stands at the end of `index.html` |
+| `js/backgrounds/shared.js` | the tools every picture can use, the change from one dose to the next, the limits of brightness and red |
+| `js/ui/backdrop.js` | the canvas behind the page: when it moves, rests, stands still or gets coarser |
+| `css/backdrop.css` | what of the page lets the art through, and the dark or light behind the text |
 
 ## What the owner asked for
 
@@ -10,16 +17,10 @@ This is a preview: nothing here is in the live guide.
 - Every substance distinct: another one with different colours does not count.
 - The three doses clearly different from each other, and true to what people report at that dose.
 - Nothing follows or answers the mouse or a finger: the owner found it ugly. There is no input for it in a look.
-- The layout of the guide stays exactly as it is. No eyes: the one rare eye in LSD high is the only one.
-- Doses, warnings, ratings and sources of the guide are not touched.
-
-## The rules of the team
-
-- One file per substance: `tools/preview/looks/<id>.js`. Change only the files of your own group. If the shared files (`looks.js`, `backdrop.js`,
-  `backdrop.css`, `look.mjs`, `preview.mjs`, `preview-test.mjs`) lack something or have a fault, tell the overseer instead of changing them.
-- Start from the branch `claude/project-thread-1kgbwv`, work on your own branch, commit after each finished substance and push.
-- Do not publish an artifact, do not open a pull request and do not change `main`. The overseer reviews, merges and publishes the one preview.
-- Nothing about people, no keys and no model names in the files: the repository is public.
+- The layout of the guide stays exactly as it is.
+- Hardly any eyes. Only two have them: LSD high, one now and then, and psilocybin medium and high, a few calm ones. None anywhere else.
+- Doses, warnings, ratings and sources of the guide are not touched. Nothing about people, no keys and no names of models in the files: the
+  repository is public.
 
 ## One file
 
@@ -33,53 +34,65 @@ vec4 high(vec2 p) { … }
 ` };
 ```
 
-- It is a fragment shader in WebGL 1 (GLSL ES 1.00): loops with a fixed number of rounds, no integer `%`, no arrays filled in place, every number
-  with a point. Names of your own functions only have to be unique in your file.
-- `p` is the place, y up, in units of about 2.5 cm (`U` pixels), from the middle of the art: the round photo of the substance, at the top right on
-  a phone. A phone shows about 4 × 8 units, x from -3.4 to .6 and y from -5.4 to 2.4; a computer 10 × 6, with the middle at the left. `gl_FragCoord.xy/R` is the place on the
-  screen from 0 to 1, for pictures that need a horizon or an edge. The middle never moves when the page scrolls, and nothing may depend on scrolling.
+- It is a fragment shader in WebGL 1 (GLSL ES 1.00): loops with a fixed number of rounds, no integer `%`, no arrays filled in place, every
+  number with a point. Names of your own functions only have to be unique in your file.
+- `p` is the place, y up, in units of about 2.5 cm (`U` pixels), from the middle of the art: the round photo of the substance, at the top
+  right on a phone. A phone shows about 4 × 8 units, x from -3.4 to .6 and y from -5.4 to 2.4; a computer 10 × 6, with the middle at the
+  left. `gl_FragCoord.xy/R` is the place on the screen from 0 to 1, for pictures that need a horizon or an edge. The middle never moves when
+  the page scrolls, and nothing may depend on scrolling.
 - `P` is the time in seconds, and runs for hours: use `mod` or `fract` before a time gets into `rand`, `hash` or a large product.
 - `K` is the colour of the substance in the guide, `L` is 1 in the light theme and 0 in the dark one, `G` the colour of the page.
 - `cover` is how much of the page the picture hides, 0 to 1. Over 1, up to 2, also asks for evenly bright colours in the light theme.
-- `looks.js` has the tools: `rand hash noise fbm rot five dim ink line seg box smin sq TAU`. Read it and two finished looks before you start.
-- `pace` slows everything down or speeds it up. `lift` is how light the shadows get in the light theme (.25 keeps more depth, .62 is the default).
+- `shared.js` has the tools: `rand hash noise fbm rot five dim ink line seg box smin sq TAU`. Read it and two finished looks before you
+  start.
+- `pace` slows everything down or speeds it up. `lift` is how light the shadows get in the light theme (.25 keeps more depth, .62 is the
+  default).
 - `LOOK_FOOT` limits the brightness and tames saturated red by itself, and blends one dose into the next.
 
 ## What makes a good one
 
-1. **Start from the reported effect or the substance itself**, not from an effect of the trade: read `data/substances/<id>.js`, the three texts in
-   `doses[].fx`, and look at how the guide draws it (`look.forms`). The high dose follows the guide's text: where that says overdose, the picture
-   gets darker, slower, emptier or broken. It is sober and never attractive as a goal, and never gory.
-2. **One motif, one kind of movement, one palette**, and all three belong to this substance alone. The three doses are three stages of the same
-   idea, but different in form: other shapes, density, speed, depth and colours. Not one picture with a higher number in it.
-3. **Large, clear shapes.** On a phone the art shows around the photo, between the cards and at the edges; the text stands on dark or light plates.
-   Shapes from .4 to 3 units read well there. Fine noise and plain clouds look like dirt. Avoid a picture that is only `fbm` in two colours.
-4. **Depth and material**: light from one side, a bright rim, a soft shadow under what lies in front, a second layer behind that moves slower.
-5. **Rich colours**: 3 to 5 clear hues, near `K` but not only `K`. Shadows keep their hue (`dim`), no grey mud. Quiet substances may be quiet in
-   movement, but still have beautiful light. In the light theme it has to look intended too, not washed out.
-6. **Movement that means something**: rising, sinking, drifting, snapping into line, falling asleep. It has to be visible within two seconds, and must
-   never jump, except as a soft fade. No repeat that a person notices.
+1. **Start from the reported effect or the substance itself**, not from an effect of the trade: read `data/substances/<id>.js`, the three
+   texts in `doses[].fx`, and look at how the guide draws it (`look.forms`). The high dose follows the guide's text: where that says
+   overdose, the picture gets darker, slower, emptier or broken. It is sober and never attractive as a goal, and never gory.
+2. **One motif, one kind of movement, one palette**, and all three belong to this substance alone. The three doses are three stages of the
+   same idea, but different in form: other shapes, density, speed, depth and colours. Not one picture with a higher number in it.
+3. **Large, clear shapes.** On a phone the art shows around the photo, between the cards and at the edges; the text stands on dark or light
+   plates. Shapes from .4 to 3 units read well there. Fine noise and plain clouds look like dirt. Avoid a picture that is only `fbm` in two
+   colours.
+4. **Depth and material**: light from one side, a bright rim, a soft shadow under what lies in front, a second layer behind that moves
+   slower.
+5. **Rich colours**: 3 to 5 clear hues, near `K` but not only `K`. Shadows keep their hue (`dim`), no grey mud. Quiet substances may be
+   quiet in movement, but still have beautiful light. In the light theme it has to look intended too, not washed out.
+6. **Movement that means something**: rising, sinking, drifting, snapping into line, falling asleep. It has to be visible within two
+   seconds, and must never jump, except as a soft fade. No repeat that a person notices.
 7. **Smooth edges**: `ink(d, 1./U)` or `fwidth`. No jagged lines, no shimmer in fine patterns.
-8. Not allowed: eyes, faces, bodies, corpses, skulls, blood, syringes or people using anything, letters, numbers, logos, flags, religious or
-   ceremonial objects and designs of indigenous peoples. Plants, animals, landscapes, light, liquids, minerals and buildings are fine.
+8. Not allowed: eyes (but for the two named above), faces, bodies, corpses, skulls, blood, syringes or people using anything, letters,
+   numbers, logos, flags, religious or ceremonial objects and designs of indigenous peoples. Plants, animals, landscapes, light, liquids,
+   minerals and buildings are fine.
 
 ## Limits that are tested
 
-- **Flashing**: no spot gets lighter by a tenth of full brightness more than twice in a second, and none turns to a saturated red. The usual causes
-  are stripes that pass a spot too fast (slow them down, use fewer or wider ones, or `pace`), sparks, and sine waves with a high number before `P`.
-- **Speed**: at most 2.4 times the work of LSD high, measured while no other browser runs. Leave loops with `break` or skip with `continue` where nothing is seen; use few layers of
-  `noise`; at most about 40 steps for a ray, and only cheap ones.
-- **Flickering lines**: never take `fwidth` (or `line`, which uses it) of something that jumps: an angle from `atan`, `fract`, `floor`, `mod`, a cell number.
-  Where it jumps, a thin line comes and goes. Work the width out instead: for an angle it is `1./(length(p)*U)` for one pixel.
-- **Jumps**: when a value from `fract`, `floor` or `mod` of the time starts over, the picture has to be the same just before and just after. Let what
-  ends fade out first, or let it leave the screen; `step` of a time is nearly always wrong. `check` looks through two minutes of each dose for this.
-- **Seams**: `atan` starts over at the left of its middle. A cell number made from an angle needs `mod` with the number of cells before it goes into
-  `rand` or `hash`, or the two sides of that line do not match. A cell number that is rounded must fall on whole numbers exactly, not on halves.
-- **Glows and shadows** have to reach zero before the place where a `continue` or `break` leaves them out, or they end in a straight or round edge.
-- **iPhones**: `pow(x, y)` with x below 0 is not defined and may give black or white spots there. Use `sq(x)` for a square and `pow(max(x, 0.), y)`
-  for the rest. `smoothstep` needs two different limits.
-- **Squares**: one layer of `noise` cut off by a hard limit looks like squares. Turn the layers against each other with `rot`, or bend the place first.
-- **Contrast of the text** is taken care of by `backdrop.css` and the brightness limit. Nothing to do in a look.
+- **Flashing**: no spot gets lighter by a tenth of full brightness more than twice in a second, and none turns to a saturated red. The usual
+  causes are stripes that pass a spot too fast (slow them down, use fewer or wider ones, or `pace`), sparks, and sine waves with a high
+  number before `P`.
+- **Speed**: at most 2.4 times the work of LSD high, measured while no other browser runs. Leave loops with `break` or skip with `continue`
+  where nothing is seen; use few layers of `noise`; at most about 40 steps for a ray, and only cheap ones.
+- **Flickering lines**: never take `fwidth` (or `line`, which uses it) of something that jumps: an angle from `atan`, `fract`, `floor`,
+  `mod`, a cell number. Where it jumps, a thin line comes and goes. Work the width out instead: for an angle it is `1./(length(p)*U)` for
+  one pixel.
+- **Jumps**: when a value from `fract`, `floor` or `mod` of the time starts over, the picture has to be the same just before and just after.
+  Let what ends fade out first, or let it leave the screen; `step` of a time is nearly always wrong. `check` looks through two minutes of
+  each dose for this.
+- **Seams**: `atan` starts over at the left of its middle. A cell number made from an angle needs `mod` with the number of cells before it
+  goes into `rand` or `hash`, or the two sides of that line do not match. A cell number that is rounded must fall on whole numbers exactly,
+  not on halves.
+- **Glows and shadows** have to reach zero before the place where a `continue` or `break` leaves them out, or they end in a straight or
+  round edge.
+- **iPhones**: `pow(x, y)` with x below 0 is not defined and may give black or white spots there. Use `sq(x)` for a square and `pow(max(x,
+  0.), y)` for the rest. `smoothstep` needs two different limits.
+- **Squares**: one layer of `noise` cut off by a hard limit looks like squares. Turn the layers against each other with `rot`, or bend the
+  place first.
+- **Contrast of the text** is taken care of by `css/backdrop.css` and the brightness limit. Nothing to do in a look.
 - **Reduced motion**: the picture then stands still at whatever moment it is. Every moment has to look finished.
 
 ## How to test one
@@ -98,19 +111,15 @@ vec4 high(vec2 p) { … }
 
 Each browser takes one processor core, so run at most as many at once as there are cores. The pictures are in `tools/out/looks`.
 
-A substance is done when `check` passes, and when you have looked at all these pictures yourself and would show them to a demanding designer:
-the substance can be guessed from its movement and colours, the three doses cannot be mixed up, and no other look resembles it. If one is only
-all right, do it again. Expect three to six rounds for each.
-
-## What to hand back
-
-The name of your branch and its last commit, and for each substance one line: what it shows at each dose, its sources, and the last line of `check`.
-Say openly what is weak or untested.
+A substance is done when `check` passes, and when you have looked at all these pictures yourself and would show them to a demanding
+designer: the substance can be guessed from its movement and colours, the three doses cannot be mixed up, and no other look resembles it. If
+one is only all right, do it again. Expect three to six rounds for each. Then `ONLY=thc node tools/backdrop.mjs` tests it behind the real
+page.
 
 ## The idea of each look
 
-The idea and its three stages are decided, so that no two look alike. How it is drawn is up to you. If an idea does not work, choose another one
-that no other row uses and say so.
+One row for each, so that no two look alike. A new one needs an idea that no other row uses. Some were drawn differently in the end: the top
+of each file says what it shows and which sources it follows.
 
 ### Group 1: psychedelics
 

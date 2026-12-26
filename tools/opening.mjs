@@ -24,10 +24,11 @@ const say = s => { said += (said ? '; ' : '') + s; }, W = ms => new Promise(r =>
 /* ===== In the page ===== */
 // WebGL: which contexts were made and when something was drawn. B names what is broken on purpose. Used on the page and inside workers.
 function HOOK(S, B, made, drawn) {
+  const behind = c => !!c && c.className === 'alive';   // the living background of the page below, which is not the opening's
   for (const k of ['HTMLCanvasElement', 'OffscreenCanvas']) { const C = S[k]; if (!C) continue; const get = C.prototype.getContext;
-    C.prototype.getContext = function (kind, ...a) { const gl = /webgl/.test(kind); if (gl && B.includes('webgl')) return null; const r = get.call(this, kind, ...a); if (gl && r) made(r); return r; }; }
+    C.prototype.getContext = function (kind, ...a) { const gl = /webgl/.test(kind); if (gl && B.includes('webgl')) return null; const r = get.call(this, kind, ...a); if (gl && r && !behind(this)) made(r); return r; }; }
   for (const k of ['WebGLRenderingContext', 'WebGL2RenderingContext']) { const C = S[k]; if (!C) continue;
-    for (const f of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { const d = C.prototype[f]; if (d) C.prototype[f] = function () { drawn(); return d.apply(this, arguments); }; }
+    for (const f of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { const d = C.prototype[f]; if (d) C.prototype[f] = function () { if (!behind(this.canvas)) drawn(); return d.apply(this, arguments); }; }
     if (B.includes('shader')) { const s = C.prototype.shaderSource; C.prototype.shaderSource = function (sh, src) { return s.call(this, sh, 'broken on purpose; ' + src); }; } }
 }
 // Put in front of the code of every worker made from a blob. It has its own port, so the worker's own messages stay as they are.
