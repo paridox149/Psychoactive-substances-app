@@ -8,9 +8,9 @@ const vec3 BLUE = vec3(.16, .46, 1.), ORANGE = vec3(1., .47, .08), GOLD = vec3(1
 vec4 needles(vec2 q, float t, float seed) { // colour and cover of one layer of compass needles
   vec2 id = floor(q); id.x = floor(q.x + .5*mod(id.y, 2.)); vec2 f = vec2(fract(q.x + .5*mod(id.y, 2.)), fract(q.y)) - .5;
   float me = hash(id + seed), you = hash(id + seed + 31.);
-  float ph = fract(t/15. - (id.x*.35 + id.y*.65)*.045 + me*.05);                 // the order comes as a wave from below
-  float loose = (1. - smoothstep(.06, .15, ph)) + smoothstep(.72, 1., ph)*1., swing = exp(-max(ph - .10, 0.)*34.)*sin(max(ph - .10, 0.)*150.)*step(.10, ph);
-  float v = 1.12 + (me - .5)*5.6*clamp(loose, 0., 1.) + .55*(you - .5)*swing*2. + .05*sin(t*1.3 + me*30.);
+  float ph = fract(t/18. - (id.x*.35 + id.y*.65)*.045 + me*.05);                 // the order comes as a wave from below
+  float loose = (1. - smoothstep(.03, .15, ph)) + smoothstep(.72, 1., ph)*1., swing = exp(-max(ph - .10, 0.)*30.)*sin(max(ph - .10, 0.)*88.)*step(.10, ph);
+  float v = 1.12 + (me - .5)*5.6*clamp(loose, 0., 1.) + .36*(you - .5)*swing*2. + .05*sin(t*1.3 + me*30.);
   float s = sin(v), c = cos(v); vec2 a = vec2(c*f.x + s*f.y, -s*f.x + c*f.y);     // x runs along the needle
   float px = 1.6/U, wide = .10*(1. - abs(a.x)/.47), d = abs(a.y) - wide;
   float on = smoothstep(px, -px, d)*step(abs(a.x), .47);
@@ -34,14 +34,15 @@ vec4 low(vec2 p) {
 }
 vec3 bead(vec2 q, float r, vec3 tone, out float on) { // a glossy bead, lit from the upper left
   float d = length(q)/r; vec3 n = vec3(q/r, sqrt(max(1. - d*d, 0.)));
-  float l = max(dot(n, normalize(vec3(-.5, .65, .62))), 0.);
+  float l = clamp(dot(n, normalize(vec3(-.5, .65, .62))), 0., 1.);                // never above 1, also far away from the bead: the power below would overflow
   on = smoothstep(1. + 1.5/(r*U), 1. - 1.5/(r*U), d);
-  return tone*mix(.40 + .72*l, .74 + .36*l, L) + vec3(1.)*pow(l, 28.)*.8 + tone*pow(1. - n.z, 3.)*.35*(1. - L);
+  tone = mix(tone, vec3(1.), .22*L);                                             // on a light page paler and flatter, so that a passing bead does not flicker
+  return tone*mix(.40 + .72*l, .88 + .14*l, L) + vec3(1.)*pow(l, 28.)*mix(.8, .22, L) + tone*pow(1. - n.z, 3.)*.35*(1. - L);
 }
 vec4 mid(vec2 p) {
   vec2 q = rot(-1.12)*p;                                                        // the lanes run the way the needles point
   float g0 = .5 + .5*sin(q.y*.42 + .6), px = 1./U;
-  vec3 c = mix(mix(vec3(.05, .05, .16), vec3(.02, .035, .12), g0), mix(vec3(.80, .91, 1.), vec3(1., .91, .82), smoothstep(.2, .8, g0)), L);
+  vec3 c = mix(mix(vec3(.05, .05, .16), vec3(.02, .035, .12), g0), mix(vec3(.70, .85, 1.), vec3(1., .86, .72), smoothstep(.2, .8, g0)), L);
   for (int i = 1; i < 4; i++) { // first the lanes, from the far ones to the near ones
     float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, h = (fract(y) - .5)*wide, me = rand(floor(y) + f*17.);
     vec3 own = me < .5 ? BLUE : me < .85 ? ORANGE : GOLD;
@@ -50,15 +51,15 @@ vec4 mid(vec2 p) {
   }
   for (int i = 0; i < 4; i++) { // then the beads, so that no line ever crosses one
     float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, id = floor(y), h = (fract(y) - .5)*wide, me = rand(id + f*17.), r = wide*.27;
-    float pace = (0.96 + .42*f)*(.85 + .30*me), gap = 5.0 + 1.9*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
-    float kind = rand(mod(n, 211.) + id*7.3 + f*3.), far = .34 + .22*f, here = step(fract(kind*17.3), .47); if (here < .5) continue;
+    float pace = (0.88 + .36*f)*(.85 + .30*me), gap = 5.8 + 2.3*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
+    float kind = rand(mod(n, 211.) + id*7.3 + f*3.), far = .34 + .22*f, here = step(fract(kind*17.3), i == 0 ? .60 : i == 1 ? .28 : .38); if (here < .5) continue;
     vec3 tone = kind < .42 ? BLUE : kind < .86 ? ORANGE : GOLD;
-    float tail = step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + along*.22), r*(.2 + along*.05), abs(h));  // the light it draws behind it
+    float tail = step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + max(along, -3.6)*.22), r*(.2 + max(along, -3.6)*.05), abs(h));  // the light it draws behind it
     c = mix(c + tone*tail*.55*far, mix(c, tone, tail*.55*far), L);
     float on; vec3 b = bead(vec2(along, h), r, tone, on);
-    c = mix(c, mix(b*(.45 + .55*far*1.3), b, L), on);
+    c = mix(c, mix(b*(.45 + .55*far*1.3), b, L), i == 0 ? on*mix(.55, .32, L) : on);                                   // the farthest are pale, so that beads passing at once do not flicker
   }
-  return vec4(c, 1. + .4*L);
+  return vec4(c, 1. + .25*L);
 }
 vec4 high(vec2 p) {
   vec3 c = vec3(0.); float open = 1.;
@@ -73,7 +74,7 @@ vec4 high(vec2 p) {
     if (abs(h) < .36) {
       float on; vec3 b = bead(vec2(dx*way, h*st - slope*dx*way), br, tone, on);
       c += mix(b, b*.8 + .2, L)*on*open*dark; open *= 1. - on;
-      float tail = step(along, 0.)*exp(along*1.5)*smoothstep(br*(1. + along*.35), br*.15, abs(h))*.70;
+      float tail = step(along, 0.)*exp(along*1.5)*smoothstep(br*(1. + max(along, -2.)*.35), br*.15, abs(h))*.70;
       c += mix(tone*1.05, tone, L)*tail*open*dark; open *= 1. - tail;
       float wire = smoothstep(r + 1.2/U, r - 1.2/U, abs(h)), lit = .5 + .5*clamp(h/r, -1., 1.);
       c += mix(tone, vec3(.75, .8, 1.), .25)*mix(.20 + .42*lit, .8 + .2*lit, L)*wire*open*dark; open *= 1. - wire;
