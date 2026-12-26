@@ -180,6 +180,18 @@ substance({
         "Acidentes",
         "O dano grave vem quase sempre de quedas, trânsito, água ou sair andando sem noção de perigo, não da toxicidade da droga. Alguém sóbrio precisa ficar até o fim."
       ]
+    },
+    {
+      l: "123",
+      d: 1,
+      en: [
+        "Temporary paralysis",
+        "Some species that grow on wood can leave muscles weak for hours, sometimes into the next day. At least one patient needed a breathing machine. Trouble swallowing or breathing is an emergency."
+      ],
+      pt: [
+        "Paralisia temporária",
+        "Algumas espécies que crescem em madeira podem deixar os músculos fracos por horas, às vezes até o dia seguinte. Ao menos um paciente precisou de aparelho para respirar. Dificuldade para engolir ou respirar é emergência."
+      ]
     }
   ],
   timeUnit: "h",
@@ -224,8 +236,8 @@ substance({
   longTerm: {
     sev: 0,
     kind: "none",
-    en: "No organ damage, neurotoxicity or characteristic physical injury is documented, including in long-term users. HPPD — persistent visual disturbance — is possible but rare. The realistic long-term risks are psychological rather than physical.",
-    pt: "Nenhum dano a órgãos, neurotoxicidade ou lesão física característica é documentado, inclusive em usuários de longa data. HPPD — distúrbio visual persistente — é possível, mas raro. Os riscos reais de longo prazo são psicológicos, não físicos."
+    en: "Apart from rare reports of acute kidney injury, no organ damage, neurotoxicity or characteristic physical injury is documented, including in long-term users. In the case with a confirmed mushroom (Psilocybe cubensis), the kidneys recovered fully. HPPD — persistent visual disturbance — is possible but rare. The realistic long-term risks are psychological rather than physical.",
+    pt: "Fora relatos raros de lesão aguda dos rins, nenhum dano a órgãos, neurotoxicidade ou lesão física característica é documentado, inclusive em usuários de longa data. No caso com o cogumelo confirmado (Psilocybe cubensis), os rins se recuperaram por completo. HPPD — distúrbio visual persistente — é possível, mas raro. Os riscos reais de longo prazo são psicológicos, não físicos."
   },
   lasting: { sev: 1, kind: "hppd" },
   sources: [
@@ -248,6 +260,30 @@ substance({
       desc: {
         en: "Effects of psilocybin-assisted therapy on major depressive disorder",
         pt: "Efeitos da terapia assistida por psilocibina no transtorno depressivo maior"
+      }
+    },
+    {
+      ref: "Silvester et al. (2026) — Clinical Toxicology",
+      url: "https://doi.org/10.1080/15563650.2026.2640196",
+      desc: {
+        en: "Three patients with temporary paralysis, one of them on a breathing machine",
+        pt: "Três pacientes com paralisia temporária, um deles com aparelho para respirar"
+      }
+    },
+    {
+      ref: "Beck et al. (2025) — Toxicon",
+      url: "https://doi.org/10.1016/j.toxicon.2025.108450",
+      desc: {
+        en: "Survey on temporary paralysis after species that grow on wood",
+        pt: "Pesquisa sobre a paralisia temporária depois de espécies que crescem em madeira"
+      }
+    },
+    {
+      ref: "Austin et al. (2019) — Medical Mycology Case Reports",
+      url: "https://doi.org/10.1016/j.mmcr.2018.12.007",
+      desc: {
+        en: "Acute kidney injury after confirmed Psilocybe cubensis, with full recovery",
+        pt: "Lesão aguda dos rins depois de Psilocybe cubensis confirmado, com recuperação completa"
       }
     }
   ]
