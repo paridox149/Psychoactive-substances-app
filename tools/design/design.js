@@ -92,8 +92,8 @@ const DESIGN = {
 Object.assign(SURFACE, { dark: "#2b2b31", light: "#f1f1f4" });
 tone = function (hex, theme) {
   const bg = SURFACE[theme],
-    c = inkOn(hex, bg, 3.4);
-  return { hex, c, ink: inkOn(hex, bg, 5.2), on: contrast(c, "#000000") >= contrast(c, "#ffffff") ? "#000000" : "#ffffff" };
+    c = inkOn(hex, bg, 3.6);
+  return { hex, c, ink: inkOn(hex, bg, 5.35), on: contrast(c, "#000000") >= contrast(c, "#ffffff") ? "#000000" : "#ffffff" };
 };
 
 /* ----- Photographs. img/<id>-<number of the form>.webp, and the same name with "s" for small places. A form without one keeps its drawing. ----- */
@@ -217,7 +217,15 @@ Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix,
       [u.peak, sub.meta.peak[lang]],
       [u.dur, sub.meta.duration[lang]]
     ],
-    long = !wide && times.some(t => t[1].length > 13);
+    long = !wide && times.some(t => t[1].length > 13),
+    [ready, again] = useState(0); // the description is measured once more when the lettering has arrived: before that it can seem too long
+  useEffect(() => {
+    let on = true;
+    if (document.fonts) document.fonts.ready.then(() => on && again(1));
+    return () => {
+      on = false;
+    };
+  }, []);
   return h(
     Frag,
     null,
@@ -252,7 +260,7 @@ Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix,
     h(
       "div",
       { className: "poster-b" },
-      h(Clamp, { text: sub.desc[lang], u }),
+      h(Clamp, { key: ready, text: sub.desc[lang], u }),
       h(
         "div",
         { className: "acts" },
@@ -288,7 +296,7 @@ const Plate = React.memo(function Plate({ s, lang, theme, saved, onPick }) {
     null,
     h(
       "button",
-      { type: "button", className: "plate", "data-id": s.id, style: { "--plate": v[0], "--deep": v[1], "--w": long > 14 ? "78%" : long > 11 ? "88%" : null }, onClick: e => onPick(s.id, e.currentTarget) },
+      { type: "button", className: "plate", "data-id": s.id, style: { "--plate": v[0], "--deep": v[1], "--w": long > 14 ? "75%" : long > 11 ? "88%" : null, "--l": (long * (long > 14 ? 0.41 : long > 11 ? 0.475 : 0.62)).toFixed(1) }, onClick: e => onPick(s.id, e.currentTarget) },
       h(Dish, { form: s.look.forms[0] }),
       h("span", { className: "plate-n" }, name),
       saved && h(Icon, { n: "save" })
