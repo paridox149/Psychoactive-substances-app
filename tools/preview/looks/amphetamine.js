@@ -40,21 +40,25 @@ vec3 bead(vec2 q, float r, vec3 tone, out float on) { // a glossy bead, lit from
 }
 vec4 mid(vec2 p) {
   vec2 q = rot(-1.12)*p;                                                        // the lanes run the way the needles point
-  vec3 c = mix(mix(vec3(.05, .05, .16), vec3(.02, .035, .12), .5 + .5*sin(q.y*.5)), vec3(.88, .91, 1.), L);
-  for (int i = 0; i < 4; i++) { // from the far lanes to the near ones
+  float g0 = .5 + .5*sin(q.y*.42 + .6), px = 1./U;
+  vec3 c = mix(mix(vec3(.05, .05, .16), vec3(.02, .035, .12), g0), mix(vec3(.80, .91, 1.), vec3(1., .91, .82), smoothstep(.2, .8, g0)), L);
+  for (int i = 1; i < 4; i++) { // first the lanes, from the far ones to the near ones
+    float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, h = (fract(y) - .5)*wide, me = rand(floor(y) + f*17.);
+    vec3 own = me < .5 ? BLUE : me < .85 ? ORANGE : GOLD;
+    float rail = smoothstep(wide*.5 - .035, wide*.5 - .004, abs(h)), groove = pow(clamp(1. - abs(h + .10*wide)/(wide*.42), 0., 1.), 2.), rim = smoothstep(2.4*px, .3*px, abs(abs(h) - wide*.5 + 2.*px));
+    c = mix(c*(1. - .22*rail) + own*(groove*.060 + rim*.10)*(.4 + .3*f), mix(c, own, groove*.10 + rim*.14), L);
+  }
+  for (int i = 0; i < 4; i++) { // then the beads, so that no line ever crosses one
     float f = float(i), wide = .34 + .15*f, y = q.y/wide + f*.37, id = floor(y), h = (fract(y) - .5)*wide, me = rand(id + f*17.), r = wide*.27;
     float pace = (0.96 + .42*f)*(.85 + .30*me), gap = 5.0 + 1.9*f, x = (q.x - P*pace)/gap + me*9., n = floor(x), along = (fract(x) - .78)*gap;
-    float kind = rand(mod(n, 211.) + id*7.3 + f*3.);
-    vec3 tone = kind < .42 ? BLUE : kind < .86 ? ORANGE : GOLD; float far = .34 + .22*f;
-    float px = 1./U, rail = smoothstep(wide*.5 - .004, wide*.5 - .035, abs(h));
-    vec3 own = me < .5 ? BLUE : me < .85 ? ORANGE : GOLD; float groove = pow(clamp(1. - abs(h + .10*wide)/(wide*.42), 0., 1.), 2.), rim = smoothstep(2.4*px, .3*px, abs(abs(h) - wide*.5 + 2.*px));
-    c = mix(c*(1. - .22*(1. - rail)) + own*(groove*.060 + rim*.10)*(.4 + .3*f)*step(1., f), mix(c, own, (groove*.05 + rim*.10)*step(1., f))*(1. - .03*(1. - rail)), L);
-    float here = step(fract(kind*17.3), .47), tail = here*step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + along*.22), r*(.2 + along*.05), abs(h));  // the light it draws behind it
+    float kind = rand(mod(n, 211.) + id*7.3 + f*3.), far = .34 + .22*f, here = step(fract(kind*17.3), .47); if (here < .5) continue;
+    vec3 tone = kind < .42 ? BLUE : kind < .86 ? ORANGE : GOLD;
+    float tail = step(along, 0.)*exp(along*(1.5 - .1*f))*smoothstep(r*(1. + along*.22), r*(.2 + along*.05), abs(h));  // the light it draws behind it
     c = mix(c + tone*tail*.55*far, mix(c, tone, tail*.55*far), L);
     float on; vec3 b = bead(vec2(along, h), r, tone, on);
-    c = mix(c, mix(b*(.45 + .55*far*1.3), b, L), on*here);
+    c = mix(c, mix(b*(.45 + .55*far*1.3), b, L), on);
   }
-  return vec4(c, 1. + .7*L);
+  return vec4(c, 1. + .4*L);
 }
 vec4 high(vec2 p) {
   vec3 c = vec3(0.); float open = 1.;

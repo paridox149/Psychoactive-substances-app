@@ -87,33 +87,37 @@ vec4 mid(vec2 p) {
   return vec4(c, 1.);
 }
 vec4 high(vec2 p) {
-  vec2 q = stage(p); float up = R.y/U*.5, hor = .10*up, near_ = exp(-abs(q.y - hor)*3.2);
+  vec2 q = stage(p); float up = R.y/U*.5, hor = .10*up, near_ = exp(-(q.y - hor)*(q.y - hor)*3.);
   vec2 sun = q - p + vec2(-.15, .25), o = q;                                    // it stands behind the round photo and does not move
-  q.x += near_*(.016*sin(q.y*13. + P*2.9) + .009*sin(q.y*29. - P*4.1)); q.y += near_*.030*sin(q.x*4. + P*2.3); // heat over the ground
+q.x += near_*.022*sin(q.y*2.2 + P*.8); // heat over the ground: one slow, wide sway
   float d = length(o - sun), h = clamp((q.y - hor)/(up - hor), 0., 1.), px = 1.4/U;
   vec3 sky = mix(vec3(1., .56, .10), vec3(.40, .42, .26), smoothstep(0., .30, h)); sky = mix(sky, vec3(.02, .24, .30), smoothstep(.14, .58, h)); sky = mix(sky, vec3(.01, .08, .17), smoothstep(.5, 1., h));
   if (L > .5) { sky = mix(vec3(1., .86, .50), vec3(.80, .92, .78), smoothstep(0., .35, h)); sky = mix(sky, vec3(.50, .82, .86), smoothstep(.2, 1., h)); }
   vec3 c = sky*(.72 + .28*L);
-  float v = atan(o.y - sun.y, o.x - sun.x), beat = .5 + .5*sin(P*1.9);
-  c += vec3(1., .56, .12)*(exp(-max(d - .8, 0.)*2.2)*(.50 + .10*beat) + exp(-max(d - .8, 0.)*.5)*.24*(.5 + .5*sin(v*14. + P*.25)))*(1. - .45*L);
-  float limb = .80 + .006*sin(v*23. + P*3.) + .005*sin(v*37. - P*4.);
+  float v = atan(o.y - sun.y, o.x - sun.x), beat = .5 + .5*sin(P*1.1), ray = pow(.5 + .5*sin(v*9. + P*.34), 3.) + .7*pow(.5 + .5*sin(v*5. - P*.23 + 1.), 3.);
+  vec2 w = vec2(o.x*.34 - P*.42, o.y*2.6 + .22*o.x);                               // thin clouds race past, the sun does not
+  float cloud = smoothstep(.50, .86, noise(w)*.62 + noise(w*vec2(2.3, 2.1) + vec2(-P*.25, 4.))*.38)*smoothstep(0., .25, h);
+  c += vec3(1., .56, .12)*(exp(-max(d - .8, 0.)*2.2)*(.50 + .10*beat) + exp(-max(d - .8, 0.)*.42)*.30*ray*smoothstep(.75, 1.5, d))*(1. - .45*L);
+  c = mix(c, mix(vec3(1.25, .80, .42), vec3(1., .97, .90), L), cloud*(.42 + .20*L)*exp(-max(d - .8, 0.)*.10));
+  float limb = .80;
   c = mix(c, mix(vec3(2.3, 2.0, 1.35), vec3(1., .97, .84), L), smoothstep(limb + px, limb - px, d));
   float depth = hor - q.y; vec3 dark = mix(vec3(.10, .055, .30), vec3(.62, .52, .82), L), lit_ = mix(vec3(1.3, .90, .46), vec3(1., .92, .72), L);
   float z = 2.2/(max(depth, 0.) + .02); vec2 G_ = vec2(q.x*z/3., z);               // the place on the ground
-  float shade = 0.;
+  float shade = 0., dust = 0.;
   if (depth > 0.) { // the square: pale slabs, seen from standing height
     vec2 g = G_*vec2(1.7, 1.25) + .3;
     vec3 slab = mix(vec3(1., .54, .15), vec3(.74, .28, .08), smoothstep(4., .5, z)); if (L > .5) slab = mix(slab, vec3(1., .84, .60), .62);
     vec2 cell = .5 - abs(fract(g) - .5); vec2 thin = vec2(.012 + .5*z/U, .012 + 1.*z*z/U);
     float seam = max(smoothstep(thin.x*1.6, thin.x*.4, cell.x), smoothstep(thin.y*1.6, thin.y*.4, cell.y))*exp(-z*.16);
     c = slab*(.90 + .14*hash(floor(g)))*(1. - .34*seam*(1. - .5*L)) + vec3(1., .66, .24)*exp(-depth*2.2)*.36*(1. - .5*L);
+    vec2 a = vec2(G_.x*.9 - P*1.15, G_.y*1.9 + .3*sin(G_.x - P*.5)); dust = smoothstep(.52, .90, noise(a)*.6 + noise(a*2.2 + 5.)*.4)*exp(-z*.24); // dust driven over the slabs
   }
   // tapered pillars, each with its long hard shadow. The shadows lead away from the sun and never move on
   vec3 posts = vec3(0.); float cover = 0.;
   for (int i = 0; i < 8; i++) { // from the near ones to the far ones
     float f = float(i), row = mod(f, 2.), far = 1.55 + .62*f + .10*f*f*.5; vec2 at = vec2(row < .5 ? .62 + .03*f : -1.05 - .10*f, far);
     if (depth > 0.) {
-      vec2 e = G_ - at, way = normalize(vec2(sun.x > 0. ? -.62 : .62, -.78)); float a = dot(e, way), b = abs(dot(e, vec2(way.y, -way.x))), soft = .004 + .9*z/3./U*1.4;
+      vec2 e = G_ - at, way = normalize(vec2((sun.x > 0. ? -.62 : .62) + .030*sin(P*.9 + f) + .018*sin(P*1.7 + f*2.), -.78)); float a = dot(e, way), b = abs(dot(e, vec2(way.y, -way.x))), soft = .004 + .9*z/3./U*1.4;
       shade = max(shade, smoothstep(soft, -soft, b - .085)*smoothstep(-.02, .02, a)*smoothstep(2.7, 2.68, a));
     }
     vec2 e = q - vec2(3.*at.x/far, hor - 2.2/far + .02); float s = 3./far, tall = 1.75*s, wide = .095*s, y = clamp(e.y/tall, 0., 1.), taper = wide*(1. - .40*y);
@@ -123,5 +127,6 @@ vec4 high(vec2 p) {
     posts += col*post*(1. - cover); cover += post*(1. - cover);
   }
   c = mix(c, dark*.95 + c*.14, shade*(.92 - .25*smoothstep(3., 9., z)));
-  return vec4(c*(1. - cover) + posts, 1.);
+  c = c*(1. - cover) + posts; c = mix(c, mix(vec3(1.35, .86, .46), vec3(1., .95, .84), L), dust*.46*(1. - cover));
+  return vec4(c, 1.);
 }` };

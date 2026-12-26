@@ -54,7 +54,7 @@ vec4 low(vec2 p) {
   return vec4(c + back*open, 1.);
 }
 vec4 mid(vec2 p) {
-  vec2 q = p*.92 + vec2(P*.012, 0.); float best = -1., A = 0., B = 0., LEN = 1., W_ = 1., TIP = 1., ME = 0., deep = 0., near_ = 9., nearp = -1.;
+  vec2 q = p*.92 + vec2(P*.012, 0.); float best = -1., A = 0., B = 0., LEN = 1., W_ = 1., TIP = 1., ME = 0., deep = 0., near_ = 9., nearp = -1., IN = 0.;
   for (int k = 0; k < 3; k++) for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
     float layer = float(k), size = 1.42 - .24*layer; if (best > 3. - layer) continue; vec2 g = q/size + layer*3.7, id = floor(g) + vec2(float(i), float(j));
     float me = hash(id + layer*19.), pr = me + 2. - layer; if (pr < best) continue; // it lies behind the one found already
@@ -63,9 +63,9 @@ vec4 mid(vec2 p) {
     // they stand in sheaves: neighbours lean about the same way
     float v = 1.57 + 1.6*sin(id.x*.9 + id.y*1.7 + layer*2.) + (fract(me*7.9) - .5)*1.5, len = size*(1.35 + .75*you), w = size*(.16 + .17*it), tip = w*(1.3 + 1.3*you);
     vec2 way = vec2(cos(v), sin(v)), e = q - foot + way*len*.5; float a = dot(e, way), b = dot(e, vec2(way.y, -way.x));
-    float inside = min(w*min(1., min((len - a)/tip, (a + .05)/tip*1.3)) - abs(b), 1.);
+    float inside = min(w*min(1., min((len - a)/tip, (a + .05)/tip*.80)) - abs(b), 1.);
     if (pr > best) {
-      if (inside > 0.) { best = pr; A = a; B = b; LEN = len; W_ = w; TIP = tip; ME = fract(me*7.3); deep = layer; if (nearp < pr) near_ = 9.; }
+      if (inside > 0.) { best = pr; A = a; B = b; LEN = len; W_ = w; TIP = tip; ME = fract(me*7.3); deep = layer; IN = inside; if (nearp < pr) near_ = 9.; }
     }
     if (inside <= 0. && pr > best && -inside < near_) { near_ = -inside; nearp = pr; } // how close a crystal in front is: it throws a soft shadow
   }
@@ -73,7 +73,8 @@ vec4 mid(vec2 p) {
   if (best > -.5) {
     c = facets(A, B, LEN, W_, TIP, ME, P*.045 + .02*A);
     c = mix(c, c*vec3(.50, .54, .72), deep*.5*(1. - L)) * (.50 + .50*smoothstep(-.1, .7, A/LEN));
-    c += vec3(.50, .66, .80)*smoothstep(3./U + .008, 0., W_*min(1., (A + .05)/TIP*1.3) - abs(B))*.5; // the edge of the blunt end
+    c += vec3(.50, .66, .80)*smoothstep(3./U + .008, 0., IN)*.5; // the edge of the other point
+    c *= mix(.10, 1., smoothstep(-.5/U, 4./U, IN)*(1. - L) + L*(.55 + .45*smoothstep(-.5/U, 4./U, IN)));                 // a soft dark outline, so that no edge breaks into dots
     if (L > .5) c = vec3(.74, .88, 1.) - deep*vec3(.10, .07, .03) + (c - .36)*.70;
   }
   c *= 1. - .55*smoothstep(.13, .0, near_)*(1. - .6*L);

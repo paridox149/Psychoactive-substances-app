@@ -34,8 +34,8 @@ vec3 ground(vec2 q, float hor, float size, vec2 spot, float fire, float glow, ve
   vec2 g = floor_(q, hor); float D = 1.5*FAR/max((hor - q.y)*FAR/sqrt(FAR*FAR + hor*hor), .03), fp = D*D/(1.5*FAR*U), away = length(g);   // fp: size of one pixel out there
   vec2 to = spot - g; float far = length(to); to /= far + .01; g += .10*vec2(noise(g*2.3), noise(g*2.3 + 9.));
   vec4 v = plates(g*size); float d = v.x/size, lit = 1./(1. + far*far*.8), sharp = clamp(1.15 - fp*16., 0., 1.);
-  float fine = noise(g*7.)*.40 + noise(rot(.7)*g*17.)*.34 + noise(rot(1.9)*g*37.)*.26, edge = smoothstep(.20, .03, d), side = max(dot(v.yz, to), 0.), g2 = min((glow + ring.y*exp(-(far - ring.x)*(far - ring.x)*2.2))*(.45 + .80*noise(g*.9 + P*.10)), 1.15);
-  vec3 c = mix(vec3(.022, .021, .032), vec3(.130, .128, .165), v.w*.5 + fine*.5*sharp);
+  float fine = noise(g*7.)*.40 + noise(rot(.7)*g*17.)*.34 + noise(rot(1.9)*g*37.)*.26, edge = smoothstep(.20, .03, d), side = max(dot(v.yz, to), 0.), g2 = min((glow*(.30 + .95*exp(-far*.42)) + ring.y*exp(-(far - ring.x)*(far - ring.x)*2.2))*(.45 + .80*noise(g*.9 + P*.10)), 1.15);
+  vec3 c = mix(vec3(.030, .029, .040), vec3(.165, .162, .200), v.w*.5 + fine*.5*sharp);
   c += vec3(.20, .21, .27)*smoothstep(.16, .05, d + .07*fine)*(.35 + .65*fine)*sharp + vec3(.10, .10, .13)*(fine - .4)*sharp;                                               // pale flakes along the broken edges
   if (L > .5) c = mix(vec3(.72, .69, .74), vec3(.92, .90, .92), v.w*.45 + fine*.55) - .14*smoothstep(.16, .05, d + .07*fine);
   c += heat(.56)*lit*fire*(.12 + .75*edge*side*(.4 + fine))*mix(1., .4, L);
@@ -105,7 +105,7 @@ vec4 mid(vec2 p) {
   float r = dot(e, e); c = mix(c, heat(.66 + .2*big), clamp(exp(-r*mix(5200., 1500., big))*1.5 + exp(-r*160.)*.14, 0., 1.)*step(.42, fract(me*7.7))*smoothstep(1., .3, y0));
   float ash_ = .22 + .30*noise(vec2(q.x*1.6, 3.)) + .09*noise(vec2(q.x*6., 8.)) - y, on = smoothstep(-1.2/U, 1.2/U, ash_); // black ash in front
   c = mix(c, mix(vec3(.018, .014, .026), vec3(.80, .77, .82), L) + heat(.45)*smoothstep(.09, 0., ash_)*.7*(1. - L), on);
-  return vec4(c, 1. + .5*L);
+  return vec4(c, 1. + .3*L);
 }
 vec4 high(vec2 p) {
   vec2 q = stage(p), H = .5*R/U; float T = 4.6, n = mod(floor(P/T), 6.), ph = fract(P/T)*T, hor = H.y*1.04;
