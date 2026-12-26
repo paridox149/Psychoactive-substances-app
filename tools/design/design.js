@@ -1,6 +1,6 @@
-/* ===== The new look: colours, lettering that fits its width, the start page and the poster of a substance =====
-   Colour means two things only: which substance (its own colour, on plates, posters and charts) and how dangerous (red, orange, yellow,
-   green). The app itself is black and white. */
+/* ===== The new look: light, photographs of the 50 substances, lettering, the start page and the opening of a substance =====
+   Every substance has a light of its own, in its own colour: behind its picture, on its bars and in its curve. Risk keeps the four colours
+   of the guide. Nothing here changes a text, a dose, a rating or a source. */
 
 /* ----- Colours. Worked out in OKLCH, where equal steps look equal, so all 50 substances get the same contrast. ----- */
 const DESIGN = {
@@ -30,41 +30,23 @@ const DESIGN = {
         return hexOf(c.map(v => ((v = Math.max(0, Math.min(1, v))) <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) * 255));
     }
   },
-  // Every colour of the page of one substance. Without a colour: black, white and greys, for the pages that belong to none.
+  // Every colour of the page of one substance. Without a colour: night and cool greys, for the pages that belong to none.
   set(color, theme) {
-    const [L, C, H] = color ? this.lch(color) : [0, 0, 0],
-      k = Math.min(1, C / 0.11),
+    const [L, C, H] = color ? this.lch(color) : [0.8, 0.012, 4.9],
+      k = color ? Math.min(1, C / 0.1) : 0.3,
       at = (l, c) => this.hex(l, c * k, H),
-      dark = theme === "dark";
+      dark = theme === "dark",
+      turn = d => this.hex(dark ? 0.6 : 0.82, Math.min(0.15, C * 1.1) * (dark ? 1 : 0.62), H + d);
     const steps = dark
-      ? color
-        ? { page: [0.178, 0.036], well: [0.13, 0.026], s1: [0.226, 0.045], s2: [0.262, 0.05], hov: [0.275, 0.044], s3: [0.31, 0.048], line: [0.3, 0.04], "line-2": [0.43, 0.05], "line-3": [0.6, 0.055], t1: [0.98, 0.008], t2: [0.87, 0.022], t3: [0.76, 0.034] }
-        : { page: [0, 0], well: [0.13, 0], s1: [0.185, 0], s2: [0.235, 0], hov: [0.26, 0], s3: [0.3, 0], line: [0.285, 0], "line-2": [0.42, 0], "line-3": [0.6, 0], t1: [1, 0], t2: [0.86, 0], t3: [0.74, 0] }
-      : color
-        ? { page: [0.978, 0.013], well: [0.9, 0.034], s1: [0.945, 0.024], s2: [0.922, 0.03], hov: [0.905, 0.034], s3: [0.885, 0.04], line: [0.86, 0.04], "line-2": [0.72, 0.05], "line-3": [0.56, 0.055], t1: [0.2, 0.03], t2: [0.35, 0.036], t3: [0.44, 0.038] }
-        : { page: [1, 0], well: [0.92, 0], s1: [0.955, 0], s2: [0.93, 0], hov: [0.915, 0], s3: [0.89, 0], line: [0.87, 0], "line-2": [0.72, 0], "line-3": [0.56, 0], t1: [0, 0], t2: [0.34, 0], t3: [0.44, 0] };
+      ? { page: [0.135, 0.022], well: [0.105, 0.018], s1: [0.19, 0.027], s2: [0.225, 0.031], hov: [0.255, 0.035], s3: [0.285, 0.037], line: [0.29, 0.033], "line-2": [0.35, 0.038], "line-3": [0.6, 0.05], t1: [0.985, 0.005], t2: [0.86, 0.018], t3: [0.745, 0.028] }
+      : { page: [0.965, 0.011], well: [0.905, 0.02], s1: [0.995, 0.003], s2: [0.975, 0.008], hov: [0.94, 0.016], s3: [0.93, 0.018], line: [0.9, 0.018], "line-2": [0.85, 0.022], "line-3": [0.58, 0.05], t1: [0.21, 0.03], t2: [0.36, 0.034], t3: [0.45, 0.036] };
     const v = {};
     for (const n in steps) v[n] = at(steps[n][0], steps[n][1]);
     Object.assign(v, { "line-t": v.line, "line-b": v.line, grid: v.line });
-    if (!color) return Object.assign(v, { field: v.page, "on-field": v.t1, acc: v.t1, "acc-on": v.page });
-    // The poster: a full field of the substance's colour with the curve of its effect in front of it
-    const f = DESIGN.field(color, theme);
-    return Object.assign(v, f, { acc: dark ? v.t1 : v.t1, "acc-on": v.page });
-  },
-  field(color, theme) {
-    const [L, C, H] = this.lch(color),
-      dark = theme === "dark",
-      gold = Math.max(0, Math.cos(H - 1.5)), // yellow turns to mud when it gets dark, so it stays lighter and gets more colour
-      field = dark ? this.hex(Math.min(0.5, Math.max(0.45, L - 0.24)) + 0.045 * gold, Math.min(C * (1.05 + 0.3 * gold), 0.17), H) : this.hex(Math.min(0.84, Math.max(0.63, L)), Math.min(C * 1.05, 0.17), H),
-      wave = dark ? this.hex(Math.min(0.86, Math.max(0.76, L + 0.04)), Math.min(C * 1.05, 0.17), H) : this.hex(0.36, Math.min(C, 0.13), H);
-    return {
-      field,
-      wave,
-      "wave-1": mix(field, wave, 0.3),
-      "wave-2": mix(field, wave, 0.6),
-      "on-field": dark ? "#ffffff" : "#000000",
-      "on-wave": dark ? "#000000" : "#ffffff"
-    };
+    if (!color) return Object.assign(v, { acc: v.t1, "acc-on": v.page });
+    const g = this.hex(dark ? Math.min(0.72, Math.max(0.56, L - 0.08)) : Math.min(0.87, Math.max(0.76, L)), Math.min(C * 1.15, dark ? 0.19 : 0.13), H),
+      acc = dark ? this.hex(Math.max(0.82, Math.min(0.88, L + 0.06)), Math.min(C * 1.05, 0.15), H) : this.hex(0.42, Math.min(C * 1.1, 0.14), H);
+    return Object.assign(v, { glow: g, "glow-a": turn(0.75), "glow-b": turn(-0.7), acc, "acc-on": dark ? this.hex(0.16, 0.03 * k, H) : "#ffffff" });
   },
   plates: {},
   // The colour of a plate: the substance's own, a little deeper at night
@@ -80,6 +62,16 @@ const DESIGN = {
     }
     return this.plates[k];
   },
+  // The light on a card, and the dark it falls into
+  lit: {},
+  lights(color, theme) {
+    const k = color + theme;
+    if (!this.lit[k]) {
+      const [L, C, H] = this.lch(color);
+      this.lit[k] = theme === "dark" ? [this.hex(Math.min(0.62, Math.max(0.5, L - 0.16)), Math.min(C * 1.2, 0.18), H), this.hex(0.17, Math.min(C * 0.42, 0.045), H)] : [this.hex(Math.min(0.88, Math.max(0.8, L + 0.02)), Math.min(C * 1.05, 0.12), H), this.hex(0.955, Math.min(C * 0.2, 0.022), H)];
+    }
+    return this.lit[k];
+  },
   now: "",
   used: [],
   paint(sub, theme, ex) {
@@ -93,18 +85,32 @@ const DESIGN = {
     this.used = Object.keys(v);
     this.used.forEach(n => s.setProperty("--" + n, v[n]));
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m && !paper) m.content = v.field;
+    if (m && !paper) m.content = v.page;
   }
 };
 // Marks and words in a substance's colour are made readable against the surfaces of this look (js/drawings.js measures against its own)
-Object.assign(SURFACE, { dark: "#262626", light: "#e9e9e9" });
+Object.assign(SURFACE, { dark: "#2b2b31", light: "#f1f1f4" });
 tone = function (hex, theme) {
   const bg = SURFACE[theme],
     c = inkOn(hex, bg, 3.4);
   return { hex, c, ink: inkOn(hex, bg, 5.2), on: contrast(c, "#000000") >= contrast(c, "#ffffff") ? "#000000" : "#ffffff" };
 };
 
-/* ----- Lettering that fills its line. Archivo has a width axis: long names are set narrow, short ones wide, all at poster size. ----- */
+/* ----- Photographs. img/<id>-<number of the form>.webp, and the same name with "s" for small places. A form without one keeps its drawing. ----- */
+const PICS = new Map();
+SUBSTANCES.forEach(s => s.look.forms.forEach((f, i) => PICTURES[s.id] > i && PICS.set(f, "img/" + s.id + "-" + i)));
+const DRAWN = Dish;
+Dish = function ({ form, ring, small, live }) {
+  const pic = PICS.get(form);
+  if (!pic) return DRAWN({ form, ring, small, live });
+  return h(
+    "span",
+    { className: "dish has-pic" + (small ? " dish-s" : ""), style: ring ? { "--ring": ring } : null },
+    h("img", { className: "specimen", src: pic + (small ? "s" : "") + ".webp", alt: "", decoding: live ? "sync" : "async", loading: live ? "eager" : "lazy", draggable: false })
+  );
+};
+
+/* ----- Lettering that fits its line. Mona Sans has a width axis: long names are set narrow, short ones wide. ----- */
 const FIT = {
   seen: {},
   // Widths of a text at the narrowest, normal and widest setting, in units of its size. Between them the change is even.
@@ -114,7 +120,7 @@ const FIT = {
       span = box.appendChild(document.createElement("span"));
     box.className = "fit-probe";
     span.textContent = t;
-    this.seen[t] = [62, 100, 125].map(w => {
+    this.seen[t] = [75, 100, 125].map(w => {
       span.style.fontStretch = w + "%";
       return span.getBoundingClientRect().width / 200;
     });
@@ -124,10 +130,10 @@ const FIT = {
   // The stretch at which t is w wide (in units of its size)
   stretch(t, w) {
     const [a, b, c] = this.of(t);
-    return Math.max(62, Math.min(125, w < b ? 62 + ((w - a) / (b - a)) * 38 : 100 + ((w - b) / (c - b)) * 25));
+    return Math.max(75, Math.min(125, w < b ? 75 + ((w - a) / (b - a)) * 25 : 100 + ((w - b) / (c - b)) * 25));
   }
 };
-if (document.fonts && document.fonts.load) FIT.ready = document.fonts.load('800 100px "Archivo"', "Aá").then(() => (FIT.seen = {}), () => {});
+if (document.fonts && document.fonts.load) FIT.ready = document.fonts.load('660 100px "Mona Sans"', "Aá").then(() => (FIT.seen = {}), () => {});
 // ideal: the size wanted, cap: the largest allowed, both as a share of the width; tall: the largest allowed as a share of the screen's height
 function Fit({ lines, ideal, cap, tall }) {
   const [ref, W] = useWidth(),
@@ -168,16 +174,16 @@ function HomeButton({ u, go }) {
   );
 }
 
-/* ----- The curve of the effect at the three doses, as the horizon of the poster. The numbers are those of the chart further down. ----- */
+/* ----- The curve of the effect at the three doses, drawn as light. The numbers are those of the chart further down. ----- */
 const RIDGE_N = 120;
 const Ridge = React.memo(function Ridge({ sub, lang, u, onTime }) {
   const rows = sub.timeline.map(r => [toMin(r.t, sub.timeUnit), r.low, r.med, r.high]),
     end = rows[rows.length - 1][0],
     path = k => {
       const f = curveThrough(rows.map(r => [r[0], r[k]]));
-      let d = "M0 100";
-      for (let i = 0; i <= RIDGE_N; i++) d += "L" + ((i / RIDGE_N) * 400).toFixed(1) + " " + (100 - Math.max(0, Math.min(100, f((end * i) / RIDGE_N))) * 0.96).toFixed(1);
-      return d + "L400 101L0 101Z";
+      let d = "";
+      for (let i = 0; i <= RIDGE_N; i++) d += (i ? "L" : "M") + ((i / RIDGE_N) * 400).toFixed(1) + " " + (98 - Math.max(0, Math.min(100, f((end * i) / RIDGE_N))) * 0.92).toFixed(1);
+      return d;
     };
   return h(
     Frag,
@@ -188,14 +194,19 @@ const Ridge = React.memo(function Ridge({ sub, lang, u, onTime }) {
       h(
         "svg",
         { key: sub.id, viewBox: "0 0 400 100", preserveAspectRatio: "none", "aria-hidden": true, focusable: "false" },
-        [3, 2, 1].map(k => h("path", { key: k, className: "ridge-" + k, d: path(k) }))
+        h(
+          "defs",
+          null,
+          h("linearGradient", { id: "ridge-f", x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, stopColor: "var(--acc)", stopOpacity: 0.34 }), h("stop", { offset: 1, stopColor: "var(--acc)", stopOpacity: 0 }))
+        ),
+        [3, 2, 1].map(k => h("g", { key: k, className: "ridge-" + k }, h("path", { className: "ridge-a", d: path(k) + "L400 100L0 100Z" }), h("path", { className: "ridge-l", d: path(k) })))
       )
     ),
     h("div", { className: "ridge-x", "aria-hidden": true }, h("i", null, "0"), h("i", null, clock(end, lang)))
   );
 });
 
-/* ----- The poster of a substance ----- */
+/* ----- The opening of a substance: its picture in its own light, the name, the curve with the times, the essentials ----- */
 Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix, onBrowse, onZoom, onSet, onTime, theme, wide }) {
   const [main, extra] = splitName(sub.name[lang]),
     cat = catLbl(sub.cat, lang),
@@ -206,28 +217,21 @@ Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix,
       [u.peak, sub.meta.peak[lang]],
       [u.dur, sub.meta.duration[lang]]
     ],
-    long = !wide && times.some(t => t[1].length > 15);
-  if (wide) times.push([u.dep, DEP[lang][sub.meta.dep], h(Steps, { v: sub.meta.dep, color: "currentColor", label: sub.meta.dep + "/5" })]);
+    long = !wide && times.some(t => t[1].length > 13);
   return h(
     Frag,
     null,
     h("div", { className: "field", "aria-hidden": true }),
-    h(
-      "div",
-      { className: "poster-t" },
+    !wide &&
       h(
-        "button",
-        { type: "button", className: "pill", "aria-label": cat + ". " + u.browse, title: u.browse, onClick: () => onBrowse(sub.cat) },
-        cat,
-        h(Icon, { n: "right" })
-      ),
-      !wide &&
+        "div",
+        { className: "poster-t" },
         h(
           "button",
           { type: "button", className: "tool tool-set", "aria-label": u.setT, title: u.setT, onClick: onSet },
           h("span", { className: "aa", "aria-hidden": true }, "A", h("small", null, "A"))
         )
-    ),
+      ),
     h(
       "button",
       { type: "button", className: "hero-d", "aria-label": u.enlarge + ": " + sub.look.forms[0][lang], onClick: () => onZoom(0) },
@@ -236,22 +240,19 @@ Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix,
     h(
       "div",
       { className: "poster-n" },
-      h("h1", { className: "hero-name" + (/[gjpqy]/.test(main) ? " has-low" : ""), key: sub.id + lang }, h(Fit, { lines: [main], ideal: wide ? 0.18 : 0.235, cap: wide ? 0.23 : 0.36, tall: wide ? 0.22 : 0.26 })),
+      h(
+        "button",
+        { type: "button", className: "pill", "aria-label": cat + ". " + u.browse, title: u.browse, onClick: () => onBrowse(sub.cat) },
+        cat,
+        h(Icon, { n: "right" })
+      ),
+      h("h1", { className: "hero-name", key: sub.id + lang }, h(Fit, { lines: [main], ideal: wide ? 0.13 : 0.165, cap: wide ? 0.17 : 0.2, tall: wide ? 0.16 : 0.17 })),
       extra && h("p", { className: "hero-sub" }, extra)
     ),
-    h(Ridge, { sub, lang, u, onTime }),
-    h("dl", { className: "times" + (long ? " times-long" : "") }, times.map((t, i) => h("div", { key: i }, h("dt", null, t[0]), h("dd", null, t[1], t[2])))),
     h(
       "div",
       { className: "poster-b" },
       h(Clamp, { text: sub.desc[lang], u }),
-      !wide && h(
-        "dl",
-        { className: "dep" },
-        h("dt", null, u.dep),
-        h("dd", { style: { color: depTone(sub) } }, DEP[lang][sub.meta.dep]),
-        h("dd", { className: "dep-s" }, h(Steps, { v: sub.meta.dep, color: depTone(sub), label: sub.meta.dep + "/5" }))
-      ),
       h(
         "div",
         { className: "acts" },
@@ -259,20 +260,35 @@ Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix,
         act("compare", u.compare, onCompare),
         act("mix", u.mixTab, onMix)
       )
+    ),
+    h(
+      "div",
+      { className: "pane vital" },
+      h(Ridge, { sub, lang, u, onTime }),
+      h("dl", { className: "times" + (long ? " times-long" : "") }, times.map((t, i) => h("div", { key: i }, h("dt", null, t[0]), h("dd", null, t[1])))),
+      h(
+        "dl",
+        { className: "dep" },
+        h("dt", null, u.dep),
+        h("dd", { style: { color: depTone(sub) } }, DEP[lang][sub.meta.dep]),
+        h("dd", { className: "dep-s" }, h(Steps, { v: sub.meta.dep, color: depTone(sub), label: sub.meta.dep + "/5" }))
+      )
     )
   );
 });
 
-/* ----- The start page: a wall of plates, one for each substance ----- */
+/* ----- The start page: a stage, then a shelf of cards for each category ----- */
+const STAGE = ["sanpedro", "lsd", "muscimol", "vyvanse", "mescaline"];
 const Plate = React.memo(function Plate({ s, lang, theme, saved, onPick }) {
   const name = short(s, lang),
-    long = Math.max.apply(null, name.split(/[\s-]/).map(w => w.length));
+    long = Math.max.apply(null, name.split(/[\s-]/).map(w => w.length)),
+    v = DESIGN.lights(s.color, theme);
   return h(
     "li",
     null,
     h(
       "button",
-      { type: "button", className: "plate", "data-id": s.id, style: { "--plate": DESIGN.plate(s.color, theme), "--w": long > 14 ? "64%" : long > 11 ? "80%" : null }, onClick: e => onPick(s.id, e.currentTarget) },
+      { type: "button", className: "plate", "data-id": s.id, style: { "--plate": v[0], "--deep": v[1], "--w": long > 14 ? "78%" : long > 11 ? "88%" : null }, onClick: e => onPick(s.id, e.currentTarget) },
       h(Dish, { form: s.look.forms[0] }),
       h("span", { className: "plate-n" }, name),
       saved && h(Icon, { n: "save" })
@@ -293,28 +309,35 @@ function Wall({ u, lang, theme, wide, saved, sel, open, act }) {
   useEffect(() => {
     if (f.cat === "saved" && !saved.length) change({ cat: "all" });
   }, [saved.length]);
-  const title = u.title.split(" "),
-    half = lang === "pt" ? 3 : 1,
-    lines = wide ? [u.title] : [title.slice(0, half).join(" "), title.slice(half).join(" ")];
   // The search is the guide's own Finder. Its list of results takes the place of the plates while something is typed.
   return h(
     "div",
     { className: "wall" + (asking ? " is-asking" : "") },
-    h("header", { className: "wall-h" }, h("h1", { className: "wall-t" }, h(Fit, { lines, ideal: wide ? 0.08 : 0.2, cap: 0.3, tall: 0.17 }))),
+    h(
+      "header",
+      { className: "wall-h" },
+      h(
+        "div",
+        { className: "stage", "aria-hidden": true, style: Object.fromEntries(STAGE.map((id, i) => ["--p" + i, DESIGN.lights(byId(id).color, theme)[0]])) },
+        STAGE.map((id, i) => h("i", { key: id, className: "stage-" + i }, h("img", { src: "img/" + id + "-0.webp", alt: "", draggable: false })))
+      ),
+      h("h1", { className: "wall-t" }, u.title),
+      h("p", { className: "wall-s" }, u.sub)
+    ),
     h(Finder, { u, lang, theme, f, setF: change, sel: [sel], saved, act, onPick: pick }),
     !asking &&
       h(
         "div",
         { className: "plates" },
         f.cat !== "all"
-          ? h("ul", null, list.map(plate))
+          ? h("ul", { className: "cards" }, list.map(plate))
           : CATS.map(c => {
               const m = list.filter(s => s.cat === c.id);
               return h(
                 "section",
-                { key: c.id, "aria-label": c[lang] },
-                h("h2", null, h("button", { type: "button", className: "plate plate-h", onClick: () => change({ cat: c.id }) }, h("span", null, c[lang]), h("small", null, m.length))),
-                h("ul", null, m.map(plate))
+                { key: c.id, className: "shelf", "aria-label": c[lang] },
+                h("h2", null, h("button", { type: "button", className: "shelf-b", onClick: () => change({ cat: c.id }) }, h("span", null, c[lang]), h("small", null, m.length), h(Icon, { n: "right" }))),
+                h("ul", { className: "cards" }, m.map(plate))
               );
             })
       )

@@ -11,18 +11,18 @@ const root = path.resolve(import.meta.dirname, ".."),
 const change = {
   "index.html": [
     [/<title>[^<]*<\/title>/, "<title>Preview: new design</title>"],
-    [/<meta name="claude:search" content="[^"]*">/, '<meta name="claude:search" content="Preview of a new look for a bilingual (English and Portuguese) harm-reduction reference on 50 psychoactive substances. A wall of coloured plates opens into a full-colour poster for each substance, with its effect curve, risks, combinations, durations and emergency steps. Large grotesque lettering on black, white and strong flat colours. Also known as drug guide, substance encyclopedia, design mock-up.">'],
+    [/<meta name="claude:search" content="[^"]*">/, '<meta name="claude:search" content="Preview of a new look for a bilingual (English and Portuguese) harm-reduction reference on 50 psychoactive substances. Photorealistic 3D objects, each in a light of its own colour, with effect curves, risks, combinations, durations and emergency steps. Glass bars, rounded panes, dark and light. Also known as drug guide, substance encyclopedia, design mock-up.">'],
     ['<link rel="stylesheet" href="css/motion.css">', '<link rel="stylesheet" href="css/design.css">\n  $&'],
     ['<script defer src="js/ui/app.js"></script>', '<script defer src="js/ui/design.js"></script>\n  $&'],
-    [":where(html){background:#0f0b19;", ":where(html){background:#000;"],
-    ['html[data-look="light"]){background:#f5f3fa;', 'html[data-look="light"]){background:#fff;'],
-    ['<meta name="theme-color" content="#0f0b19">', '<meta name="theme-color" content="#000000">'],
-    ['.content="#f5f3fa"; }', '.content="#ffffff"; }']
+    [":where(html){background:#0f0b19;", ":where(html){background:#08080b;"],
+    ['html[data-look="light"]){background:#f5f3fa;', 'html[data-look="light"]){background:#f4f4f7;'],
+    ['<meta name="theme-color" content="#0f0b19">', '<meta name="theme-color" content="#08080b">'],
+    ['.content="#f5f3fa"; }', '.content="#f4f4f7"; }']
   ],
   // The parts that design.js replaces have to be open to replacement
   "js/ui/explore.js": [["const Hero = React.memo(", "let Hero = React.memo("]],
   // The substance's full colour where there is a surface to fill
-  "js/ui/compare.js": [['          "--k": t.c,\n', '$&          "--plate": DESIGN.plate(t.hex, theme),\n']],
+  "js/ui/compare.js": [['          "--k": t.c,\n', '$&          "--plate": DESIGN.lights(t.hex, theme)[0],\n          "--deep": DESIGN.lights(t.hex, theme)[1],\n']],
   "js/ui/durations.js": [['"--k": tone(s.color, theme).c', '"--k": DESIGN.plate(s.color, theme)']],
   "js/ui/finder.js": [
     ["      },\n      h(Dish, { form: formOf(s), ring: tone(s.color, theme).c,", "      },\n      h(Dish, { form: formOf(s), ring: DESIGN.plate(s.color, theme),"],
@@ -76,10 +76,20 @@ const done = files.map(f => {
   return [f, text];
 });
 if (wrong.length) throw new Error("\n" + wrong.join("\n"));
-[["css/design.css"], ["js/ui/design.js"], ["css/archivo.woff2"]].forEach(([f]) => done.push([f, fs.readFileSync(path.join(own, path.basename(f)))]));
+[["css/design.css"], ["js/ui/design.js"], ["css/monasans.woff2"]].forEach(([f]) => done.push([f, fs.readFileSync(path.join(own, path.basename(f)))]));
+// The photographs: PICTURES says how many forms of a substance have one
+const count = {},
+  pics = fs.readdirSync(path.join(own, "img")).filter(f => f.endsWith(".webp"));
+pics.forEach(f => {
+  done.push(["img/" + f, fs.readFileSync(path.join(own, "img", f))]);
+  const m = f.match(/^(.+)-(\d+)\.webp$/);
+  if (m) count[m[1]] = Math.max(count[m[1]] || 0, +m[2] + 1);
+});
+const look = done.find(d => d[0] === "js/ui/design.js");
+look[1] = `const PICTURES = ${JSON.stringify(count)};\n` + look[1];
 fs.rmSync(out, { recursive: true, force: true });
 done.forEach(([f, text]) => {
   fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true });
   fs.writeFileSync(path.join(out, f), text);
 });
-console.log(`${out}: ${files.length} files of the guide, ${Object.keys(change).length} of them changed, and 3 of the new look`);
+console.log(`${out}: ${files.length} files of the guide, ${Object.keys(change).length} of them changed, 3 files and ${pics.length / 2} pictures of the new look`);
