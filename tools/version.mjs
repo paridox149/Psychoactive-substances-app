@@ -11,7 +11,7 @@ const month = new Date().toLocaleString("en", { month: "long", year: "numeric" }
   jobs = [
     ["js/ui/helpers.js", /(const VERSION = ")[\d.]+(")/, `$1${v}$2`],
     ["index.html", /(<title>.* v)[\d.]+(<\/title>)/, `$1${v}$2`],
-    ["NOTES.md", /(\n## History\n\n)/, (m, a) => `${a}- ${v}, ${month}. ${what}\n`]
+    ["notes/history.md", /(# History\n\n)/, (m, a) => `${a}- ${v}, ${month}. ${what}\n`]
   ];
 const texts = jobs.map(([f, find]) => {
   const t = fs.readFileSync(path.join(root, f), "utf8");
