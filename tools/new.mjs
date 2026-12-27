@@ -1,6 +1,6 @@
 // Starts a new substance: an empty file with every field, its line in index.html, and the new count in the texts.
 //   node tools/new.mjs <id> <group> [--after <id>]      for example: node tools/new.mjs dpt psychedelic --after dmt
-// Then fill it in (NOTES.md, "A substance"); node tools/check.mjs lists what is still missing, node tools/changes.mjs lists its verdicts.
+// Then fill it in (notes/substance.md); node tools/check.mjs lists what is still missing, node tools/changes.mjs lists its verdicts.
 import fs from "fs";
 import path from "path";
 import { load } from "./load.mjs";

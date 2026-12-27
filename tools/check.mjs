@@ -43,11 +43,11 @@ else {
   // Everything in the folder belongs to the site, except what is only for whoever changes it.
   const site = fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter(f => !/^\.|^tools$|^node_modules$|\.md$|^LICENSE/.test(f.name))
+    .filter(f => !/^\.|^(tools|notes|node_modules)$|\.md$|^LICENSE/.test(f.name))
     .flatMap(f => (f.isDirectory() ? under(f.name) : [f.name]));
   for (const f of site)
     if (!offline.includes(f) && !icons.includes(f) && !manifests.includes(f) && !present.includes(f) && f !== "sw.js")
-      bad.push(f + " would be missing without internet: neither index.html nor a style names it (NOTES.md, Without internet)");
+      bad.push(f + " would be missing without internet: neither index.html nor a style names it (notes/offline.md)");
   for (const f of offline)
     if (!listed.includes(f) && !fs.existsSync(path.join(dir, f)))
       bad.push(f + " is named by the site but does not exist; sw.js could not finish its copy");
@@ -90,9 +90,9 @@ if (S) {
   const v = S.get("VERSION"),
     title = /<title>.* v([\d.]+)<\/title>/.exec(html);
   if (!title || title[1] !== v) bad.push(`version: ${v} in js/ui/helpers.js, ${title ? title[1] : "none"} in the title of index.html`);
-  const notes = path.join(dir, "NOTES.md");
+  const notes = path.join(dir, "notes/history.md");
   if (fs.existsSync(notes) && !fs.readFileSync(notes, "utf8").includes("\n- " + v + ","))
-    bad.push(`version ${v} has no line in the history of NOTES.md`);
+    bad.push(`version ${v} has no line in notes/history.md`);
   // The number of substances is written in some texts
   const n = ids.length;
   for (const f of ["index.html", "README.md", "NOTES.md"]) {

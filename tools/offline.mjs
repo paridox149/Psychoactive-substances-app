@@ -691,9 +691,9 @@ const groups = {
     ok((await d.version()) === "89.0 89.0", "a newer sw.js uses the copy the older one finished", await d.version());
     await d.calm();
     net.trouble = null;
-    const notes = fs.readFileSync(path.join(ROOT, "NOTES.md"), "utf8"),
+    const notes = fs.readFileSync(path.join(ROOT, "notes/offline.md"), "utf8"),
       last = /```js\n([^`]*unregister[^`]*)```/.exec(notes);
-    if (ok(!!last, "NOTES.md says how to end it")) {
+    if (ok(!!last, "notes/offline.md says how to end it")) {
       net.publish(
         path.dirname(
           copyOf(dir, "end", x => {
@@ -712,7 +712,7 @@ const groups = {
       await d.calm();
       const left = await rest();
       ok(!d.page.errs.length, "the page works without it", d.page.errs);
-      ok(left === "0,0", "the sw.js from NOTES.md removes everything", left);
+      ok(left === "0,0", "the sw.js from notes/offline.md removes everything", left);
     }
     await d.close();
   }

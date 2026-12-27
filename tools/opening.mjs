@@ -1,4 +1,4 @@
-// The opening animation, tested from what is promised in NOTES.md ("The opening") and in opening.md, however it is built.
+// The opening animation, tested from what is promised in notes/opening.md and tools/opening.md, however it is built.
 //   node tools/opening.mjs [page or http address] [group,group]
 // Groups: when time input emergency clean broken hidden fits flash engines guide. "guide" is for a page that gets an .app; others skip it.
 // Every page gets a probe before its own scripts run. It writes down moments with performance.now(), so the way from here to the browser
