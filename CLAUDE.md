@@ -5,8 +5,8 @@ build step: what is published is what is written here. React 18 is used through 
 
 **Read [NOTES.md](NOTES.md) before changing anything.** It holds the table of which file to change for what, how a verdict is
 reached, and an index of `notes/`: one short file per subject (a substance entry, the search, publishing and so on). Open only the one
-the task is about. [PLAN.md](PLAN.md) says what is built next and what is already done; read it when choosing or finishing an idea, and
-mark the idea there, with its version, in the commit that finishes it.
+the task is about. [PLAN.md](PLAN.md) says what is built next and what is already done; mark an idea there, with its version, in the
+commit that finishes it.
 
 ## What must not be weakened
 

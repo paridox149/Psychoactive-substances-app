@@ -2,8 +2,8 @@
 
 The site is kept in two places with the same files: the public one, https://paridox149.github.io/Psychoactive-substances-app/, which GitHub
 Pages serves from the `main` branch of `paridox149/Psychoactive-substances-app`, and a Claude artifact with the same title. The
-repository is the original; the folders `tools/` and `notes/`, `CLAUDE.md`, `.prettierrc`, `.prettierignore`, `.gitignore` and `.nojekyll` are only
-there.
+repository is the original; the folders `tools/` and `notes/`, `CLAUDE.md`, `.prettierrc`, `.prettierignore`, `.gitignore` and
+`.nojekyll` are only there.
 
 1. Clone the repository. Read only the files the table in NOTES.md names, change those, and leave all others alone.
 2. `node tools/check.mjs`: complete and in its place? `node tools/changes.mjs`: what did it do to amounts, warnings and verdicts? Both take
