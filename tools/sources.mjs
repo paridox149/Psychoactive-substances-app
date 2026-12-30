@@ -2,7 +2,8 @@
 // Retraction Watch list, kept by Crossref (updated every working day): https://gitlab.com/crossref/retraction-watch-data
 //   node tools/sources.mjs               downloads the list (about 70 MB) and compares; needs internet
 //   node tools/sources.mjs list.csv      with a list that is already here
-//   node tools/sources.mjs --links       only writes every link of the guide, one per line: this is what Lychee gets
+//   node tools/sources.mjs --links       only writes the links of the guide, one per line, for Lychee. A DOI is asked for at the DOI registry
+//                                        itself, because many publishers turn programs away
 // Ends with 1 if a source is on the list, 3 if the list could not be read. Web pages are not on that list: Lychee looks at those links.
 import fs from "fs";
 import path from "path";
@@ -46,7 +47,12 @@ for (const [file, text] of siteFiles([".js"]))
     if (pm) note("pubmed " + pm[1], file);
   }
 if (process.argv[2] === "--links") {
-  console.log([...links].sort().join("\n"));
+  console.log(
+    [...links]
+      .map(u => u.replace(/^https?:\/\/(dx\.)?doi\.org\/(?=10\.)/, "https://doi.org/api/handles/"))
+      .sort()
+      .join("\n")
+  );
   process.exit(0);
 }
 

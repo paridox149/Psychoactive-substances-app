@@ -27,7 +27,9 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 | `.github/workflows/outside.yml` | Mondays, and by hand under Actions | sources, tripsit, and dead links with [Lychee](https://github.com/lycheeverse/lychee) |
 
 A red mark on the second one says that something outside changed, not that the guide broke. Read what it names; a source or a verdict is
-only changed when the owner asks for it. Lychee counts "403" and "429" as alive: many publishers turn programs away and serve readers.
+only changed when the owner asks for it. What Lychee does not see:
+a page that turns programs away ("403", "429") or is too slow counts as alive, a DOI is only looked up in the registry, and the links to
+fda.gov are left out, because that site answers programs with "404". Open those by hand now and then.
 GitHub stops the Monday run when nothing in the repository has changed for 60 days; it can be switched on again under Actions.
 
 ## With a browser
