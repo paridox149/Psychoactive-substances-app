@@ -55,6 +55,10 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [ ] 14. **Plain words (M).** A tap on a technical term gives a simple explanation, in both languages.
 - [ ] 15. **VoiceOver test (S).** The site has never been used with a real screen reader. Write a 5-minute test for the owner to do on an
   iPhone, then fix what it shows.
+- [ ] 17. **Search field on phones (S).** Its text is 14px at the normal text size, and Safari on the iPhone is said to zoom the page when a
+  field under 16px is tapped. Make it at least 16px on phones. Measured in Chromium, the zoom not confirmed on a real iPhone.
+- [ ] 18. **Larger buttons and tabs on phones (S).** They are 36 to 41px high at the normal text size: more than the 24px that WCAG 2.2 AA
+  asks for, less than the recommended 44px. Make them about 44px, without anything becoming wider than the screen.
 
 ### Under the hood
 
@@ -65,8 +69,9 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 ## Order
 
 1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16).
-2. 12, the short view.
-3. 6, 7, 8, 11, 13, 14, 15.
+2. 17 and 18, the two phone fixes, approved on 27 December 2026: after `js/ui/app.js` has been split.
+3. 12, the short view.
+4. 6, 7, 8, 11, 13, 14, 15.
 
 The order may change with what the owner says.
 
