@@ -1,16 +1,19 @@
 // Runs the tests, one after the other, and says plainly what passed.
 //   node tools/run.mjs              the quick round: after every change
 //   node tools/run.mjs full         everything: after a change to the design, the layout or the opening
+//   node tools/run.mjs outside      compares with lists on the internet: withdrawn studies, TripSit
 //   node tools/run.mjs lint,axe     only these
 import { spawn } from "child_process";
 import path from "path";
 
-const QUICK = "check changes search sideways behave behave2 keys site places offline".split(" "),
-  FULL = QUICK.concat("lint collide axe contrast backdrop webkit firefox opening".split(" "));
+const QUICK = "check changes search code spelling sideways behave behave2 keys site places offline".split(" "),
+  FULL = QUICK.concat("lint collide axe contrast backdrop webkit firefox opening".split(" ")),
+  OUTSIDE = "sources tripsit".split(" "),
+  ALL = FULL.concat(OUTSIDE);
 const arg = process.argv[2] || "quick",
-  list = arg === "quick" ? QUICK : arg === "full" ? FULL : arg.split(",");
-if (list.some(t => !FULL.includes(t))) {
-  console.log("tests: " + FULL.join(", "));
+  list = arg === "quick" ? QUICK : arg === "full" ? FULL : arg === "outside" ? OUTSIDE : arg.split(",");
+if (list.some(t => !ALL.includes(t))) {
+  console.log("tests: " + ALL.join(", "));
   process.exit(2);
 }
 const run = t =>

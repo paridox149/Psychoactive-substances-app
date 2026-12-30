@@ -4,5 +4,13 @@
   "description": "Tests and helpers for the guide. The site itself needs none of this.",
   "type": "module",
   "scripts": { "test": "node run.mjs", "full": "node run.mjs full" },
-  "dependencies": { "axe-core": "4", "playwright": "1", "sharp": "0" }
+  "dependencies": {
+    "@cspell/dict-pt-br": "2",
+    "axe-core": "4",
+    "cspell": "10",
+    "eslint": "10",
+    "globals": "17",
+    "playwright": "1",
+    "sharp": "0"
+  }
 }

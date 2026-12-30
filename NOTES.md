@@ -83,5 +83,6 @@ This file is the part every change needs. The rest is in `notes/`, one subject p
 | The living backgrounds | [notes/backgrounds.md](notes/backgrounds.md) | before changing a moving background or how it is shown |
 | Without internet | [notes/offline.md](notes/offline.md) | before changing `sw.js`, or when files are loaded in a new way; how to end it |
 | Changing it from a chat | [notes/publishing.md](notes/publishing.md) | before testing, publishing or updating the artifact |
+| What is sold: lab results to compare with | [notes/street-supply.md](notes/street-supply.md) | before writing about adulterants |
 | Planned: clinical layer (for mental-health professionals) | [notes/clinical.md](notes/clinical.md) | only when the clinical layer is worked on |
 | History | [notes/history.md](notes/history.md) | only to look up what an earlier version changed; `tools/version.mjs` writes it |

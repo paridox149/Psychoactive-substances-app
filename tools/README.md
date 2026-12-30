@@ -9,9 +9,28 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 | `node tools/check.mjs` | is every entry complete, in both languages, every file listed and kept for use without internet, the version and the count of substances the same everywhere? |
 | `node tools/changes.mjs [commit or folder] [--all]` | what changed in amounts, texts, warnings, all pair verdicts and risk bars, compared with the last commit; an error if anything got milder |
 | `node tools/search.mjs` | does the search understand typing mistakes, medicines, two names, words of danger and names the guide lacks? `--ask "words"` shows how it reads something |
+| `node tools/code.mjs` | mistakes in the code: a name no file defines, a function defined in two files, a key written twice (ESLint) |
+| `node tools/spelling.mjs` | spelling of every text in both languages (CSpell); right words the dictionaries lack are in `spelling.txt` |
+| `node tools/sources.mjs` | was a study the guide cites withdrawn or corrected? Compares with the Retraction Watch list; needs internet |
+| `node tools/tripsit.mjs` | is a verdict milder than TripSit's? A second opinion that changes nothing; needs internet |
 | `node tools/new.mjs <id> <group> --after <id>` | starts a new substance |
 | `node tools/version.mjs 6.6 "What changed."` | sets the version and its line in the history |
 | `node tools/single.mjs [file.html]` | the whole guide as one file that works without internet |
+
+`code` and `spelling` need `cd tools && npm install` once. Without it they are listed as not run.
+
+## By themselves on GitHub
+
+| File | When | What |
+| --- | --- | --- |
+| `.github/workflows/checks.yml` | every pull request and every change of `main` | check, search, code, spelling |
+| `.github/workflows/outside.yml` | Mondays, and by hand under Actions | sources, tripsit, and dead links with [Lychee](https://github.com/lycheeverse/lychee) |
+
+A red mark on the second one says that something outside changed, not that the guide broke. Read what it names; a source or a verdict is
+only changed when the owner asks for it. What Lychee does not see:
+a page that turns programs away ("403", "429") or is too slow counts as alive, a DOI is only looked up in the registry, and the links to
+fda.gov are left out, because that site answers programs with "404". Open those by hand now and then.
+GitHub stops the Monday run when nothing in the repository has changed for 60 days; it can be switched on again under Actions.
 
 ## With a browser
 
@@ -21,8 +40,9 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, search, sideways, behave, behave2, keys, site, places, offline |
+| `node tools/run.mjs` | the quick round: check, changes, search, code, spelling, sideways, behave, behave2, keys, site, places, offline |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, backdrop, webkit, firefox, opening |
+| `node tools/run.mjs outside` | sources and tripsit |
 | `node tools/run.mjs lint,axe` | only the ones named |
 | `node tools/pictures.mjs` | compares pictures of every screen before and after a change: [below](#comparing-pictures) |
 | `node tools/snap.mjs`, `node tools/tour.mjs` | pictures in `tools/out`: one state, or a walk through all screens |
