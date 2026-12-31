@@ -22,7 +22,7 @@ const args = process.argv.slice(2),
     .readdirSync(path.join(dir, "js/backgrounds"))
     .map(f => f.replace(/\.js$/, ""))
     .filter(i => i !== "shared"), // every substance with a background
-  parts = asked ? asked.split(",") : PARTS,
+  parts = (asked || process.env.PARTS || PARTS.join(",")).split(","), // PARTS=same,still: for run.mjs, which passes no names on
   { ok, end } = counter();
 // The guide as it would be without the backgrounds: with them, nothing on the page may stand anywhere else
 const without = copyOf(dir, "bare-" + process.pid, d => {

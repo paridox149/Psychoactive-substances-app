@@ -37,23 +37,32 @@ jobs:
       - run: node tools/spelling.mjs
         if: success() || failure()
   browser:
-    name: ${{ matrix.tests }}
+    name: ${{ matrix.tests }}${{ matrix.parts && format(' ({0})', matrix.parts) || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - tests: sideways,keys,site,places
-          - tests: behave,behave2
-          - tests: offline
+          - tests: sideways
+          - tests: keys,site,places
+          - tests: behave
+          - tests: behave2,offline
+          - tests: lint
+          - tests: collide
           - tests: axe,contrast
-          - tests: lint,collide
-          - tests: opening
-            browsers: chromium webkit firefox
           - tests: backdrop
+            parts: same
+          - tests: backdrop
+            parts: scroll,still
+          - tests: backdrop
+            parts: flash,read
+          - tests: backdrop
+            parts: hands
           - tests: webkit,firefox
             browsers: webkit firefox
+          - tests: opening
+            browsers: chromium webkit firefox
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,3 +74,5 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.browsers || 'chromium' }}
         working-directory: tools
       - run: node tools/run.mjs ${{ matrix.tests }}
+        env:
+          PARTS: ${{ matrix.parts }}
