@@ -122,7 +122,8 @@ for (const [q, l, to] of [
   ["é perigoso para adolescente", "pt", ""],
   ["É proibido no Brasil?", "pt", ""],
   ["por que a música fica tão boa", "pt", ""],
-  ["passei mal", "pt", ""]
+  ["passei mal", "pt", ""],
+  ["dor nos rins", "pt", ""]
 ])
   ok((at(q, l).mixes[0] || [""]).slice(-1)[0] === to, q, to ? "leads to the mix with " + to : "names no other substance", at(q, l).mixes);
 ok(at("do antidepressants block it").mixes.every(m => m.length === 2), "antidepressants", "is one of them, not all at once", at("do antidepressants block it").mixes); // prettier-ignore

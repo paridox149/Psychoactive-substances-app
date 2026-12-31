@@ -21,8 +21,10 @@ const ASK_GROUPS = [
   { id: "effects", en: "What you see and feel", pt: "O que se vê e se sente" },
   { id: "body", en: "Body", pt: "Corpo" },
   { id: "hard", en: "Difficult trips and lasting problems", pt: "Viagens difíceis e problemas duradouros" },
+  { id: "mind", en: "Mind and lasting problems", pt: "Mente e problemas duradouros" },
   { id: "danger", en: "Dangers", pt: "Perigos" },
   { id: "mushroom", en: "The mushroom", pt: "O cogumelo" },
+  { id: "sold", en: "What is sold", pt: "O que é vendido" },
   { id: "after", en: "Afterwards", pt: "Depois" },
   { id: "medicine", en: "Research and medicine", pt: "Pesquisa e medicina" }
 ];
@@ -46,14 +48,14 @@ const ASK_SURE = {
 const ASK_SKIP = new Set(
   split1(
     "a|an|the|and|or|with|without|of|on|in|at|to|from|for|by|as|is|are|was|were|be|been|being|it|its|this|that|these|those|i|im|ive|me|my|you|your|he|she|his|her|him|they|them|their|we|us|our|someone|somebody|anyone|anybody|people|person|persons|can|cant|could|should|would|will|wont|do|does|did|dont|doesnt|didnt|not|no|yes|if|when|while|after|before|then|than|so|just|have|has|had|having|take|takes|taking|taken|took|use|using|used|uses|user|drug|drugs|substance|what|whats|which|who|why|how|where|there|about|any|some|more|most|very|really|much|many|get|gets|getting|got|make|makes|making|made|cause|causes|causing|caused|give|gives|happen|happens|happening|happened|know|known|tell|explain|question|answer|please|also|only|even|still|like|thing|things|something|anything|reason|possible|true|common|often|usually|normal|normally|effect|effects|feel|feels|feeling|felt|seem|seems|become|becomes|go|goes|going|start|starts|high|trip|trips|tripping|tripped|mushroom|mushrooms|shroom|shrooms|magic|hour|hours|minute|minutes|say|says|think|people|one|two|other|affect|affects|influence|cannot|might|may|must|need|look|looks|try|want|am|come|show|shows|up|out|likely|afterwards|likes|every|everyone|everybody|ever|actually|bit|lot|big|huge|ok|okay|too|during|each|per|till|until|since|because|already|again|once|twice|way|such|else|mean|means|theyre|youre|hes|shes|whos|id|ill|weve|let|find|put|keep|kept|new|little|enough|now|today|yesterday|tonight|guide|app|mix|mixed|mixing|combine|combined|combining|together|friend|friends" +
-      "|o|os|as|um|uma|uns|umas|e|ou|de|do|da|dos|das|no|na|nos|nas|em|com|sem|por|para|pra|pro|ao|aos|que|se|eu|meu|minha|meus|minhas|voce|ele|ela|eles|elas|dele|dela|isso|isto|esse|essa|este|esta|estes|estas|aquilo|alguem|pessoa|pessoas|gente|posso|pode|podem|poder|deve|devo|devem|sao|foi|era|ser|estar|estou|ta|to|nao|sim|quando|depois|antes|enquanto|mais|menos|muito|muita|muitos|tao|tomar|tomei|tomou|tomando|toma|tomada|usar|usei|usou|usando|uso|droga|drogas|substancia|qual|quais|como|porque|onde|quanto|quanta|quantos|quem|sobre|algum|alguma|alguns|qualquer|causa|causar|causam|causou|dar|dao|faz|fazer|fazem|fica|ficam|ficar|acontece|acontecer|acontecem|existe|tem|ter|tenho|ha|saber|sabe|explica|explicar|pergunta|resposta|tambem|ainda|so|coisa|coisas|motivo|razao|possivel|verdade|comum|frequencia|frequente|normal|efeito|efeitos|sentir|sinto|sente|parece|parecem|viagem|viagens|cogumelo|cogumelos|magico|magicos|hora|horas|minuto|minutos|dizer|diz|acho|um|dois|outro|outra|afeta|afetar|deixa|deixar|comeca|comecar|quero|preciso|vou|vai|ver|tomo|ficou|tanto|tanta|sei|precisa|mesmo|toda|todo|todos|todas|sempre|ja|bem|enorme|durante|cada|ate|desde|dessa|desse|disso|nisso|nessa|nesse|vez|vezes|tipo|quantas|mim|comigo|algo|nada|nunca|ok|agora|hoje|ontem|quer|querer|significa|seria|sera|pouco|pouca|suficiente|novo|nova|novos|achar|colocar|esses|essas|deles|delas|guia|aplicativo|mal|maus|passar|passa|faco|misturar|misturo|misturei|mistura|combinar|junto|juntos|amigo|amiga|amigos|estao|dessas|desses|tinha|tive|teve|fui|fiz|fez"
+      "|o|os|as|um|uma|uns|umas|e|ou|de|do|da|dos|das|no|na|nos|nas|em|com|sem|por|para|pra|pro|ao|aos|que|se|eu|meu|minha|meus|minhas|voce|ele|ela|eles|elas|dele|dela|feito|feita|isso|isto|esse|essa|este|esta|estes|estas|aquilo|alguem|pessoa|pessoas|gente|posso|pode|podem|poder|deve|devo|devem|sao|foi|era|ser|estar|estou|ta|to|nao|sim|quando|depois|antes|enquanto|mais|menos|muito|muita|muitos|tao|tomar|tomei|tomou|tomando|toma|tomada|usar|usei|usou|usando|uso|droga|drogas|substancia|qual|quais|como|porque|onde|quanto|quanta|quantos|quem|sobre|algum|alguma|alguns|qualquer|causa|causar|causam|causou|dar|dao|faz|fazer|fazem|fica|ficam|ficar|acontece|acontecer|acontecem|existe|tem|ter|tenho|ha|saber|sabe|explica|explicar|pergunta|resposta|tambem|ainda|so|coisa|coisas|motivo|razao|possivel|verdade|comum|frequencia|frequente|normal|efeito|efeitos|sentir|sinto|sente|parece|parecem|viagem|viagens|cogumelo|cogumelos|magico|magicos|hora|horas|minuto|minutos|dizer|diz|acho|um|dois|outro|outra|afeta|afetar|deixa|deixar|comeca|comecar|quero|preciso|vou|vai|ver|tomo|ficou|tanto|tanta|sei|precisa|mesmo|toda|todo|todos|todas|sempre|ja|bem|enorme|durante|cada|ate|desde|dessa|desse|disso|nisso|nessa|nesse|vez|vezes|tipo|quantas|mim|comigo|algo|nada|nunca|ok|agora|hoje|ontem|quer|querer|significa|seria|sera|pouco|pouca|suficiente|novo|nova|novos|achar|colocar|esses|essas|deles|delas|guia|aplicativo|mal|maus|passar|passa|faco|misturar|misturo|misturei|mistura|combinar|junto|juntos|amigo|amiga|amigos|estao|dessas|desses|tinha|tive|teve|fui|fiz|fez"
   )
 );
 // Words that fit many answers: they count, but little.
 const ASK_LIGHT = new Set(
   split1(
-    "danger|dangerous|risk|risks|risky|riskier|safe|safely|help|helps|helped|better|worse|worst|good|cure|cures|problem|problems|condition|week|weeks|month|months|later|year|years|day|days|night|amount|block|blocks|increase|increases|raise|raises|reduce|see|seeing|work|works|working|long|last|lasts|lasting|duration|move|people|damage|against|different|difference|strong|stronger|person|disease|size|fraco|weak|scared|matter|bad|real|really" +
-      "|perigo|perigoso|perigosa|risco|arriscado|seguro|segura|ajuda|ajudar|ajudam|melhor|pior|bom|boa|cura|curar|problema|problemas|doenca|semana|semanas|mes|meses|ano|anos|dia|dias|noite|quantidade|corta|aumenta|aumentar|diminui|funciona|funcionar|dura|durar|duram|duracao|mexer|mexe|dano|danos|contra|diferente|diferenca|forte|tempo"
+    "danger|dangerous|risk|risks|risky|riskier|safe|safely|help|helps|helped|better|worse|worst|good|cure|cures|problem|problems|condition|week|weeks|month|months|later|year|years|day|days|night|amount|block|blocks|increase|increases|raise|raises|reduce|see|seeing|work|works|working|long|last|lasts|lasting|duration|move|people|damage|against|different|difference|strong|stronger|snort|snorts|snorted|snorting|line|lines|person|disease|size|fraco|weak|scared|matter|bad|real|really" +
+      "|perigo|perigoso|perigosa|risco|arriscado|seguro|segura|ajuda|ajudar|ajudam|melhor|pior|bom|boa|cura|curar|problema|problemas|doenca|semana|semanas|mes|meses|ano|anos|dia|dias|noite|quantidade|corta|aumenta|aumentar|diminui|funciona|funcionar|dura|durar|duram|duracao|mexer|mexe|dano|danos|contra|diferente|diferenca|forte|tempo|cheira|cheirar|cheirando|cheirei|cheirou|linha|carreira"
   )
 );
 // "He is not breathing" is about a body, "walls breathing" is not: alone, these lead only to answers about danger.
@@ -179,8 +181,8 @@ function askGuide(id, text, lang) {
   r.danger = read.danger && (calm === null || readQuery(calm, lang).danger);
   r.crisis = read.crisis;
   if (r.crisis) return r;
-  // "Passei mal" is no question about MAL
-  const named = askNamed(q)
+  // "Passei mal" is no question about MAL, and "dor nos dentes" none about NOS
+  const named = askNamed(lang === "pt" ? q.replace(/\bnos\b/g, "") : q)
     .filter(ids => ids.indexOf(id) < 0)
     .map(ids => ids.filter(x => read.guess.indexOf(x) < 0 && read.score[x] > 80 && (x !== "mal" || lang === "en" || /\bMAL\b/.test(q))))
     .filter(ids => ids.length);

@@ -25,15 +25,16 @@ Rules:
 
 ## Answers for another substance
 
-1. Read the entry in `data/substances/<id>.js`. Choose 25 to 40 questions people really ask: effects, body, difficult moments, dangers,
-   what is sold, afterwards, research. A group of `ASK_GROUPS` without a question is not shown; add one when none fits.
+1. Read the entry in `data/substances/<id>.js`. Choose 25 to 40 questions people really ask: effects, body, mind, difficult moments,
+   dangers, driving, what is sold, afterwards, medicine. A group of `ASK_GROUPS` without a question is not shown; add one when none fits.
 2. Search PubMed for each. Write 60 to 110 words with one tier, no dose in figures, no advice on combining, never milder than the page. Where
    the answer describes something that can become an emergency: `sos: true`.
-3. Compare every sentence with the abstract of its source a second time. In the first set this found errors in 9 of 38 drafts. Before writing
-   that no harm is documented, search for the organ itself. What the page itself lacks or gets wrong goes to the owner, not into the page.
+3. Compare every sentence with the abstract of its source a second time. In every set so far this found errors, up to half of the drafts. Before
+   writing that no harm is documented, search for the organ itself. What the page itself lacks or gets wrong goes to the owner, not into the page.
 4. `data/answers/<id>.js` with its own `names`, and a line in `index.html`, which puts the row on the page. `data/answers/psilocybin.js` is the
    model; the fields are explained at the top of `js/ask.js`.
-5. `tools/ask/<id>.txt`: at least 60 questions as people type them, in both languages, some of them not covered.
+5. `tools/ask/<id>.txt`: at least 60 questions as people type them, in both languages, some of them not covered. Among them what a
+   frightened friend types: collapsed, will not wake up, "não acorda", "desmaiou". Those once opened an answer about sleep.
 6. `node tools/ask.mjs`, `node tools/check.mjs`, `node tools/spelling.mjs`. Then `node tools/ask.mjs --ask <id> "…"` for a few questions, also
    about danger, suicide and other substances, and read which lines of the page and which mixes it shows.
 
