@@ -55,7 +55,8 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [x] 12. **Short view (S).** Done. A switch under the emergency button, and in Settings, folds the pictures, charts, pharmacology, metrics and
   sources: on a phone 5 screens instead of 7 (median of all substances). Dangers, the emergency button and dangerous mixes are never folded.
   The full view stays the one a new reader sees. What must stay in sight: [notes/substance.md](notes/substance.md).
-- [ ] 13. **Read aloud (M).** In both languages, marking the line being read. Uses the device's own voice, nothing is sent anywhere.
+- [x] 13. **Read aloud (M).** Done, for the release after 6.12. In both languages, marking the line being read, on every substance page. Uses only
+  voices that work on the device itself, so nothing is sent anywhere; where there is none, it says so and reads nothing.
 - [x] 14. **Plain words (M).** Done, for 230 terms. A tap on a technical term gives a simple explanation, in both languages. How it
   works: [notes/plain-words.md](notes/plain-words.md).
 - [ ] 15. **VoiceOver test (S).** The site has never been used with a real screen reader. Write a 5-minute test for the owner to do on an

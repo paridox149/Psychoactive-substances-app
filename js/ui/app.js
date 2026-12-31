@@ -56,6 +56,16 @@ function App() {
   // Where the reader is on the page, and everything that scrolls it: js/ui/screen.js.
   const spot = usePlace({ wide, pager, rem, vw, lang, size: prefs.size, mode, ex, selId, want: it.want, root });
 
+  // The page read aloud: js/ui/read.js.
+  const reader = useReader({
+    lang,
+    u,
+    say,
+    goTo: id => spot.goTo(id),
+    at: [mode, selId, lang].join(),
+    over: !!(panel || zoom)
+  });
+
   const setLayout = v => {
     morph(
       () => put(wide ? { layoutL: v } : { layoutS: v }),
@@ -151,9 +161,11 @@ function App() {
     );
   });
   // A tap on the name of a section opens it, if the short view has folded it: first, so that the page is long enough to go there.
+  // While the page is read aloud, the voice goes there too.
   const toSection = useFn(id => {
     if (brief) ReactDOM.flushSync(() => it.setOpened(id, true));
     spot.goTo(id);
+    reader.from(id);
   });
   const openId = useFn(id => open(id)),
     flip1 = useFn(() => flip());
@@ -419,6 +431,7 @@ function App() {
             Hero,
             Object.assign(
               { saved, onSave: flip1, onCompare: toCompare, onMix: toMix, onShare: share, onBrowse: browse, onZoom: enlarge },
+              { reading: !!reader.on, onRead: reader.start, onQuiet: reader.stop },
               shared
             )
           )
@@ -739,6 +752,7 @@ function App() {
         h(EmergencyBody, { lang, u, id: panel.about, setId: about })
       ),
     zoom && h(Zoom, { sub, i: zoom.i, setI: enlarge, lang, u, out: zoom.out, onClose: unzoom }),
+    reader.on && h(ReadBar, { u, on: reader.on, hold: reader.hold, stop: reader.stop }),
     h(Toast, { toast, onDone: hush }),
     spot.far && wide && ex && !panel && h(UpButton, { u })
   );

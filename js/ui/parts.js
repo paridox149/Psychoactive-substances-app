@@ -27,6 +27,7 @@ const ICONS = {
   out: "M8 16 17 7M9.5 7H17v7.5",
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c3 2.8 3.6 6 3.6 9s-.6 6.2-3.6 9c-3-2.8-3.6-6-3.6-9S9 5.8 12 3Z",
   save: "M7 4h10a1 1 0 0 1 1 1v15l-6-4.3L6 20V5a1 1 0 0 1 1-1Z",
+  halt: "M7 7h10v10H7Z",
   share: "M12 15V3.8M7.8 7.8 12 3.6l4.2 4.2M8 11H5.5v9.5h13V11H16",
   swap: "M4 8.5h14.5M15 5l3.5 3.5L15 12M20 15.5H5.5M9 12l-3.5 3.5L9 19",
   filter: "M4 6h16M7 12h10M10 18h4",
@@ -223,7 +224,8 @@ function Section({ id, title, children, lead, folded, onFold }) {
   );
 }
 // Long text folded to a few lines; the button only appears when something is hidden.
-function Clamp({ text, lang, u }) {
+// children stand beside that button.
+function Clamp({ text, lang, u, children }) {
   const ref = useRef(null),
     [over, setOver] = useState(false),
     [open, setOpen] = useState(false),
@@ -249,8 +251,13 @@ function Clamp({ text, lang, u }) {
       { ref: box },
       h("p", { ref, className: "clamp" + (open ? " is-open" : over ? "" : " is-whole") }, marked(text, lang, new Set(), over && !open))
     ),
-    (over || open) &&
-      h("button", { type: "button", className: "link", "aria-expanded": open, onClick: () => setOpen(o => !o) }, open ? u.less : u.more)
+    h(
+      "div",
+      { className: "hero-l" },
+      (over || open) &&
+        h("button", { type: "button", className: "link", "aria-expanded": open, onClick: () => setOpen(o => !o) }, open ? u.less : u.more),
+      children
+    )
   );
 }
 // A list of sources: [{ref, url, desc}], desc is optional.

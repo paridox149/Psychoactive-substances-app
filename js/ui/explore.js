@@ -1,5 +1,19 @@
 /* ===== Explore sections ===== */
-const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix, onShare, onBrowse, onZoom }) {
+const Hero = React.memo(function Hero({
+  sub,
+  lang,
+  u,
+  saved,
+  onSave,
+  onCompare,
+  onMix,
+  onShare,
+  onBrowse,
+  onZoom,
+  reading,
+  onRead,
+  onQuiet
+}) {
   const [main, extra] = splitName(sub.name[lang]),
     cat = catLbl(sub.cat, lang),
     fact = (icon, l, v, x) => h("div", null, h("dt", null, h(Icon, { n: icon }), l), h("dd", null, v, x));
@@ -29,7 +43,7 @@ const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, 
       { type: "button", className: "hero-d", "aria-label": u.enlarge + ": " + sub.look.forms[0][lang], onClick: () => onZoom(0) },
       h(Dish, { key: sub.id, form: sub.look.forms[0], live: true })
     ),
-    h(Clamp, { text: sub.desc[lang], lang, u }),
+    h(Clamp, { text: sub.desc[lang], lang, u }, h(ReadButton, { u, on: reading, start: onRead, stop: onQuiet })),
     h(
       "div",
       { className: "glance-w" },

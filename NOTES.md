@@ -19,6 +19,7 @@ it points back here.
   `psychoactive-guide`. Keep that key and its field names, or readers lose their settings.
 - A shared link never says who made it or what they take, leaves the address once it is read, and is refused if one name in it is unknown: a mix
   with one missing would look safer than it is.
+- "Read aloud" uses only voices with `localService`: others send every sentence to a company. It speaks what stands on the page, and never changes a number.
 - In the vertical layout the page never moves sideways. Nothing may be wider than the screen.
 
 ## Where things are
@@ -59,6 +60,7 @@ it points back here.
 | use without internet, new versions, "Without internet" in Settings | `sw.js`, `js/ui/offline.js` (with its texts) |
 | name and icon on the home screen | `manifest.webmanifest`, `manifest.pt.webmanifest`, `icons/` (drawn by `tools/icon.mjs`) |
 | Share: the link to a substance, mix or comparison, and what opens it | `js/ui/share.js`; read by `js/ui/start.js` |
+| "Read aloud": which voice, what is read and in which words, the mark, the bar at the foot | `js/ui/read.js`, `css/read.css` |
 | what a messenger shows with a link: picture and words | `icons/share.jpg` (`node tools/icon.mjs share`); `og:` in `index.html` |
 | colours, page, pressed states | `css/base.css` |
 | bars | `css/bars.css` |
