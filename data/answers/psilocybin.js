@@ -154,11 +154,17 @@ prepared("psilocybin", {
         pt: "coração|batimentos|frequência cardíaca|pulso|palpitação|coração acelerado|pressão|pressão alta|hipertensão|doença cardíaca|problema no coração|infarto|arritmia|febre|temperatura|suor|calafrio|tremor|frio|tremendo|derrame|avc|superaquecimento|peito|aperto no peito"
       },
       a: {
-        en: "Blood pressure rises for a few hours: by about 19 (upper value) and 9 (lower value) mmHg on average, most after 60 to 90 minutes, back to normal after 4 to 6 hours. In 85 healthy people the upper value passed 160 after 6% of doses and never 180. Body temperature passed 38 °C after 16% of doses, more often after higher ones. Serious heart events were uncommon, but only selected people take part in these studies, so the figures do not apply to people with heart disease. Chest pain, fainting or trouble breathing is an emergency.",
-        pt: "A pressão sobe por algumas horas: em média cerca de 19 mmHg na máxima e 9 na mínima, com pico entre 60 e 90 minutos e volta ao normal em 4 a 6 horas. Em 85 pessoas saudáveis, a máxima passou de 160 depois de 6% das doses e nunca de 180. A temperatura passou de 38 °C depois de 16% das doses, mais vezes com as maiores. Problemas cardíacos graves foram incomuns, mas só pessoas selecionadas participam desses estudos, então os números não valem para quem tem doença do coração. Dor no peito, desmaio ou falta de ar é emergência."
+        en: "Blood pressure rises for a few hours: by about 19 (upper value) and 9 (lower value) mmHg on average, most after 60 to 90 minutes, back to normal after 4 to 6 hours. In 85 healthy people the upper value passed 160 after 6% of doses and never 180. Body temperature passed 38 °C after 16% of doses, more often after higher ones. Serious heart events were uncommon, but only selected people take part in these studies, so the figures do not apply to people with heart disease. Outside studies, rare reports describe a heart attack at age 18, a cardiac arrest and sudden weakness of the heart muscle. Chest pain, fainting or trouble breathing is an emergency.",
+        pt: "A pressão sobe por algumas horas: em média cerca de 19 mmHg na máxima e 9 na mínima, com pico entre 60 e 90 minutos e volta ao normal em 4 a 6 horas. Em 85 pessoas saudáveis, a máxima passou de 160 depois de 6% das doses e nunca de 180. A temperatura passou de 38 °C depois de 16% das doses, mais vezes com as maiores. Problemas cardíacos graves foram incomuns, mas só pessoas selecionadas participam desses estudos, então os números não valem para quem tem doença do coração. Fora dos estudos, relatos raros descrevem um infarto aos 18 anos, uma parada cardíaca e fraqueza súbita do músculo do coração. Dor no peito, desmaio ou falta de ar é emergência."
       },
       sure: "established",
-      src: ["10.1007/s00228-026-04151-2", "10.1016/j.nsa.2024.104060"],
+      src: [
+        "10.1007/s00228-026-04151-2",
+        "10.1016/j.nsa.2024.104060",
+        "10.3109/15563659809162584",
+        "10.1136/bcr-2021-245863",
+        "10.7759/cureus.38669"
+      ],
       sos: true
     },
     {
