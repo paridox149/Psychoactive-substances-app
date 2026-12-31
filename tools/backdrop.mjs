@@ -729,6 +729,11 @@ const tests = {
       await p.waitForSelector(".hero-name");
       await pick(p, "lsd", 2);
       await wait(p, 600);
+      // drawn anew: how the browser smooths an edge depends a little on what it had drawn there before
+      await p.evaluate(() => (document.querySelector(".app").style.display = "none"));
+      await wait(p, 150);
+      await p.evaluate(() => (document.querySelector(".app").style.display = ""));
+      await wait(p, 300);
       const pic = await p.screenshot();
       await q.close();
       return { pic, said };
