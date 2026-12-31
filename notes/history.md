@@ -1,5 +1,7 @@
 # History
 
+- 6.9.1, December 2026. Psilocybin: a warning about temporary paralysis after some species that grow on wood, rare reports of acute kidney
+  injury, and four sources for them.
 - 6.9, December 2026. Living backgrounds. Every substance has a moving picture of its own behind its page, another one for each dose level.
   They stand still with Animations off or reduced motion, and nothing on the page moved to make room for them. No dose, warning, verdict or
   source changed.
