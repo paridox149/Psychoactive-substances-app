@@ -398,7 +398,29 @@ void main() {
     if (gone()) return;
     window.WANT_SOS = true;
     dispatchEvent(new Event("opening:sos"));
+    call();
     skip();
+  };
+  // The guide has not arrived yet: the numbers stand above "Loading…" until its Emergency panel takes their place.
+  const call = () => {
+    const boot = document.querySelector("#root .boot");
+    if (!boot) return;
+    const places = pt
+      ? [
+          ["192", "Brasil (SAMU)"],
+          ["112", "Europa"],
+          ["911", "EUA e Canadá"]
+        ]
+      : [
+          ["911", "USA and Canada"],
+          ["112", "Europe"],
+          ["192", "Brazil"]
+        ];
+    boot.classList.add("is-sos");
+    boot.innerHTML = `<strong class="boot-t">${pt ? "Emergência" : "Emergency"}</strong><span class="calls">${places
+      .map(([n, place]) => `<a class="call" href="tel:${n}"><span><strong>${n}</strong><small>${place}</small></span></a>`)
+      .join("")}</span>`;
+    boot.querySelector("a").focus({ preventScroll: true });
   };
   const deaf = list => list.forEach(([on, ...a]) => on.removeEventListener(...a));
   const end = () => {
