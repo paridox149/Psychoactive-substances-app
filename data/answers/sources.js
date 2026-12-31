@@ -86,5 +86,6 @@ const ASK_SOURCES = {
   "10.1177/02698811231225609": "Rouaud et al. (2024) — Journal of Psychopharmacology",
   "10.1038/s41386-022-01297-2": "Holze et al. (2022) — Neuropsychopharmacology",
   "10.1038/s41386-023-01607-2": "Ley et al. (2023) — Neuropsychopharmacology",
-  "10.1016/j.mmcr.2018.12.007": "Austin et al. (2019) — Medical Mycology Case Reports"
+  "10.1016/j.mmcr.2018.12.007": "Austin et al. (2019) — Medical Mycology Case Reports",
+  "10.7759/cureus.96718": "Oo et al. (2025) — Cureus"
 };

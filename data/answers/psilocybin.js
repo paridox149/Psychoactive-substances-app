@@ -170,11 +170,11 @@ prepared("psilocybin", {
         pt: "fígado|rim|rins|dano aos órgãos|órgãos|dano ao fígado|insuficiência renal|tóxico|toxicidade|mal para o fígado|mal para o corpo"
       },
       a: {
-        en: "There is no sign that it usually does. In 85 healthy people, blood values for liver and kidneys were unchanged about a month after pure psilocybin. One confirmed case of acute kidney injury is published: a 15-year-old, 36 hours after eating Psilocybe cubensis, whose kidneys recovered fully. The greater danger to the liver and kidneys is another species eaten by mistake. Belly pain, vomiting or very little urine in the days after eating mushrooms: hospital at once.",
-        pt: "Não há sinal de que isso costume acontecer. Em 85 pessoas saudáveis, os valores de sangue do fígado e dos rins não mudaram cerca de um mês depois de psilocibina pura. Há um caso confirmado de lesão aguda dos rins publicado: um adolescente de 15 anos, 36 horas depois de comer Psilocybe cubensis, cujos rins se recuperaram por completo. O maior perigo para o fígado e os rins é outra espécie comida por engano. Dor de barriga, vômito ou muito pouca urina nos dias depois de comer cogumelos: hospital imediatamente."
+        en: "There is no sign that it usually does. In 85 healthy people, blood values for liver and kidneys were unchanged about a month after pure psilocybin. Rare reports describe acute kidney injury after mushrooms. A 15-year-old who had eaten confirmed Psilocybe cubensis recovered fully. A man with diabetes and earlier heart disease, who had also taken LSD and alcohol, died; his liver was affected too, and the species was not named. The greater danger to the liver and kidneys is another species eaten by mistake. Belly pain, vomiting or very little urine in the days after eating mushrooms: hospital at once.",
+        pt: "Não há sinal de que isso costume acontecer. Em 85 pessoas saudáveis, os valores de sangue do fígado e dos rins não mudaram cerca de um mês depois de psilocibina pura. Relatos raros descrevem lesão aguda dos rins depois de cogumelos. Um adolescente de 15 anos que tinha comido Psilocybe cubensis confirmado se recuperou por completo. Um homem com diabetes e doença cardíaca anterior, que também tinha usado LSD e álcool, morreu; o fígado dele também foi afetado, e a espécie não foi informada. O maior perigo para o fígado e os rins é outra espécie comida por engano. Dor de barriga, vômito ou muito pouca urina nos dias depois de comer cogumelos: hospital imediatamente."
       },
       sure: "mixed",
-      src: ["10.1016/j.nsa.2024.104060", "10.1016/j.mmcr.2018.12.007", "10.3238/arztebl.2020.0701"],
+      src: ["10.1016/j.nsa.2024.104060", "10.1016/j.mmcr.2018.12.007", "10.7759/cureus.96718", "10.3238/arztebl.2020.0701"],
       sos: true
     },
     {
@@ -399,13 +399,14 @@ prepared("psilocybin", {
         pt: "morte|morrer|morreu|mortal|fatal|letal|matar|overdose|quão perigoso|quantas pessoas morrem|dose letal"
       },
       a: {
-        en: "Yes, but the medical literature describes few deaths in which psilocybin played a part. One was a person with a transplanted heart. Another was a fatal self-injury during the effects by someone with no earlier suicidal thoughts. Most serious harm comes from what happens during the effects: falls, traffic, water, other drugs, or a poisonous mushroom eaten by mistake. In Brazil’s national register, none of the 13 people reported with psilocybin mushrooms died, but many cases are probably never reported. A sober person has to stay until it is over.",
-        pt: "Sim, mas a literatura médica descreve poucas mortes em que a psilocibina teve um papel. Uma foi de uma pessoa com coração transplantado. Outra foi uma autolesão fatal durante o efeito, em alguém sem pensamentos suicidas anteriores. Os danos mais graves vêm do que acontece durante o efeito: quedas, trânsito, água, outras drogas ou um cogumelo venenoso comido por engano. No registro nacional do Brasil, nenhuma das 13 pessoas notificadas com cogumelos de psilocibina morreu, mas muitos casos provavelmente nunca são notificados. Uma pessoa sóbria precisa ficar até o fim."
+        en: "Yes, but the medical literature describes few deaths in which psilocybin played or may have played a part. One was a person with a transplanted heart. Another was a fatal self-injury during the effects by someone with no earlier suicidal thoughts. A man with earlier heart disease, who had also taken LSD and alcohol, died weeks later after kidney failure. Most serious harm comes from what happens during the effects: falls, traffic, water, other drugs, or a poisonous mushroom eaten by mistake. In Brazil’s national register, none of the 13 people reported with psilocybin mushrooms died, but many cases are probably never reported. A sober person has to stay until it is over.",
+        pt: "Sim, mas a literatura médica descreve poucas mortes em que a psilocibina teve ou pode ter tido um papel. Uma foi de uma pessoa com coração transplantado. Outra foi uma autolesão fatal durante o efeito, em alguém sem pensamentos suicidas anteriores. Um homem com doença cardíaca anterior, que também tinha usado LSD e álcool, morreu semanas depois, após insuficiência renal. Os danos mais graves vêm do que acontece durante o efeito: quedas, trânsito, água, outras drogas ou um cogumelo venenoso comido por engano. No registro nacional do Brasil, nenhuma das 13 pessoas notificadas com cogumelos de psilocibina morreu, mas muitos casos provavelmente nunca são notificados. Uma pessoa sóbria precisa ficar até o fim."
       },
       sure: "mixed",
       src: [
         "10.1111/j.1445-5994.2012.02955.x",
         "10.1177/19253621261468084",
+        "10.7759/cureus.96718",
         "10.1615/intjmedmushrooms.2024057053",
         "10.1016/j.yrtph.2011.01.006"
       ],
