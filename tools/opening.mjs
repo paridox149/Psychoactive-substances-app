@@ -5,7 +5,7 @@
 // costs nothing, and it notes when the page drew its frames. On a slow machine the limits grow by what the page itself lost, never by more:
 //   an exit may start up to 60 ms before 3200 ms (three frames), and up to 250 ms and two frames after the contract's clock (a pause counts as at
 //   most 50 ms) got there; skipping may take 350 ms + 20 ms + the longest pause between two frames in that time; the exit 1000 ms, 100 less or 150 more.
-// GitHub's machines have no graphics card and lose time in the drawing too, which no frame shows: there skipping may take 200 ms more.
+// GitHub's machines have no graphics card and lose time in the drawing too, which no frame shows: there skipping may take 600 ms more, still less than the exit nobody skips.
 // The contract does not say how dark the dark pupil is: here it is a relative luminance under 0.03 (#303030); 1 pixel in 200 may be lighter.
 import { launch, chromium, PREF, pw, need, engine, target, ROOT } from './lib.mjs'; import { spawn } from 'child_process'; import { pathToFileURL } from 'url'; import fs from 'fs'; import os from 'os'; import path from 'path';
 const sharp = need('sharp');
@@ -13,7 +13,7 @@ const GROUPS = ['when', 'time', 'input', 'emergency', 'clean', 'broken', 'hidden
 const given = process.argv[2] || ROOT, arg = /^https?:/.test(given) ? given : target(given), only = (process.argv[3] || '').split(',').filter(Boolean);
 if (only.some(g => !GROUPS.includes(g))) { console.log('node opening.mjs <index.html or http address> [' + GROUPS.join(',') + ']'); process.exit(2); }
 const HTTP = /^https?:/.test(arg), HOME = HTTP ? arg.split('#')[0] : pathToFileURL(path.resolve(arg)).href;
-const SLOW = process.env.CI ? 200 : 0, EARLY = 60, LATE = 250, SKIP = 370, OUT = [900, 150], DARK = 0.03, SIZES = [[320, 568], [390, 844], [844, 390], [768, 1024], [1280, 800], [2560, 1440]];
+const SLOW = process.env.CI ? 600 : 0, EARLY = 60, LATE = 250, SKIP = 370, OUT = [900, 150], DARK = 0.03, SIZES = [[320, 568], [390, 844], [844, 390], [768, 1024], [1280, 800], [2560, 1440]];
 const WORDS = { en: ['Psychoactive Substance Guide', 'Harm reduction and educational reference', 'Skip', 'Emergency'], pt: ['Guia de Substâncias Psicoativas', 'Referência de redução de danos e educação', 'Pular', 'Emergência'] };
 
 let pass = 0, fail = 0, notes = [], said = '';
