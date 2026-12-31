@@ -8,6 +8,9 @@
      useSearch   what is typed, filtered and sorted in one finder
      useLayers   what is open over the page: one panel, one enlarged drawing
      useBackKey  the entries in the browser's history that let the phone's Back button close things
+     useSubstance  the substance on the page, the ones before it, and what was chosen on its page
+     useCompare  the two sides of Compare
+     useMix      the list in Mix
 
    Where the reader is on the page has its owner in js/ui/screen.js: usePlace. Which of the four tabs is open is kept by App() itself. */
 
@@ -153,4 +156,82 @@ function useBackKey(layers, close) {
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
+}
+
+/* ===== The substance on the page =====
+   at: { id, recent, dose, riskDose } and what was chosen on the page of this substance alone (UNASKED). recent: the ones read before, the latest
+   first. The dose of the effects and of the risks is kept from one substance to the next; the rest starts afresh with each.
+
+   Choosing and showing are two moments, because the page may still be moving. choose(id) notes what is wanted and returns the function
+   that puts it on the page. want.current: the one chosen last. chose.current: whether the reader has chosen one at all; before that the
+   guide shows one by itself, and Emergency must not assume it was taken. Both are only read elsewhere. */
+const UNASKED = { mixWith: "", showMech: false, radarDose: "all", mind: "neutral", place: "neutral" };
+function useSubstance() {
+  const [at, setAt] = useState(() => Object.assign({ id: PLACE.selId || "mescaline", recent: [], dose: 0, riskDose: 2 }, UNASKED)),
+    want = useRef(at.id),
+    chose = useRef(!!PLACE.chose),
+    put = p => setAt(s => Object.assign({}, s, p));
+  const choose = useFn(id => {
+    const was = want.current;
+    want.current = id;
+    chose.current = true;
+    return () => {
+      if (id === was) return;
+      setAt(s => Object.assign({}, s, UNASKED, { id, recent: [was].concat(s.recent.filter(x => x !== was && x !== id)).slice(0, 6) }));
+    };
+  });
+  return {
+    at,
+    want,
+    chose,
+    choose,
+    setDose: useFn(dose => put({ dose })),
+    setRiskDose: useFn(riskDose => put({ riskDose })),
+    // Without a second substance there is nothing to explain.
+    setMixWith: useFn(mixWith => put(mixWith ? { mixWith } : { mixWith, showMech: false })),
+    setShowMech: useFn(showMech => put({ showMech })),
+    setRadarDose: useFn(radarDose => put({ radarDose })),
+    setMind: useFn(mind => put({ mind })),
+    setPlace: useFn(place => put({ place }))
+  };
+}
+
+/* ===== Compare =====
+   cmp: { a, b, dose, turns, own }. The two sides are never the same substance. own: the reader chose them; until then side a follows the
+   substance being read. turns: how often the sides were swapped, for the turning arrow.
+   follow(id): opened from the tabs. against(id): opened from the page of a substance, to be compared with something. */
+function useCompare() {
+  const [cmp, setCmp] = useState(PLACE.cmp || { a: "mescaline", b: "cocaine", dose: "med", turns: 0, own: false }),
+    change = f => setCmp(c => Object.assign({}, c, f(c)));
+  return {
+    cmp,
+    // The substance of the other side takes the place it leaves free.
+    setSide: useFn((k, id) =>
+      change(c => {
+        const o = k === "a" ? "b" : "a";
+        return { own: true, [k]: id, [o]: c[o] === id ? c[k] : c[o] };
+      })
+    ),
+    swap: useFn(() => change(c => ({ own: true, a: c.b, b: c.a, turns: c.turns + 1 }))),
+    setDose: useFn(dose => change(() => ({ dose }))),
+    follow: useFn(id => change(c => (c.own ? {} : { a: id, b: c.b !== id ? c.b : id === "mescaline" ? "cocaine" : "mescaline" }))),
+    against: useFn(id => change(c => ({ own: true, a: id, b: c.b !== id ? c.b : c.a === id ? "cocaine" : c.a })))
+  };
+}
+
+/* ===== The list in Mix: at most MIX_MAX, each once =====
+   has(id), fits(id): is it in the list, and could it be. put(list): another list. back(was, all): undoes a change; what was added since then
+   stays, unless all is true. */
+function useMix() {
+  const [ids, setIds] = useState(PLACE.mixIds || []),
+    has = id => ids.indexOf(id) >= 0;
+  return {
+    ids,
+    has,
+    fits: id => has(id) || ids.length < MIX_MAX,
+    put: useFn(l => setIds(l)),
+    toggle: useFn(id => setIds(l => (l.indexOf(id) >= 0 ? l.filter(x => x !== id) : l.concat(id).slice(0, MIX_MAX)))),
+    drop: useFn(id => setIds(l => l.filter(x => x !== id))),
+    back: useFn((was, all) => setIds(l => (all ? was : was.concat(l.filter(x => was.indexOf(x) < 0)).slice(0, MIX_MAX))))
+  };
 }

@@ -23,8 +23,13 @@ function App() {
     mainW = wide ? Math.min(room - 1, 94) - 6.6 - Math.min(19.5, room * 0.27) : 0,
     tight = wide && mainW < 40;
   const [mode, setMode] = useState(PLACE.mode || "explore"),
-    [selId, setSelId] = useState(PLACE.selId || "mescaline"),
-    [recent, setRecent] = useState([]),
+    ex = mode === "explore",
+    it = useSubstance(),
+    { id: selId, recent, dose, riskDose, mixWith, showMech, radarDose, mind, place } = it.at,
+    pair = useCompare(),
+    cmp = pair.cmp,
+    mix = useMix(),
+    mixIds = mix.ids,
     find = useSearch(),
     ask = useSearch();
   // On a phone the search is over when its panel closes; on a wide screen the list stays where it is.
@@ -32,16 +37,7 @@ function App() {
       if (!wide) find.forget();
     },
     { panel, zoom, show, hide, drop, about, enlarge, unzoom } = useLayers(clean);
-  const [dose, setDose] = useState(0),
-    [riskDose, setRiskDose] = useState(2),
-    [mixWith, setMixWith] = useState(""),
-    [showMech, setShowMech] = useState(false),
-    [radarDose, setRadarDose] = useState("all"),
-    [mind, setMind] = useState("neutral"),
-    [place, setPlace] = useState("neutral");
-  const [cmp, setCmp] = useState(PLACE.cmp || { a: "mescaline", b: "cocaine", dose: "med", turns: 0, own: false }),
-    [mixIds, setMixIds] = useState(PLACE.mixIds || []),
-    [active, setActive] = useState("look"),
+  const [active, setActive] = useState("look"),
     [tuck, setTuck] = useState(0),
     [far, setFar] = useState(false);
   const nav = useRef(null),
@@ -53,13 +49,10 @@ function App() {
     turn = useRef({ y: 0, from: 0, dir: 0 }),
     hold = useRef(0),
     asked = useRef(""),
-    want = useRef(selId),
-    chose = useRef(!!PLACE.chose),
     spots = useRef({}),
     jump = useRef(-1),
     reading = useRef({ id: "", f: 0 }),
-    timers = useRef({}),
-    ex = mode === "explore";
+    timers = useRef({});
   const sub = byId(selId),
     tn = React.useMemo(() => tone(sub.color, theme), [selId, theme]),
     glow = rgbOf(sub.color).join(","),
@@ -117,7 +110,7 @@ function App() {
   /* What opens over the page. */
   // Emergency assumes the substance on screen only if the reader chose it. Before that nobody has said what was taken.
   const help = useFn(() => {
-    show("emg", { about: ex && chose.current ? selId : "" });
+    show("emg", { about: ex && it.chose.current ? selId : "" });
   });
   // From the search: about names the substance typed with a word of danger, "" means something else, null nothing.
   const helpWith = useFn(id => (id === null ? help() : show("emg", { about: id })));
@@ -221,24 +214,14 @@ function App() {
       gone = !r || r.bottom < (wide ? bars.current.top : 70) || r.left >= vw || r.right <= 0,
       at = o.to ? o.to : o.keep && ex && gone ? (jump.current >= 0 ? NAV[jump.current][0] : active) : "",
       d = o.el && o.el.querySelector(".dish"),
-      was = want.current;
-    want.current = id;
-    chose.current = true;
+      turnTo = it.choose(id);
     if (d && !calm() && document.startViewTransition) {
       root.classList.add("vt-old");
       d.style.viewTransitionName = "specimen";
     }
     morph(
       () => {
-        if (id !== was) {
-          setSelId(id);
-          setRecent(l => [was].concat(l.filter(x => x !== was && x !== id)).slice(0, 6));
-          setMixWith("");
-          setShowMech(false);
-          setRadarDose("all");
-          setMind("neutral");
-          setPlace("neutral");
-        }
+        turnTo();
         setMode("explore");
         drop();
         clean();
@@ -280,7 +263,7 @@ function App() {
     flip1 = useFn(() => flip());
   // The arrows walk the list as filtered; if that leaves nowhere to go, they walk the whole list.
   const step = useFn(d => {
-    const cur = want.current,
+    const cur = it.want.current,
       vis = filterSort(find.f.query, find.f.cat, lang, find.f.sort, prefs.saved),
       list = vis.length > 1 && vis.some(s => s.id === cur) ? vis : filterSort("", "all", lang, find.f.sort),
       i = list.findIndex(s => s.id === cur);
@@ -305,7 +288,7 @@ function App() {
   const resume = m => {
     const g = spots.current[m],
       b = m === "explore" && pages.current;
-    if (!g || (m === "explore" && g.id !== want.current) || !!b !== !!g.tops) {
+    if (!g || (m === "explore" && g.id !== it.want.current) || !!b !== !!g.tops) {
       toTop();
       return;
     }
@@ -344,8 +327,7 @@ function App() {
     morph(
       () => {
         if (before) before();
-        else if (m === "compare" && !cmp.own)
-          setCmp(c => Object.assign({}, c, { a: selId, b: c.b === selId ? (selId === "mescaline" ? "cocaine" : "mescaline") : c.b }));
+        else if (m === "compare") pair.follow(selId);
         setMode(m);
         drop();
       },
@@ -387,57 +369,46 @@ function App() {
       selId,
       mixIds,
       cmp: { a: cmp.a, b: cmp.b, dose: cmp.dose, own: cmp.own },
-      chose: chose.current,
+      chose: it.chose.current,
       y: pager && ex ? 1 : window.scrollY,
       at: Object.assign({}, reading.current)
     });
   });
 
   /* Compare */
-  const setSide = (k, id) =>
-    setCmp(c => {
-      const o = k === "a" ? "b" : "a";
-      return Object.assign({}, c, { own: true, [k]: id, [o]: c[o] === id ? c[k] : c[o] });
-    });
-  const swapAB = useFn(() => setCmp(c => Object.assign({}, c, { own: true, a: c.b, b: c.a, turns: c.turns + 1 }))),
-    cmpDose = useFn(d => setCmp(c => Object.assign({}, c, { dose: d })));
   const toCompare = useFn(() =>
     go(
       "compare",
-      () => setCmp(c => Object.assign({}, c, { own: true, a: selId, b: c.b === selId ? (c.a === selId ? "cocaine" : c.a) : c.b })),
+      () => pair.against(selId),
       () => askFor("b")
     )
   );
   const answer = useFn(id => {
     const k = panel && panel.for;
-    if (k === "with") {
-      setMixWith(id);
-    } else if (k) setSide(k, id);
+    if (k === "with") it.setMixWith(id);
+    else if (k) pair.setSide(k, id);
     hide();
   });
 
   /* Mix check */
   const toggleMix = useFn(id => {
-    if (mixIds.indexOf(id) < 0 && mixIds.length >= MIX_MAX) {
-      say(u.mixFull);
-      return;
-    }
-    setMixIds(l => (l.indexOf(id) >= 0 ? l.filter(x => x !== id) : l.concat(id).slice(0, MIX_MAX)));
+    if (mix.fits(id)) mix.toggle(id);
+    else say(u.mixFull);
   });
   const addMix = useFn(() => {
     ask.begin();
     show("pick");
   });
-  const undoMix = (was, all) => () => setMixIds(l => (all ? was : was.concat(l.filter(x => was.indexOf(x) < 0)).slice(0, MIX_MAX)));
+  const undoMix = (was, all) => () => mix.back(was, all);
   const dropMix = useFn(id => {
     const was = mixIds;
-    setMixIds(l => l.filter(x => x !== id));
+    mix.drop(id);
     say(put1(u.mixOff, short(entById(id), lang)), u.undo, undoMix(was));
     rescue(".node:nth-of-type(" + Math.max(1, Math.min(was.indexOf(id) + 1, was.length - 1)) + ") .node-x,.node-x,.node-add");
   });
   const clearMix = useFn(() => {
     const was = mixIds;
-    setMixIds([]);
+    mix.put([]);
     say(u.mixGone, u.undo, undoMix(was));
     rescue(".node-add");
   });
@@ -445,7 +416,7 @@ function App() {
     const was = mixIds;
     go(
       "mix",
-      () => setMixIds(ids),
+      () => mix.put(ids),
       () => {
         addMix();
         if (was.some(x => ids.indexOf(x) < 0)) say(u.mixNew, u.undo, undoMix(was, true));
@@ -453,12 +424,12 @@ function App() {
     );
   });
   const joinMix = useFn(id => {
-    const full = mixIds.indexOf(id) < 0 && mixIds.length >= MIX_MAX,
-      l = full || mixIds.indexOf(id) >= 0 ? mixIds : mixIds.concat(id);
+    const full = !mix.fits(id),
+      l = full || mix.has(id) ? mixIds : mixIds.concat(id);
     go(
       "mix",
       () => {
-        setMixIds(l);
+        mix.put(l);
         clean();
       },
       full ? () => say(u.mixFull) : l.length < 2 ? addMix : null
@@ -471,7 +442,7 @@ function App() {
     go(
       "mix",
       () => {
-        setMixIds(ids);
+        mix.put(ids);
         clean();
       },
       () => {
@@ -481,10 +452,6 @@ function App() {
   });
 
   const drawHero = useFn(() => put(o => ({ rules: !o.rules }))),
-    setWith = useFn(v => {
-      setMixWith(v);
-      if (!v) setShowMech(false);
-    }),
     setAll = useFn(v => put({ detail: v ? "all" : "tap" })),
     askWith = useFn(() => askFor("with"));
 
@@ -637,10 +604,24 @@ function App() {
         ),
         h(Appearance, Object.assign({ onZoom: enlarge }, shared))
       ),
-    fx: () => h(Effects, Object.assign({ dose, setDose, detail, setDetail: setAll }, shared)),
-    risk: () => h(Risk, Object.assign({ riskDose, setRiskDose }, shared)),
-    mix: () => h(Mixing, Object.assign({ mixWith, setMixWith: setWith, showMech, setShowMech, open: openId, third, ask: askWith }, shared)),
-    time: () => h(OverTime, Object.assign({ color: tn.c, rem, roomy, radarDose, setRadarDose, mind, setMind, place, setPlace }, shared)),
+    fx: () => h(Effects, Object.assign({ dose, setDose: it.setDose, detail, setDetail: setAll }, shared)),
+    risk: () => h(Risk, Object.assign({ riskDose, setRiskDose: it.setRiskDose }, shared)),
+    mix: () =>
+      h(
+        Mixing,
+        Object.assign(
+          { mixWith, setMixWith: it.setMixWith, showMech, setShowMech: it.setShowMech, open: openId, third, ask: askWith },
+          shared
+        )
+      ),
+    time: () =>
+      h(
+        OverTime,
+        Object.assign(
+          { color: tn.c, rem, roomy, radarDose, setRadarDose: it.setRadarDose, mind, setMind: it.setMind, place, setPlace: it.setPlace },
+          shared
+        )
+      ),
     pharma: () => h(Pharmacology, shared),
     met: () => h(Metrics, shared),
     src: () => h(Frag, null, h(Sources, shared), h("p", { className: "foot" }, u.disc))
@@ -660,9 +641,9 @@ function App() {
             b: cmp.b,
             dose: cmp.dose,
             turns: cmp.turns,
-            setDose: cmpDose,
+            setDose: pair.setDose,
             ask: askFor,
-            swap: swapAB
+            swap: pair.swap
           })
         : mode === "mix"
           ? h(MixView, { u, lang, theme, rem, big: wide, ids: mixIds, add: addMix, drop: dropMix, clear: clearMix, open: openId })
