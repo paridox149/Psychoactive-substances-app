@@ -1,9 +1,11 @@
-// Walks every substance and every mode and looks for what is wider than the screen, cut text and labels outside their box.
+// Walks every substance and every mode and looks for what is wider than the screen, cut text, labels outside their box and buttons too low
+// for a finger.
 //   node tools/lint.mjs [page] ['[{"w":390,"lang":"pt","size":2,"lay":"v","theme":"dark","mobile":true}]']
 import { launch, phone, PREF, target } from "./lib.mjs";
 const CASES = [
   { w: 320, lang: "pt", size: 2 },
   { w: 390, lang: "en", size: 2 },
+  { w: 320, lang: "pt", size: 0 },
   { w: 390, lang: "pt", size: 6 },
   { w: 390, lang: "pt", size: 2, lay: "h" },
   { w: 844, h: 390, lang: "pt", size: 2 },
@@ -55,6 +57,10 @@ const check = () => {
     for (let p = e; p && p.classList; p = p.parentElement)
       if (p.classList.contains("fold") && getComputedStyle(p).visibility === "hidden") hid = true;
     if (hid) return;
+    // On phones and tablets a finger needs 44px. The pill and the signs of the web have a larger field than what is seen, or no room for one.
+    if (W < 1000 && e.matches("button,select,input,.call,.call-o a") && !e.matches(".pill,.knot,.node-x") && r.height < 43.5)
+      out.push("LOW " + nameOf(e) + " " + r.height.toFixed(1));
+    if (W < 1000 && e.matches(".find-q input") && parseFloat(s.fontSize) < 16) out.push("SMALL TEXT in the search field: " + s.fontSize);
     if ((r.right > W + 1 || r.left < -1) && !e.closest(".dish") && !e.classList.contains("toast"))
       out.push("OFF " + nameOf(e) + " " + Math.round(r.left) + ".." + Math.round(r.right));
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());

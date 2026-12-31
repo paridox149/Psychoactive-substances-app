@@ -55,10 +55,11 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [ ] 14. **Plain words (M).** A tap on a technical term gives a simple explanation, in both languages.
 - [ ] 15. **VoiceOver test (S).** The site has never been used with a real screen reader. Write a 5-minute test for the owner to do on an
   iPhone, then fix what it shows.
-- [ ] 17. **Search field on phones (S).** Its text is 14px at the normal text size, and Safari on the iPhone is said to zoom the page when a
-  field under 16px is tapped. Make it at least 16px on phones. Measured in Chromium, the zoom not confirmed on a real iPhone.
-- [ ] 18. **Larger buttons and tabs on phones (S).** They are 36 to 41px high at the normal text size: more than the 24px that WCAG 2.2 AA
-  asks for, less than the recommended 44px. Make them about 44px, without anything becoming wider than the screen.
+- [x] 17. **Search field on phones (S).** Done in 6.12: its text is at least 16px on phones and tablets, at every text size. iPhones already
+  had this through an older rule in `css/wide.css`; the 14px were measured in Chromium, which that rule leaves out.
+- [x] 18. **Larger buttons and tabs on phones (S).** Done in 6.12: at least 44px high on phones and tablets, also with the smallest text
+  (`--tap` in `css/base.css`; `tools/lint.mjs` tests it). Left small on purpose: the signs between the names in the web of a mix, which would
+  cover each other (the list below it has the same pairs), and links inside the lists of sources.
 
 ### Under the hood
 
@@ -68,10 +69,9 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 
 ## Order
 
-1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16).
-2. 17 and 18, the two phone fixes, approved on 27 December 2026: next, now that `js/ui/app.js` is split (6.11).
-3. 12, the short view.
-4. 6, 7, 8, 11, 13, 14, 15.
+1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16), the two phone fixes (17, 18).
+2. 12, the short view.
+3. 6, 7, 8, 11, 13, 14, 15.
 
 The order may change with what the owner says.
 

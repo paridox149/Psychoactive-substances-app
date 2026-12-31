@@ -58,7 +58,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | site | a missing or broken file is named, and one more substance needs one file and one line |
 | places | the emergency numbers of each country, for every substance, in both languages |
 | offline | everything opens without internet, the emergency part for every substance; a new version arrives by itself, and a failed one does no harm. Uses the small server in `serve.mjs`; groups can be named: `node tools/offline.mjs . without,update` |
-| lint, collide | nothing cut off, outside its box or overlapping, on every substance page |
+| lint, collide | nothing cut off, outside its box or overlapping, on every substance page; lint also: no button on a phone too low for a finger |
 | axe, contrast | accessibility rules (WCAG 2.2 AA) and the contrast of every text |
 | backdrop | the living backgrounds behind the real page: every element where it is without them, the art unmoved by scrolling, standing still, flashing, contrast over the real pixels, touch and keyboard, a file that never arrives. Two substances, about six minutes; the top of the file says how to choose others |
 | webkit, firefox | the same journey in the other two browser engines |
