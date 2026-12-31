@@ -205,7 +205,7 @@ function Section({ id, title, children, lead }) {
   );
 }
 // Long text folded to a few lines; the button only appears when something is hidden.
-function Clamp({ text, u }) {
+function Clamp({ text, lang, u }) {
   const ref = useRef(null),
     [over, setOver] = useState(false),
     [open, setOpen] = useState(false),
@@ -226,7 +226,11 @@ function Clamp({ text, u }) {
   return h(
     "div",
     { className: "hero-desc" },
-    h("div", { ref: box }, h("p", { ref, className: "clamp" + (open ? " is-open" : "") }, text)),
+    h(
+      "div",
+      { ref: box },
+      h("p", { ref, className: "clamp" + (open ? " is-open" : over ? "" : " is-whole") }, marked(text, lang, new Set(), over && !open))
+    ),
     (over || open) &&
       h("button", { type: "button", className: "link", "aria-expanded": open, onClick: () => setOpen(o => !o) }, open ? u.less : u.more)
   );

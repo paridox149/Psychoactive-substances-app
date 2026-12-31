@@ -33,6 +33,8 @@ it points back here.
 | drawings of the specimens | `js/drawings.js` (`SPECIMEN`) |
 | search and order of the list | `js/search.js` |
 | words the search knows besides the names: everyday names, names without an entry, words of danger, parts of a page | `data/words.js` |
+| technical terms and their explanations | `data/terms.js` |
+| how a term is found in a text; the card that explains it | `js/terms.js`; `js/ui/terms.js`, `css/terms.css` |
 | settings, small helpers, movement | `js/ui/helpers.js` |
 | icons, chips, folds, sections | `js/ui/parts.js` |
 | charts | `js/ui/charts.js` |
@@ -86,6 +88,7 @@ This file is the part every change needs. The rest is in `notes/`, one subject p
 | --- | --- | --- |
 | A substance | [notes/substance.md](notes/substance.md) | before adding or editing the entry of a substance |
 | The search | [notes/search.md](notes/search.md) | before changing the search, or when it reads something wrongly |
+| Technical terms in plain words | [notes/plain-words.md](notes/plain-words.md) | before adding or changing the explanation of a term, or where terms are marked |
 | The opening | [notes/opening.md](notes/opening.md) | before changing the opening animation |
 | The living backgrounds | [notes/backgrounds.md](notes/backgrounds.md) | before changing a moving background or how it is shown |
 | Without internet | [notes/offline.md](notes/offline.md) | before changing `sw.js`, or when files are loaded in a new way; how to end it |

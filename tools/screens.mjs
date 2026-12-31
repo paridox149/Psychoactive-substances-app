@@ -120,7 +120,8 @@ export const GROUPS = {
       },
       scroll: SHEET
     },
-    { name: "zoom", open: h => h.close().then(() => h.tap(".hero-d")) }
+    { name: "zoom", open: h => h.close().then(() => h.tap(".hero-d")) },
+    { name: "term", open: h => h.close().then(() => h.tap(".hero-desc .term")) }
   ]
 };
 // The page of one substance, found through the list.

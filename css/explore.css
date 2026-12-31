@@ -50,6 +50,7 @@
 .hero-desc{grid-column:1/-1;margin-top:1.05rem;max-width:42rem}
 .clamp{color:var(--t2);line-height:1.52;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .clamp.is-open{-webkit-line-clamp:unset;display:block}
+.clamp:is(.is-open,.is-whole){overflow:visible}   /* nothing to hide, so the focus ring of a term is whole */
 .glance-w{grid-column:1/-1;container-type:inline-size;margin-top:.9rem}
 .glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--r2);background:var(--s1);border:1px solid var(--line);border-top-color:var(--line-t);border-bottom-color:var(--line-b);overflow:hidden}
 .glance>div{padding:.7rem .95rem .75rem;min-width:0;border-top:1px solid var(--line)} .glance>div:nth-child(-n+2){border-top:0} .glance>div:nth-child(even){border-left:1px solid var(--line)}

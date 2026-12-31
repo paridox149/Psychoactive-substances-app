@@ -265,7 +265,7 @@ const MixView = React.memo(function MixView({ u, lang, theme, rem, big, ids, add
             h("p", { className: "verdict-k" }, n < 3 ? nm(now.a) + " + " + nm(now.b) : sel ? u.mixSel : u.mixWorst),
             h("div", { className: "verdict-l" }, h(LevelIcon, { l: now.l }), COMBO_LEVELS[now.l][lang]),
             n > 2 ? h("p", { className: "verdict-p" }, nm(now.a) + " + " + nm(now.b)) : null,
-            h("p", { className: "verdict-r" }, now.t),
+            h("p", { className: "verdict-r" }, marked(now.t, lang, new Set())),
             n > 2 && h("p", { className: "verdict-m" }, u.mixMany),
             sel && n > 2 && h("button", { type: "button", className: "link", onClick: () => setHot("") }, u.mixBack)
           ),
