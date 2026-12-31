@@ -47,7 +47,8 @@ context released, listeners removed, `OPENING.on` is false and `window` gets the
 - `button.op-skip`: EN "Skip", PT "Pular",
 - `button.op-sos`: EN "Emergency", PT "Emergência". Red like the site's (#ff8a88 on rgba(240,84,84,.14), border rgba(240,84,84,.36)). It sets
   `window.WANT_SOS = true`, sends the event `opening:sos` on `window` and then skips. Someone may open this site in an emergency: both buttons are
-  there from the first 300 ms, at least 44 px high, and work before the app has loaded.
+  there from the first 300 ms, at least 44 px high, and work before the app has loaded. If the app is not there yet, the loading screen shows
+  911, 112 and 192 as links to call (192 first in Portuguese) until the app replaces it with its Emergency panel.
 
 A tap or click anywhere, or any key, skips. The key that skips does nothing else (it does not reach the page), except Tab, which moves focus and does not skip.
 The two buttons are real buttons with visible focus; everything else is decoration for a screen reader.
