@@ -30,6 +30,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 A red `changes` in the first one means that a verdict, a danger or a risk bar got milder. That is allowed only when the owner asked for it and
 a source supports it: the pull request then says so, and the mark stays red. It is never worked around. A test that could not run on GitHub
 counts as failed there. `opening` and `offline` measure milliseconds, so there they get one second try; a real mistake fails twice.
+Skipping the opening may also take 200 ms longer there; on a computer the strict limit holds.
 GitHub's machines have no graphics card. The living backgrounds move there only in `backdrop`, `opening` and `webkit`, Firefox has no WebGL at
 all, and the other tests see the still glow. The full round on a computer sees everything move.
 
