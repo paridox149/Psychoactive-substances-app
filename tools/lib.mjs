@@ -99,8 +99,10 @@ export async function prepare(ctx, prefs) {
 const listen = page => {
   page.errs = [];
   page.on("pageerror", e => page.errs.push("pageerror: " + e.message));
-  // Chromium without a graphics card remarks on the speed of WebGL; that says nothing about the page
-  page.on("console", m => ["error", "warning"].includes(m.type()) && !/GL Driver Message/.test(m.text()) && page.errs.push(m.type() + ": " + m.text()));
+  // On a computer without a graphics card Chromium remarks on the speed of WebGL, and Firefox has no driver to draw with; the page then keeps
+  // its still glow. That says nothing about the page.
+  const machine = /GL Driver Message|FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS/;
+  page.on("console", m => ["error", "warning"].includes(m.type()) && !machine.test(m.text()) && page.errs.push(m.type() + ": " + m.text()));
 };
 const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36";
 
@@ -121,13 +123,9 @@ export async function phone(browser, { w = 390, h = 844, dpr = 2, prefs, file, m
   return { ctx, page };
 }
 
-// On a machine without a graphics card, such as GitHub's, Firefox refuses WebGL unless told to draw with the processor.
-export const launchOther = name =>
-  pw[name].launch({ executablePath: engine(name), firefoxUserPrefs: name === "firefox" ? { "webgl.force-enabled": true } : undefined });
-
 // The same in WebKit (Safari's engine) or Firefox.
 export async function other(name, { w = 390, h = 844, dpr = 2, file, prefs, mobile = true } = {}) {
-  const b = await launchOther(name),
+  const b = await pw[name].launch({ executablePath: engine(name) }),
     o = { viewport: { width: w, height: h }, deviceScaleFactor: dpr };
   if (mobile) o.hasTouch = true;
   if (mobile && name === "webkit") Object.assign(o, { isMobile: true, userAgent: pw.devices["iPhone 15"].userAgent });
