@@ -15,8 +15,8 @@ substance({
       { k: "spray", c: "#d98fb0", en: "Pressurised tube", pt: "Tubo pressurizado" },
       { k: "vial", c: "#eaf4f7", en: "Clear cold liquid", pt: "Líquido frio e transparente" }
     ],
-    en: "A clear, colourless, very cold liquid that evaporates in seconds, kept under pressure in small metal or glass spray tubes. It has a sweet, ether-like and often perfumed smell. Homemade ‘loló’ is a different mixture of clear solvents, usually in small plastic bottles or on soaked cloth.",
-    pt: "Um líquido transparente, incolor e muito frio que evapora em segundos, guardado sob pressão em pequenos tubos de metal ou vidro. Tem cheiro doce, parecido com éter e muitas vezes perfumado. O “loló” caseiro é outra mistura de solventes transparentes, em geral em frascos plásticos pequenos ou panos molhados.",
+    en: "A clear, colourless, very cold liquid that evaporates in seconds, kept under pressure in small metal or glass spray tubes. Homemade ‘loló’ is a different mixture of clear solvents, usually in small plastic bottles or on soaked cloth.",
+    pt: "Um líquido transparente, incolor e muito frio que evapora em segundos, guardado sob pressão em pequenos tubos de metal ou vidro. O “loló” caseiro é outra mistura de solventes transparentes, em geral em frascos plásticos pequenos ou panos molhados.",
     warn: {
       en: "Street versions contain whatever solvent was available. Seized samples in Brazil have held chloroform, dichloromethane, trichloroethylene and toluene, each with its own toxicity, and some mixtures catch fire easily.",
       pt: "As versões de rua contêm o solvente que havia à mão. Amostras apreendidas no Brasil tinham clorofórmio, diclorometano, tricloroetileno e tolueno, cada um com sua toxicidade, e algumas misturas pegam fogo com facilidade."

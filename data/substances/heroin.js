@@ -16,8 +16,8 @@ substance({
       { k: "powder", c: "#9a6b3f", en: "Brown powder", pt: "Pó marrom" },
       { k: "resin", c: "#2b1d16", en: "Black tar", pt: "Alcatrão preto (black tar)" }
     ],
-    en: "Powder that ranges from white or beige to light or dark brown, sometimes greyish or pinkish from added substances, with a bitter taste and often a faint vinegar smell. ‘Black tar’ is a sticky or hard, dark-brown to black lump that looks like roofing tar. It is usually sold in tiny folded bags or wraps.",
-    pt: "Pó que vai do branco ou bege ao marrom-claro ou escuro, às vezes acinzentado ou rosado pelas misturas, com gosto amargo e muitas vezes um leve cheiro de vinagre. O “black tar” é um pedaço pegajoso ou duro, de marrom-escuro a preto, que parece piche. Costuma ser vendida em saquinhos dobrados ou trouxinhas.",
+    en: "Powder that ranges from white or beige to light or dark brown, sometimes greyish or pinkish from added substances. ‘Black tar’ is a sticky or hard, dark-brown to black lump that looks like roofing tar. It is usually sold in tiny folded bags or wraps.",
+    pt: "Pó que vai do branco ou bege ao marrom-claro ou escuro, às vezes acinzentado ou rosado pelas misturas. O “black tar” é um pedaço pegajoso ou duro, de marrom-escuro a preto, que parece piche. Costuma ser vendida em saquinhos dobrados ou trouxinhas.",
     warn: {
       en: "What is sold as heroin may be partly or entirely fentanyl or a nitazene, and neither changes the look, smell or taste. Fentanyl strips do not detect nitazenes, and nitazene strips miss some of them.",
       pt: "O que é vendido como heroína pode ser, em parte ou no todo, fentanil ou um nitazeno, e nenhum deles muda a aparência, o cheiro ou o gosto. Tiras de fentanil não detectam nitazenos, e as tiras de nitazeno deixam passar alguns."
@@ -142,7 +142,8 @@ substance({
         "Engasgo com vômito",
         "Uma pessoa sedada não consegue limpar as vias aéreas. A posição de recuperação salva vidas enquanto o socorro chega."
       ]
-    }
+    },
+    ...hiddenSedatives("123")
   ],
   timeUnit: "h",
   timeline: [
@@ -212,6 +213,7 @@ substance({
       ref: "NIDA — Heroin Research Report",
       url: "https://nida.nih.gov/publications/research-reports/heroin/overview",
       desc: { en: "National Institute on Drug Abuse overview of heroin", pt: "Visão geral do NIDA sobre heroína" }
-    }
+    },
+    ...SEDATIVE_SOURCES
   ]
 });

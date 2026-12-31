@@ -72,7 +72,7 @@ const UI = {
 
     hrTitle: "Harm reduction essentials",
     hrDismiss: "Got it",
-    hr1: "Test your substance with reagent kits. Fakes and adulterants are common.",
+    hr1: "Test your substance with reagent kits: fakes and adulterants are common. A good result never proves that it is safe.",
     hr2: "Start low, go slow. You can take more, but not less.",
     hr3: "Never use alone. Have a sober, trusted person present.",
     hr4: "Don’t mix substances, especially depressants and opioids.",
@@ -129,15 +129,18 @@ const UI = {
 
     lookT: "What it looks like",
     enlarge: "Enlarge",
-    proofT: "Appearance is not proof",
+    proofT: "Looks, texture, smell and taste prove nothing",
+    proofN: "Never taste or sniff something to find out what it is: only a laboratory can tell.",
     reagTitle: "Reagent test results",
     reagHow: "How to read these results",
     reagNote:
-      "Expected colour reactions for spot reagent tests. Read the result within ~60 seconds: later darkening is the acid charring the sample, not a result. Reagents are presumptive, not confirmatory: they cannot measure dose or purity, the strongest reaction hides weaker ones, and an expected colour does NOT rule out fentanyl or other adulterants. Use fentanyl strips separately; lab analysis is the only definitive answer.",
+      "Expected colour reactions for spot reagent tests. Read the result within ~60 seconds: later darkening is the acid charring the sample, not a result. Reagents are presumptive, not confirmatory: they cannot measure dose or purity, the strongest reaction hides weaker ones, and an expected colour does NOT rule out fentanyl or other adulterants. No colour, or a negative strip, does not prove that something is safe either. Use fentanyl strips separately; lab analysis is the only definitive answer.",
 
     fxT: "Effects and side effects",
     se: "Side effects at this dose",
     hazT: "Dangers at this dose",
+    seN: "Side effects",
+    hazN: "Dangers",
     newHere: "new at this dose",
     showAll: "Show all details",
     hideAll: "Hide details",
@@ -163,6 +166,10 @@ const UI = {
     emgAlso: "Specific dangers",
     emgSigns: "Warning signs",
     emgActions: "What to do",
+    emgSrc: "Sources, checked on {x}",
+    emgSrcSteps: "For the steps",
+    emgSrcCalls: "For the numbers",
+    emgSrcNote: "The numbers were compared with these pages, but not dialled.",
     emgDisc: "General guidance, not a substitute for emergency services. When in doubt, call for help.",
 
     comboTitle: "Combination safety",
@@ -340,7 +347,7 @@ const UI = {
 
     hrTitle: "Princípios de redução de danos",
     hrDismiss: "Entendi",
-    hr1: "Teste sua substância com reagentes. Falsificações e adulterantes são comuns.",
+    hr1: "Teste sua substância com reagentes: falsificações e adulterantes são comuns. Um bom resultado nunca prova que ela é segura.",
     hr2: "Comece baixo, vá devagar. Dá para tomar mais, mas não menos.",
     hr3: "Nunca use sozinho. Tenha alguém sóbrio e de confiança presente.",
     hr4: "Não misture substâncias, especialmente depressores e opioides.",
@@ -397,15 +404,18 @@ const UI = {
 
     lookT: "Como é a aparência",
     enlarge: "Ampliar",
-    proofT: "Aparência não é prova",
+    proofT: "Aparência, textura, cheiro e gosto não provam nada",
+    proofN: "Nunca prove nem cheire algo para descobrir o que é: só um laboratório consegue dizer.",
     reagTitle: "Resultados de teste com reagentes",
     reagHow: "Como interpretar os resultados",
     reagNote:
-      "Reações de cor esperadas para testes de reagente. Leia o resultado em ~60 segundos: o escurecimento posterior é o ácido carbonizando a amostra, não um resultado. Reagentes são presuntivos, não confirmatórios: não medem dose nem pureza, a reação mais forte esconde as mais fracas, e a cor esperada NÃO descarta fentanil ou outros adulterantes. Use tiras de fentanil à parte; análise laboratorial é a única resposta definitiva.",
+      "Reações de cor esperadas para testes de reagente. Leia o resultado em ~60 segundos: o escurecimento posterior é o ácido carbonizando a amostra, não um resultado. Reagentes são presuntivos, não confirmatórios: não medem dose nem pureza, a reação mais forte esconde as mais fracas, e a cor esperada NÃO descarta fentanil ou outros adulterantes. Nenhuma cor, ou uma tira negativa, também não prova que algo é seguro. Use tiras de fentanil à parte; análise laboratorial é a única resposta definitiva.",
 
     fxT: "Efeitos e efeitos colaterais",
     se: "Efeitos colaterais nesta dose",
     hazT: "Perigos nesta dose",
+    seN: "Efeitos colaterais",
+    hazN: "Perigos",
     newHere: "novo nesta dose",
     showAll: "Mostrar detalhes",
     hideAll: "Ocultar detalhes",
@@ -431,6 +441,10 @@ const UI = {
     emgAlso: "Perigos específicos",
     emgSigns: "Sinais de alerta",
     emgActions: "O que fazer",
+    emgSrc: "Fontes, verificadas em {x}",
+    emgSrcSteps: "Dos passos",
+    emgSrcCalls: "Dos números",
+    emgSrcNote: "Os números foram comparados com estas páginas, mas não testados por telefone.",
     emgDisc: "Orientação geral, não substitui o resgate. Na dúvida, chame ajuda.",
 
     comboTitle: "Segurança de combinações",

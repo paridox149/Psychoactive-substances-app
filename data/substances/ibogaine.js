@@ -209,7 +209,7 @@ substance({
     {
       ref: "Koenig & Hilber (2015) — Molecules",
       url: "https://doi.org/10.3390/molecules20022208",
-      desc: { en: "The anti-addiction drug ibogaine and the heart", pt: "A droga antiaddição ibogaína e o coração" }
+      desc: { en: "The anti-addiction drug ibogaine and the heart", pt: "A droga antiadição ibogaína e o coração" }
     }
   ]
 });

@@ -198,8 +198,10 @@ function EmergencyBody({ lang, u, id, setId }) {
     order = countries(lang),
     tell = t => hereCall(t, order[0]);
   const names = SUBSTANCES.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)),
-    more = sub ? sub.se.filter(s => s.d) : [],
-    [any, setAny] = useState(false);
+    more = sub ? sub.se.filter(s => s.d && !s.later) : [],
+    [any, setAny] = useState(false),
+    [from, setFrom] = useState(false),
+    src = Array.from(new Set((info.src || []).concat(EMG_SRC_ALL)), k => EMG_SRC[k]);
   // k: 0 the numbers of the reader's own country that stay in view, 1 its other numbers, right after them, 2 all numbers of another place.
   const place = (p, k) =>
     h(
@@ -302,6 +304,29 @@ function EmergencyBody({ lang, u, id, setId }) {
       "div",
       { className: "calls" },
       order.slice(1).map(p => place(p, 2))
+    ),
+    h(
+      "div",
+      { className: "emg-s" + (from ? " is-open" : "") },
+      h(
+        "button",
+        { type: "button", className: "link", "aria-expanded": from, onClick: () => setFrom(o => !o) },
+        put1(u.emgSrc, EMG_CHECKED[lang]),
+        h(Chevron)
+      ),
+      h(
+        "div",
+        { className: "fold" },
+        h(
+          "div",
+          null,
+          h("h3", { className: "h3" }, u.emgSrcSteps),
+          h(SourceList, { list: src, lang }),
+          h("h3", { className: "h3" }, u.emgSrcCalls),
+          h("p", { className: "note" }, u.emgSrcNote),
+          h(SourceList, { list: CALL_SRC, lang })
+        )
+      )
     ),
     h("p", { className: "note" }, u.emgDisc)
   );

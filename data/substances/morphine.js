@@ -17,8 +17,8 @@ substance({
       { k: "ampoule", c: "#eaf3f6", en: "Clear ampoules", pt: "Ampolas transparentes" },
       { k: "syrup", c: "#dfe9ee", en: "Oral liquid", pt: "Solução oral" }
     ],
-    en: "A medicine in many forms: small round tablets, capsules filled with beads, a clear or coloured liquid to swallow, and clear ampoules. The pure salt is a white, odourless, bitter crystalline powder. Colours depend on the maker and the strength.",
-    pt: "Um remédio em muitas formas: comprimidos pequenos e redondos, cápsulas com grânulos, líquido transparente ou colorido para beber e ampolas transparentes. O sal puro é um pó branco, cristalino, sem cheiro e amargo. As cores dependem do fabricante e da dose.",
+    en: "A medicine in many forms: small round tablets, capsules filled with beads, a clear or coloured liquid to swallow, and clear ampoules. The pure salt is a white crystalline powder. Colours depend on the maker and the strength.",
+    pt: "Um remédio em muitas formas: comprimidos pequenos e redondos, cápsulas com grânulos, líquido transparente ou colorido para beber e ampolas transparentes. O sal puro é um pó branco e cristalino. As cores dependem do fabricante e da dose.",
     warn: {
       en: "Slow-release tablets and capsules hold many hours of medicine and look much like the fast ones, so mixing them up is dangerous. Tablets from outside a pharmacy may be counterfeits with fentanyl or nitazenes.",
       pt: "Comprimidos e cápsulas de liberação lenta guardam muitas horas de remédio e se parecem com os rápidos, então confundi-los é perigoso. Comprimidos de fora da farmácia podem ser falsos, com fentanil ou nitazenos."
@@ -137,7 +137,8 @@ substance({
         "Vomiting while sedated can block the airway. Turn the person onto their side and call an ambulance."
       ],
       pt: ["Engasgo com vômito", "Vomitar sedado pode bloquear as vias aéreas. Vire a pessoa de lado e chame a ambulância."]
-    }
+    },
+    ...hiddenSedatives("123")
   ],
   timeUnit: "h",
   timeline: [
@@ -193,6 +194,7 @@ substance({
       ref: "Trescot et al. (2008) — Pain Physician",
       url: "https://pubmed.ncbi.nlm.nih.gov/18443637/",
       desc: { en: "Opioid pharmacology review", pt: "Revisão da farmacologia dos opioides" }
-    }
+    },
+    ...SEDATIVE_SOURCES
   ]
 });

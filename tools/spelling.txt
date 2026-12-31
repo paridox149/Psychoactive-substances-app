@@ -4,6 +4,7 @@ aergic
 alikes
 alvarius
 ambien
+antiadição
 antimuscarinic
 antimuscarínico
 argyreia
@@ -22,6 +23,7 @@ brugmansia
 bufo
 bwiti
 caapi
+canabidiol
 cardiotoxic
 carnaval
 catimbó
@@ -139,6 +141,7 @@ macropsia
 matcha
 mdma
 mdma's
+medetomidine
 mescalínico
 mesembrenona
 mesembrenone
@@ -204,6 +207,7 @@ ptsd
 purkinje
 purple
 qing
+québec
 rapé
 redosagem
 redosar
@@ -282,6 +286,7 @@ wright
 xanax
 xantínico
 xiao
+xylazine
 yaba
 yopo
 yunnan

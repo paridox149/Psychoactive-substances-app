@@ -99,8 +99,10 @@
 .sheet-emg .sheet-b{scroll-padding-top:6.4rem} .list{scroll-padding:2.4rem 0 .6rem} .side .list{scroll-padding-top:.6rem}
 .emg-q{display:grid;gap:.45rem}
 .emg-i{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)}
-.emg-c ol,.emg-c ul:not(.ses){padding-left:1.4rem;display:grid;gap:.45rem;margin-top:.5rem;line-height:1.44} .emg-c li::marker{color:var(--danger);font-weight:700}
+.emg-c ol,.emg-c ul:not(.ses,.srcs){padding-left:1.4rem;display:grid;gap:.45rem;margin-top:.5rem;line-height:1.44} .emg-c li::marker{color:var(--danger);font-weight:700}
 .emg-do{padding:.95rem 1rem 1rem;border-radius:var(--r2);background:var(--danger-bg);border:1px solid var(--danger-line)} .emg-do .h3{color:var(--danger)}
+/* Where the steps and the numbers come from, folded under everything else. */
+.emg-s .h3{margin-top:.9rem}
 /* "In any case": the steps that hold whatever was taken, folded under a substance's own list. */
 .any{margin-top:.85rem;border-top:1px solid var(--danger-line);padding-top:.45rem}
 .any .link{width:100%;justify-content:space-between;color:var(--t1);font-size:1rem}

@@ -17,8 +17,8 @@ substance({
       { k: "tablet", c: "#f2ead0", en: "Tablets", pt: "Comprimidos" },
       { k: "powder", c: "#fbfbf9", en: "Pure powder", pt: "Pó puro" }
     ],
-    en: "Rarely seen on its own. It comes dissolved in coffee, tea, mate, guaraná, cola and energy drinks, or as small white or yellow tablets. The pure drug is a fine, white, odourless and very bitter powder that looks like flour or icing sugar.",
-    pt: "Raramente aparece sozinha. Vem dissolvida em café, chá, mate, guaraná, refrigerante de cola e energéticos, ou em pequenos comprimidos brancos ou amarelos. A droga pura é um pó fino, branco, sem cheiro e muito amargo, que parece farinha ou açúcar de confeiteiro.",
+    en: "Rarely seen on its own. It comes dissolved in coffee, tea, mate, guaraná, cola and energy drinks, or as small white or yellow tablets. The pure drug is a fine, white powder that looks like flour or icing sugar.",
+    pt: "Raramente aparece sozinha. Vem dissolvida em café, chá, mate, guaraná, refrigerante de cola e energéticos, ou em pequenos comprimidos brancos ou amarelos. A droga pura é um pó fino e branco que parece farinha ou açúcar de confeiteiro.",
     warn: {
       en: "Pure caffeine powder has killed people. One teaspoon holds roughly as much as 28 cups of coffee, and kitchen spoons cannot measure a safe amount.",
       pt: "Cafeína pura em pó já matou. Uma colher de chá contém mais ou menos o equivalente a 28 canecas de café, e colheres de cozinha não medem uma quantidade segura."
@@ -179,6 +179,14 @@ substance({
       desc: {
         en: "European safety thresholds and dose-response for caffeine",
         pt: "Limiares de segurança europeus e dose-resposta para cafeína"
+      }
+    },
+    {
+      ref: "Smits et al. (1993) — Clinical Pharmacology & Therapeutics",
+      url: "https://doi.org/10.1038/clpt.1993.131",
+      desc: {
+        en: "Caffeine and nicotine together: blood pressure and heart rate in ten healthy volunteers",
+        pt: "Cafeína e nicotina juntas: pressão arterial e frequência cardíaca em dez voluntários saudáveis"
       }
     }
   ]

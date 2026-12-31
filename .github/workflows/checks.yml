@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - run: npm install --prefix tools --ignore-scripts --no-audit --no-fund
       - run: node tools/check.mjs
+      - run: node tools/combos.mjs
+        if: success() || failure()
       - run: node tools/search.mjs
         if: success() || failure()
       - run: node tools/code.mjs

@@ -16,11 +16,11 @@ substance({
       { k: "vial", c: "#7db7e8", en: "Dyed blue", pt: "Tingido de azul" },
       { k: "powder", c: "#f7f6f3", en: "White powder (rare)", pt: "Pó branco (raro)" }
     ],
-    en: "A clear, colourless, nearly odourless liquid that looks exactly like water but tastes salty or soapy. It is kept in small vials, droppers or reused drink bottles, and is sometimes dyed blue as a warning. Less often it is a white powder. GBL, which turns into GHB in the body, smells of solvent.",
-    pt: "Um líquido transparente, incolor e quase sem cheiro, idêntico à água, mas com gosto salgado ou de sabão. Fica em frasquinhos, conta-gotas ou garrafas reaproveitadas, e às vezes é tingido de azul como aviso. Mais raramente é um pó branco. O GBL, que vira GHB no corpo, tem cheiro de solvente.",
+    en: "A clear, colourless liquid that looks exactly like water. It is kept in small vials, droppers or reused drink bottles, and is sometimes dyed blue as a warning. Less often it is a white powder. GBL, which turns into GHB in the body, is a clear liquid too.",
+    pt: "Um líquido transparente e incolor, idêntico à água. Fica em frasquinhos, conta-gotas ou garrafas reaproveitadas, e às vezes é tingido de azul como aviso. Mais raramente é um pó branco. O GBL, que vira GHB no corpo, também é um líquido transparente.",
     warn: {
-      en: "Strength cannot be seen, and two identical bottles can differ several-fold. People have died after mistaking it for water. Never sip an unlabelled clear liquid to find out what it is.",
-      pt: "A força não se vê, e dois frascos idênticos podem diferir várias vezes. Gente já morreu por confundir com água. Nunca prove um líquido transparente sem rótulo para descobrir o que é."
+      en: "Strength cannot be seen, and two identical bottles can differ several-fold. People have died after mistaking it for water. Never sip an unlabelled clear liquid to find out what it is. If a drink turns out salty or soapy for no reason, stop drinking it.",
+      pt: "A força não se vê, e dois frascos idênticos podem diferir várias vezes. Gente já morreu por confundir com água. Nunca prove um líquido transparente sem rótulo para descobrir o que é. Se uma bebida estiver salgada ou com gosto de sabão sem motivo, pare de beber."
     }
   },
   doses: [
