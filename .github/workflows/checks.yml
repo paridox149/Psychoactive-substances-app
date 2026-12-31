@@ -1,4 +1,4 @@
-# The checks that need no browser. What they do: tools/README.md
+# Every test, by itself, before anything is merged. What each one looks at: tools/README.md
 name: Checks
 on:
   pull_request:
@@ -17,11 +17,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # changes.mjs compares with an earlier commit
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: npm install --prefix tools --ignore-scripts --no-audit --no-fund
       - run: node tools/check.mjs
+      # Red when a verdict, a danger or a risk bar got milder than before the pull request, or before the push to main
+      - run: node tools/changes.mjs "$BEFORE"
+        if: success() || failure()
+        env:
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
       - run: node tools/combos.mjs
         if: success() || failure()
       - run: node tools/search.mjs
@@ -30,3 +36,31 @@ jobs:
         if: success() || failure()
       - run: node tools/spelling.mjs
         if: success() || failure()
+  browser:
+    name: ${{ matrix.tests }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tests: sideways,keys,site,places
+          - tests: behave,behave2
+          - tests: offline
+          - tests: axe,contrast
+          - tests: lint,collide
+          - tests: opening
+          - tests: backdrop
+          - tests: webkit,firefox
+            browsers: webkit firefox
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm install --prefix tools --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browsers || 'chromium' }}
+        working-directory: tools
+      - run: node tools/run.mjs ${{ matrix.tests }}

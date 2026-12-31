@@ -26,15 +26,17 @@ const run = t =>
     p.stderr.on("data", d => (text += d));
     p.on("close", code => done({ code, text }));
   });
+// On GitHub everything is installed: a test that could not run there is a fault, not a machine without that browser.
 const failed = [],
-  missing = [];
+  missing = [],
+  notRun = code => code === 3 && !process.env.CI;
 for (const t of list) {
   const t0 = Date.now(),
     { code, text } = await run(t),
     last = text.trim().split("\n").pop() || "",
-    state = code === 0 ? "ok" : code === 3 ? "NOT RUN" : "FAILED";
+    state = code === 0 ? "ok" : notRun(code) ? "NOT RUN" : "FAILED";
   console.log(`${state.padEnd(8)}${t.padEnd(10)}${(((Date.now() - t0) / 1000).toFixed(0) + " s").padStart(6)}   ${last}`);
-  if (code === 3) missing.push(t);
+  if (notRun(code)) missing.push(t);
   else if (code !== 0) {
     failed.push(t);
     console.log(
