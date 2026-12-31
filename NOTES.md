@@ -38,6 +38,9 @@ it points back here.
 | charts | `js/ui/charts.js` |
 | list with search and filters | `js/ui/finder.js` |
 | what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
+| "Ask the guide": the box and its rows | `js/ui/question.js` |
+| "Ask the guide": which answer fits a typed question | `js/ask.js` |
+| "Ask the guide": the prepared answers, and the names of their sources | `data/answers/<id>.js`, `data/answers/sources.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
@@ -86,6 +89,7 @@ This file is the part every change needs. The rest is in `notes/`, one subject p
 | --- | --- | --- |
 | A substance | [notes/substance.md](notes/substance.md) | before adding or editing the entry of a substance |
 | The search | [notes/search.md](notes/search.md) | before changing the search, or when it reads something wrongly |
+| Ask the guide | [notes/ask.md](notes/ask.md) | before changing the question box, or writing answers for a substance |
 | The opening | [notes/opening.md](notes/opening.md) | before changing the opening animation |
 | The living backgrounds | [notes/backgrounds.md](notes/backgrounds.md) | before changing a moving background or how it is shown |
 | Without internet | [notes/offline.md](notes/offline.md) | before changing `sw.js`, or when files are loaded in a new way; how to end it |

@@ -84,7 +84,7 @@ function useSearch() {
 }
 
 /* ===== What is open over the page =====
-   panel: null or { id, for, about, out }. id: find, ask, pick, set or emg. for: what an answer in "ask" is for, a or b (compare) or with
+   panel: null or { id, for, about, out }. id: find, ask, pick, question, set or emg. for: what an answer in "ask" is for, a or b (compare) or with
    (a pair). about: the substance Emergency assumes, "" for none. zoom: null or { i, out }, i being the form of the specimen shown.
    out plays the closing movement; then the panel or the drawing goes.
 

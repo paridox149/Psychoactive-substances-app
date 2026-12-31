@@ -95,6 +95,7 @@ function App() {
     ask.begin();
     show("ask", { for: to });
   });
+  const question = useFn(() => show("question"));
   const browse = useFn(cat => {
     find.begin({ cat });
     if (wide) {
@@ -389,6 +390,7 @@ function App() {
           h("span", null, u.emgTitle),
           h("i", { className: "chev-r" }, h(Icon, { n: "right" }))
         ),
+        ASK_HAS.indexOf(selId) >= 0 && h(AskRow, Object.assign({ onClick: question }, shared)),
         h(Appearance, Object.assign({ onZoom: enlarge }, shared))
       ),
     fx: () => h(Effects, Object.assign({ dose, setDose: it.setDose, detail, setDetail: setAll }, shared)),
@@ -634,6 +636,13 @@ function App() {
           onClose: hide
         },
         h(EmergencyBody, { lang, u, id: panel.about, setId: about })
+      ),
+    panel &&
+      panel.id === "question" &&
+      h(
+        Sheet,
+        { key: "question", kind: "find", title: put1(u.askQ, main), closeLabel: u.close, out: panel.out, onClose: hide },
+        h(Questions, Object.assign({ act }, shared))
       ),
     zoom && h(Zoom, { sub, i: zoom.i, setI: enlarge, lang, u, out: zoom.out, onClose: unzoom }),
     h(Toast, { toast, onDone: hush }),

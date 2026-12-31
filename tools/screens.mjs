@@ -80,6 +80,13 @@ const beat = n => h =>
     document.querySelector(".rhy").scrollIntoView({ block: "center", behavior: "instant" });
   }, n);
 
+// Enter reads the question at once, without the pause it otherwise waits for.
+const question = q => async h => {
+  await h.page.locator(".sheet input").fill(q);
+  await h.page.keyboard.press("Enter");
+  await h.rest();
+};
+
 export const GROUPS = {
   explore: h => whole(h, "explore"),
   // the same page with everything unfolded, at the high dose
@@ -121,6 +128,21 @@ export const GROUPS = {
       scroll: SHEET
     },
     { name: "zoom", open: h => h.close().then(() => h.tap(".hero-d")) }
+  ],
+  ask: () => [
+    {
+      name: "ask",
+      open: async h => {
+        if (await h.count(".pick")) await h.tap(".pick");
+        await h.tap('.sheet .item[data-id="psilocybin"], .side .item[data-id="psilocybin"]');
+        await h.tap(".ask-go");
+      },
+      scroll: ".sheet .list"
+    },
+    { name: "ask-answer", open: question("nausea"), scroll: ".sheet .list" },
+    { name: "ask-danger", open: question("overdose lithium"), scroll: ".sheet .list" },
+    { name: "ask-crisis", open: question("suicide") },
+    { name: "ask-none", open: question("zzzz") }
   ]
 };
 // The page of one substance, found through the list.

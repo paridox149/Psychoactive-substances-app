@@ -20,6 +20,7 @@ const bad = [],
 
 // 1. Every answer is whole: both languages, the same figures in both, a source that has a name, nothing twice
 const PREPARED = G.get("PREPARED"),
+  HAS = G.get("ASK_HAS").sort().join(),
   NAMES = G.get("ASK_SOURCES"),
   groups = G.get("ASK_GROUPS").map(g => g.id),
   sure = Object.keys(G.get("ASK_SURE")),
@@ -29,6 +30,16 @@ const PREPARED = G.get("PREPARED"),
       .map(m => (pt ? m[0].replace(/\./g, "").replace(",", ".") : m[0].replace(/,(?=\d{3})/g, "")))
       .sort()
       .join(" ");
+ok(
+  HAS ===
+    have
+      .map(f => f.replace(".js", ""))
+      .sort()
+      .join(),
+  "ASK_HAS",
+  "names every substance with answers, and no other",
+  HAS
+);
 for (const [id, d] of Object.entries(PREPARED)) {
   ok(G.get(`!!byId("${id}")`), id, "is a substance of the guide");
   ok(/^20\d\d-\d\d-\d\d$/.test(d.checked), id, "says when it was checked");
@@ -217,6 +228,34 @@ for (const [id, langs] of Object.entries(ASKED))
       if (want) ok(r.hits[0] === want, q, "leads to " + want, { hits: r.hits, near: r.near, unknown: r.unknown, fixed: r.fixed });
       else ok(!r.hits.length, q, "is not covered, and says so", r.hits);
     }
+
+// 4. Danger comes first: [question, what the box must do]
+const at = (q, l = "en") => ask("psilocybin", q, l);
+for (const [q, l] of [["he is not breathing"], ["she had an overdose"], ["ele não respira", "pt"]]) {
+  const r = at(q, l);
+  ok(r.danger, q, "is read as danger", r);
+  ok(!r.hits.concat(r.near).includes("visuals"), q, "is not taken for walls that breathe", [r.hits, r.near]);
+}
+for (const [q, l] of [["i want to die"], ["quero morrer", "pt"], ["suicide"]]) {
+  const r = at(q, l);
+  ok(r.crisis && !r.hits.length && !r.near.length && !r.lines.length, q, "shows the crisis line and nothing else", r);
+}
+for (const [q, l, to] of [
+  ["can i take it with lithium", "en", "med_lithium"],
+  ["shrooms and k", "en", "ketamine"],
+  ["posso tomar com rivotril", "pt", "clonazepam"],
+  ["é perigoso para adolescente", "pt", ""],
+  ["É proibido no Brasil?", "pt", ""],
+  ["por que a música fica tão boa", "pt", ""],
+  ["passei mal", "pt", ""]
+])
+  ok((at(q, l).mixes[0] || [""]).slice(-1)[0] === to, q, to ? "leads to the mix with " + to : "names no other substance", at(q, l).mixes);
+ok(at("do antidepressants block it").mixes.every(m => m.length === 2), "antidepressants", "is one of them, not all at once", at("do antidepressants block it").mixes); // prettier-ignore
+ok(at("with alcohol and xanax").mixes.join() === "psilocybin,alcohol,benzodiazepines", "two names", "are one mix", at("with alcohol and xanax").mixes); // prettier-ignore
+ok(at("alusinações", "pt").fixed[0]?.[1] === "alucinações", "alusinações", "is shown as it was read, with its accents", at("alusinações", "pt").fixed); // prettier-ignore
+ok(at("does it cure baldness").key.join() === "baldness", "baldness", "is what PubMed is asked for", at("does it cure baldness").key);
+
+ok(!/Loops/.test(at("o que é paralisia", "pt").lines.map(x => x.title).join()), "paralisia", "is not found in the word para", at("o que é paralisia", "pt").lines); // prettier-ignore
 
 console.log(bad.map(x => "  FAIL " + x).join("\n") + (bad.length ? "\n" : "") + `${pass} passed, ${bad.length} failed`);
 process.exit(bad.length || !pass ? 1 : 0);

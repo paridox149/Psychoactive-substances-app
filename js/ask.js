@@ -13,6 +13,8 @@
      src     its sources: a DOI, or a web address where there is none. Their names are in data/answers/sources.js
      sos     true when the answer describes something that can become an emergency: the way to Emergency is then shown with it */
 const PREPARED = {};
+// The substances with a file in data/answers/. The files arrive after the guide has opened, and the page must know before that.
+const ASK_HAS = ["psilocybin"];
 function prepared(id, d) {
   PREPARED[id] = d;
 }
@@ -44,8 +46,8 @@ const ASK_SURE = {
 // Words of a question that say nothing about its subject. Wider and narrower than WORDS.skip: "sleep" or "music" count here.
 const ASK_SKIP = new Set(
   split1(
-    "a|an|the|and|or|with|without|of|on|in|at|to|from|for|by|as|is|are|was|were|be|been|being|it|its|this|that|these|those|i|im|ive|me|my|you|your|he|she|his|her|him|they|them|their|we|us|our|someone|somebody|anyone|anybody|people|person|persons|can|cant|could|should|would|will|wont|do|does|did|dont|doesnt|didnt|not|no|yes|if|when|while|after|before|then|than|so|just|have|has|had|having|take|takes|taking|taken|took|use|using|used|uses|user|drug|drugs|substance|what|whats|which|who|why|how|where|there|about|any|some|more|most|very|really|much|many|get|gets|getting|got|make|makes|making|made|cause|causes|causing|caused|give|gives|happen|happens|happening|happened|know|known|tell|explain|question|answer|please|also|only|even|still|like|thing|things|something|anything|reason|possible|true|common|often|usually|normal|normally|effect|effects|feel|feels|feeling|felt|seem|seems|become|becomes|go|goes|going|start|starts|high|trip|trips|tripping|tripped|mushroom|mushrooms|shroom|shrooms|magic|hour|hours|minute|minutes|say|says|think|people|one|two|other|affect|affects|influence|cannot|might|may|must|need|look|looks|try|want|am|come|show|shows|up|out|likely|afterwards|likes|every|everyone|everybody|ever|actually|bit|lot|big|huge|ok|okay|too|during|each|per|till|until|since|because|already|again|once|twice|way|such|else|mean|means|theyre|youre|hes|shes|whos|id|ill|weve|let|find|put|keep|kept|new|little|enough|now|today|yesterday|tonight|guide|app" +
-      "|o|os|as|um|uma|uns|umas|e|ou|de|do|da|dos|das|no|na|nos|nas|em|com|sem|por|para|pra|pro|ao|aos|que|se|eu|meu|minha|meus|minhas|voce|ele|ela|eles|elas|dele|dela|isso|isto|esse|essa|este|esta|estes|estas|aquilo|alguem|pessoa|pessoas|gente|posso|pode|podem|poder|deve|devo|devem|sao|foi|era|ser|estar|estou|ta|to|nao|sim|quando|depois|antes|enquanto|mais|menos|muito|muita|muitos|tao|tomar|tomei|tomou|tomando|toma|tomada|usar|usei|usou|usando|uso|droga|drogas|substancia|qual|quais|como|porque|onde|quanto|quanta|quantos|quem|sobre|algum|alguma|alguns|qualquer|causa|causar|causam|causou|dar|dao|faz|fazer|fazem|fica|ficam|ficar|acontece|acontecer|acontecem|existe|tem|ter|tenho|ha|saber|sabe|explica|explicar|pergunta|resposta|tambem|ainda|so|coisa|coisas|motivo|razao|possivel|verdade|comum|frequencia|frequente|normal|efeito|efeitos|sentir|sinto|sente|parece|parecem|viagem|viagens|cogumelo|cogumelos|magico|magicos|hora|horas|minuto|minutos|dizer|diz|acho|um|dois|outro|outra|afeta|afetar|deixa|deixar|comeca|comecar|quero|preciso|vou|vai|ver|tomo|ficou|tanto|tanta|sei|precisa|mesmo|toda|todo|todos|todas|sempre|ja|bem|enorme|durante|cada|ate|desde|dessa|desse|disso|nisso|nessa|nesse|vez|vezes|tipo|quantas|mim|comigo|algo|nada|nunca|ok|agora|hoje|ontem|quer|querer|significa|seria|sera|pouco|pouca|suficiente|novo|nova|novos|achar|colocar|esses|essas|deles|delas|guia|aplicativo|mal|maus|passar|passa|faco|estao|dessas|desses|tinha|tive|teve|fui|fiz|fez"
+    "a|an|the|and|or|with|without|of|on|in|at|to|from|for|by|as|is|are|was|were|be|been|being|it|its|this|that|these|those|i|im|ive|me|my|you|your|he|she|his|her|him|they|them|their|we|us|our|someone|somebody|anyone|anybody|people|person|persons|can|cant|could|should|would|will|wont|do|does|did|dont|doesnt|didnt|not|no|yes|if|when|while|after|before|then|than|so|just|have|has|had|having|take|takes|taking|taken|took|use|using|used|uses|user|drug|drugs|substance|what|whats|which|who|why|how|where|there|about|any|some|more|most|very|really|much|many|get|gets|getting|got|make|makes|making|made|cause|causes|causing|caused|give|gives|happen|happens|happening|happened|know|known|tell|explain|question|answer|please|also|only|even|still|like|thing|things|something|anything|reason|possible|true|common|often|usually|normal|normally|effect|effects|feel|feels|feeling|felt|seem|seems|become|becomes|go|goes|going|start|starts|high|trip|trips|tripping|tripped|mushroom|mushrooms|shroom|shrooms|magic|hour|hours|minute|minutes|say|says|think|people|one|two|other|affect|affects|influence|cannot|might|may|must|need|look|looks|try|want|am|come|show|shows|up|out|likely|afterwards|likes|every|everyone|everybody|ever|actually|bit|lot|big|huge|ok|okay|too|during|each|per|till|until|since|because|already|again|once|twice|way|such|else|mean|means|theyre|youre|hes|shes|whos|id|ill|weve|let|find|put|keep|kept|new|little|enough|now|today|yesterday|tonight|guide|app|mix|mixed|mixing|combine|combined|combining|together|friend|friends" +
+      "|o|os|as|um|uma|uns|umas|e|ou|de|do|da|dos|das|no|na|nos|nas|em|com|sem|por|para|pra|pro|ao|aos|que|se|eu|meu|minha|meus|minhas|voce|ele|ela|eles|elas|dele|dela|isso|isto|esse|essa|este|esta|estes|estas|aquilo|alguem|pessoa|pessoas|gente|posso|pode|podem|poder|deve|devo|devem|sao|foi|era|ser|estar|estou|ta|to|nao|sim|quando|depois|antes|enquanto|mais|menos|muito|muita|muitos|tao|tomar|tomei|tomou|tomando|toma|tomada|usar|usei|usou|usando|uso|droga|drogas|substancia|qual|quais|como|porque|onde|quanto|quanta|quantos|quem|sobre|algum|alguma|alguns|qualquer|causa|causar|causam|causou|dar|dao|faz|fazer|fazem|fica|ficam|ficar|acontece|acontecer|acontecem|existe|tem|ter|tenho|ha|saber|sabe|explica|explicar|pergunta|resposta|tambem|ainda|so|coisa|coisas|motivo|razao|possivel|verdade|comum|frequencia|frequente|normal|efeito|efeitos|sentir|sinto|sente|parece|parecem|viagem|viagens|cogumelo|cogumelos|magico|magicos|hora|horas|minuto|minutos|dizer|diz|acho|um|dois|outro|outra|afeta|afetar|deixa|deixar|comeca|comecar|quero|preciso|vou|vai|ver|tomo|ficou|tanto|tanta|sei|precisa|mesmo|toda|todo|todos|todas|sempre|ja|bem|enorme|durante|cada|ate|desde|dessa|desse|disso|nisso|nessa|nesse|vez|vezes|tipo|quantas|mim|comigo|algo|nada|nunca|ok|agora|hoje|ontem|quer|querer|significa|seria|sera|pouco|pouca|suficiente|novo|nova|novos|achar|colocar|esses|essas|deles|delas|guia|aplicativo|mal|maus|passar|passa|faco|misturar|misturo|misturei|mistura|combinar|junto|juntos|amigo|amiga|amigos|estao|dessas|desses|tinha|tive|teve|fui|fiz|fez"
   )
 );
 // Words that fit many answers: they count, but little.
@@ -55,6 +57,11 @@ const ASK_LIGHT = new Set(
       "|perigo|perigoso|perigosa|risco|arriscado|seguro|segura|ajuda|ajudar|ajudam|melhor|pior|bom|boa|cura|curar|problema|problemas|doenca|semana|semanas|mes|meses|ano|anos|dia|dias|noite|quantidade|corta|aumenta|aumentar|diminui|funciona|funcionar|dura|durar|duram|duracao|mexer|mexe|dano|danos|contra|diferente|diferenca|forte|tempo"
   )
 );
+// "He is not breathing" is about a body, "walls breathing" is not: alone, these lead only to answers about danger.
+const ASK_BODY = new Set(split1("breath|breathe|breathes|breathing|respira|respirar|respiram|respirando|respiracao"));
+// "Does it help with depression?" asks about an effect. The search reads "help" as a call for help, and in any other form it stays one.
+const ASK_HELP =
+  /^((?:does|can|could|will|would) (?:it|psilocybin|microdosing|(?:magic )?(?:mush|sh)rooms?)) help\b|^((?:(?:a |o |os )?(?:psilocibina|microdose|cogumelos?) )?)ajudam?(?= (?:quem|contra|a \w+[ai]r)\b)/;
 // "How long" is one idea, and "tempo" alone is another.
 const askWords = t =>
   wordsOf(
@@ -100,6 +107,7 @@ function askReady(id) {
       const ways = l => split1(x.ask[l] + "|" + x.q[l]);
       return {
         id: x.id,
+        sos: !!x.sos,
         first: new Set(clean(ways("en").concat(ways("pt")).join(" | "))),
         // The words a slip may stand for: only those of the reader's language
         spelt: { en: new Set(clean(ways("en").join(" | "))), pt: new Set(clean(ways("pt").join(" | "))) },
@@ -115,24 +123,64 @@ function askReady(id) {
   const weigh = w => Math.log(1 + docs.length / (seen[w] || 0.5)) * (ASK_LIGHT.has(w) ? 0.25 : 1);
   return (ASK_READY[id] = { docs, clean, whole, weigh, words: Object.keys(seen) });
 }
-/* {q, danger, crisis, hits, open, near, lines, others, parts, fixed, unknown}
+// The word as the answers spell it, with its accents.
+const spelling = (id, lang, w) =>
+  PREPARED[id].list.flatMap(x => (x.ask[lang] + " " + x.q[lang]).match(/[\p{L}\d]+/gu)).find(v => plain(v) === w) || w;
+// The substances and medicines a question names in full: for each name, the ids it may stand for ("antidepressant" is three). The search also
+// completes the last word (boa: Boa noite, Cinderela) and reads a lone E as ecstasy; "É perigoso?" means neither. One letter counts only at
+// the end, after "with".
+function askNamed(q) {
+  const w = wordsOf(plain(q)),
+    out = [];
+  for (let i = 0; i < w.length; i++)
+    for (let to = Math.min(w.length, i + 4); to > i; to--) {
+      const k = letters(w.slice(i, to).join("")),
+        o = (k.length > 1 || (to === w.length && /^(with|com|and|plus)$/.test(w[i - 1]))) && known().get(k);
+      if (!o || !o.ids.length) continue;
+      out.push(o.ids);
+      i = to - 1;
+      break;
+    }
+  return out;
+}
+/* {q, danger, crisis, hits, open, near, lines, mixes, parts, fixed, unknown, key}
    danger, crisis, parts: as readQuery reads them; with crisis there is nothing else, only the crisis line
    hits: ids of answers that fit the question, the best first; open: the first one fits well enough to be shown at once
    near: the closest ones when none fits; lines: lines of the page that hold the words of the question
-   others: other substances or medicines it names, for Mix
-   fixed: [[typed, read as]], slips that were put right, to be shown; unknown: words that no answer and no line holds */
+   mixes: lists of ids for Mix, this substance with the others it names; several when a name may stand for several
+   fixed: [[typed, read as]], slips that were put right, to be shown; unknown: words that no answer and no line holds
+   key: the words that name the subject of the question, for a search elsewhere */
 function askGuide(id, text, lang) {
   const q = (text || "").trim(),
-    r = { q, danger: false, crisis: false, hits: [], open: false, near: [], lines: [], others: [], parts: [], fixed: [], unknown: [] };
+    r = {
+      q,
+      danger: false,
+      crisis: false,
+      hits: [],
+      open: false,
+      near: [],
+      lines: [],
+      mixes: [],
+      parts: [],
+      fixed: [],
+      unknown: [],
+      key: []
+    };
   if (!q || !byId(id)) return r;
   const read = readQuery(q, lang);
-  r.danger = read.danger;
+  r.danger = read.danger && (!ASK_HELP.test(plain(q)) || readQuery(plain(q).replace(ASK_HELP, "$1$2"), lang).danger);
   r.crisis = read.crisis;
   if (r.crisis) return r;
   // "Passei mal" is no question about MAL
-  r.others = Object.keys(read.score).filter(
-    x => x !== id && read.guess.indexOf(x) < 0 && read.score[x] > 80 && (x !== "mal" || lang === "en" || /\bMAL\b/.test(q))
-  );
+  const named = askNamed(q)
+    .filter(ids => ids.indexOf(id) < 0)
+    .map(ids => ids.filter(x => read.guess.indexOf(x) < 0 && read.score[x] > 80 && (x !== "mal" || lang === "en" || /\bMAL\b/.test(q))))
+    .filter(ids => ids.length);
+  if (named.length)
+    r.mixes = named
+      .slice(0, 5)
+      .reduce((all, ids) => all.flatMap(m => ids.map(x => (m.indexOf(x) < 0 ? m.concat(x) : m))), [[id]])
+      .slice(0, 6);
   r.parts = read.parts.filter(p => (p.id === null || p.id === id) && !p.guess);
   const A = askReady(id),
     typed = Array.from(new Set(A.clean(q))),
@@ -154,10 +202,11 @@ function askGuide(id, text, lang) {
         if (c === best && c <= mayMiss(w)) to.push(v);
       });
       to.forEach(v => (m[v] = 0.8));
-      if (to.length) r.fixed.push([w, to[0]]);
+      if (to.length) r.fixed.push([w, spelling(id, lang, to[0])]);
     }
     return m;
   });
+  r.key = typed.filter(w => !ASK_LIGHT.has(w)).map(w => (r.fixed.find(f => f[0] === w) || [w, w])[1]);
   const weight = typed.map((w, i) => {
       const at = Object.keys(means[i]);
       return at.length ? Math.max(...at.map(A.weigh)) * (ASK_LIGHT.has(w) ? 0.4 : 1) : A.weigh("") * (ASK_LIGHT.has(w) ? 0.15 : 0.6);
@@ -192,6 +241,7 @@ function askGuide(id, text, lang) {
       const left = typed.filter((w, i) => !ASK_LIGHT.has(w) && !Object.keys(means[i]).some(v => d.first.has(v))).length;
       return {
         id: d.id,
+        sos: d.sos,
         left,
         strong: strong / total,
         cover: (strong + weak * 0.4) / total,
@@ -200,7 +250,7 @@ function askGuide(id, text, lang) {
         row
       };
     })
-    .filter(x => x.score > 0)
+    .filter(x => x.score > 0 && (x.sos || x.row || !typed.some(w => ASK_BODY.has(w))))
     .sort((a, b) => b.score - a.score);
   const fits = found.filter(x => (x.strong >= 0.5 && (x.said || x.strong >= 0.75)) || (x.row && x.left < 2));
   r.hits = fits
@@ -216,7 +266,7 @@ function askGuide(id, text, lang) {
   if (!typed.length) return r;
   r.lines = pageLines(byId(id), lang)
     .map(l => {
-      const has = askWords(l.title + " " + l.text),
+      const has = askWords(l.title + " " + l.text).filter(w => !ASK_SKIP.has(w)), // "para" is not the start of "paralisia"
         sum = typed.reduce((n, w, i) => n + Math.max(...has.map(v => Math.max(sameWord(w, v), means[i][v] || 0))) * weight[i], 0);
       return Object.assign({ cover: sum / total, has }, l);
     })

@@ -47,6 +47,10 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [ ] 11. **Share button (S).** A link to one substance, mix or comparison, and a preview image for WhatsApp. The link is made only when Share
   is tapped: the address does not change while reading, because what is opened is never recorded.
 
+- [ ] 19. **Ask the guide (L).** A question box on the page of a substance. It shows answers that were prepared beforehand, each with its sources
+  and how well it is supported, and says so when there is none. Approved on 26 December 2026 as a preview for psilocybin. The box and its 39
+  answers are built; the other 49 substances only after the owner approves the preview. How it works: [notes/ask.md](notes/ask.md).
+
 ### Reading and accessibility
 
 - [ ] 12. **Short view (S).** A substance page is 6 to 8 phone screens long. This shows the essentials and folds the rest. Dangers, the
