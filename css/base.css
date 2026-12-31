@@ -6,7 +6,7 @@
   --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:"Literata",Georgia,"Times New Roman",serif;
   --ease:cubic-bezier(.22,.8,.28,1); --out:cubic-bezier(.5,0,.85,.35); --spring:cubic-bezier(.3,1.35,.5,1); --soft:cubic-bezier(.25,1,.35,1);
-  --r1:.6rem; --r2:.9rem; --r3:1.25rem; --pad:1.05rem; --rail:0px;
+  --r1:.6rem; --r2:.9rem; --r3:1.25rem; --pad:1.05rem; --rail:0px; --tap:0px;
   --base:14px; --fs:1; font-size:calc(var(--base)*var(--fs));
   -webkit-text-size-adjust:100%; text-size-adjust:100%;
 }
@@ -15,6 +15,8 @@
   --spring:linear(0,.082 3.8%,.268 7.7%,.485 11.5%,.687 15.4%,.851 19.2%,.967 23.1%,1.039 26.9%,1.074 30.8%,1.084 34.6%,1.076 38.5%,1.061 42.3%,1.042 46.2%,1.026 50%,1.012 53.8%,1.002 57.7%,.997 61.5%,.993 69.2%,.995 76.9%,.998 84.6%,1);
   --soft:linear(0,.047 3.8%,.157 7.7%,.293 11.5%,.433 15.4%,.562 19.2%,.675 23.1%,.768 26.9%,.841 30.8%,.897 34.6%,.938 38.5%,.967 42.3%,.987 46.2%,.999 50%,1.006 53.8%,1.011 61.5%,1.01 69.2%,1.007 76.9%,1.004 84.6%,1);
 } }
+/* What a finger taps is at least this high on phones and tablets, however small the text. */
+@media screen and (max-width:999px){ :root{--tap:44px} }
 @media (min-width:1000px){ :root{--base:clamp(14.5px,.4vw + 9.2px,18px)} }
 :root,:root[data-look="dark"]{
   color-scheme:dark;
@@ -60,7 +62,7 @@ mark{background:var(--acc-soft);color:var(--acc);border-radius:.2rem;box-shadow:
 #err.is-note{position:fixed;z-index:90;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));width:min(40rem,calc(100vw - 2rem));max-height:60vh;overflow:auto;transform:translateX(-50%);padding:.8rem 1.1rem;border-radius:1rem;background:var(--t1);color:var(--page);font-weight:600;font-size:.96rem;line-height:1.4}
 #fresh{position:fixed;z-index:39;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 2rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem .6rem;padding:.7rem .8rem .7rem 1.1rem;border-radius:1rem;background:var(--t1);color:var(--page);font-weight:600;font-size:.96rem;line-height:1.35;transform:translateX(-50%);box-shadow:var(--shadow)}   /* a new version is ready */
 .is-locked #fresh{display:none}   /* waits until a panel is closed, so that it never covers the emergency steps */
-#fresh span{flex:1 1 12rem} #fresh button{min-height:2.7rem;padding:.3rem .8rem;border-radius:.6rem;font-weight:700} #fresh button:last-child{box-shadow:inset 0 0 0 1.5px currentColor} #fresh :focus-visible{outline-color:currentColor}
+#fresh span{flex:1 1 12rem} #fresh button{min-height:max(2.7rem,var(--tap));padding:.3rem .8rem;border-radius:.6rem;font-weight:700} #fresh button:last-child{box-shadow:inset 0 0 0 1.5px currentColor} #fresh :focus-visible{outline-color:currentColor}
 @media (min-width:1000px){ #fresh{bottom:1.8rem} } @media print{ #fresh{display:none} } @media (forced-colors:active){ #fresh,#fresh button{border:1px solid} }
 .boot{min-height:90vh;display:grid;place-content:center;justify-items:center;gap:1rem;color:var(--t3);font-family:var(--serif)}
 .boot::after{content:"Loading…"} :lang(pt) .boot::after{content:"Carregando…"}
