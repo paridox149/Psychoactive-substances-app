@@ -38,12 +38,16 @@ it points back here.
 | charts | `js/ui/charts.js` |
 | list with search and filters | `js/ui/finder.js` |
 | what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
+| "Ask the guide": the box and its rows | `js/ui/question.js` |
+| "Ask the guide": which answer fits a typed question | `js/ask.js` |
+| "Ask the guide": the prepared answers of one substance, with their sources | `data/answers/<id>.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
-| what the app does: which tab is open, what the reader chose, the keyboard, the Back button | `js/ui/app.js` |
+| what the app does when the reader chooses something, the keyboard, and how the parts are put together | `js/ui/app.js` |
+| what the app remembers: settings and saved substances, message, finders, open panel, Back button, substance, Compare, Mix | `js/ui/state.js` |
 | the lists the app is built on, and the screen given when something breaks | `js/ui/shell.js` |
-| where the reader is on the page: heights of the bars, the section being read, swiped pages | `js/ui/screen.js` |
+| where the reader is on the page: heights of the bars, the section being read, swiped pages, going to a place and back | `js/ui/screen.js` |
 | what the bars look like, the message at the foot, the button back to the top | `js/ui/chrome.js` |
 | what puts the app on the page, and the notice naming a file that did not arrive | `js/ui/start.js` |
 | the opening animation | `js/intro.js`, `css/intro.css` |
@@ -85,6 +89,7 @@ This file is the part every change needs. The rest is in `notes/`, one subject p
 | --- | --- | --- |
 | A substance | [notes/substance.md](notes/substance.md) | before adding or editing the entry of a substance |
 | The search | [notes/search.md](notes/search.md) | before changing the search, or when it reads something wrongly |
+| Ask the guide | [notes/ask.md](notes/ask.md) | before changing the question box, or writing answers for a substance |
 | The opening | [notes/opening.md](notes/opening.md) | before changing the opening animation |
 | The living backgrounds | [notes/backgrounds.md](notes/backgrounds.md) | before changing a moving background or how it is shown |
 | Without internet | [notes/offline.md](notes/offline.md) | before changing `sw.js`, or when files are loaded in a new way; how to end it |

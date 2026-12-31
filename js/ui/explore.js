@@ -459,7 +459,7 @@ const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, s
                   h("button", { type: "button", className: "btn-t", onClick: () => pick("") }, u.comboShowAll),
                   h(
                     "button",
-                    { type: "button", className: "btn-t", "aria-expanded": !!showMech, onClick: () => setShowMech(s => !s) },
+                    { type: "button", className: "btn-t", "aria-expanded": !!showMech, onClick: () => setShowMech(!showMech) },
                     showMech ? u.mechHide : u.mechShow
                   ),
                   h("button", { type: "button", className: "btn-t", onClick: () => third([sub.id, mixWith]) }, u.comboThird),

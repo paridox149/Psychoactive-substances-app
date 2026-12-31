@@ -208,6 +208,22 @@ const groups = {
       return bad;
     });
     ok(!bad.length, "every substance opens", bad);
+    const boxes = await p.evaluate(async () => {
+      const bad = [],
+        w = ms => new Promise(f => setTimeout(f, ms));
+      for (const l of document.querySelectorAll('link[rel="answers"]')) {
+        const id = /([^/]+)\.js$/.exec(l.href)[1];
+        document.querySelector(`.item[data-id="${id}"]`).click();
+        await w(300);
+        document.querySelector(".ask-go").click();
+        for (let i = 0; i < 20 && !document.querySelector(".ask-q"); i++) await w(100);
+        if (!document.querySelector(".ask-q")) bad.push(id);
+        document.querySelector(".sheet .sq").click();
+        await w(400);
+      }
+      return bad;
+    });
+    ok(!boxes.length, "every question box has its answers", boxes);
     for (const i of [1, 2, 3, 0]) {
       await p.evaluate(i => document.querySelectorAll(".tabs .tab,.top .tab,[role=tablist] [role=tab],.modes button")[i]?.click(), i);
       await wait(500);
