@@ -87,5 +87,8 @@ const ASK_SOURCES = {
   "10.1038/s41386-022-01297-2": "Holze et al. (2022) — Neuropsychopharmacology",
   "10.1038/s41386-023-01607-2": "Ley et al. (2023) — Neuropsychopharmacology",
   "10.1016/j.mmcr.2018.12.007": "Austin et al. (2019) — Medical Mycology Case Reports",
-  "10.7759/cureus.96718": "Oo et al. (2025) — Cureus"
+  "10.7759/cureus.96718": "Oo et al. (2025) — Cureus",
+  "10.3109/15563659809162584": "Borowiak et al. (1998) — Clinical Toxicology",
+  "10.1136/bcr-2021-245863": "Kotts et al. (2022) — BMJ Case Reports",
+  "10.7759/cureus.38669": "Bae et al. (2023) — Cureus"
 };
