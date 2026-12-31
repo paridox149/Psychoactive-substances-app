@@ -69,7 +69,7 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 ## Order
 
 1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16).
-2. 17 and 18, the two phone fixes, approved on 27 December 2026: after `js/ui/app.js` has been split.
+2. 17 and 18, the two phone fixes, approved on 27 December 2026: next, now that `js/ui/app.js` is split (6.11).
 3. 12, the short view.
 4. 6, 7, 8, 11, 13, 14, 15.
 
