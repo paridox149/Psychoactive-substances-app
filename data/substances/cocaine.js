@@ -128,6 +128,18 @@ substance({
       ]
     },
     {
+      l: "123",
+      d: 1,
+      en: [
+        "Seizures",
+        "They can come within 90 minutes of use, also in people who never had one. Most follow injecting or smoking crack; with epilepsy, even snorting is enough. A seizure needs an ambulance."
+      ],
+      pt: [
+        "Convulsões",
+        "Podem vir em até 90 minutos depois do uso, também em quem nunca teve uma. A maioria vem depois de injetar ou de fumar crack; em quem tem epilepsia, até cheirar basta. Convulsão exige ambulância."
+      ]
+    },
+    {
       l: "3",
       d: 1,
       en: [
@@ -211,6 +223,14 @@ substance({
       ref: "Schwartz et al. (2010) — Circulation",
       url: "https://doi.org/10.1161/CIRCULATIONAHA.110.940569",
       desc: { en: "Cardiovascular effects of cocaine", pt: "Efeitos cardiovasculares da cocaína" }
+    },
+    {
+      ref: "Pascual-Leone et al. (1990) — Neurology",
+      url: "https://doi.org/10.1212/wnl.40.3_part_1.404",
+      desc: {
+        en: "Seizures after cocaine in 474 hospital patients",
+        pt: "Convulsões depois de cocaína em 474 pacientes de hospital"
+      }
     }
   ]
 });

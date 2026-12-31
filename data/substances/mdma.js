@@ -20,8 +20,8 @@ substance({
     en: "Sold in two main forms. Crystals or coarse powder (‘molly’, ‘MD’) range from clear and off-white to beige, brown or purplish-grey. Pressed tablets (‘ecstasy’, ‘bala’) come in every colour and shape, stamped with logos.",
     pt: "Vendido em duas formas principais. Cristais ou pó grosso (“molly”, “MD”) vão do transparente e esbranquiçado ao bege, marrom ou cinza-arroxeado. Comprimidos prensados (“ecstasy”, “bala”) existem em todas as cores e formatos, com logotipos gravados.",
     warn: {
-      en: "Colour, crystal size and logos prove nothing, and popular stamps are copied with different contents. A single strong tablet can hold two or three full doses. Look-alikes include bath-salt stimulants, meth and PMA, which acts more slowly and is far more toxic.",
-      pt: "Cor, tamanho do cristal e logotipo não provam nada, e estampas famosas são copiadas com conteúdo diferente. Um único comprimido forte pode ter duas ou três doses inteiras. Entre os sósias estão catinonas sintéticas, metanfetamina e PMA, que demora mais a agir e é muito mais tóxico."
+      en: "Colour, crystal size and logos prove nothing, and popular stamps are copied with different contents. A single strong tablet can hold two or three full doses. Look-alikes include bath-salt stimulants, meth and PMA, which acts more slowly and is far more toxic. MDA is also common: it acts longer and more strongly, with more fear. In ecstasy seized in Rio Grande do Sul, it was found more often than MDMA.",
+      pt: "Cor, tamanho do cristal e logotipo não provam nada, e estampas famosas são copiadas com conteúdo diferente. Um único comprimido forte pode ter duas ou três doses inteiras. Entre os sósias estão catinonas sintéticas, metanfetamina e PMA, que demora mais a agir e é muito mais tóxico. MDA também é comum: age por mais tempo e com mais força, com mais medo. No ecstasy apreendido no Rio Grande do Sul, apareceu com mais frequência do que o MDMA."
     }
   },
   doses: [
@@ -166,6 +166,42 @@ substance({
       ]
     },
     {
+      l: "123",
+      d: 1,
+      en: [
+        "Liver injury",
+        "How often it happens is not known, but it can end in liver failure, and recovery can take months. Yellow eyes or skin, dark urine or lasting vomiting needs a hospital at once."
+      ],
+      pt: [
+        "Lesão no fígado",
+        "Não se sabe com que frequência acontece, mas pode terminar em falência do fígado, e a recuperação pode levar meses. Olhos ou pele amarelos, urina escura ou vômito persistente precisam de hospital imediatamente."
+      ]
+    },
+    {
+      l: "123",
+      d: 1,
+      en: [
+        "Dangerous heart rhythm or heart failure",
+        "A disturbed heart rhythm can kill. Sudden heart failure and tears of the main artery are described in young people. Chest pain, fainting or trouble breathing needs an ambulance."
+      ],
+      pt: [
+        "Arritmia perigosa ou insuficiência cardíaca",
+        "Um ritmo cardíaco alterado pode matar. Insuficiência cardíaca súbita e rompimento da artéria principal estão descritos em pessoas jovens. Dor no peito, desmaio ou falta de ar exigem ambulância."
+      ]
+    },
+    {
+      l: "123",
+      d: 1,
+      en: [
+        "Some HIV medicines",
+        "Ritonavir and cobicistat can raise MDMA in the blood to a dangerous level. A death is published. Do not stop the treatment; ask the doctor or the HIV service."
+      ],
+      pt: [
+        "Alguns remédios para HIV",
+        "Ritonavir e cobicistate podem elevar o MDMA no sangue a um nível perigoso. Uma morte foi publicada. Não interrompa o tratamento; fale com o médico ou o serviço de HIV."
+      ]
+    },
+    {
       l: "3",
       d: 0,
       en: ["Lasting brain effects", "Repeated high doses may cause lasting problems with memory, mood and attention."],
@@ -257,6 +293,86 @@ substance({
       desc: {
         en: "Meta-analysis of brain imaging in people who used MDMA",
         pt: "Meta-análise de imagens do cérebro de pessoas que usaram MDMA"
+      }
+    },
+    {
+      ref: "Andreu et al. (1998) — Journal of Hepatology",
+      url: "https://doi.org/10.1016/s0168-8278(98)80056-1",
+      desc: {
+        en: "Acute liver failure after ecstasy: five patients",
+        pt: "Falência aguda do fígado depois de ecstasy: cinco pacientes"
+      }
+    },
+    {
+      ref: "Guneysel et al. (2008) — Current Therapeutic Research, Clinical and Experimental",
+      url: "https://doi.org/10.1016/j.curtheres.2008.06.001",
+      desc: {
+        en: "Liver inflammation twice in one person after ecstasy",
+        pt: "Hepatite duas vezes na mesma pessoa depois de ecstasy"
+      }
+    },
+    {
+      ref: "Milroy (2011) — Forensic Science, Medicine, and Pathology",
+      url: "https://doi.org/10.1007/s12024-010-9220-7",
+      desc: {
+        en: "Deaths with MDMA and how they came about",
+        pt: "Mortes com MDMA e como ocorreram"
+      }
+    },
+    {
+      ref: "Kafle et al. (2019) — Journal of Community Hospital Internal Medicine Perspectives",
+      url: "https://doi.org/10.1080/20009666.2019.1650593",
+      desc: {
+        en: "Sudden heart failure after MDMA in a woman of 28",
+        pt: "Insuficiência cardíaca súbita depois de MDMA em uma mulher de 28 anos"
+      }
+    },
+    {
+      ref: "Kanahara et al. (2016) — Hellenic Journal of Cardiology",
+      url: "https://doi.org/10.1016/j.hjc.2016.11.026",
+      desc: {
+        en: "Tear of the main artery after MDMA",
+        pt: "Rompimento da artéria principal depois de MDMA"
+      }
+    },
+    {
+      ref: "Henry & Hill (1998) — Lancet",
+      url: "https://doi.org/10.1016/s0140-6736(05)79824-x",
+      desc: {
+        en: "Fatal interaction between ritonavir and MDMA",
+        pt: "Interação fatal entre ritonavir e MDMA"
+      }
+    },
+    {
+      ref: "Antoniou & Tseng (2002) — Annals of Pharmacotherapy",
+      url: "https://doi.org/10.1345/aph.1A447",
+      desc: {
+        en: "Interactions between HIV medicines and recreational drugs",
+        pt: "Interações entre remédios para HIV e drogas recreativas"
+      }
+    },
+    {
+      ref: "Hollywood et al. (2020) — Irish Journal of Medical Science",
+      url: "https://doi.org/10.1007/s11845-019-02125-1",
+      desc: {
+        en: "How ritonavir and cobicistat block the breakdown of other drugs",
+        pt: "Como ritonavir e cobicistate bloqueiam a eliminação de outras drogas"
+      }
+    },
+    {
+      ref: "Straumann et al. (2026) — Neuropsychopharmacology",
+      url: "https://doi.org/10.1038/s41386-025-02248-3",
+      desc: {
+        en: "MDA and MDMA compared directly in healthy people",
+        pt: "MDA e MDMA comparados diretamente em pessoas saudáveis"
+      }
+    },
+    {
+      ref: "Dos Santos et al. (2026) — Journal of Psychoactive Drugs",
+      url: "https://doi.org/10.1080/02791072.2026.2686365",
+      desc: {
+        en: "MDA and MDMA in ecstasy seized in Rio Grande do Sul",
+        pt: "MDA e MDMA no ecstasy apreendido no Rio Grande do Sul"
       }
     }
   ]
