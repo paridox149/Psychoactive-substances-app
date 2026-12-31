@@ -20,21 +20,37 @@ const run = t =>
   new Promise(done => {
     const engine = ["webkit", "firefox"].includes(t),
       file = path.join(import.meta.dirname, (engine ? "other" : t) + ".mjs"),
-      p = spawn(process.execPath, engine ? [file, t] : [file]);
+      // GitHub's machines have no graphics card: the living backgrounds move there only in the tests that are about movement (see lib.mjs)
+      still = process.env.CI && !["backdrop", "opening"].includes(t) && !engine,
+      p = spawn(process.execPath, engine ? [file, t] : [file], { env: still ? { ...process.env, STILL: "1" } : process.env });
     let text = "";
     p.stdout.on("data", d => (text += d));
     p.stderr.on("data", d => (text += d));
     p.on("close", code => done({ code, text }));
   });
+// On GitHub everything is installed: a test that could not run there is a fault, not a machine without that browser.
 const failed = [],
-  missing = [];
+  missing = [],
+  notRun = code => code === 3 && !process.env.CI;
+// These two measure milliseconds, and GitHub's machines have moments when they are slow. There they get one second try, and the line says so.
+const TIMED = process.env.CI ? ["opening", "offline"] : [];
 for (const t of list) {
-  const t0 = Date.now(),
-    { code, text } = await run(t),
-    last = text.trim().split("\n").pop() || "",
-    state = code === 0 ? "ok" : code === 3 ? "NOT RUN" : "FAILED";
+  const t0 = Date.now();
+  let { code, text } = await run(t);
+  if (code === 1 && TIMED.includes(t)) {
+    console.log(
+      `${t}: failed once, second try. The first one:\n${text
+        .trim()
+        .split("\n")
+        .filter(l => /FAIL/.test(l))
+        .join("\n")}`
+    );
+    ({ code, text } = await run(t));
+  }
+  const last = text.trim().split("\n").pop() || "",
+    state = code === 0 ? "ok" : notRun(code) ? "NOT RUN" : "FAILED";
   console.log(`${state.padEnd(8)}${t.padEnd(10)}${(((Date.now() - t0) / 1000).toFixed(0) + " s").padStart(6)}   ${last}`);
-  if (code === 3) missing.push(t);
+  if (notRun(code)) missing.push(t);
   else if (code !== 0) {
     failed.push(t);
     console.log(

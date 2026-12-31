@@ -95,12 +95,23 @@ export async function prepare(ctx, prefs) {
   await ctx.addInitScript(() => {
     window.INTRO = false;
   });
+  // STILL=1: as in a browser without WebGL, so the page keeps its still glow. run.mjs sets it on GitHub, whose machines draw the living
+  // backgrounds with the processor and get too slow for everything else.
+  if (process.env.STILL)
+    await ctx.addInitScript(() => {
+      const old = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (k, ...a) {
+        return /webgl/.test(k) ? null : old.call(this, k, ...a);
+      };
+    });
 }
 const listen = page => {
   page.errs = [];
   page.on("pageerror", e => page.errs.push("pageerror: " + e.message));
-  // Chromium without a graphics card remarks on the speed of WebGL; that says nothing about the page
-  page.on("console", m => ["error", "warning"].includes(m.type()) && !/GL Driver Message/.test(m.text()) && page.errs.push(m.type() + ": " + m.text()));
+  // On a computer without a graphics card Chromium remarks on the speed of WebGL, and Firefox has no driver to draw with; the page then keeps
+  // its still glow. That says nothing about the page.
+  const machine = /GL Driver Message|FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS/;
+  page.on("console", m => ["error", "warning"].includes(m.type()) && !machine.test(m.text()) && page.errs.push(m.type() + ": " + m.text()));
 };
 const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36";
 
