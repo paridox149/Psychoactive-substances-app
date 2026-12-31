@@ -7,6 +7,7 @@ const CASES = [
   { w: 390, lang: "en", size: 2 },
   { w: 320, lang: "pt", size: 0 },
   { w: 390, lang: "pt", size: 6 },
+  { w: 360, lang: "pt", size: 6, short: true },
   { w: 390, lang: "pt", size: 2, lay: "h" },
   { w: 844, h: 390, lang: "pt", size: 2 },
   { w: 1280, h: 800, lang: "pt", size: 2, lay: "h", mobile: false },
@@ -104,11 +105,12 @@ for (const c of cases) {
       theme: c.theme || "dark",
       motion: false,
       rules: true,
+      short: !!c.short,
       detail: "all"
     })
   });
   await page.waitForTimeout(400);
-  const tag = c.w + " " + c.lang + " s" + c.size + " " + (c.lay || "v");
+  const tag = c.w + " " + c.lang + " s" + c.size + " " + (c.short ? "short " : "") + (c.lay || "v");
   const add = (l, where) =>
     l.forEach(x => {
       const k = x;

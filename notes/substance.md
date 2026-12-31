@@ -26,3 +26,7 @@ comparison, mixes, durations and emergency pick it up by themselves. Its verdict
 - `longTerm`: physical harm of long use. `sev` 0 none documented, 1 mild or reversible, 2 serious, 3 disabling or irreversible.
 - `lasting`: psychological effects that outlast the drug, `sev` 0 to 5; `kind` picks the sentence in `LASTING_REASON`, `txt` replaces it.
 - `sources`: `ref`, `url` and what it supports.
+
+The short view folds a section by its heading. What stays: everything in Effects, Risk and Mixing, and of the folded sections `look.warn`, the
+reagent tests, `meta.toxicity` and `meta.tolerance`. So a danger belongs in one of those, in `se` with `d: 1` or in `longTerm`, never only in the
+description of the looks or in another fact. `tools/short.mjs` tests that they stay in sight for every substance.

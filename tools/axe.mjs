@@ -38,6 +38,10 @@ for (const c of [
   await page.evaluate(() => document.querySelectorAll(".fold-b").forEach(b => b.click()));
   await page.waitForTimeout(200);
   await run("explore");
+  await page.evaluate(() => document.querySelector(".view .seg-btn").click());
+  await page.waitForTimeout(200);
+  await run("short");
+  await page.evaluate(() => document.querySelectorAll(".view .seg-btn")[1].click());
   const tab = async i => {
     await page.evaluate(
       ([i, m]) => (m ? document.querySelectorAll(".tabs .tab") : document.querySelectorAll(".top .seg-btn"))[i].click(),

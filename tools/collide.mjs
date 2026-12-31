@@ -4,6 +4,7 @@ import { launch, phone, PREF, target } from "./lib.mjs";
 const CASES = [
   { w: 360, lang: "pt", size: 2 },
   { w: 390, lang: "en", size: 6 },
+  { w: 360, lang: "pt", size: 6, short: true },
   { w: 390, lang: "pt", size: 2, lay: "h" },
   { w: 844, h: 390, lang: "pt", size: 2 },
   { w: 1280, lang: "en", size: 2 }
@@ -110,11 +111,12 @@ for (const c of cases) {
       layoutL: c.lay || "h",
       motion: false,
       rules: true,
+      short: !!c.short,
       detail: c.detail || ""
     })
   });
   await page.waitForTimeout(500);
-  const tag = c.w + " " + (c.lang || "pt") + " s" + (c.size ?? 2) + " " + (c.lay || "");
+  const tag = c.w + " " + (c.lang || "pt") + " s" + (c.size ?? 2) + " " + (c.short ? "short " : "") + (c.lay || "");
   const add = async where => {
     const [n, l] = await page.evaluate(scan);
     texts += n;

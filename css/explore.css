@@ -79,6 +79,9 @@
 
 /* ===== Sections ===== */
 .sec{padding-top:2.5rem} .sec-1{padding-top:.3rem}
+/* The short view: a section whose heading folds it. Folded ones that follow each other stand close, as a list. */
+.sec-f>.fold-w{margin-bottom:.9rem} .is-shut>.fold-w:last-child{margin-bottom:0} .sec-f>.fold-w+.note{margin-bottom:.9rem} .is-shut+.sec-f{padding-top:.7rem}
+.view{margin-top:.75rem;max-width:26rem} .view+.sec-f{padding-top:1.2rem}
 .h2{font:600 1.55rem/1.18 var(--serif);letter-spacing:-.016em;margin-bottom:.8rem;text-wrap:balance}
 .h3{font:600 1.14rem/1.28 var(--serif);letter-spacing:-.006em}
 .h3+.note,.h2+.note{margin-top:.25rem} .h2+.note{margin:-.35rem 0 .9rem}

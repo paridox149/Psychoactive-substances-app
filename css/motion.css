@@ -88,7 +88,7 @@ html[data-motion="off"] .wait :is(.sp,.sp-sh),html[data-motion="off"] .sec-w>*{o
 /* ===== Paper: the substance on screen, everything unfolded ===== */
 @media print{
   :root,:root[data-look]{color-scheme:light;--page:#fff;--s1:#fff;--s2:#fff;--s3:#eee;--well:#eee;--line:#ccc;--line-2:#999;--t1:#000;--t2:#222;--t3:#444;--acc:#222;--danger:#a11;--danger-bg:#fff;--risky:#944b05;--caution:#6d5a08;--ok:#236a39;--none:#555;--grid:#ddd;--track:#ddd}
-  .skip,.chrome,.tabs,.top,.side,.bar,.stain,.toast,.up,.acts-w,.play,.veil,.sheet,.zoom,.links,.link,.rules,.ask,.sos,.pill .ico{display:none!important}
+  .skip,.chrome,.tabs,.top,.side,.bar,.stain,.toast,.up,.acts-w,.play,.veil,.sheet,.zoom,.links,.link,.rules,.view,.ask,.sos,.pill .ico{display:none!important}
   .page-in,.sec{padding-top:1rem!important;padding-bottom:0!important} .page-in{padding-inline:0!important} .page-in>*,.flow>*{max-width:none!important} .pair,.mixes,.ses,.look,.set-r{grid-template-columns:minmax(0,1fr)!important}
   h1,h2,h3,.lvg-b,.met-b{break-after:avoid} .steps i,.reag-s,.dish,.key,.lv,.dist i,.seg-thumb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .app{padding:0 3px} .flow,.wrap,.main,.solo{padding:0!important;margin:0!important;max-width:none!important} .layout{display:block!important} .pager,.pages,.page{display:block!important;height:auto!important;overflow:visible!important}

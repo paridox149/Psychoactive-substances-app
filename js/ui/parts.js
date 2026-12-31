@@ -195,12 +195,29 @@ function Fold({ open, onToggle, title, children }) {
     h("div", { className: "fold" }, h("div", null, children))
   );
 }
-function Section({ id, title, children, lead }) {
+// With onFold(id, open) its heading folds it, as in the short view. The section itself decides what stays when it is folded.
+function Section({ id, title, children, lead, folded, onFold }) {
   const [ref, seen] = useSeen();
   return h(
     "section",
-    { id: "sec-" + id, ref, className: "sec" + (lead ? " sec-1" : seen ? " sec-g" : " sec-w"), "aria-label": title },
-    h(lead ? "h1" : "h2", { className: "h2" }, title),
+    {
+      id: "sec-" + id,
+      ref,
+      className: "sec" + (lead ? " sec-1" : seen ? " sec-g" : " sec-w") + (onFold ? " sec-f" : "") + (folded ? " is-shut" : ""),
+      "aria-label": title
+    },
+    onFold
+      ? h(
+          "h2",
+          { className: "fold-w" + (folded ? "" : " is-open") },
+          h(
+            "button",
+            { type: "button", className: "fold-b", "aria-expanded": !folded, onClick: () => onFold(id, folded) },
+            h("span", null, title),
+            h(Chevron)
+          )
+        )
+      : h(lead ? "h1" : "h2", { className: "h2" }, title),
     children
   );
 }

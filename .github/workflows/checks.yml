@@ -47,7 +47,7 @@ jobs:
       matrix:
         include:
           - tests: sideways
-          - tests: keys,plain,site,places
+          - tests: keys,plain,short,site,places
           - tests: behave
           - tests: behave2
           - tests: offline
