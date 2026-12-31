@@ -3,16 +3,19 @@
    hands out the value together with the few things that can be done to it. App() in js/ui/app.js asks the owner and never sets a value
    itself, so whatever changes a value is found in one place.
 
-     usePrefs    the settings and the saved substances: the only things kept on the device
-     useToast    the short message at the foot
-     useSearch   what is typed, filtered and sorted in one finder
-     useLayers   what is open over the page: one panel, one enlarged drawing
-     useBackKey  the entries in the browser's history that let the phone's Back button close things
+     usePrefs      the settings and the saved substances: the only things kept on the device
+     useToast      the short message at the foot
+     useSearch     what is typed, filtered and sorted in one finder
+     useLayers     what is open over the page: one panel, one enlarged drawing
+     useBackKey    the entries in the browser's history that let the phone's Back button close things
      useSubstance  the substance on the page, the ones before it, and what was chosen on its page
-     useCompare  the two sides of Compare
-     useMix      the list in Mix
+     useCompare    the two sides of Compare
+     useMix        the list in Mix
 
-   Where the reader is on the page has its owner in js/ui/screen.js: usePlace. Which of the four tabs is open is kept by App() itself. */
+   Where the reader is on the page has its owner in js/ui/screen.js: usePlace. Which of the four tabs is open is kept by App() itself.
+
+   Something new to remember goes to the owner of its subject, with a named way to change it. What one part of the page needs only while it is
+   on screen, such as whether a box is unfolded, stays in that part. */
 
 /* ===== Settings =====
    prefs: the settings as stored. theme: "dark" or "light", decided from the setting, the device and paper. put(p): changes some of them; p is

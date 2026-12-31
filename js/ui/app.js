@@ -1,9 +1,12 @@
 /* ===== The app =====
-   App() is the guide itself: what it is showing, what the reader has chosen, and what happens when they choose something else. It is one
-   function because almost every part of it depends on the rest; the parts that do not are in three files of their own.
+   App() is the guide itself: it brings the parts together, says what happens when the reader chooses something, and draws the result.
 
-   The lists it is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. Where the reader is on the
-   page is in js/ui/screen.js. What the bars look like is in js/ui/chrome.js. */
+   It remembers only which tab is open. Everything else has one owner, which alone changes it: the settings, the message, the finders, what is
+   open over the page, the substance, Compare and Mix in js/ui/state.js; where the reader is on the page in js/ui/screen.js. What touches several
+   of them at once, such as opening a substance, is a function in here that asks each of them.
+
+   The lists the app is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. What the bars look like is
+   in js/ui/chrome.js. */
 function App() {
   const { prefs, theme, put, keep } = usePrefs(),
     { toast, say, hush } = useToast(),
@@ -37,22 +40,6 @@ function App() {
       if (!wide) find.forget();
     },
     { panel, zoom, show, hide, drop, about, enlarge, unzoom } = useLayers(clean);
-  const [active, setActive] = useState("look"),
-    [tuck, setTuck] = useState(0),
-    [far, setFar] = useState(false);
-  const nav = useRef(null),
-    hero = useRef(null),
-    pages = useRef(null),
-    chrome = useRef(null),
-    top = useRef(null),
-    bars = useRef({ mast: 0, pick: 0, nav: 0 }),
-    turn = useRef({ y: 0, from: 0, dir: 0 }),
-    hold = useRef(0),
-    asked = useRef(""),
-    spots = useRef({}),
-    jump = useRef(-1),
-    reading = useRef({ id: "", f: 0 }),
-    timers = useRef({});
   const sub = byId(selId),
     tn = React.useMemo(() => tone(sub.color, theme), [selId, theme]),
     glow = rgbOf(sub.color).join(","),
@@ -65,24 +52,13 @@ function App() {
     window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, [rem]); // a phone on its side, or very large text
+  // Where the reader is on the page, and everything that scrolls it: js/ui/screen.js.
+  const spot = usePlace({ wide, pager, rem, vw, lang, size: prefs.size, mode, ex, selId, want: it.want, root });
+
   const setLayout = v => {
-    const at = active;
     morph(
       () => put(wide ? { layoutL: v } : { layoutS: v }),
-      () => {
-        if (wide || !ex) return;
-        hold.current = Date.now() + 400;
-        if (v === "h") {
-          window.scrollTo(0, 0);
-          const b = pages.current;
-          if (b) b.scrollTo({ left: NAV.findIndex(n => n[0] === at) * b.clientWidth, behavior: "instant" });
-          settle(0);
-        } else if (at !== "look") goTo(at, true, true);
-        else {
-          window.scrollTo({ top: 0, behavior: "instant" });
-          settle(0);
-        }
-      }
+      () => spot.reshape(v)
     );
     const t = v === "h" ? u.horiz + ". " + (wide ? u.horizL : u.horizS) : u.vert + ". " + (wide ? u.vertL : u.vertS);
     say(!wide && !ex ? u.explore + ": " + t.charAt(0).toLowerCase() + t.slice(1) : t);
@@ -128,91 +104,12 @@ function App() {
   });
 
   /* Moving around */
-  const settle = k => {
-    turn.current.dir = 0;
-    setTuck(k);
-  };
-  const wait = ms => {
-    const look = t => {
-      clearTimeout(timers.current.look);
-      timers.current.look = setTimeout(() => window.dispatchEvent(new Event("scroll")), t);
-    };
-    hold.current = Date.now() + ms;
-    look(ms + 20);
-    window.addEventListener(
-      "scrollend",
-      () => {
-        hold.current = Math.min(hold.current, Date.now() + 60);
-        look(80);
-      },
-      { once: true }
-    );
-  };
-  const goTo = (id, now, flat, bar) => {
-    const still = now || calm(),
-      move = still ? "instant" : "smooth";
-    asked.current = id;
-    if (pager && !flat) {
-      const b = pages.current,
-        k = NAV.findIndex(n => n[0] === id);
-      if (!b) return;
-      const here = Math.abs(b.scrollLeft - k * b.clientWidth) < 2;
-      setActive(id);
-      if (here) {
-        if (!now) b.children[k].scrollTo({ top: 0, behavior: move });
-        return;
-      }
-      jump.current = still ? -1 : k;
-      b.scrollTo({ left: k * b.clientWidth, behavior: move });
-      return;
-    }
-    const el = document.getElementById("sec-" + id);
-    if (!el) return;
-    setActive(id);
-    wait(still ? 200 : 1300);
-    if (wide) {
-      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - bars.current.head - rem), behavior: move });
-      return;
-    }
-    settle(bar ? 1 : 2);
-    window.scrollTo({
-      top: Math.max(
-        0,
-        el.getBoundingClientRect().top + window.scrollY - (bar ? bars.current.pick : 0) - bars.current.nav - bars.current.safe + rem * 0.9
-      ),
-      behavior: move
-    });
-  };
-  // Puts the name of the substance at the top of the page.
-  const showHero = () => {
-    const el = hero.current;
-    if (!el) return;
-    const y = el.getBoundingClientRect().top;
-    if (wide) {
-      if (y < bars.current.top || y > window.innerHeight * 0.6)
-        window.scrollTo({ top: Math.max(0, y + window.scrollY - bars.current.top - rem * 4), behavior: "instant" });
-      return;
-    }
-    wait(300);
-    const b = bars.current,
-      seen = b.pick + b.nav + b.safe,
-      p = pager && pages.current && pages.current.children[0],
-      at = Math.max(0, p ? y - p.getBoundingClientRect().top + p.scrollTop - seen : y + window.scrollY - seen),
-      far1 = at > b.mast * 0.5;
-    if (p) {
-      pages.current.scrollTo({ left: 0, behavior: "instant" });
-      p.scrollTop = far1 ? at : 0;
-    } else window.scrollTo({ top: far1 ? at : 0, behavior: "instant" });
-    settle(far1 ? 1 : 0);
-  };
   // Opens a substance. keep (arrows) stays at the section being read, so entries can be flipped through; to names a section; otherwise its
   // name is shown.
   const open = useFn((id, o) => {
     o = o || {};
     if (!byId(id)) return;
-    const r = hero.current && hero.current.getBoundingClientRect(),
-      gone = !r || r.bottom < (wide ? bars.current.top : 70) || r.left >= vw || r.right <= 0,
-      at = o.to ? o.to : o.keep && ex && gone ? (jump.current >= 0 ? NAV[jump.current][0] : active) : "",
+    const land = spot.turning(o),
       d = o.el && o.el.querySelector(".dish"),
       turnTo = it.choose(id);
     if (d && !calm() && document.startViewTransition) {
@@ -228,37 +125,12 @@ function App() {
       },
       () => {
         if (d) d.style.viewTransitionName = "";
-        if (pager && pages.current)
-          Array.from(pages.current.children).forEach((p, i) => {
-            if (i || !o.keep || gone) p.scrollTop = o.dir ? Math.min(p.scrollTop, bars.current.mast) : 0;
-          });
-        if (at) goTo(at, true, false, !!o.dir);
-        else if (!o.keep || gone || !ex) showHero();
-        if (o.dir) freshen(o.dir);
+        land();
         if (!ex) rescue();
       },
       d ? "pick" : o.dir ? "plain" : ex ? "step" : "mode"
     );
   });
-  // Flipping through substances: the new page comes up under the bars at once, without holding back the next tap.
-  const freshen = dir => {
-    if (calm()) return;
-    const w = wide
-      ? document.querySelectorAll(".main>:not(.bar)")
-      : pager && pages.current
-        ? [pages.current.children[Math.round(pages.current.scrollLeft / pages.current.clientWidth)].firstChild]
-        : document.querySelectorAll(".flow");
-    Array.from(w).forEach(x => {
-      if (x && x.animate)
-        x.animate(
-          [
-            { opacity: 0.15, transform: pager ? "translateX(" + dir * 22 + "px)" : "translateY(8px)" },
-            { opacity: 1, transform: "none" }
-          ],
-          { duration: 300, easing: "cubic-bezier(.22,.8,.28,1)" }
-        );
-    });
-  };
   const openId = useFn(id => open(id)),
     flip1 = useFn(() => flip());
   // The arrows walk the list as filtered; if that leaves nowhere to go, they walk the whole list.
@@ -271,59 +143,18 @@ function App() {
   });
   // Each tab remembers where it was being read; choosing it again goes to the top. Anything open over the page closes with it.
   // before() changes the state together with the tab, after() runs when the movement is over.
-  const toTop = () => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    settle(0);
-  };
-  const leave = () => {
-    const b = pages.current;
-    spots.current[mode] = {
-      id: selId,
-      y: window.scrollY,
-      left: b ? b.scrollLeft / b.clientWidth : -1,
-      tops: b ? Array.from(b.children).map(p => p.scrollTop) : null,
-      at: Object.assign({}, reading.current)
-    };
-  };
-  const resume = m => {
-    const g = spots.current[m],
-      b = m === "explore" && pages.current;
-    if (!g || (m === "explore" && g.id !== it.want.current) || !!b !== !!g.tops) {
-      toTop();
-      return;
-    }
-    wait(250);
-    if (b) {
-      b.scrollTo({ left: Math.round(g.left) * b.clientWidth, behavior: "instant" });
-      Array.from(b.children).forEach((p, i) => {
-        p.scrollTop = g.tops[i];
-      });
-      settle(g.tops[Math.round(g.left)] > bars.current.mast * 0.5 ? 1 : 0);
-    } else {
-      const s = m === "explore" && g.at.id && document.getElementById("sec-" + g.at.id),
-        r = s && s.getBoundingClientRect(),
-        y = r && g.y > 0 ? Math.max(0, window.scrollY + r.top + g.at.f * r.height - readLine(bars.current, wide, rem)) : g.y;
-      window.scrollTo({ top: y, behavior: "instant" });
-      settle(y > bars.current.mast * 0.5 ? 1 : 0);
-    }
-  };
   const go = useFn((m, before, after) => {
     if (zoom) unzoom(true);
     if (m === mode) {
       if (before) before();
       if (panel) hide(true);
-      window.scrollTo({ top: 0, behavior: calm() ? "instant" : "smooth" });
-      if (pager && ex && pages.current) {
-        goTo("look", true);
-        const p = pages.current.children[0];
-        p.scrollTo({ top: 0, behavior: calm() ? "instant" : "smooth" });
-      }
+      spot.up();
       if (after) after();
       return;
     }
     const a = MODES.findIndex(x => x[0] === mode),
       b = MODES.findIndex(x => x[0] === m);
-    leave();
+    spot.leave();
     morph(
       () => {
         if (before) before();
@@ -332,8 +163,8 @@ function App() {
         drop();
       },
       () => {
-        if (before) toTop();
-        else resume(m);
+        if (before) spot.toTop();
+        else spot.resume(m);
         rescue();
       },
       !wide && horiz ? (b > a ? "next" : "prev") : "mode"
@@ -342,16 +173,6 @@ function App() {
     });
   });
 
-  useEffect(() => {
-    const b = PLACE.back;
-    if (!b) return;
-    PLACE.back = null;
-    if (pager && ex) goTo(NAV.some(n => n[0] === b.at.id) ? b.at.id : "look", true);
-    else {
-      spots.current[mode] = { id: selId, y: b.y, left: -1, tops: null, at: b.at };
-      resume(mode);
-    }
-  }, []);
   // The opening (js/intro.js) waits for the app and then makes way. Its Emergency button may be pressed before the app is there.
   useEffect(() => {
     const sos = () => {
@@ -364,15 +185,11 @@ function App() {
     return () => window.removeEventListener("opening:sos", sos);
   }, []);
   useEffect(() => {
-    PLACE.now = () => ({
-      mode,
-      selId,
-      mixIds,
-      cmp: { a: cmp.a, b: cmp.b, dose: cmp.dose, own: cmp.own },
-      chose: it.chose.current,
-      y: pager && ex ? 1 : window.scrollY,
-      at: Object.assign({}, reading.current)
-    });
+    PLACE.now = () =>
+      Object.assign(
+        { mode, selId, mixIds, cmp: { a: cmp.a, b: cmp.b, dose: cmp.dose, own: cmp.own }, chose: it.chose.current },
+        spot.here()
+      );
   });
 
   /* Compare */
@@ -505,7 +322,6 @@ function App() {
   });
   useEffect(() => {
     if (wide && panel && panel.id === "find") drop();
-    settle(0);
   }, [wide]);
   useEffect(() => {
     const f = () => {};
@@ -518,35 +334,6 @@ function App() {
     else if (panel && !panel.out) hide();
     else if (!ex) go("explore");
     else return false;
-  });
-
-  /* Where the reader is on the page: the heights of the bars, the section being read, the bars tucking away while reading down, the
-     pages swiped sideways, and the marker under the section names. All of it is in js/ui/screen.js. */
-  usePlace({
-    wide,
-    mode,
-    ex,
-    pager,
-    rem,
-    vw,
-    lang,
-    size: prefs.size,
-    selId,
-    active,
-    root,
-    top,
-    chrome,
-    nav,
-    pages,
-    bars,
-    turn,
-    hold,
-    asked,
-    reading,
-    jump,
-    setTuck,
-    setActive,
-    setFar
   });
 
   /* Pieces */
@@ -582,7 +369,7 @@ function App() {
   });
   const picker = h(Picker, { u, sub, id: selId, lang, main, ring: tn.c, onOpen: () => show("find") });
   const arrows = h(Arrows, { u, onStep: step });
-  const tabs = h(SectionTabs, { u, inner: nav, label: main, active, onGo: goTo });
+  const tabs = h(SectionTabs, { u, inner: spot.nav, label: main, active: spot.active, onGo: spot.goTo });
   const part = {
     look: () =>
       h(
@@ -591,7 +378,7 @@ function App() {
         h(Rules, { u, open: prefs.rules, onToggle: drawHero }),
         h(
           "header",
-          { className: "hero", ref: hero, style: { "--len": len } },
+          { className: "hero", ref: spot.hero, style: { "--len": len } },
           h("div", { className: "stain", key: selId, "aria-hidden": true }),
           h(Hero, Object.assign({ saved, onSave: flip1, onCompare: toCompare, onMix: toMix, onBrowse: browse, onZoom: enlarge }, shared))
         ),
@@ -674,7 +461,7 @@ function App() {
         (snug ? " snug" : "") +
         (pager && ex ? " pager" : "") +
         (ex ? " stained" : " bare") +
-        (tuck && !wide ? " tuck-" + tuck : ""),
+        (spot.tuck && !wide ? " tuck-" + spot.tuck : ""),
       style: {
         "--main": mainW.toFixed(1) + "rem",
         "--c": tn.c,
@@ -708,7 +495,7 @@ function App() {
           null,
           h(
             "header",
-            { className: "top", ref: top },
+            { className: "top", ref: spot.top },
             h(
               "div",
               { className: "top-in" },
@@ -742,10 +529,10 @@ function App() {
             "header",
             {
               className: "chrome",
-              ref: chrome,
+              ref: spot.chrome,
               onFocus: e => {
-                if (tuck && e.target.matches && e.target.matches(":focus-visible") && !e.target.closest(".nav"))
-                  setTuck(e.target.closest(".mast") ? 0 : 1);
+                if (spot.tuck && e.target.matches && e.target.matches(":focus-visible") && !e.target.closest(".nav"))
+                  spot.setTuck(e.target.closest(".mast") ? 0 : 1);
               }
             },
             h("div", { className: "mast" }, h("p", { className: "brand" }, u.title), tools),
@@ -755,7 +542,7 @@ function App() {
           pager && ex
             ? h(
                 "main",
-                { id: "main", className: "pages", ref: pages, key: "pages" },
+                { id: "main", className: "pages", ref: spot.pages, key: "pages" },
                 NAV.map(n => h("div", { key: n[0], className: "page" }, h("div", { className: "page-in" }, safe(part[n[0]]()))))
               )
             : h(
@@ -850,6 +637,6 @@ function App() {
       ),
     zoom && h(Zoom, { sub, i: zoom.i, setI: enlarge, lang, u, out: zoom.out, onClose: unzoom }),
     h(Toast, { toast, onDone: hush }),
-    far && wide && ex && !panel && h(UpButton, { u })
+    spot.far && wide && ex && !panel && h(UpButton, { u })
   );
 }
