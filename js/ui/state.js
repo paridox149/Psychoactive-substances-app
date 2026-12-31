@@ -14,12 +14,12 @@
 
    Where the reader is on the page has its owner in js/ui/screen.js: usePlace. Which of the four tabs is open is kept by App() itself.
 
-   Something new to remember goes to the owner of its subject, with a named way to change it. What one part of the page needs only while it is
-   on screen, such as whether a box is unfolded, stays in that part. */
+   Something new to remember goes to the owner of its subject, with a named way to change it. What one part of the page needs only while
+   it is on screen, such as whether a box is unfolded, stays in that part. */
 
 /* ===== Settings =====
-   prefs: the settings as stored. theme: "dark" or "light", decided from the setting, the device and paper. put(p): changes some of them; p is
-   the part that changes, or a function that gets the settings and returns that part. keep(id, on): saves a substance or lets it go. */
+   prefs: the settings as stored. theme: "dark" or "light", decided from the setting, the device and paper. put(p): changes some of them; p
+   is the part that changes, or a function that gets the settings and returns that part. keep(id, on): saves a substance or lets it go. */
 function usePrefs() {
   const [prefs, setPrefs] = useState(PREFS),
     night = useNight(),
@@ -84,8 +84,8 @@ function useSearch() {
 }
 
 /* ===== What is open over the page =====
-   panel: null or { id, for, about, out }. id: find, ask, pick, set or emg. for: what an answer in "ask" is for, a or b (compare) or with (a pair).
-   about: the substance Emergency assumes, "" for none. zoom: null or { i, out }, i being the form of the specimen shown.
+   panel: null or { id, for, about, out }. id: find, ask, pick, set or emg. for: what an answer in "ask" is for, a or b (compare) or with
+   (a pair). about: the substance Emergency assumes, "" for none. zoom: null or { i, out }, i being the form of the specimen shown.
    out plays the closing movement; then the panel or the drawing goes.
 
    show(id, more): opens a panel. hide(now): closes it, at once if now is true; gone() runs when it has gone. drop(): it goes together with
@@ -130,8 +130,8 @@ function useLayers(gone) {
 }
 
 /* ===== The phone's Back button =====
-   It closes what is open, then returns to Explore, and only then leaves. Each open layer has its own entry in the browser's history, which says
-   nothing about the substance. Skipped inside a frame, where the history is another page's.
+   It closes what is open, then returns to Explore, and only then leaves. Each open layer has its own entry in the browser's history, which
+   says nothing about the substance. Skipped inside a frame, where the history is another page's.
    layers: how many are open. close(): closes the topmost one, and answers false when there was none. */
 function useBackKey(layers, close) {
   const lvl = useRef((history.state && history.state.guide) || 0);
@@ -162,8 +162,8 @@ function useBackKey(layers, close) {
 }
 
 /* ===== The substance on the page =====
-   at: { id, recent, dose, riskDose } and what was chosen on the page of this substance alone (UNASKED). recent: the ones read before, the latest
-   first. The dose of the effects and of the risks is kept from one substance to the next; the rest starts afresh with each.
+   at: { id, recent, dose, riskDose } and what was chosen on the page of this substance alone (UNASKED). recent: the ones read before, the
+   latest first. The dose of the effects and of the risks is kept from one substance to the next; the rest starts afresh with each.
 
    Choosing and showing are two moments, because the page may still be moving. choose(id) notes what is wanted and returns the function
    that puts it on the page. want.current: the one chosen last. chose.current: whether the reader has chosen one at all; before that the
@@ -223,8 +223,8 @@ function useCompare() {
 }
 
 /* ===== The list in Mix: at most MIX_MAX, each once =====
-   has(id), fits(id): is it in the list, and could it be. put(list): another list. back(was, all): undoes a change; what was added since then
-   stays, unless all is true. */
+   has(id), fits(id): is it in the list, and could it be. put(list): another list. back(was, all): undoes a change; what was added since
+   then stays, unless all is true. */
 function useMix() {
   const [ids, setIds] = useState(PLACE.mixIds || []),
     has = id => ids.indexOf(id) >= 0;

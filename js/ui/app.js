@@ -1,12 +1,12 @@
 /* ===== The app =====
    App() is the guide itself: it brings the parts together, says what happens when the reader chooses something, and draws the result.
 
-   It remembers only which tab is open. Everything else has one owner, which alone changes it: the settings, the message, the finders, what is
-   open over the page, the substance, Compare and Mix in js/ui/state.js; where the reader is on the page in js/ui/screen.js. What touches several
-   of them at once, such as opening a substance, is a function in here that asks each of them.
+   It remembers only which tab is open. Everything else has one owner, which alone changes it: the settings, the message, the finders,
+   what is open over the page, the substance, Compare and Mix in js/ui/state.js; where the reader is on the page in js/ui/screen.js. What
+   touches several of them at once, such as opening a substance, is a function in here that asks each of them.
 
-   The lists the app is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. What the bars look like is
-   in js/ui/chrome.js. */
+   The lists the app is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. What the bars look like
+   is in js/ui/chrome.js. */
 function App() {
   const { prefs, theme, put, keep } = usePrefs(),
     { toast, say, hush } = useToast(),

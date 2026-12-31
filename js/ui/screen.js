@@ -1,7 +1,7 @@
 /* ===== Where the page is =====
-   Everything about the reader's place on the page: how tall the bars are, which section counts as the one being read, the bars tucking away
-   while reading down, the pages swiped sideways, holding the same lines on screen when the phone is turned or the text size changes, going to
-   a section, and remembering where each tab was being read.
+   Everything about the reader's place on the page: how tall the bars are, which section counts as the one being read, the bars tucking
+   away while reading down, the pages swiped sideways, holding the same lines on screen when the phone is turned or the text size changes,
+   going to a section, and remembering where each tab was being read.
 
    usePlace(o) owns all of it. It is one hook so that these parts keep running in the order they always have. App() tells it in `o` how the
    page is laid out and what is on it, and gets back what the page needs to draw itself and the few things that can be done to the place.
@@ -14,8 +14,8 @@ function readLine(b, wide, rem) {
   return from + Math.max(rem * (wide ? 3 : 5), (window.innerHeight - from) * 0.24);
 }
 
-/* o: wide, pager (a phone with one page per section), rem, vw, lang, size, mode, ex (the tab Explore is open), selId, want (the substance chosen
-   last, from useSubstance), root.
+/* o: wide, pager (a phone with one page per section), rem, vw, lang, size, mode, ex (the tab Explore is open), selId, want (the substance
+   chosen last, from useSubstance), root.
 
    What comes back. To draw: active (the section being read), tuck (how far the bars are away: 0 not, 1 the first row, 2 both), far (read a
    long way down), and the elements this file measures: top, chrome, nav, pages, hero.
@@ -135,8 +135,8 @@ function usePlace(o) {
     } else window.scrollTo({ top: far1 ? at : 0, behavior: "instant" });
     settle(far1 ? 1 : 0);
   };
-  // Another substance comes up. Asked before the page changes; the function it returns runs once the new one is there. to names a section to go
-  // to; keep stays at the section being read, unless the name of the substance is still in view; dir is the direction of the arrow.
+  // Another substance comes up. Asked before the page changes; the function it returns runs once the new one is there. to names a section
+  // to go to; keep stays at the section being read, unless the name of the substance is still in view; dir is the arrow's direction.
   const turning = ({ to, keep, dir }) => {
     const r = hero.current && hero.current.getBoundingClientRect(),
       gone = !r || r.bottom < (wide ? bars.current.top : 70) || r.left >= vw || r.right <= 0,

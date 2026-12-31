@@ -1,5 +1,6 @@
 # History
 
+- 6.13, December 2026. The code of the app keeps everything it remembers with one owner for each subject: `js/ui/state.js` is new, and `js/ui/screen.js` holds all that moves the page. Nothing looks or works differently.
 - 6.12, December 2026. On phones and tablets every button and tab is at least 44px high, also with small text, and the search field has text of at least 16px.
 - 6.11.1, December 2026. Psilocybin: a warning about rare, sudden heart problems, and three sources for it.
 - 6.11, December 2026. The code of the app's frame, `js/ui/app.js`, is split into four files by subject: `app.js`, `shell.js`, `screen.js`, `chrome.js`. Nothing looks or works differently.
