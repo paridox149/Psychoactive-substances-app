@@ -47,7 +47,8 @@ jobs:
           - tests: sideways
           - tests: keys,site,places
           - tests: behave
-          - tests: behave2,offline
+          - tests: behave2
+          - tests: offline
           - tests: lint
           - tests: collide
           - tests: axe,contrast
@@ -56,11 +57,15 @@ jobs:
           - tests: backdrop
             parts: scroll,still
           - tests: backdrop
-            parts: flash,read
+            parts: flash
+          - tests: backdrop
+            parts: read
           - tests: backdrop
             parts: hands
-          - tests: webkit,firefox
-            browsers: webkit firefox
+          - tests: webkit
+            browsers: webkit
+          - tests: firefox
+            browsers: firefox
           - tests: opening
             browsers: chromium webkit firefox
     steps:
