@@ -57,8 +57,8 @@ const UI = {
     viewNote:
       "The short view folds the pictures, charts, pharmacology, metrics and sources. A tap opens each one. Dangers, the emergency button and dangerous mixes stay visible.",
     setNote:
-      "Settings and saved substances stay on this device only. What you open is never recorded: the recent list is gone once the page closes.",
-    setNoteTmp: "This browser does not let the page store anything. Settings and saved substances last until you close it.",
+      "Settings, saved substances and your medicines stay on this device only. What you open is never recorded: the recent list is gone once the page closes.",
+    setNoteTmp: "This browser does not let the page store anything. Settings, saved substances and your medicines last until you close it.",
     savedTmp: "Saved until you close this page",
     savedGone: "Saved substances removed",
     savedHint: "Tap Save on a substance to keep it at hand.",
@@ -67,6 +67,21 @@ const UI = {
     savedT: "Saved substances",
     savedNone: "None yet. Tap Save on a substance to keep it at hand.",
     savedClear: "Remove all",
+    medsT: "My medicines",
+    medsNone: "None yet. Choose what you take, and every substance page starts with the warnings for mixing it with your medicines.",
+    medsAdd: "Add my medicines",
+    medsChange: "Change my medicines",
+    medsClear: "Remove all",
+    medsGone: "Your medicines were removed",
+    medsOn: "Every substance page now starts with the warnings for your medicines",
+    medsNote:
+      "Choose what you take. Only the medicines in this list can be checked: if yours is missing, that does not mean that mixing it is safe.",
+    medsKept: "The list stays on this device, and anyone who uses it can see it.",
+    medsMiss: "Not in this list:",
+    medsCard: "With your medicines",
+    medsSelf: "{x} is one of your medicines.",
+    medsStop:
+      "Do not stop or skip a prescribed medicine to make a mix safer. Stopping some of them suddenly is dangerous. Talk to a doctor or pharmacist.",
     keysT: "Keyboard",
     keyFind: "Search",
     keyStep: "Previous or next substance",
@@ -338,8 +353,8 @@ const UI = {
     viewNote:
       "A visão resumida recolhe imagens, gráficos, farmacologia, métricas e fontes. Um toque abre cada parte. Perigos, o botão de emergência e misturas perigosas continuam visíveis.",
     setNote:
-      "Ajustes e substâncias salvas ficam só neste aparelho. O que você abre nunca é registrado: a lista de recentes some quando a página é fechada.",
-    setNoteTmp: "Este navegador não deixa a página guardar nada. Ajustes e substâncias salvas duram até você fechá-la.",
+      "Ajustes, substâncias salvas e seus remédios ficam só neste aparelho. O que você abre nunca é registrado: a lista de recentes some quando a página é fechada.",
+    setNoteTmp: "Este navegador não deixa a página guardar nada. Ajustes, substâncias salvas e seus remédios duram até você fechá-la.",
     savedTmp: "Salva até você fechar a página",
     savedGone: "Substâncias salvas removidas",
     savedHint: "Toque em Salvar em uma substância para deixá-la à mão.",
@@ -348,6 +363,22 @@ const UI = {
     savedT: "Substâncias salvas",
     savedNone: "Nenhuma ainda. Toque em Salvar em uma substância para deixá-la à mão.",
     savedClear: "Remover todas",
+    medsT: "Meus remédios",
+    medsNone:
+      "Nenhum ainda. Escolha o que você toma, e cada página de substância começa com os avisos sobre a mistura com os seus remédios.",
+    medsAdd: "Adicionar meus remédios",
+    medsChange: "Alterar meus remédios",
+    medsClear: "Remover todos",
+    medsGone: "Seus remédios foram removidos",
+    medsOn: "Cada página de substância agora começa com os avisos sobre os seus remédios",
+    medsNote:
+      "Escolha o que você toma. Só os remédios desta lista podem ser verificados: se o seu não está aqui, isso não significa que a mistura é segura.",
+    medsKept: "A lista fica neste aparelho, e quem o usar pode vê-la.",
+    medsMiss: "Não está nesta lista:",
+    medsCard: "Com os seus remédios",
+    medsSelf: "{x} é um dos seus remédios.",
+    medsStop:
+      "Não pare nem pule um remédio receitado para deixar uma mistura mais segura. Parar alguns deles de repente é perigoso. Fale com um médico ou farmacêutico.",
     keysT: "Teclado",
     keyFind: "Buscar",
     keyStep: "Substância anterior ou próxima",

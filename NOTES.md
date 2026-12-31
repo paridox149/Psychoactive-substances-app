@@ -15,7 +15,7 @@ it points back here.
 - "Nothing found" and "nobody has looked" are different claims and stay apart (kind `none` and `unknown`).
 - The version goes up with every round of changes: `node tools/version.mjs 6.6 "What changed."` writes it everywhere in the files. The title
   of the Claude artifact is set when it is updated.
-- Nothing the reader looks up is stored. Only settings and what is saved on purpose stay, on the device, under the key
+- Nothing the reader looks up is stored. Only settings and what is saved on purpose (substances, "My medicines") stay, on the device, under the key
   `psychoactive-guide`. Keep that key and its field names, or readers lose their settings.
 - In the vertical layout the page never moves sideways. Nothing may be wider than the screen.
 
@@ -25,7 +25,7 @@ it points back here.
 | --- | --- |
 | one substance: texts, doses, side effects, timeline, sources, reagent tests, long-term harm | `data/substances/<id>.js` |
 | metrics, groups, cross-tolerance | `data/shared.js` |
-| prescription medicines (only for mixes) | `data/medicines.js` |
+| prescription medicines (only for mixes); what can go on the list "My medicines" (`MY_MEDICINES`) | `data/medicines.js` |
 | emergency signs, steps, numbers, recovery position | `data/emergency.js` |
 | words of the interface | `js/text.js` (`UI.en`, `UI.pt`) |
 | verdicts of combinations | `js/combinations.js` |
@@ -42,10 +42,11 @@ it points back here.
 | what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
+| "My medicines": the warnings at the top of every substance page, with the sources of its one sentence of advice | `Medicines` in `js/ui/explore.js`; the panel to choose them: `"meds"` in `js/ui/app.js` |
 | the short view: which sections fold, and what of them stays | `fold()` in `js/ui/app.js`; `folded` in `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
 | what the app does when the reader chooses something, the keyboard, and how the parts are put together | `js/ui/app.js` |
-| what the app remembers: settings and saved substances, message, finders, open panel, Back button, substance, Compare, Mix | `js/ui/state.js` |
+| what the app remembers: settings, saved substances and medicines, message, finders, open panel, Back button, substance, Compare, Mix | `js/ui/state.js` |
 | the lists the app is built on, and the screen given when something breaks | `js/ui/shell.js` |
 | where the reader is on the page: heights of the bars, the section being read, swiped pages, going to a place and back | `js/ui/screen.js` |
 | what the bars look like, the message at the foot, the button back to the top | `js/ui/chrome.js` |

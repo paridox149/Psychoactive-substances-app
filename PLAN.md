@@ -36,8 +36,10 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [ ] 6. **Guided emergency (M).** One large instruction per screen, with yes/no questions such as "Do they wake up?". The call button always
   stays in view, and the full list stays one tap away. Same steps as today, no new medical advice.
 - [ ] 7. **Practice mode (M).** Short scenarios that train those steps. Clearly marked as practice, so nobody mistakes it for the real thing.
-- [ ] 8. **My medicines (M).** Chosen once from the medicines the guide knows (`data/medicines.js`, plus those among the 50); every page then
-  shows their warnings first. Kept on the device only, easy to remove, and mentioned in the note about what is stored.
+- [x] 8. **My medicines (M).** Done. Chosen once, in Settings or under Mixing, from the 5 groups of medicines the guide knows and the 17
+  substances of the guide that are also medicines. Every substance page then shows what the guide says about each of them, under the emergency
+  button, the worst first and never folded. A pair without data reads "Unresearched", and a medicine the guide does not have is named as
+  missing. Kept on the device only. Mix, Compare and Durations do not use the list.
 - [x] 9. **Smarter search (M).** Done in 6.6. Before, it found nothing for: ketmine, coccaine, mdna, psylocybin, heroine; ritalin, vicodin, sertraline,
   ssri, antidepressant; alcohol xanax, weed and lsd; overdose, cant wake up, breathing, naloxone, bad trip, half-life. It forgives typing
   mistakes, opens Mix for two names, opens Emergency for words of danger, and finds the medicines and the parts of a page. It never guesses
@@ -72,8 +74,8 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 ## Order
 
 1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16), the two phone fixes (17, 18), plain
-   words (14), the short view (12).
-2. 6, 7, 8, 11, 13, 15.
+   words (14), the short view (12), my medicines (8).
+2. 6, 7, 11, 13, 15.
 
 The order may change with what the owner says.
 

@@ -162,9 +162,11 @@ option{background:var(--s1);color:var(--t1)}
 .lvg-b span:nth-of-type(1){flex:1;color:var(--lv)} .lvg-b small{font-size:.97rem;color:var(--t2);font-variant-numeric:tabular-nums} .lvg-b .chev{color:var(--t3)}
 .lvg-c{padding:.15rem 0 .9rem}
 .mix{list-style:none;margin-top:.4rem}
-.mix-b{width:100%;display:grid;grid-template-columns:1.45rem minmax(0,1fr);overflow-wrap:anywhere;gap:.7rem;padding:.7rem .35rem;border-radius:.75rem;transition:background .2s}
+.mix-b,.med-r{width:100%;display:grid;grid-template-columns:1.45rem minmax(0,1fr);overflow-wrap:anywhere;gap:.7rem;padding:.7rem .35rem;border-radius:.75rem;transition:background .2s}
 .mix li+li{border-top:1px solid var(--line)}
 .mix-b[aria-pressed="true"]{background:var(--s2)} @media (hover:hover){ .mix-b:hover{background:var(--hov)} }
+/* The reader's own medicines: a frame in the colour of the worst verdict */
+.meds{margin-top:.75rem;border:1.5px solid var(--lv)} .meds .med-r{padding-inline:0;border-radius:0} .meds .note{margin-top:.5rem} .meds .link{margin-top:.25rem}
 .lv{width:1.45rem;height:1.45rem;flex:none;color:var(--lv)}
 .mix-n{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .7rem;font-weight:700;line-height:1.35}
 .mix-n em{font-style:normal;color:var(--lv);font-size:.94rem} .mix-r{display:block;color:var(--t2);font-size:.95rem;line-height:1.42}

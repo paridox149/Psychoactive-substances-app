@@ -385,7 +385,47 @@ function Verdict({ a, b, lang, u, showMech }) {
       )
   );
 }
-const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, showMech, setShowMech, open, third, ask }) {
+/* What the guide says about this substance with each medicine on the reader's own list, the worst first. It stands above everything else that
+   is about the substance, is never folded, and says "Unresearched" where the guide knows nothing. The advice not to stop a medicine rests on
+   https://www.nhs.uk/medicines/antidepressants/, https://medlineplus.gov/ency/patientinstructions/000570.htm and, for benzodiazepines,
+   https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class */
+const Medicines = React.memo(function Medicines({ sub, lang, u, meds, onChange }) {
+  const pool = allEntities(),
+    seen = new Set(),
+    rows = meds
+      .filter(id => id !== sub.id)
+      .map(id => ({ id, c: comboFor(sub.id, id, pool) }))
+      .map(r => ({ id: r.id, l: lvlOf(r.c.lvl), t: r.c[lang] }))
+      .sort((a, b) => LEVELS.indexOf(a.l) - LEVELS.indexOf(b.l));
+  return h(
+    "section",
+    { className: "card meds", "aria-label": u.medsCard, style: { "--lv": rows.length ? lvVar(rows[0].l) : "var(--line-3)" } },
+    h("h2", { className: "h3" }, u.medsCard),
+    rows.length > 0 &&
+      h(
+        "ul",
+        { className: "mix" },
+        rows.map(r =>
+          h(
+            "li",
+            { key: r.id, className: "med-r", style: { "--lv": lvVar(r.l) } },
+            h(LevelIcon, { l: r.l }),
+            h(
+              "div",
+              null,
+              h("p", { className: "mix-n" }, short(entById(r.id), lang), h("em", null, COMBO_LEVELS[r.l][lang])),
+              h("p", { className: "mix-r" }, marked(r.t, lang, seen))
+            )
+          )
+        )
+      ),
+    rows.length < meds.length && h("p", { className: "note" }, put1(u.medsSelf, short(sub, lang))),
+    rows.length > 1 && h("p", { className: "note" }, u.mixMany),
+    h("p", { className: "note" }, u.medsStop),
+    h("button", { type: "button", className: "link", onClick: onChange }, u.medsChange)
+  );
+});
+const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, showMech, setShowMech, open, third, ask, onMeds }) {
   const box = useSmoothHeight(sub.id + mixWith + showMech + lang, sub.id + lang),
     card = useRef(null),
     grp = xtolFor(sub.id),
@@ -460,6 +500,7 @@ const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, s
           h(Icon, { n: "search" }),
           h("span", null, other ? short(sub, lang) + " + " + short(other, lang) : u.comboPick)
         ),
+        onMeds && h("button", { type: "button", className: "link", onClick: onMeds }, h(Icon, { n: "plus" }), u.medsAdd),
         h(
           "div",
           { ref: box },

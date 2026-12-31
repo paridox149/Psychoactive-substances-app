@@ -49,7 +49,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, search, terms, code, spelling, sideways, behave, behave2, keys, plain, short, site, places, offline |
+| `node tools/run.mjs` | the quick round: check, changes, search, terms, code, spelling, sideways, behave, behave2, keys, plain, short, meds, site, places, offline |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, backdrop, webkit, firefox, opening |
 | `node tools/run.mjs outside` | sources and tripsit |
 | `node tools/run.mjs lint,axe` | only the ones named |
@@ -65,6 +65,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | keys | keyboard only: every stop in view, with a whole ring, and the focus after actions |
 | plain | a tap on a technical term opens its explanation beside it, inside the screen, and what closes it; every term of two whole pages |
 | short | the short view keeps every danger of every substance in sight, in both languages, and what it folds opens and says the same as the full view |
+| meds | every substance page begins with the verdict on each of the reader's medicines, the same as in Mix, the worst first; choosing, removing, undoing, and what is stored |
 | site | a missing or broken file is named, and one more substance needs one file and one line |
 | places | the emergency numbers of each country, for every substance, in both languages |
 | offline | everything opens without internet, the emergency part for every substance; a new version arrives by itself, and a failed one does no harm. Uses the small server in `serve.mjs`; groups can be named: `node tools/offline.mjs . without,update` |

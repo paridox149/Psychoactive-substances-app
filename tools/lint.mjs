@@ -1,16 +1,16 @@
 // Walks every substance and every mode and looks for what is wider than the screen, cut text, labels outside their box and buttons too low
 // for a finger.
 //   node tools/lint.mjs [page] ['[{"w":390,"lang":"pt","size":2,"lay":"v","theme":"dark","mobile":true}]']
-import { launch, phone, PREF, target } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target } from "./lib.mjs";
 const CASES = [
   { w: 320, lang: "pt", size: 2 },
   { w: 390, lang: "en", size: 2 },
   { w: 320, lang: "pt", size: 0 },
   { w: 390, lang: "pt", size: 6 },
-  { w: 360, lang: "pt", size: 6, short: true },
+  { w: 360, lang: "pt", size: 6, short: true, meds: MINE },
   { w: 390, lang: "pt", size: 2, lay: "h" },
   { w: 844, h: 390, lang: "pt", size: 2 },
-  { w: 1280, h: 800, lang: "pt", size: 2, lay: "h", mobile: false },
+  { w: 1280, h: 800, lang: "pt", size: 2, lay: "h", mobile: false, meds: MINE },
   { w: 1440, h: 900, lang: "en", size: 2, lay: "v", mobile: false }
 ];
 const file = target(process.argv[2]),
@@ -106,6 +106,7 @@ for (const c of cases) {
       motion: false,
       rules: true,
       short: !!c.short,
+      meds: c.meds || [],
       detail: "all"
     })
   });
@@ -156,7 +157,7 @@ for (const c of cases) {
   await tab(3);
   add(await page.evaluate(check), "durations");
   await tab(0);
-  for (const s of [".tool-set", ".sos", ".hero-d"].concat(c.mobile !== false ? [".pick"] : [])) {
+  for (const s of [".tool-set", ".sos", ".hero-d"].concat(c.mobile !== false ? [".pick"] : []).concat(c.meds ? [".meds .link"] : [])) {
     await page.evaluate(s => document.querySelector(s).click(), s);
     await page.waitForTimeout(250);
     add(await page.evaluate(check), s);

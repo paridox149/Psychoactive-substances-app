@@ -1,13 +1,13 @@
 // Do any two texts overlap, or a text and a picture or button, on any screen? Bars that content scrolls under are their own layer.
 //   node tools/collide.mjs [page] ['[{"w":360,"lang":"pt","size":2}]'] [every nth substance]
-import { launch, phone, PREF, target } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target } from "./lib.mjs";
 const CASES = [
   { w: 360, lang: "pt", size: 2 },
   { w: 390, lang: "en", size: 6 },
-  { w: 360, lang: "pt", size: 6, short: true },
+  { w: 360, lang: "pt", size: 6, short: true, meds: MINE },
   { w: 390, lang: "pt", size: 2, lay: "h" },
   { w: 844, h: 390, lang: "pt", size: 2 },
-  { w: 1280, lang: "en", size: 2 }
+  { w: 1280, lang: "en", size: 2, meds: MINE }
 ];
 const file = target(process.argv[2]),
   cases = process.argv[3] ? JSON.parse(process.argv[3]) : CASES,
@@ -112,6 +112,7 @@ for (const c of cases) {
       motion: false,
       rules: true,
       short: !!c.short,
+      meds: c.meds || [],
       detail: c.detail || ""
     })
   });
@@ -197,7 +198,7 @@ for (const c of cases) {
   await tab(3);
   await add("durations");
   await tab(0);
-  for (const s of [".tool-set", m ? ".tab-emg" : ".tool-emg", ".hero-d"].concat(m ? [".pick"] : [])) {
+  for (const s of [".tool-set", m ? ".tab-emg" : ".tool-emg", ".hero-d"].concat(m ? [".pick"] : []).concat(c.meds ? [".meds .link"] : [])) {
     await page.evaluate(s => document.querySelector(s).click(), s);
     await page.waitForTimeout(250);
     await add(s);

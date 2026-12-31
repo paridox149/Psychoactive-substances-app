@@ -1,5 +1,5 @@
 // Accessibility rules (WCAG 2.2 AA and good practice) on every screen, by axe-core.   node tools/axe.mjs [page]
-import { launch, phone, PREF, target, axeSource } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target, axeSource } from "./lib.mjs";
 const file = target(process.argv[2]),
   src = axeSource();
 const b = await launch();
@@ -10,7 +10,7 @@ for (const c of [
   { w: 1440, h: 900, mobile: false, theme: "dark" },
   { w: 1440, h: 900, mobile: false, theme: "light" }
 ]) {
-  const { ctx, page } = await phone(b, { ...c, dpr: 1, file, prefs: PREF({ theme: c.theme, motion: false, lang: "pt" }) });
+  const { ctx, page } = await phone(b, { ...c, dpr: 1, file, prefs: PREF({ theme: c.theme, motion: false, lang: "pt", meds: MINE }) });
   await page.waitForTimeout(500);
   await page.evaluate(src);
   const run = async where => {
@@ -66,7 +66,8 @@ for (const c of [
   for (const [n, s] of [
     ["settings", ".tool-set"],
     ["emergency", ".sos"],
-    ["enlarged", ".hero-d"]
+    ["enlarged", ".hero-d"],
+    ["medicines", ".meds .link"]
   ]) {
     await page.evaluate(s => document.querySelector(s).click(), s);
     await page.waitForTimeout(300);
