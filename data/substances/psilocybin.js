@@ -192,6 +192,18 @@ substance({
         "Paralisia temporária",
         "Algumas espécies que crescem em madeira podem deixar os músculos fracos por horas, às vezes até o dia seguinte. Ao menos um paciente precisou de aparelho para respirar. Dificuldade para engolir ou respirar é emergência."
       ]
+    },
+    {
+      l: "123",
+      d: 1,
+      en: [
+        "Sudden heart problems",
+        "A few people, one of them 18 years old, had a heart attack, a dangerous heart rhythm or sudden weakness of the heart muscle after these mushrooms. Such reports are rare. Chest pain, fainting or trouble breathing is an emergency."
+      ],
+      pt: [
+        "Problemas cardíacos súbitos",
+        "Algumas pessoas, uma delas com 18 anos, tiveram infarto, arritmia perigosa ou fraqueza súbita do músculo do coração depois desses cogumelos. Esses relatos são raros. Dor no peito, desmaio ou falta de ar é emergência."
+      ]
     }
   ],
   timeUnit: "h",
@@ -266,8 +278,8 @@ substance({
       ref: "Silvester et al. (2026) — Clinical Toxicology",
       url: "https://doi.org/10.1080/15563650.2026.2640196",
       desc: {
-        en: "Three patients with temporary paralysis, one of them on a breathing machine",
-        pt: "Três pacientes com paralisia temporária, um deles com aparelho para respirar"
+        en: "Three patients with temporary paralysis: one on a breathing machine, another with sudden weakness of the heart muscle",
+        pt: "Três pacientes com paralisia temporária: um com aparelho para respirar, outro com fraqueza súbita do músculo do coração"
       }
     },
     {
@@ -292,6 +304,30 @@ substance({
       desc: {
         en: "Fatal case with acute kidney injury; species not named, LSD and alcohol also taken",
         pt: "Caso fatal com lesão aguda dos rins; espécie não informada, LSD e álcool também usados"
+      }
+    },
+    {
+      ref: "Borowiak et al. (1998) — Clinical Toxicology",
+      url: "https://doi.org/10.3109/15563659809162584",
+      desc: {
+        en: "Heart attack and disturbed heart rhythm in an 18-year-old",
+        pt: "Infarto e arritmia em um jovem de 18 anos"
+      }
+    },
+    {
+      ref: "Kotts et al. (2022) — BMJ Case Reports",
+      url: "https://doi.org/10.1136/bcr-2021-245863",
+      desc: {
+        en: "Sudden weakness of the heart muscle, with fluid in the lungs",
+        pt: "Fraqueza súbita do músculo do coração, com líquido nos pulmões"
+      }
+    },
+    {
+      ref: "Bae et al. (2023) — Cureus",
+      url: "https://doi.org/10.7759/cureus.38669",
+      desc: {
+        en: "Cardiac arrest; the patient also took a stimulant medicine and had an iron disorder",
+        pt: "Parada cardíaca; o paciente também tomava um remédio estimulante e tinha uma doença do ferro"
       }
     }
   ]

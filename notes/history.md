@@ -1,5 +1,7 @@
 # History
 
+- 6.11.1, December 2026. Psilocybin: a warning about rare, sudden heart problems, and three sources for it.
+- 6.11, December 2026. The code of the app's frame, `js/ui/app.js`, is split into four files by subject: `app.js`, `shell.js`, `screen.js`, `chrome.js`. Nothing looks or works differently.
 - 6.10, December 2026. Safety texts checked against current official sources. A pair of substances without evidence reads "Unresearched",
   never "Low risk". Fentanyl names its levels (medical, street, overdose) instead of amounts. Emergency lists its sources with the date they
   were checked, calls for help first in every group, and has Canada's poison centre. Warning about medetomidine and xylazine on five opioid
