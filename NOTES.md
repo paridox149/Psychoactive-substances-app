@@ -40,7 +40,7 @@ it points back here.
 | what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
 | "Ask the guide": the box and its rows | `js/ui/question.js` |
 | "Ask the guide": which answer fits a typed question | `js/ask.js` |
-| "Ask the guide": the prepared answers, and the names of their sources | `data/answers/<id>.js`, `data/answers/sources.js` |
+| "Ask the guide": the prepared answers of one substance, with their sources | `data/answers/<id>.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |

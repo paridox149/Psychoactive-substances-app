@@ -48,8 +48,8 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
   is tapped: the address does not change while reading, because what is opened is never recorded.
 
 - [ ] 19. **Ask the guide (L).** A question box on the page of a substance. It shows answers that were prepared beforehand, each with its sources
-  and how well it is supported, and says so when there is none. Approved on 26 December 2026 as a preview for psilocybin. The box and its 39
-  answers are built; the other 49 substances only after the owner approves the preview. How it works: [notes/ask.md](notes/ask.md).
+  and how well it is supported, and says so when there is none. The box and 39 answers for psilocybin are built and approved by the
+  owner on 31 December 2026, together with answers for the other 49 substances, which follow. How it works: [notes/ask.md](notes/ask.md).
 
 ### Reading and accessibility
 

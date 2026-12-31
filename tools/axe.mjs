@@ -77,6 +77,7 @@ for (const c of [
   await page.evaluate(() => document.querySelector('.item[data-id="psilocybin"]').click());
   await page.waitForTimeout(300);
   await page.evaluate(() => document.querySelector(".ask-go").click());
+  await page.waitForSelector(".ask-q");
   await page.waitForTimeout(300);
   await run("ask");
   for (const q of ["nausea", "overdose", "suicide", "lithium", "zzzz"]) {

@@ -1,6 +1,20 @@
 /* ===== Ask the guide =====
    The row on a substance's page that opens the question box, and the box. askGuide (js/ask.js) says what fits the words that were typed;
-   here it becomes rows. What is typed stays in this box and is gone when it closes. */
+   here it becomes rows. What is typed stays in this box and is gone when it closes.
+
+   The answers of a substance are loaded when its box is opened: all of them together would weigh more than the rest of the guide. index.html
+   names the files, which also lets sw.js keep them for use without internet. */
+const askHas = id => !!PREPARED[id] || !!document.querySelector('link[rel="answers"][href$="/' + id + '.js"]');
+function askLoad(id, done) {
+  const s = document.createElement("script");
+  s.src = "data/answers/" + id + ".js";
+  s.onload = () => done(true);
+  s.onerror = () => {
+    s.remove(); // so that it can be tried again
+    done(false);
+  };
+  document.head.append(s);
+}
 function AskRow({ sub, lang, u, onClick }) {
   return h(
     "button",
@@ -11,7 +25,7 @@ function AskRow({ sub, lang, u, onClick }) {
   );
 }
 // One prepared question; its answer unfolds. sos: the row to Emergency, for an answer about something that can become one.
-function Question({ x, first, sos, lang, u }) {
+function Question({ x, names, first, sos, lang, u }) {
   const [open, setOpen] = useState(!!first),
     was = useRef(open), // drawn once it was opened, so that 39 closed answers cost nothing
     sure = ASK_SURE[x.sure];
@@ -33,7 +47,7 @@ function Question({ x, first, sos, lang, u }) {
             "div",
             null,
             h("h3", { className: "h3" }, u.sources),
-            h(SourceList, { list: x.src.map(s => ({ ref: ASK_SOURCES[s], url: /^10\./.test(s) ? "https://doi.org/" + s : s })), lang })
+            h(SourceList, { list: x.src.map(s => ({ ref: names[s], url: /^10\./.test(s) ? "https://doi.org/" + s : s })), lang })
           )
         )
     )
@@ -42,16 +56,15 @@ function Question({ x, first, sos, lang, u }) {
 function Questions({ sub, lang, u, act }) {
   const [text, setText] = useState(""),
     [q, setQ] = useState(""), // the same once the reader pauses, so that nothing jumps while a word is being written
-    [, again] = useState(0),
     wrap = useRef(null),
     id = sub.id,
-    here = PREPARED[id] && typeof ASK_SOURCES === "object"; // both files arrive after the guide has opened
+    [state, setState] = useState(PREPARED[id] ? "here" : "loading");
   useEffect(() => {
-    if (here) return;
-    const f = () => again(n => n + 1);
-    document.addEventListener("load", f, true);
-    return () => document.removeEventListener("load", f, true);
-  }, [here]);
+    if (state !== "loading") return;
+    let on = true;
+    askLoad(id, ok => on && setState(ok && PREPARED[id] ? "here" : "lost"));
+    return () => (on = false);
+  }, [state]);
   useEffect(() => {
     const t = setTimeout(() => setQ(text), 350);
     return () => clearTimeout(t);
@@ -61,7 +74,13 @@ function Questions({ sub, lang, u, act }) {
     const l = wrap.current && wrap.current.querySelector(".list");
     if (l) l.scrollTop = 0;
   }, [q]);
-  if (!here) return h("p", { className: "note", role: "status" }, u.askLate);
+  if (state !== "here")
+    return h(
+      "div",
+      { className: "none" },
+      h("p", { role: "status" }, state === "lost" ? u.askLost : u.askWait),
+      state === "lost" && h("button", { type: "button", className: "btn-t", onClick: () => setState("loading") }, u.askAgain)
+    );
 
   const r = askGuide(id, q, lang),
     list = PREPARED[id].list,
@@ -78,7 +97,7 @@ function Questions({ sub, lang, u, act }) {
     sos = r.danger ? null : rows({ danger: true }).first,
     none = !!r.q && !r.hits.length && !top.first.length && !parts.first.length;
   const head = t => h("li", { className: "list-h" }, t),
-    item = (x, first) => h(Question, { key: r.q + x.id, x, first, sos, lang, u }),
+    item = (x, first) => h(Question, { key: r.q + x.id, x, names: PREPARED[id].names, first, sos, lang, u }),
     pick = ids => ids.map(n => list.find(x => x.id === n)),
     terms = [splitName(sub.name.en)[0].toLowerCase()].concat(lang === "en" ? r.key.slice(0, 4) : []).join(" "); // PubMed reads English only
   // Go on the keyboard: at once, and on to the first row, which also puts the keyboard of a phone away.

@@ -390,7 +390,7 @@ function App() {
           h("span", null, u.emgTitle),
           h("i", { className: "chev-r" }, h(Icon, { n: "right" }))
         ),
-        ASK_HAS.indexOf(selId) >= 0 && h(AskRow, Object.assign({ onClick: question }, shared)),
+        askHas(selId) && h(AskRow, Object.assign({ onClick: question }, shared)),
         h(Appearance, Object.assign({ onZoom: enlarge }, shared))
       ),
     fx: () => h(Effects, Object.assign({ dose, setDose: it.setDose, detail, setDetail: setAll }, shared)),

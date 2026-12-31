@@ -400,8 +400,23 @@ await group("ask", {}, async T => {
     ),
     "Emergency stands above it"
   );
+  const loaded = () => T.ev(() => typeof PREPARED === "object" && Object.keys(PREPARED).join());
+  ok((await loaded()) === "", "no answers are loaded before a box is opened", await loaded());
+  await T.ev(() => {
+    document.head.append = s => {
+      s.src = "data/answers/missing.js";
+      Element.prototype.append.call(document.head, s);
+    };
+  });
   await open();
-  ok((await T.ev(() => document.querySelectorAll(".ask-q").length)) === 39, "every prepared question can be read without typing");
+  ok(/did not load/.test(await said()), "answers that do not arrive: it says so", await said());
+  await T.ev(() => delete document.head.append);
+  T.page.errs.length = 0; // the browser's own note about the missing file
+  await T.click(".sheet .none .btn-t");
+  ok(
+    (await T.ev(() => document.querySelectorAll(".ask-q").length)) === 39,
+    "trying again works, and every question can be read without typing"
+  );
   await T.click(".ask-q .fold-b", 2);
   ok(
     await T.ev(() => {

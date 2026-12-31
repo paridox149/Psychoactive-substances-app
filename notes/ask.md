@@ -18,13 +18,23 @@ Rules:
   Portuguese guide only the name of the substance is sent.
 - A slip that was put right is shown ("Read as"). A name that was not understood is named beside a mix.
 - "Breathing" alone never leads to the answer about walls that seem to breathe (`ASK_BODY` in `js/ask.js`). "Does it help with …" is a question
-  about an effect, every other "help" is a call for help (`ASK_HELP`).
-- An answer: 60 to 110 words, no dose in figures, no advice on combining, never milder than the page. Compare it with the abstracts of its
-  sources before it goes in. The fields are explained at the top of `js/ask.js`.
+  about an effect, every other "help" is a call for help (`helpsWith`). Another substance counts only when its whole name was typed
+  (`askNamed`): "É perigoso?" is not ecstasy.
+- The answers of a substance are loaded when its box is opened. The browser takes no notice of `<link rel="answers">` in `index.html`; `sw.js`
+  does, so they are kept for use without internet, and so do the tools.
 
-A new substance: `data/answers/<id>.js`, the names of its sources in `data/answers/sources.js`, a line in `index.html`, and its id in `ASK_HAS`
-(`js/ask.js`), which puts the row on its page. The files load after the guide has started, before the backgrounds. One file is about 66 KB
-(24 KB compressed), so 50 of them need another way of loading: decide that before the second one.
+## Answers for another substance
 
-`node tools/ask.mjs` tests the answers and about 130 typed questions; `--ask psilocybin "does it raise blood pressure"` shows how a question is
-read. When a question leads to the wrong answer, add it to the cases in that file first. `node tools/behave.mjs . ask` tests the box.
+1. Read the entry in `data/substances/<id>.js`. Choose 25 to 40 questions people really ask: effects, body, difficult moments, dangers,
+   what is sold, afterwards, research. A group of `ASK_GROUPS` without a question is not shown; add one when none fits.
+2. Search PubMed for each. Write 60 to 110 words with one tier, no dose in figures, no advice on combining, never milder than the page. Where
+   the answer describes something that can become an emergency: `sos: true`.
+3. Compare every sentence with the abstract of its source a second time. In the first set this found errors in 9 of 38 drafts. Before writing
+   that no harm is documented, search for the organ itself. What the page itself lacks or gets wrong goes to the owner, not into the page.
+4. `data/answers/<id>.js` with its own `names`, and a line in `index.html`, which puts the row on the page. `data/answers/psilocybin.js` is the
+   model; the fields are explained at the top of `js/ask.js`.
+5. `tools/ask/<id>.txt`: at least 60 questions as people type them, in both languages, some of them not covered.
+6. `node tools/ask.mjs`, `node tools/check.mjs`, `node tools/spelling.mjs`. Then `node tools/ask.mjs --ask <id> "…"` for a few questions, also
+   about danger, suicide and other substances, and read which lines of the page and which mixes it shows.
+
+When a question leads to the wrong answer, add it to `tools/ask/<id>.txt` first. `node tools/behave.mjs . ask` tests the box.

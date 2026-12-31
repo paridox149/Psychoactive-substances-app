@@ -136,6 +136,8 @@ export const GROUPS = {
         if (await h.count(".pick")) await h.tap(".pick");
         await h.tap('.sheet .item[data-id="psilocybin"], .side .item[data-id="psilocybin"]');
         await h.tap(".ask-go");
+        await h.page.waitForSelector(".ask-q"); // its answers are loaded when it opens
+        await h.rest();
       },
       scroll: ".sheet .list"
     },

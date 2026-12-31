@@ -166,6 +166,7 @@ for (const c of cases) {
   await page.evaluate(() => document.querySelector('.item[data-id="psilocybin"]').click());
   await page.waitForTimeout(250);
   await page.evaluate(() => document.querySelector(".ask-go").click());
+  await page.waitForSelector(".ask-q");
   await page.waitForTimeout(250);
   add(await page.evaluate(check), "ask");
   for (const q of ["nausea", "overdose lithium", "zzzz"]) {

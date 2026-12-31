@@ -3,18 +3,17 @@
    is written here by a machine: a reader only ever sees text that was prepared and checked, or is told that there is none. The question is
    read on the device and never stored. No drawing in this file; try it with   node tools/ask.mjs --ask psilocybin "your question"
 
-   prepared(id, {checked, list}): the answers for one substance. checked is the day the sources were last read. Each answer has
+   prepared(id, {checked, names, list}): the answers for one substance. checked is the day the sources were last read. names: the sources,
+   {DOI: "Author et al. (year) — Journal"}, or a web address where there is no DOI. Each answer has
      id      its own short name
      about   its group, see ASK_GROUPS
      q       the question, {en, pt}
      ask     other ways to ask it, {en, pt}, separated by |. Not shown; capitals, accents, plurals and small slips do not matter
      a       the answer, {en, pt}, about 60 to 110 words. It never says anything milder than the page does
      sure    how well it is supported, see ASK_SURE
-     src     its sources: a DOI, or a web address where there is none. Their names are in data/answers/sources.js
+     src     its sources, as they stand in names
      sos     true when the answer describes something that can become an emergency: the way to Emergency is then shown with it */
 const PREPARED = {};
-// The substances with a file in data/answers/. The files arrive after the guide has opened, and the page must know before that.
-const ASK_HAS = ["psilocybin"];
 function prepared(id, d) {
   PREPARED[id] = d;
 }
@@ -59,9 +58,6 @@ const ASK_LIGHT = new Set(
 );
 // "He is not breathing" is about a body, "walls breathing" is not: alone, these lead only to answers about danger.
 const ASK_BODY = new Set(split1("breath|breathe|breathes|breathing|respira|respirar|respiram|respirando|respiracao"));
-// "Does it help with depression?" asks about an effect. The search reads "help" as a call for help, and in any other form it stays one.
-const ASK_HELP =
-  /^((?:does|can|could|will|would) (?:it|psilocybin|microdosing|(?:magic )?(?:mush|sh)rooms?)) help\b|^((?:(?:a |o |os )?(?:psilocibina|microdose|cogumelos?) )?)ajudam?(?= (?:quem|contra|a \w+[ai]r)\b)/;
 // "How long" is one idea, and "tempo" alone is another.
 const askWords = t =>
   wordsOf(
@@ -121,11 +117,22 @@ function askReady(id) {
     seen = {};
   docs.forEach(d => new Set([...d.first, ...d.rest]).forEach(w => (seen[w] = (seen[w] || 0) + (d.first.has(w) ? 1 : 0.5))));
   const weigh = w => Math.log(1 + docs.length / (seen[w] || 0.5)) * (ASK_LIGHT.has(w) ? 0.25 : 1);
-  return (ASK_READY[id] = { docs, clean, whole, weigh, words: Object.keys(seen) });
+  return (ASK_READY[id] = { docs, own, clean, whole, weigh, words: Object.keys(seen) });
 }
 // The word as the answers spell it, with its accents.
 const spelling = (id, lang, w) =>
   PREPARED[id].list.flatMap(x => (x.ask[lang] + " " + x.q[lang]).match(/[\p{L}\d]+/gu)).find(v => plain(v) === w) || w;
+// "Does it help with depression?" asks about an effect. The search reads "help" as a call for help, and in any other form it stays one: the
+// question must begin with the substance as the one who helps. Gives the question without that word, or null.
+function helpsWith(q, id) {
+  const w = wordsOf(plain(q)),
+    it = x => /^(it|microdos\w+|psychedelics?|psicodelicos?)$/.test(x) || askReady(id).own.has(x);
+  let i = /^(does|can|could|will|would|a|o|os|as)$/.test(w[0]) ? 1 : 0;
+  while (w[i] && it(w[i])) i++;
+  const en = i > 1 && w[i] === "help" && /^(does|can|could|will|would)$/.test(w[0]),
+    pt = /^ajudam?$/.test(w[i]) && (/^(quem|contra)$/.test(w[i + 1]) || (w[i + 1] === "a" && /[ai]r$/.test(w[i + 2])));
+  return en || pt ? w.filter((_, j) => j !== i).join(" ") : null;
+}
 // The substances and medicines a question names in full: for each name, the ids it may stand for ("antidepressant" is three). The search also
 // completes the last word (boa: Boa noite, Cinderela) and reads a lone E as ecstasy; "É perigoso?" means neither. One letter counts only at
 // the end, after "with".
@@ -168,7 +175,8 @@ function askGuide(id, text, lang) {
     };
   if (!q || !byId(id)) return r;
   const read = readQuery(q, lang);
-  r.danger = read.danger && (!ASK_HELP.test(plain(q)) || readQuery(plain(q).replace(ASK_HELP, "$1$2"), lang).danger);
+  const calm = helpsWith(q, id);
+  r.danger = read.danger && (calm === null || readQuery(calm, lang).danger);
   r.crisis = read.crisis;
   if (r.crisis) return r;
   // "Passei mal" is no question about MAL
