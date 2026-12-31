@@ -3,8 +3,11 @@
 // Per-category emergency response: overdose/crisis signs + first actions. Offline-critical content.
 // One action per line, in the order someone would do them. Keep it that way: this is read
 // by a frightened person on a phone, at night, with one hand.
+// The call for help is the first line of every group (js/check.js looks). Watching over someone never replaces it.
+// src: where the steps come from, by their names in EMG_SRC.
 var EMERGENCY = {
   opioid: {
+    src: ["cdcNaloxone", "samhsa", "ahaSpecial", "cdcMedetomidine"],
     signs: {
       en: [
         "Slow, shallow or stopped breathing",
@@ -22,21 +25,22 @@ var EMERGENCY = {
     actions: {
       en: [
         "Call emergency services now, phone on speaker",
-        "Give naloxone (Narcan) right away if you have it; repeat every 2–3 min if no response",
+        "Give naloxone (Narcan) right away if you have it; repeat every 2–3 min until they breathe normally. The aim is breathing, not waking up: sedatives mixed into the opioid can keep them asleep",
         "Not breathing, gasping or very slow breaths: CPR with rescue breaths. Can’t give breaths? Compressions only",
         "Breathing normally but won’t wake: recovery position; keep checking the breathing",
-        "Stay until help arrives, even if they wake up: naloxone wears off in 30–90 min and the overdose can return. Nobody coming? Watch them for at least 4 hours"
+        "Stay until help arrives, even if they wake up: naloxone wears off in 30–90 min and the overdose can return. If they refuse help or none can come, stay for at least 4 hours after the last dose of naloxone, and call again if the breathing slows"
       ],
       pt: [
         "Ligue 192 (SAMU) agora, com o celular no viva-voz",
-        "Dê naloxona (Narcan) imediatamente, se tiver; repita a cada 2–3 min se não houver resposta",
+        "Dê naloxona (Narcan) imediatamente, se tiver; repita a cada 2–3 min até a respiração voltar ao normal. O objetivo é respirar, não acordar: sedativos misturados ao opioide podem manter a pessoa dormindo",
         "Não respira, só puxa o ar às vezes ou respira muito devagar: RCP com boca a boca. Não consegue soprar? Só compressões",
         "Respira normalmente, mas não acorda: posição de recuperação; vigie a respiração",
-        "Fique até a ajuda chegar, mesmo que a pessoa acorde: o efeito da naloxona passa em 30–90 min e a overdose pode voltar. Ninguém vem? Vigie por no mínimo 4 horas"
+        "Fique até a ajuda chegar, mesmo que a pessoa acorde: o efeito da naloxona passa em 30–90 min e a overdose pode voltar. Se ela recusar ajuda ou ninguém puder vir, fique por no mínimo 4 horas depois da última dose de naloxona e ligue de novo se a respiração ficar lenta"
       ]
     }
   },
   ibogaine: {
+    src: ["litjens"],
     signs: {
       en: ["Fainting, collapse, palpitations or chest pain, even days later", "Seizure", "Won’t wake up, or only gasping"],
       pt: ["Desmaio, colapso, palpitação ou dor no peito, mesmo dias depois", "Convulsão", "Não acorda ou só puxa o ar às vezes"]
@@ -57,6 +61,7 @@ var EMERGENCY = {
     }
   },
   dissociative: {
+    src: ["hseKetamine"],
     signs: {
       en: [
         "Cannot be woken, or breathing is slow or irregular",
@@ -73,20 +78,21 @@ var EMERGENCY = {
     },
     actions: {
       en: [
-        "Can’t be woken, or breathing is slow or odd: call emergency services now",
-        "Recovery position if breathing normally; keep the airway clear",
+        "Can’t be woken, slow or odd breathing, a seizure, chest pain or severe confusion: call emergency services now",
+        "Recovery position if breathing normally; keep the airway clear. Not breathing normally: CPR",
         "Quiet, dim room; one calm person stays with them",
         "Do not leave them alone, near water, stairs or traffic"
       ],
       pt: [
-        "Não acorda, ou a respiração está lenta ou estranha: ligue 192 (SAMU) agora",
-        "Posição de recuperação se respira normalmente; mantenha as vias aéreas livres",
+        "Não acorda, respiração lenta ou estranha, convulsão, dor no peito ou confusão grave: ligue 192 (SAMU) agora",
+        "Posição de recuperação se respira normalmente; mantenha as vias aéreas livres. Não respira normalmente: RCP",
         "Ambiente calmo e com pouca luz; uma pessoa tranquila fica junto",
         "Não deixe sozinha, nem perto de água, escadas ou trânsito"
       ]
     }
   },
   poisoning: {
+    src: ["mlPoison", "cdcAmatoxin"],
     signs: {
       en: [
         "Persistent vomiting, diarrhoea, severe stomach cramps",
@@ -104,7 +110,7 @@ var EMERGENCY = {
     actions: {
       en: [
         "Get medical care now, even if symptoms are mild or gone. Call emergency services for drowsiness, confusion, seizure or trouble breathing",
-        "Call the poison line now: Brazil 0800 722 6001, US 1-800-222-1222, Portugal 800 250 250",
+        "Call the poison line now: Brazil 0800 722 6001, US 1-800-222-1222, Canada 1-844-764-7669, Portugal 800 250 250",
         "Nothing to eat or drink unless the poison line says so; never make them vomit. Drowsy: recovery position",
         "Keep a sample, or a photo, of what was eaten for the hospital"
       ],
@@ -117,6 +123,7 @@ var EMERGENCY = {
     }
   },
   empathogen: {
+    src: ["hseMdma", "niosh", "ahaSpecial", "mlSerotonin"],
     signs: {
       en: [
         "Very high temperature, skin drenched in sweat or hot and dry, cramps",
@@ -134,19 +141,20 @@ var EMERGENCY = {
     actions: {
       en: [
         "Call emergency services for overheating, seizures, confusion, collapse or irregular heartbeat",
-        "Get them somewhere cool, stop dancing, loosen clothes, cool water on the skin",
+        "Get them somewhere cool and stop all activity. Very hot: outer clothes off, cold wet cloths or ice on the head, neck, armpits and groin, and fan them",
         "Sips of water only if fully awake. Headache, confusion or vomiting after a lot of water: no more water, call emergency services",
         "Stay with them and keep them still"
       ],
       pt: [
         "Ligue 192 (SAMU) em caso de superaquecimento, convulsão, confusão, desmaio ou batimento irregular",
-        "Leve a um lugar fresco, pare de dançar, afrouxe as roupas, água fresca na pele",
+        "Leve a um lugar fresco e pare toda atividade. Muito quente: tire as roupas de fora, ponha panos frios e molhados ou gelo na cabeça, no pescoço, nas axilas e na virilha, e abane a pessoa",
         "Goles de água só se a pessoa estiver bem acordada. Dor de cabeça, confusão ou vômito depois de muita água: pare a água e ligue 192 (SAMU)",
         "Fique junto e mantenha a pessoa em repouso"
       ]
     }
   },
   inhalant: {
+    src: ["rch", "waVsu"],
     signs: {
       en: [
         "Collapse or fainting, especially after a fright or sudden exertion",
@@ -164,19 +172,20 @@ var EMERGENCY = {
     actions: {
       en: [
         "Call emergency services now",
-        "Fresh air immediately. Do not startle, chase or shout at them — adrenaline is what stops the heart",
-        "Won’t wake and not breathing normally, or only gasping: CPR and an AED. Don’t stop to look for a pulse",
+        "Fresh air immediately, away from flames. Do not startle, chase or shout at them — adrenaline can stop a heart that solvents have made too sensitive",
+        "Won’t wake and not breathing normally, or only gasping: CPR and an AED, away from the fumes. Don’t stop to look for a pulse",
         "Recovery position if breathing normally"
       ],
       pt: [
         "Ligue 192 (SAMU) agora",
-        "Ar fresco imediatamente. Não assuste, não corra atrás nem grite com a pessoa — a adrenalina é o que para o coração",
-        "Não acorda e não respira normalmente, ou só puxa o ar às vezes: RCP e desfibrilador (DEA). Não perca tempo procurando o pulso",
+        "Ar fresco imediatamente, longe de chamas. Não assuste, não corra atrás nem grite com a pessoa — a adrenalina pode parar um coração que o solvente deixou sensível demais",
+        "Não acorda e não respira normalmente, ou só puxa o ar às vezes: RCP e desfibrilador (DEA), longe dos vapores. Não perca tempo procurando o pulso",
         "Posição de recuperação se respira normalmente"
       ]
     }
   },
   stimulant: {
+    src: ["ahaSpecial", "niosh", "ahaFirstAid"],
     signs: {
       en: [
         "Chest pain, or a racing or irregular heartbeat",
@@ -194,19 +203,20 @@ var EMERGENCY = {
     actions: {
       en: [
         "Call emergency services for chest pain, seizure, overheating, collapse, confusion or stroke signs",
-        "Cool them down: shade, fewer clothes, cool water on the skin",
+        "Very hot: cool them down fast. Shade, outer clothes off, cold wet cloths or ice on the head, neck, armpits and groin, and fan them",
         "Quiet, calm surroundings; stop any further use",
         "Sips of water only if fully awake and not vomiting"
       ],
       pt: [
         "Ligue 192 (SAMU) em caso de dor no peito, convulsão, superaquecimento, desmaio, confusão ou sinais de AVC",
-        "Resfrie a pessoa: sombra, menos roupa, água fresca na pele",
+        "Muito quente: resfrie rápido. Sombra, roupas de fora tiradas, panos frios e molhados ou gelo na cabeça, no pescoço, nas axilas e na virilha, e abane a pessoa",
         "Ambiente calmo e silencioso; pare qualquer uso",
         "Goles de água só se a pessoa estiver bem acordada e sem vomitar"
       ]
     }
   },
   psychedelic: {
+    src: ["hseTrip", "mlSerotonin"],
     signs: {
       en: [
         "Panic that will not settle, or trying to run or climb",
@@ -223,20 +233,21 @@ var EMERGENCY = {
     },
     actions: {
       en: [
+        "Call emergency services for high fever, rigidity, seizures, chest pain, collapse, or if they can’t be woken (serotonin syndrome is a medical emergency)",
         "Calm voice, dim light, somewhere familiar; remind them it is the drug and it will pass",
         "One trusted person stays; move them away from water, traffic, balconies and stairs",
-        "Do not argue with what they are seeing, and do not restrain them unless they are about to be hurt",
-        "Call emergency services for high fever, rigidity, seizures, chest pain, collapse, or if they can’t be woken (serotonin syndrome is a medical emergency)"
+        "Do not argue with what they are seeing, and do not restrain them unless they are about to be hurt"
       ],
       pt: [
+        "Ligue 192 (SAMU) em caso de febre alta, rigidez, convulsão, dor no peito, desmaio ou se a pessoa não acordar (síndrome serotoninérgica é emergência médica)",
         "Voz calma, pouca luz, lugar conhecido; lembre que é a droga e vai passar",
         "Uma pessoa de confiança fica junto; afaste de água, trânsito, sacadas e escadas",
-        "Não discuta com o que a pessoa está vendo, e não a contenha a não ser que vá se machucar",
-        "Ligue 192 (SAMU) em caso de febre alta, rigidez, convulsão, dor no peito, desmaio ou se a pessoa não acordar (síndrome serotoninérgica é emergência médica)"
+        "Não discuta com o que a pessoa está vendo, e não a contenha a não ser que vá se machucar"
       ]
     }
   },
   cannabinoid: {
+    src: ["cdcSynthetic"],
     signs: {
       en: [
         "Fainting, or a racing or irregular heartbeat",
@@ -253,20 +264,21 @@ var EMERGENCY = {
     },
     actions: {
       en: [
+        "Call emergency services for chest pain, seizure, collapse, severe confusion, or if they can’t be woken (more likely with synthetics)",
         "Sit or lie them down somewhere quiet; slow breathing together",
-        "Reassure them: the panic passes, and it is not dangerous on its own",
-        "Faint or vomiting: lie them on their side; nothing by mouth until fully awake",
-        "Call emergency services for chest pain, seizure, collapse, or if they can’t be woken (more likely with synthetics)"
+        "Reassure them: the panic passes. Chest pain or fainting is not “just panic”",
+        "Faint or vomiting: lie them on their side; nothing by mouth until fully awake"
       ],
       pt: [
+        "Ligue 192 (SAMU) em caso de dor no peito, convulsão, colapso, confusão grave ou se a pessoa não acordar (mais comum com sintéticos)",
         "Sente ou deite a pessoa em lugar tranquilo; respirem devagar juntos",
-        "Tranquilize: o pânico passa, e por si só não é perigoso",
-        "Desmaio ou vômito: deite a pessoa de lado; nada pela boca até ela estar bem acordada",
-        "Ligue 192 (SAMU) em caso de dor no peito, convulsão, colapso ou se a pessoa não acordar (mais comum com sintéticos)"
+        "Tranquilize: o pânico passa. Dor no peito ou desmaio não são “só pânico”",
+        "Desmaio ou vômito: deite a pessoa de lado; nada pela boca até ela estar bem acordada"
       ]
     }
   },
   depressant: {
+    src: ["niaaa", "ahaFirstAid"],
     signs: {
       en: [
         "Cannot be woken by shouting and a firm shake",
@@ -297,6 +309,7 @@ var EMERGENCY = {
     }
   },
   deliriant: {
+    src: ["mlDatura"],
     signs: {
       en: [
         "Does not know where they are, or who you are",
@@ -333,8 +346,7 @@ var EMERGENCY = {
 /* ===== Emergency: numbers to call, signs and actions, a rhythm to follow, recovery position ===== */
 // [number, who answers, kind]. Shown for both languages; the reader's own country comes first, and in it the number for a medical emergency.
 // kind: "now" stays in view while the steps are read; "talk" is a crisis line, drawn apart from the numbers for a body in danger.
-// Checked in December 2026. 190: gov.br and Anatel, Ato 43.151. 188: Ministério da Saúde. 988: samhsa.gov (USA), 988.ca (Canada).
-// 1411: portugal.gov.pt and DECO PROteste. 116 123: samaritans.org, Ofcom (UK) and HSE (Ireland).
+// Where each number was looked up: CALL_SRC.
 const CALLS = {
   br: [
     ["192", "SAMU", "now"],
@@ -353,6 +365,7 @@ const CALLS = {
   us: [
     ["911", { en: "Emergency", pt: "Emergência" }, "now"],
     ["1-800-222-1222", { en: "Poison Help (US only)", pt: "Poison Help (intoxicação, só EUA)" }],
+    ["1-844-764-7669", { en: "Poison centre (Canada, not Québec)", pt: "Intoxicações (Canadá, exceto Québec)" }],
     [
       "988",
       { en: "Suicide and crisis line: call or text, 24\u00a0h", pt: "Crise e prevenção do suicídio: ligação ou SMS, 24\u00a0h" },
@@ -374,6 +387,181 @@ const CALLS = {
   ]
 };
 const PLACES = { br: { en: "Brazil", pt: "Brasil" }, us: { en: "USA and Canada", pt: "EUA e Canadá" }, eu: { en: "Europe", pt: "Europa" } };
+/* ===== Where the steps and the numbers come from ===== */
+// The day everything on this list was last read and compared with the texts above. Change it only after doing that again.
+const EMG_CHECKED = { en: "31 December 2026", pt: "31 de dezembro de 2026" };
+// The year is that of the page or of its last review.
+const EMG_SRC = {
+  ahaBls: {
+    ref: "American Heart Association (2025) — Adult Basic Life Support",
+    url: "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support-",
+    desc: {
+      en: "CPR: when to start, rate, depth, breaths, AED",
+      pt: "RCP: quando começar, ritmo, profundidade, ventilações, desfibrilador"
+    }
+  },
+  ahaSpecial: {
+    ref: "American Heart Association (2025) — Special Circumstances of Resuscitation",
+    url: "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+    desc: {
+      en: "Opioid overdose and naloxone; rapid cooling when stimulants overheat the body",
+      pt: "Overdose de opioides e naloxona; resfriamento rápido quando estimulantes superaquecem o corpo"
+    }
+  },
+  ahaFirstAid: {
+    ref: "American Heart Association and Red Cross (2024) — First Aid Guidelines",
+    url: "https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines",
+    desc: { en: "Recovery position, seizures, chest pain, stroke", pt: "Posição de recuperação, convulsões, dor no peito, AVC" }
+  },
+  cdcSeizure: {
+    ref: "CDC — First Aid for Seizures",
+    url: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+    desc: { en: "What to do and what not to do", pt: "O que fazer e o que não fazer" }
+  },
+  mlPoison: {
+    ref: "MedlinePlus (2025) — Poisoning first aid",
+    url: "https://medlineplus.gov/ency/article/007579.htm",
+    desc: { en: "No vomiting on purpose, nothing by mouth unless told so", pt: "Não provocar vômito, nada pela boca sem orientação" }
+  },
+  cdcNaloxone: {
+    ref: "CDC (2024) — About Naloxone",
+    url: "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html",
+    desc: {
+      en: "Wait 2 to 3 minutes between doses, stay until help arrives, no harm if it was not an opioid",
+      pt: "Espere 2 a 3 minutos entre as doses, fique até a ajuda chegar, não faz mal se não era opioide"
+    }
+  },
+  samhsa: {
+    ref: "SAMHSA (2023) — Overdose Prevention and Response Toolkit",
+    url: "https://store.samhsa.gov/sites/default/files/sma18-4742.pdf",
+    desc: {
+      en: "Naloxone lasts 30 to 90 minutes; at least 4 hours beside someone who declines care",
+      pt: "A naloxona dura de 30 a 90 minutos; no mínimo 4 horas junto de quem recusa atendimento"
+    }
+  },
+  cdcMedetomidine: {
+    ref: "CDC Health Alert Network (2026) — Medetomidine",
+    url: "https://www.cdc.gov/han/php/notices/han00527.html",
+    desc: {
+      en: "Naloxone does not reverse sedatives mixed into opioids: judge it by the breathing",
+      pt: "A naloxona não reverte sedativos misturados a opioides: observe a respiração"
+    }
+  },
+  litjens: {
+    ref: "Litjens and Brunt (2016) — Clinical Toxicology",
+    url: "https://doi.org/10.3109/15563650.2016.1138226",
+    desc: { en: "How toxic is ibogaine? Heart rhythm and deaths", pt: "Quão tóxica é a ibogaína? Ritmo cardíaco e mortes" }
+  },
+  hseKetamine: {
+    ref: "HSE Ireland (2025) — Reducing risks from ketamine",
+    url: "https://www.hse.ie/living-well/drugs/types/ketamine/reducing-harm/",
+    desc: { en: "When to call, and what to do until help arrives", pt: "Quando ligar e o que fazer até a ajuda chegar" }
+  },
+  hseMdma: {
+    ref: "HSE Ireland (2025) — Reducing risks from MDMA",
+    url: "https://www2.hse.ie/living-well/drugs/types/mdma/reducing-harm/",
+    desc: { en: "When to call, overheating, too much water", pt: "Quando ligar, superaquecimento, água demais" }
+  },
+  hseTrip: {
+    ref: "HSE Ireland (2025) — Challenging experiences",
+    url: "https://www.hse.ie/living-well/drugs/emergencies/challenging-experiences/",
+    desc: { en: "How to help someone who is panicking or confused", pt: "Como ajudar alguém em pânico ou confuso" }
+  },
+  hseEmergency: {
+    ref: "HSE Ireland (2026) — What to do in a drug emergency",
+    url: "https://www2.hse.ie/living-well/drugs/emergencies/what-to-do/",
+    desc: { en: "The first steps, whatever was taken", pt: "Os primeiros passos, seja qual for a substância" }
+  },
+  niosh: {
+    ref: "CDC, NIOSH (2026) — Heat-related Illnesses",
+    url: "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+    desc: { en: "Heat stroke: how to cool someone quickly", pt: "Insolação grave: como resfriar alguém rápido" }
+  },
+  mlSerotonin: {
+    ref: "MedlinePlus (2026) — Serotonin syndrome",
+    url: "https://medlineplus.gov/ency/article/007272.htm",
+    desc: { en: "Signs, and why it is an emergency", pt: "Sinais, e por que é uma emergência" }
+  },
+  rch: {
+    ref: "Royal Children’s Hospital Melbourne (2020) — Volatile substance use",
+    url: "https://www.rch.org.au/clinicalguide/guideline_index/inhalants_volatile_substance_use/",
+    desc: { en: "Solvents make the heart oversensitive to adrenaline", pt: "Solventes deixam o coração sensível demais à adrenalina" }
+  },
+  waVsu: {
+    ref: "Western Australia Mental Health Commission (2025) — Acute intoxication",
+    url: "https://vsu.mhc.wa.gov.au/about-vsu/intoxication/acute-intoxication",
+    desc: { en: "Fresh air, never chase or hold down someone who inhaled", pt: "Ar fresco, nunca correr atrás nem segurar quem inalou" }
+  },
+  cdcSynthetic: {
+    ref: "CDC — About Synthetic Cannabinoids",
+    url: "https://www.cdc.gov/nceh/hsb/chemicals/sc/About.html",
+    desc: { en: "Severe effects, and to seek help at once", pt: "Efeitos graves, e procurar ajuda imediatamente" }
+  },
+  niaaa: {
+    ref: "NIAAA (2023) — Understanding the Dangers of Alcohol Overdose",
+    url: "https://pubs.niaaa.nih.gov/publications/AlcoholOverdoseFactsheet/Overdosefact.pdf",
+    desc: {
+      en: "Do not let them sleep it off; no cold shower, coffee or walking",
+      pt: "Não deixar dormir para passar; nada de banho frio, café ou caminhada"
+    }
+  },
+  mlDatura: {
+    ref: "MedlinePlus (2025) — Jimsonweed poisoning",
+    url: "https://medlineplus.gov/ency/article/002881.htm",
+    desc: { en: "Signs, and what the medical team needs to know", pt: "Sinais, e o que a equipe médica precisa saber" }
+  },
+  cdcAmatoxin: {
+    ref: "CDC, MMWR (2026) — Mushroom poisoning with amatoxins",
+    url: "https://www.cdc.gov/mmwr/volumes/75/wr/mm7520a2.htm",
+    desc: {
+      en: "Vomiting that starts more than 6 hours after the meal can mean liver poisoning",
+      pt: "Vômito que começa mais de 6 horas depois da refeição pode ser intoxicação do fígado"
+    }
+  }
+};
+// Behind ANY_CASE, GENERAL, RECOVERY and the rhythm, so named under every substance.
+const EMG_SRC_ALL = ["hseEmergency", "ahaBls", "ahaFirstAid", "cdcSeizure", "cdcNaloxone", "mlPoison"];
+// The official page each number was compared with. None of the numbers was dialled.
+const CALL_SRC = [
+  { n: "192", ref: "Ministério da Saúde — SAMU 192", url: "https://www.gov.br/saude/pt-br/composicao/saes/samu-192" },
+  {
+    n: "193",
+    ref: "Governo do Paraná — Bombeiros 193",
+    url: "https://www.parana.pr.gov.br/servicos/Politicas-Publicas/Emergencia/Acionar-Corpo-de-Bombeiros-193-0A30a4rk"
+  },
+  { n: "190", ref: "gov.br — Polícia Militar 190", url: "https://www.gov.br/en/state-services/servico_estadual?id=19800" },
+  {
+    n: "0800 722 6001",
+    ref: "Agência Gov, Anvisa (2025) — Disque-Intoxicação",
+    url: "https://agenciagov.ebc.com.br/noticias/202510/anvisa-publica-edital-de-chamamento-internacional-para-aquisicao-de-antidoto-para-metanol"
+  },
+  {
+    n: "188",
+    ref: "Conass — CVV 188",
+    url: "https://www.conass.org.br/prevencao-ao-suicidio-conta-com-ligacao-gratuita-em-todo-pais/"
+  },
+  { n: "911", ref: "911.gov — Calling 911", url: "https://www.911.gov/calling-911" },
+  { n: "1-800-222-1222", ref: "HRSA — Poison Help", url: "https://poisonhelp.hrsa.gov/what-you-can-do" },
+  {
+    n: "1-844-764-7669",
+    ref: "Health Canada — 1-844 POISON-X",
+    url: "https://www.canada.ca/en/health-canada/news/2023/03/canada-launches-new-toll-free-1-844-poison-x-number-for-poison-centres.html"
+  },
+  { n: "988", ref: "SAMHSA — 988 (USA)", url: "https://www.samhsa.gov/mental-health/988/faqs" },
+  { n: "988", ref: "988.ca — 988 (Canada)", url: "https://988.ca/about" },
+  { n: "112", ref: "European Commission — 112", url: "https://digital-strategy.ec.europa.eu/en/policies/112" },
+  {
+    n: "800 250 250",
+    ref: "gov.pt — Linhas de apoio",
+    url: "https://www.gov.pt/guias/linhas-de-apoio-e-outros-contactos-uteis"
+  },
+  {
+    n: "1411",
+    ref: "Governo de Portugal — 1411",
+    url: "https://portugal.gov.pt/gc25/comunicacao/noticias/nova-linha-de-prevencao-do-suicidio-entra-em-funcionamento"
+  },
+  { n: "116 123", ref: "Samaritans — 116 123", url: "https://www.samaritans.org/how-we-can-help/contact-samaritan/" }
+];
 // True whatever was taken. Shown on its own when nobody knows, and under each
 // substance's own steps, because the person reading may have the wrong card open.
 const ANY_CASE = {

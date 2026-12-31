@@ -8,7 +8,7 @@ substance({
   unit: { en: "μg vaporized", pt: "μg vaporizado" },
   desc: {
     en: "A kappa-opioid receptor agonist from Salvia divinorum. Unique for its non-serotonergic mechanism. Produces extraordinarily brief but intensely dissociative and disorienting experiences.",
-    pt: "Agonista do receptor opioide kappa da Salvia divinorum. Único pelo mecanismo não-serotonérgico. Produz experiências extraordinariamente breves, mas intensamente dissociativas."
+    pt: "Agonista do receptor opioide kappa da Salvia divinorum. Único pelo mecanismo não-serotoninérgico. Produz experiências extraordinariamente breves, mas intensamente dissociativas."
   },
   look: {
     forms: [

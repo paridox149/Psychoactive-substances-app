@@ -16,8 +16,8 @@ substance({
       { k: "paste", c: "#d98f4e", en: "Orange waxy solid", pt: "Sólido ceroso laranja" },
       { k: "leaf", c: "#7d8a4e", en: "Changa herb blend", pt: "Mistura de ervas (changa)" }
     ],
-    en: "It ranges from white crystals to a yellow, orange or pinkish waxy powder that softens and sticks when warm. The smell is distinctive, like mothballs, plastic or new shoes. ‘Changa’ is DMT soaked into dried herbs and looks like a loose herbal mix with a faintly crystalline or sticky coating. It is also found in vape cartridges.",
-    pt: "Vai de cristais brancos a um pó ceroso amarelo, laranja ou rosado que amolece e gruda com o calor. O cheiro é característico, lembrando naftalina, plástico ou sapato novo. A “changa” é DMT impregnado em ervas secas e parece uma mistura solta de ervas com uma camada levemente cristalina ou pegajosa. Também é encontrado em cartuchos de vape.",
+    en: "It ranges from white crystals to a yellow, orange or pinkish waxy powder that softens and sticks when warm. ‘Changa’ is DMT soaked into dried herbs and looks like a loose herbal mix with a faintly crystalline or sticky coating. It is also found in vape cartridges.",
+    pt: "Vai de cristais brancos a um pó ceroso amarelo, laranja ou rosado que amolece e gruda com o calor. A “changa” é DMT impregnado em ervas secas e parece uma mistura solta de ervas com uma camada levemente cristalina ou pegajosa. Também é encontrado em cartuchos de vape.",
     warn: {
       en: "The colour comes from plant oils and impurities, not from strength. 5-MeO-DMT looks almost the same and is active at a fraction of the amount, so mixing them up can cause a serious overdose. Changa usually contains an MAOI plant: it lasts longer and is dangerous with antidepressants and stimulants.",
       pt: "A cor vem de óleos da planta e impurezas, não da força. O 5-MeO-DMT é quase idêntico na aparência e age com uma fração da quantidade, então confundir os dois pode causar uma overdose séria. A changa costuma ter uma planta com IMAO: dura mais e é perigosa com antidepressivos e estimulantes."

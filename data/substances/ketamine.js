@@ -16,8 +16,8 @@ substance({
       { k: "powder", c: "#f5f5f3", en: "White powder", pt: "Pó branco" },
       { k: "vial", c: "#e3f1f6", en: "Medical vial", pt: "Frasco hospitalar" }
     ],
-    en: "Street ketamine is a white to off-white powder or glassy, needle-like shards that look like crushed glass. Medical and veterinary ketamine is a clear, colourless liquid in small sealed vials. It has no strong smell, tastes bitter and slightly numbs the mouth or nose.",
-    pt: "A cetamina de rua é um pó de branco a esbranquiçado ou lascas vítreas em forma de agulha, que parecem vidro moído. A cetamina hospitalar e veterinária é um líquido transparente e incolor em pequenos frascos lacrados. Não tem cheiro forte, é amarga e adormece um pouco a boca ou o nariz.",
+    en: "Street ketamine is a white to off-white powder or glassy, needle-like shards that look like crushed glass. Medical and veterinary ketamine is a clear, colourless liquid in small sealed vials.",
+    pt: "A cetamina de rua é um pó de branco a esbranquiçado ou lascas vítreas em forma de agulha, que parecem vidro moído. A cetamina hospitalar e veterinária é um líquido transparente e incolor em pequenos frascos lacrados.",
     warn: {
       en: "It looks the same as cocaine, MDMA and several newer dissociatives that are stronger or last far longer. Powder sold as ketamine has been found to contain other drugs, including opioids.",
       pt: "Tem a mesma aparência da cocaína, do MDMA e de vários dissociativos novos, mais fortes ou muito mais duradouros. Já se encontraram outras drogas, inclusive opioides, em pó vendido como cetamina."

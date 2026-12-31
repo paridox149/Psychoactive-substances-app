@@ -286,6 +286,58 @@ const PROPS = {};
 // kind "none" = studied and nothing found. kind "unknown" = nobody has looked. Those are different claims and the app must not blur them.
 const CHRONIC = {};
 const LASTING = {};
+// Sedatives found mixed into illegal opioids. The same warning and the same sources stand on the page of every opioid that is sold on the
+// street as powder or fake pills. levels: the dose levels it is shown at, as in "l" of a side effect. Lab figures: notes/street-supply.md
+const hiddenSedatives = levels => [
+  {
+    l: levels,
+    d: 1,
+    en: [
+      "Hidden sedatives",
+      "Xylazine and medetomidine, sedatives made for animals, are mixed into street opioids, mostly together with fentanyl. They cause deep, long sleep, a slow heartbeat and low blood pressure. Naloxone does not reverse them. Give it anyway, because an opioid is nearly always there too. What counts is that the person breathes, not that they wake up."
+    ],
+    pt: [
+      "Sedativos escondidos",
+      "Xilazina e medetomidina, sedativos feitos para animais, são misturadas a opioides de rua, quase sempre junto com fentanil. Causam sono profundo e longo, batimento lento e pressão baixa. A naloxona não reverte o efeito delas. Dê mesmo assim, porque quase sempre há um opioide junto. O que importa é a pessoa respirar, não acordar."
+    ]
+  },
+  {
+    l: levels,
+    d: 1,
+    later: true, // not a matter of minutes, so Emergency leaves it out
+    en: [
+      "Hidden sedatives: withdrawal and wounds",
+      "Stopping medetomidine after regular use can bring severe withdrawal within hours: racing heart, very high blood pressure, shaking, vomiting and confusion. Go to hospital, because it can need intensive care. Xylazine can cause skin wounds that get worse quickly: have them treated early. Test strips exist for both but can miss them. Both are found mostly in the USA. In Brazil, xylazine turned up with a nitazene in 6 of 140 opioid seizures in São Paulo state (2022–2023). No report of medetomidine in Brazil was found up to December 2026."
+    ],
+    pt: [
+      "Sedativos escondidos: abstinência e feridas",
+      "Parar a medetomidina depois de uso regular pode causar abstinência grave em poucas horas: coração acelerado, pressão muito alta, tremor, vômito e confusão. Vá ao hospital, porque pode ser preciso tratamento intensivo. A xilazina pode causar feridas na pele que pioram rápido: trate-as cedo. Existem tiras de teste para as duas, mas elas podem falhar. As duas são encontradas sobretudo nos EUA. No Brasil, a xilazina apareceu com um nitazeno em 6 de 140 apreensões de opioides no estado de São Paulo (2022–2023). Não se encontrou relato de medetomidina no Brasil até dezembro de 2026."
+    ]
+  }
+];
+const SEDATIVE_SOURCES = [
+  {
+    ref: "CDC Health Alert Network (2026) — Medetomidine",
+    url: "https://www.cdc.gov/han/php/notices/han00527.html",
+    desc: {
+      en: "Medetomidine in illegal opioids: naloxone, long sedation and withdrawal",
+      pt: "Medetomidina em opioides ilegais: naloxona, sedação longa e abstinência"
+    }
+  },
+  {
+    ref: "CDC (2024) — What You Should Know About Xylazine",
+    url: "https://www.cdc.gov/overdose-prevention/about/what-you-should-know-about-xylazine.html",
+    desc: { en: "Xylazine: effects, wounds, naloxone and test strips", pt: "Xilazina: efeitos, feridas, naloxona e tiras de teste" }
+  },
+  {
+    ref: "Araújo et al. (2024) — Forensic Science International: Reports",
+    url: "https://doi.org/10.1016/j.fsir.2024.100375",
+    desc: {
+      en: "Nitazenes, some with xylazine, in opioid seizures in São Paulo state",
+      pt: "Nitazenos, alguns com xilazina, em apreensões de opioides no estado de São Paulo"
+    }
+  }
+];
 function substance(s) {
   const { reagents, mixing, longTerm, lasting, ...rest } = s;
   SUBSTANCES.push(rest);

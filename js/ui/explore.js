@@ -88,7 +88,7 @@ const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom }) {
         "div",
         null,
         h("p", { className: "read" }, look[lang]),
-        h("div", { className: "proof" }, h(Icon, { n: "eye" }), h("p", null, h("b", null, u.proofT + ". "), look.warn[lang]))
+        h("div", { className: "proof" }, h(Icon, { n: "eye" }), h("p", null, h("b", null, u.proofT + ". "), look.warn[lang], " ", u.proofN))
       )
     ),
     reag &&
@@ -153,6 +153,11 @@ function unitNote(range, unit) {
     more
   ).trim();
 }
+// "Low", "Medium" and "High", unless the substance has names of its own: no amount of street fentanyl is a low dose.
+function doseTab(sub, i, lang, u, end) {
+  const d = sub.doses[i];
+  return d.name ? (d.tab || d.name)[lang] : u[DOSES[i] + (end || "")];
+}
 const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detail, setDetail }) {
   const prev = useRef(dose),
     from = dose >= prev.current ? "1.1rem" : "-1.1rem";
@@ -163,7 +168,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
     d = sub.doses[dose],
     lv = String(dose + 1);
   const here = sub.se.filter(s => s.l.indexOf(lv) >= 0),
-    fresh = s => dose > 0 && s.l.indexOf(String(dose)) < 0,
+    fresh = s => !d.name && dose > 0 && s.l.indexOf(String(dose)) < 0,
     haz = here.filter(s => s.d),
     rest = here.filter(s => !s.d),
     unit = unitNote(rangeText(d.range, lang), sub.unit[lang]);
@@ -173,7 +178,12 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
     h(
       "div",
       { className: "card fx" },
-      h(Seg, { label: u.doseL, value: DOSES[dose], onChange: v => setDose(DOSES.indexOf(v)), options: DOSES.map(k => [k, u[k]]) }),
+      h(Seg, {
+        label: u.doseL,
+        value: DOSES[dose],
+        onChange: v => setDose(DOSES.indexOf(v)),
+        options: DOSES.map((k, i) => [k, doseTab(sub, i, lang, u)])
+      }),
       h(
         "div",
         { ref: box },
@@ -183,7 +193,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
           h(
             "div",
             { className: "fx-h" },
-            h("h3", { className: "h3" }, u[DOSES[dose] + "Dose"]),
+            h("h3", { className: "h3" }, d.name ? d.name[lang] : u[DOSES[dose] + "Dose"]),
             h("p", { className: "fx-r" }, h("b", null, rangeText(d.range, lang)), unit && h("small", null, unit))
           ),
           h("p", { className: "read read-1" }, d.fx[lang]),
@@ -191,7 +201,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
             h(
               "div",
               { className: "hazards" },
-              h("h3", { className: "h3" }, h(Icon, { n: "alert" }), u.hazT),
+              h("h3", { className: "h3" }, h(Icon, { n: "alert" }), d.name ? u.hazN : u.hazT),
               h(
                 "ul",
                 { className: "ses" },
@@ -212,7 +222,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
               h(
                 "div",
                 { className: "sefx-h" },
-                h("h3", { className: "h3" }, u.se),
+                h("h3", { className: "h3" }, d.name ? u.seN : u.se),
                 h(
                   "button",
                   { type: "button", className: "link", "aria-pressed": detail, onClick: () => setDetail(!detail) },
@@ -285,7 +295,7 @@ const Risk = React.memo(function Risk({ sub, lang, u, riskDose, setRiskDose }) {
           label: u.doseL,
           value: DOSES[riskDose],
           onChange: v => setRiskDose(DOSES.indexOf(v)),
-          options: DOSES.map(k => [k, u[k + "Dose"]])
+          options: DOSES.map((k, i) => [k, doseTab(sub, i, lang, u, "Dose")])
         }),
         h(
           Seen,
@@ -315,7 +325,8 @@ const Risk = React.memo(function Risk({ sub, lang, u, riskDose, setRiskDose }) {
     )
   );
 });
-const LEVELS = ["dangerous", "unsafe", "caution", "lowrisk", "unknown"];
+// Worst first, in the order of COMBO_RANK: a pair nobody studied stands before one that was studied and found to be low risk.
+const LEVELS = ["dangerous", "unsafe", "caution", "unknown", "lowrisk"];
 function lvlOf(l) {
   return COMBO_LEVELS[l] ? l : "unknown";
 }
@@ -557,7 +568,7 @@ const OverTime = React.memo(function OverTime({
           label: u.tl + ": " + sub.name[lang],
           series: DOSES.map((k, i) => ({
             id: k,
-            name: u[k],
+            name: doseTab(sub, i, lang, u),
             color,
             dash: DOSE_DASH[i],
             w: i === 2 ? 3 : 2.4,
@@ -579,11 +590,11 @@ const OverTime = React.memo(function OverTime({
             "div",
             { className: "row-s" },
             h(Seg, {
-              className: "seg-s",
+              className: "seg-s" + (sub.doses[0].name ? " seg-x" : ""),
               label: u.doseL,
               value: radarDose,
               onChange: setRadarDose,
-              options: [["all", u.rdAll]].concat(DOSES.map(k => [k, u[k]]))
+              options: [["all", u.rdAll]].concat(DOSES.map((k, i) => [k, doseTab(sub, i, lang, u)]))
             })
           )
         ),
@@ -593,7 +604,7 @@ const OverTime = React.memo(function OverTime({
           axes: RD.map(a => fxLabel(a, lang)),
           series: DOSES.map((k, i) => ({
             id: k,
-            name: u[k],
+            name: doseTab(sub, i, lang, u),
             color,
             dash: all ? DOSE_DASH[i] : undefined,
             w: i === 2 || !all ? 2.8 : 2,
@@ -744,31 +755,18 @@ const Metrics = React.memo(function Metrics({ sub, lang, u }) {
     h(
       Folds,
       null,
-      SECTIONS.map(s => h(MetricGroup, { key: s.id, section: s, lang, u, cols: DOSES.map((k, i) => ({ head: u[k], dose: sub.doses[i] })) }))
+      SECTIONS.map(s =>
+        h(MetricGroup, {
+          key: s.id,
+          section: s,
+          lang,
+          u,
+          cols: DOSES.map((k, i) => ({ head: doseTab(sub, i, lang, u), dose: sub.doses[i] }))
+        })
+      )
     )
   );
 });
 const Sources = React.memo(function Sources({ sub, lang, u }) {
-  return h(
-    Section,
-    { id: "src", title: u.sources },
-    h(
-      "ul",
-      { className: "srcs" },
-      sub.sources.map((s, i) => {
-        const at = s.ref.lastIndexOf(" ") + 1;
-        return h(
-          "li",
-          { key: i },
-          h(
-            "a",
-            { href: s.url, target: "_blank", rel: "noopener noreferrer" },
-            s.ref.slice(0, at),
-            h("span", { style: s.ref.length - at < 14 ? { whiteSpace: "nowrap" } : null }, s.ref.slice(at), h(Icon, { n: "out" }))
-          ),
-          h("p", null, s.desc[lang])
-        );
-      })
-    )
-  );
+  return h(Section, { id: "src", title: u.sources }, h(SourceList, { list: sub.sources, lang }));
 });

@@ -17,8 +17,8 @@ substance({
       { k: "powder", c: "#efe7d8", en: "Off-white powder", pt: "Pó esbranquiçado" },
       { k: "capsule", c: "#e8dcc5|#f7f1e4", en: "Capsules", pt: "Cápsulas" }
     ],
-    en: "Sold in two main forms. Crystals or coarse powder (‘molly’, ‘MD’) range from clear and off-white to beige, brown or purplish-grey. Pressed tablets (‘ecstasy’, ‘bala’) come in every colour and shape, stamped with logos. The taste is intensely bitter, with a faint chemical or aniseed-like smell.",
-    pt: "Vendido em duas formas principais. Cristais ou pó grosso (“molly”, “MD”) vão do transparente e esbranquiçado ao bege, marrom ou cinza-arroxeado. Comprimidos prensados (“ecstasy”, “bala”) existem em todas as cores e formatos, com logotipos gravados. O gosto é muito amargo, com leve cheiro químico ou que lembra anis.",
+    en: "Sold in two main forms. Crystals or coarse powder (‘molly’, ‘MD’) range from clear and off-white to beige, brown or purplish-grey. Pressed tablets (‘ecstasy’, ‘bala’) come in every colour and shape, stamped with logos.",
+    pt: "Vendido em duas formas principais. Cristais ou pó grosso (“molly”, “MD”) vão do transparente e esbranquiçado ao bege, marrom ou cinza-arroxeado. Comprimidos prensados (“ecstasy”, “bala”) existem em todas as cores e formatos, com logotipos gravados.",
     warn: {
       en: "Colour, crystal size and logos prove nothing, and popular stamps are copied with different contents. A single strong tablet can hold two or three full doses. Look-alikes include bath-salt stimulants, meth and PMA, which acts more slowly and is far more toxic.",
       pt: "Cor, tamanho do cristal e logotipo não provam nada, e estampas famosas são copiadas com conteúdo diferente. Um único comprimido forte pode ter duas ou três doses inteiras. Entre os sósias estão catinonas sintéticas, metanfetamina e PMA, que demora mais a agir e é muito mais tóxico."
@@ -222,8 +222,8 @@ substance({
   longTerm: {
     sev: 2,
     kind: "neuro",
-    en: "Heavy repeated use lowers serotonin transporter density and is associated with lasting memory and mood problems that only partly recover after stopping. Jaw clenching wears tooth enamel down permanently. Spacing doses at three months or more is the single biggest protective factor.",
-    pt: "O uso pesado repetido reduz a densidade dos transportadores de serotonina e associa-se a problemas duradouros de memória e humor que só se recuperam em parte após parar. O ranger de mandíbula desgasta o esmalte de forma permanente. Espaçar as doses em três meses ou mais é o maior fator de proteção."
+    en: "Heavy repeated use lowers serotonin transporter density and is associated with lasting memory and mood problems that only partly recover after stopping. Jaw clenching wears tooth enamel down permanently. The harm is linked to how much and how often it is used. The common advice to leave three months or more between uses is a precaution, not a proven limit: no study that tested it was found, and no interval is known to be safe.",
+    pt: "O uso pesado repetido reduz a densidade dos transportadores de serotonina e associa-se a problemas duradouros de memória e humor que só se recuperam em parte após parar. O ranger de mandíbula desgasta o esmalte de forma permanente. O dano está ligado à quantidade e à frequência de uso. O conselho comum de deixar três meses ou mais entre os usos é uma precaução, não um limite comprovado: não se encontrou estudo que o tenha testado, e nenhum intervalo é sabidamente seguro."
   },
   lasting: { sev: 3, kind: "serotonergic" },
   sources: [
@@ -232,7 +232,7 @@ substance({
       url: "https://doi.org/10.1002/hup.348",
       desc: {
         en: "Serotonergic mechanisms of MDMA's subjective effects in humans",
-        pt: "Mecanismos serotonérgicos dos efeitos subjetivos do MDMA em humanos"
+        pt: "Mecanismos serotoninérgicos dos efeitos subjetivos do MDMA em humanos"
       }
     },
     {
@@ -241,6 +241,22 @@ substance({
       desc: {
         en: "MDMA-assisted therapy for severe PTSD: phase 3 trial",
         pt: "Terapia assistida por MDMA para TEPT grave: fase 3"
+      }
+    },
+    {
+      ref: "Vegting et al. (2016) — Psychopharmacology",
+      url: "https://doi.org/10.1007/s00213-016-4396-5",
+      desc: {
+        en: "Heavy MDMA use and serotonin transporters, during use and after stopping",
+        pt: "Uso pesado de MDMA e transportadores de serotonina, durante o uso e depois de parar"
+      }
+    },
+    {
+      ref: "Roberts et al. (2016) — Neuroscience and Biobehavioral Reviews",
+      url: "https://doi.org/10.1016/j.neubiorev.2016.02.003",
+      desc: {
+        en: "Meta-analysis of brain imaging in people who used MDMA",
+        pt: "Meta-análise de imagens do cérebro de pessoas que usaram MDMA"
       }
     }
   ]

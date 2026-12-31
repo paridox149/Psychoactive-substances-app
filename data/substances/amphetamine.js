@@ -17,8 +17,8 @@ substance({
       { k: "capsule", c: "#e08a3a|#f6d9b4", en: "Beaded capsules", pt: "Cápsulas com grânulos" },
       { k: "paste", c: "#efe4d2", en: "Street speed", pt: "Speed de rua" }
     ],
-    en: "As medicine it comes as small round tablets, often blue, orange or peach, or as capsules filled with tiny coloured beads. Street ‘speed’ is a white, off-white, pinkish or yellowish powder or damp paste with a sharp chemical or fishy smell and a bitter taste.",
-    pt: "Como remédio, vem em pequenos comprimidos redondos, muitas vezes azuis, laranja ou pêssego, ou em cápsulas com grânulos coloridos. O “speed” de rua é um pó ou pasta úmida branca, esbranquiçada, rosada ou amarelada, com cheiro químico forte ou de peixe e gosto amargo.",
+    en: "As medicine it comes as small round tablets, often blue, orange or peach, or as capsules filled with tiny coloured beads. Street ‘speed’ is a white, off-white, pinkish or yellowish powder or damp paste.",
+    pt: "Como remédio, vem em pequenos comprimidos redondos, muitas vezes azuis, laranja ou pêssego, ou em cápsulas com grânulos coloridos. O “speed” de rua é um pó ou pasta úmida branca, esbranquiçada, rosada ou amarelada.",
     warn: {
       en: "Counterfeit Adderall can look identical to the real tablet and often contains methamphetamine or fentanyl. Street speed is usually cut heavily, most often with caffeine.",
       pt: "Adderall falsificado pode ser idêntico ao verdadeiro e muitas vezes contém metanfetamina ou fentanil. O speed de rua costuma ser muito misturado, principalmente com cafeína."

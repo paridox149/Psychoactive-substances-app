@@ -87,11 +87,14 @@ function riskProfile(sub, lang, di) {
   phys = Math.max(0, Math.min(5, phys));
   var L = lang === "pt";
   var doseWord = L ? ["dose baixa", "dose média", "dose alta"][di] : ["low dose", "medium dose", "high dose"][di];
+  // Where the levels have names of their own, as with fentanyl, none of them is a "low dose" to be called lower risk.
+  var named = !!sub.doses[di].name,
+    at = named ? "" : (L ? " em " : " at ") + doseWord;
   // Physical reason
   var physR;
   var mx = Math.max(cardio, body, comedown);
   if (phys <= 1) {
-    physR = (L ? "Carga corporal leve em " : "Light bodily load at ") + doseWord;
+    physR = (L ? "Carga corporal leve" : "Light bodily load") + at;
   } else {
     var parts = [];
     if (cardio >= 3) parts.push(L ? "forte carga cardiovascular" : "high cardiovascular strain");
@@ -103,7 +106,7 @@ function riskProfile(sub, lang, di) {
       else if (mx === body) parts.push(L ? "carga corporal" : "body load");
       else parts.push(L ? "descida" : "comedown");
     }
-    physR = (L ? "Sobretudo por " : "Mainly from ") + parts.slice(0, 2).join(L ? " e " : " & ") + (L ? " em " : " at ") + doseWord;
+    physR = (L ? "Sobretudo por " : "Mainly from ") + parts.slice(0, 2).join(L ? " e " : " & ") + at;
   }
   // Toxicity reason
   var rawTox = (lang === "pt" ? sub.meta.toxicity.pt || sub.meta.toxicity.en : sub.meta.toxicity.en) || "";
@@ -132,9 +135,9 @@ function riskProfile(sub, lang, di) {
           });
   }
   var isSeverityClause = L || /(toxicity risk|safety margin|safety|narrow|risk|dangerous|moderate)/i.test(toxR);
-  if (di < 2 && tox < toxBase && isSeverityClause) {
+  if (!named && di < 2 && tox < toxBase && isSeverityClause) {
     toxR = (L ? "Risco menor em " : "Lower risk at ") + doseWord + " — " + toxR.charAt(0).toLowerCase() + toxR.slice(1);
-  } else if (di < 2 && tox < toxBase) {
+  } else if (!named && di < 2 && tox < toxBase) {
     toxR = toxR + (L ? " (menor em " + doseWord + ")" : " (lower risk at " + doseWord + ")");
   }
   // Dependence reason

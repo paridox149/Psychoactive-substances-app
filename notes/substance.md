@@ -11,9 +11,11 @@ comparison, mixes, durations and emergency pick it up by themselves. Its verdict
 - `look`: `forms` (`k` is a drawing from `SPECIMEN`, `c` its colour, or two as `#aaaaaa|#bbbbbb`, and a label), a description, and
   `warn`: why looks prove nothing.
 - `doses`: `low`, `med`, `high`, each with `range`, `fx` (what it feels like) and `m`: 21 whole numbers from 0 to 5, in the order of
-  `METRICS`.
+  `METRICS`. `name` and `tab` (optional) replace "Low dose", "Medium dose" and "High dose" where no amount deserves that name, as with
+  fentanyl; `tab` is the short form for narrow buttons.
 - `se`: side effects. `l` lists the dose levels where it applies (`"23"` = medium and high), `d: 1` marks a danger that needs help, then
-  `[title, text]` in each language.
+  `[title, text]` in each language. An opioid sold on the street as powder or fake pills also gets `...hiddenSedatives("123")` here and
+  `...SEDATIVE_SOURCES` in its sources (both in `data/shared.js`).
 - `timeline`: strength from 0 to 100 at each time, for the three levels. `timeUnit` is the unit of times written without one.
 - `meta`: the facts table. `dep` and `toxScore` from 0 to 5. `durationMin` is the upper end of the main duration range in minutes,
   leaving out special cases in brackets such as "12 h (ER)"; it orders the Durations tab, so every entry follows the same rule.

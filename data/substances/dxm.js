@@ -17,8 +17,8 @@ substance({
       { k: "tablet", c: "#c43b3b", en: "Coated tablets", pt: "Comprimidos revestidos" },
       { k: "powder", c: "#f3f2ee", en: "White powder", pt: "Pó branco" }
     ],
-    en: "Most often a medicine: red, orange or clear cough syrup, liquid-filled soft capsules, or small coated tablets. The pure drug is a white, bitter, crystalline powder that is sometimes sold loose or in capsules.",
-    pt: "Quase sempre é um remédio: xarope para tosse vermelho, laranja ou transparente, cápsulas gelatinosas com líquido ou pequenos comprimidos revestidos. A droga pura é um pó branco, cristalino e amargo, às vezes vendido solto ou em cápsulas.",
+    en: "Most often a medicine: red, orange or clear cough syrup, liquid-filled soft capsules, or small coated tablets. The pure drug is a white, crystalline powder that is sometimes sold loose or in capsules.",
+    pt: "Quase sempre é um remédio: xarope para tosse vermelho, laranja ou transparente, cápsulas gelatinosas com líquido ou pequenos comprimidos revestidos. A droga pura é um pó branco e cristalino, às vezes vendido solto ou em cápsulas.",
     warn: {
       en: "The list of ingredients matters more than the look. Many cold remedies combine DXM with paracetamol (acetaminophen), antihistamines or decongestants, and in large amounts those cause liver failure, seizures and heart problems.",
       pt: "A lista de ingredientes importa mais que a aparência. Muitos remédios para gripe combinam DXM com paracetamol, anti-histamínicos ou descongestionantes, e em grande quantidade eles causam insuficiência hepática, convulsões e problemas cardíacos."

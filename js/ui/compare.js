@@ -29,6 +29,7 @@ const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem
     [ta, tb] = duoTones(A, B, theme),
     nA = short(A, lang),
     nB = short(B, lang);
+  const amount = d => (d.name ? d.name[lang] + ": " : "") + rangeText(d.range, lang);
   const rel = METRICS.map(m => ({ m, a: mv(A.doses[di], m.id), b: mv(B.doses[di], m.id) })).filter(x => Math.max(x.a, x.b) > 0);
   const sim = rel.length ? Math.round(100 - (rel.reduce((s, x) => s + Math.abs(x.a - x.b), 0) / (rel.length * 5)) * 100) : 100;
   const top = rel
@@ -136,7 +137,7 @@ const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem
                 "tbody",
                 { key: k, className: k === dose ? "is-on" : "" },
                 h("tr", null, h("th", { colSpan: 2, scope: "rowgroup", className: "vs-l" }, u[k + "Dose"])),
-                h("tr", null, h("td", null, rangeText(A.doses[i].range, lang)), h("td", null, rangeText(B.doses[i].range, lang)))
+                h("tr", null, h("td", null, amount(A.doses[i])), h("td", null, amount(B.doses[i])))
               )
             )
           ),

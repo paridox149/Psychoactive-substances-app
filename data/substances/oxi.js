@@ -16,8 +16,8 @@ substance({
       { k: "rock", c: "#8a6a55", en: "Darker rocks", pt: "Pedras escuras" },
       { k: "paste", c: "#d8c49a", en: "Coca paste", pt: "Pasta base" }
     ],
-    en: "Rough, irregular rocks or a crumbly paste, from whitish and yellow to brown or purplish, usually darker, greasier and less uniform than crack. It is often described as smelling of fuel or solvent.",
-    pt: "Pedras ásperas e irregulares ou uma pasta que esfarela, do esbranquiçado e amarelo ao marrom ou arroxeado, em geral mais escuras, gordurosas e desiguais que o crack. Costuma ser descrita com cheiro de combustível ou solvente.",
+    en: "Rough, irregular rocks or a crumbly paste, from whitish and yellow to brown or purplish, usually darker, greasier and less uniform than crack.",
+    pt: "Pedras ásperas e irregulares ou uma pasta que esfarela, do esbranquiçado e amarelo ao marrom ou arroxeado, em geral mais escuras, gordurosas e desiguais que o crack.",
     warn: {
       en: "The name covers different things. When Brazil’s Federal Police analysed 20 samples sold as oxi in Acre, they found ordinary coca paste or cocaine base, not a new drug. Colour does not reveal what a rock contains.",
       pt: "O nome cobre coisas diferentes. Quando a Polícia Federal analisou 20 amostras vendidas como oxi no Acre, encontrou pasta base ou cocaína base comuns, não uma droga nova. A cor não revela o que há em uma pedra."

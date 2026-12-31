@@ -16,8 +16,8 @@ substance({
       { k: "tank", c: "#6fa8c9", en: "Large cylinder", pt: "Cilindro grande" },
       { k: "balloon", c: "#e58a8a", en: "Balloon", pt: "Balão" }
     ],
-    en: "An invisible gas with a faint sweet smell and taste. What people see is the container: small steel cartridges made for whipped cream, larger branded cylinders holding half a kilo or more, and the balloons it is released into.",
-    pt: "Um gás invisível, com leve cheiro e gosto doce. O que se vê é o recipiente: pequenos cartuchos de aço para chantilly, cilindros maiores de marca com meio quilo ou mais e os balões em que é liberado.",
+    en: "An invisible gas. What people see is the container: small steel cartridges made for whipped cream, larger branded cylinders holding half a kilo or more, and the balloons it is released into.",
+    pt: "Um gás invisível. O que se vê é o recipiente: pequenos cartuchos de aço para chantilly, cilindros maiores de marca com meio quilo ou mais e os balões em que é liberado.",
     warn: {
       en: "Medical gas is mixed with oxygen; cartridges and cylinders are not. Large cylinders make it easy to inhale far more, and they are linked to many of the nerve injuries seen today.",
       pt: "O gás hospitalar vem misturado com oxigênio; cartuchos e cilindros, não. Cilindros grandes facilitam inalar muito mais e estão ligados a muitas das lesões nervosas vistas hoje."

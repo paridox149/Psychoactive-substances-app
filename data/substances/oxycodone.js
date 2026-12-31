@@ -133,7 +133,8 @@ substance({
       d: 1,
       en: ["Choking on vomit", "Vomiting while unconscious blocks the airway. Keep the person on their side."],
       pt: ["Engasgo com vômito", "Vomitar inconsciente bloqueia as vias aéreas. Mantenha a pessoa de lado."]
-    }
+    },
+    ...hiddenSedatives("123")
   ],
   timeUnit: "h",
   timeline: [
@@ -190,6 +191,7 @@ substance({
       ref: "CDC — Prescription Opioid Overdose",
       url: "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
       desc: { en: "Overdose epidemiology and risk factors", pt: "Epidemiologia de overdose e fatores de risco" }
-    }
+    },
+    ...SEDATIVE_SOURCES
   ]
 });

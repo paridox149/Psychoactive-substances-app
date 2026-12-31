@@ -23,8 +23,8 @@ substance({
       { k: "crystal", c: "#eceae4", en: "Fine crystals", pt: "Cristais finos" },
       { k: "capsule", c: "#e6f0ee|#f7faf9", en: "Capsules", pt: "Cápsulas" }
     ],
-    en: "A synthetic powder, white to off-white and finely crystalline, with a bitter taste. It is rare and mostly sold online as a ‘research chemical’ in small labelled bags. Nothing visible separates it from mescaline, its other relatives or dozens of unrelated white powders.",
-    pt: "Um pó sintético, de branco a esbranquiçado e finamente cristalino, com gosto amargo. É raro e vendido sobretudo pela internet como “research chemical”, em saquinhos etiquetados. Nada visível o separa da mescalina, de seus outros parentes ou de dezenas de pós brancos sem relação com ele.",
+    en: "A synthetic powder, white to off-white and finely crystalline. It is rare and mostly sold online as a ‘research chemical’ in small labelled bags. Nothing visible separates it from mescaline, its other relatives or dozens of unrelated white powders.",
+    pt: "Um pó sintético, de branco a esbranquiçado e finamente cristalino. É raro e vendido sobretudo pela internet como “research chemical”, em saquinhos etiquetados. Nada visível o separa da mescalina, de seus outros parentes ou de dezenas de pós brancos sem relação com ele.",
     warn: {
       en: "A difference of a few milligrams changes the experience, and that is far too little to see. Labels on research chemicals are often wrong, so only lab analysis can identify it.",
       pt: "Uma diferença de poucos miligramas muda a experiência, e isso é pouco demais para enxergar. Rótulos de research chemicals erram com frequência, então só análise de laboratório identifica."

@@ -231,6 +231,27 @@ function Clamp({ text, u }) {
       h("button", { type: "button", className: "link", "aria-expanded": open, onClick: () => setOpen(o => !o) }, open ? u.less : u.more)
   );
 }
+// A list of sources: [{ref, url, desc}], desc is optional.
+function SourceList({ list, lang }) {
+  return h(
+    "ul",
+    { className: "srcs" },
+    list.map((s, i) => {
+      const at = s.ref.lastIndexOf(" ") + 1;
+      return h(
+        "li",
+        { key: i },
+        h(
+          "a",
+          { href: s.url, target: "_blank", rel: "noopener noreferrer" },
+          s.ref.slice(0, at),
+          h("span", { style: s.ref.length - at < 14 ? { whiteSpace: "nowrap" } : null }, s.ref.slice(at), h(Icon, { n: "out" }))
+        ),
+        s.desc && h("p", null, s.desc[lang])
+      );
+    })
+  );
+}
 function Select({ value, onChange, label, icon, children }) {
   return h(
     "span",
@@ -260,7 +281,6 @@ const RANGE_PT = [
   ["large amount", "grande quantidade"],
   ["overdose risk", "risco de overdose"],
   ["overdose threshold", "limiar de overdose"],
-  ["overdose territory", "faixa de overdose"],
   [" syrup", " de xarope"],
   ['a "deuce" is', "um “deuce” são"],
   ["non-tolerant: far less", "sem tolerância: bem menos"],
@@ -273,7 +293,9 @@ const RANGE_PT = [
   ["Small undercooked amount", "Pequena quantidade malcozida"],
   ["Moderate undercooked amount", "Quantidade moderada malcozida"],
   ["Large / raw amount", "Grande quantidade / cru"],
-  ["(medical)", "(uso médico)"],
+  ["set by medical staff", "definida por profissionais de saúde"],
+  ["amount unknown", "quantidade desconhecida"],
+  ["possible with any amount", "possível com qualquer quantidade"],
   ["1 cup (threshold)", "1 copo (limiar)"],
   ["cups", "copos"],
   ["ceremony", "cerimônia"],

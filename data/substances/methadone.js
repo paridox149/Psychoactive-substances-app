@@ -16,8 +16,8 @@ substance({
       { k: "syrup", c: "#e6eef0", en: "Clear concentrate", pt: "Concentrado transparente" },
       { k: "tablet", c: "#f6f4ef", en: "White tablets", pt: "Comprimidos brancos" }
     ],
-    en: "Most often a liquid, clear or coloured green, red or yellow, sometimes syrupy and bitter, handed out by clinics in small bottles. It also comes as small white tablets and as larger tablets made to be dissolved in water.",
-    pt: "Na maioria das vezes é um líquido, transparente ou colorido de verde, vermelho ou amarelo, às vezes xaroposo e amargo, entregue por clínicas em frascos pequenos. Também existe em comprimidos brancos pequenos e em comprimidos maiores feitos para dissolver em água.",
+    en: "Most often a liquid, clear or coloured green, red or yellow, sometimes syrupy, handed out by clinics in small bottles. It also comes as small white tablets and as larger tablets made to be dissolved in water.",
+    pt: "Na maioria das vezes é um líquido, transparente ou colorido de verde, vermelho ou amarelo, às vezes xaroposo, entregue por clínicas em frascos pequenos. Também existe em comprimidos brancos pequenos e em comprimidos maiores feitos para dissolver em água.",
     warn: {
       en: "Take-home bottles look like juice or cough medicine, and one mouthful can kill a child. A concentrate can be ten times stronger than the standard liquid with no visible difference.",
       pt: "Os frascos levados para casa parecem suco ou xarope, e um gole pode matar uma criança. O concentrado pode ser dez vezes mais forte que o líquido comum sem nenhuma diferença visível."

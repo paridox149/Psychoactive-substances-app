@@ -12,11 +12,7 @@ import { load } from "./load.mjs";
 import { ROOT, siteFiles } from "./outside.mjs";
 
 // Mistakes that are known and wait for the next change of the guide's own texts. Take a line out once it is corrected there.
-const WAITING = {
-  antiaddição: "antiadição (ibogaine.js)",
-  serotonérgico: "serotoninérgico, as in the rest of the guide (salvinorin.js)",
-  serotonérgicos: "serotoninérgicos, as in the rest of the guide (muscimol.js, mdma.js)"
-};
+const WAITING = {};
 
 let cspell, portuguese;
 try {
