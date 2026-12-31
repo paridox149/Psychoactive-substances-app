@@ -125,7 +125,7 @@ function signSpots(ends, at, names, unit, big) {
     });
   return ends.map((e, m) => spot(e, ts[m]));
 }
-const MixView = React.memo(function MixView({ u, lang, theme, rem, big, ids, add, drop, clear, open }) {
+const MixView = React.memo(function MixView({ u, lang, theme, rem, big, ids, add, drop, clear, share, open }) {
   const [web, webW] = useWidth(),
     [hot, setHot] = useState(""),
     pool = allEntities(),
@@ -252,6 +252,7 @@ const MixView = React.memo(function MixView({ u, lang, theme, rem, big, ids, add
             "div",
             { className: "links links-c" },
             n < MIX_MAX && h("button", { type: "button", className: "btn-t", onClick: add }, h(Icon, { n: "plus" }), u.mixAdd),
+            n > 1 && h("button", { type: "button", className: "btn-t share", onClick: share }, h(Icon, { n: "share" }), u.share),
             h("button", { type: "button", className: "btn-t btn-q", onClick: clear }, u.mixClear)
           )
       ),

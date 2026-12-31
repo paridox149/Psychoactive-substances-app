@@ -6,7 +6,7 @@
 import { spawn } from "child_process";
 import path from "path";
 
-const QUICK = "check changes combos search terms code spelling sideways behave behave2 keys plain short meds site places offline".split(
+const QUICK = "check changes combos search terms code spelling sideways behave behave2 keys plain short meds share site places offline".split(
     " "
   ),
   FULL = QUICK.concat("lint collide axe contrast backdrop webkit firefox opening".split(" ")),

@@ -17,6 +17,11 @@ const UI = {
     browse: "Show all",
     save: "Save",
     saved: "Saved",
+    share: "Share",
+    shareOk: "Link copied",
+    shareNo: "This browser did not allow the link to be copied",
+    linkBad:
+      "The link could not be opened: it is incomplete, or it names something this version of the guide does not have. The guide opened on its first page instead.",
     savedOn: "Saved on this device",
     savedOff: "Removed from saved",
     savedL: "Saved",
@@ -313,6 +318,11 @@ const UI = {
     browse: "Ver todas",
     save: "Salvar",
     saved: "Salva",
+    share: "Compartilhar",
+    shareOk: "Link copiado",
+    shareNo: "Este navegador não permitiu copiar o link",
+    linkBad:
+      "Não foi possível abrir o link: ele está incompleto ou cita algo que esta versão do guia não tem. O guia abriu na primeira página.",
     savedOn: "Salva neste aparelho",
     savedOff: "Removida das salvas",
     savedL: "Salvas",

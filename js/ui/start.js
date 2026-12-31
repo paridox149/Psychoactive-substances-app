@@ -1,11 +1,21 @@
 /* ===== Start ===== */
 (function () {
-  let on = false;
+  let on = false,
+    link = null;
   const hot = window.claude && window.claude.hot;
   const start = d => {
     if (on) return;
     on = true;
-    comeBack(d);
+    // A shared link (js/ui/share.js) leads to its page once, and leaves the address.
+    link = linked();
+    comeBack(Object.assign({}, link, d));
+    if (link !== null) {
+      OFFLINE.link = location.hash;
+      try {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      } catch (e) {}
+    }
+    addEventListener("hashchange", () => linked() !== null && location.reload());
     ReactDOM.createRoot(document.getElementById("root")).render(h(Safety, null, h(App)));
     setTimeout(look, 1500);
     setTimeout(() => document.documentElement.classList.remove("is-opening"), 20000); // in case the opening broke off
@@ -31,6 +41,7 @@
           gone.join(", ")
         )
       );
+    if (link === false) lines.push(UI[document.documentElement.lang === "pt-BR" ? "pt" : "en"].linkBad);
     const whole = location.hash === "#check";
     let bad = [];
     try {

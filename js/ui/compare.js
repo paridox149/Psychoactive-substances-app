@@ -22,7 +22,7 @@ function duoTones(A, B, theme) {
   const alt = ["#4fc3d9", "#f0a050", "#a98cf5"].map(x => tone(x, theme)).sort((x, y) => apart(y.c, a.c) - apart(x.c, a.c))[0];
   return [a, alt];
 }
-const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem, a, b, ask, swap, turns, dose, setDose }) {
+const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem, a, b, ask, swap, share, turns, dose, setDose }) {
   const A = byId(a),
     B = byId(b),
     di = DOSES.indexOf(dose),
@@ -96,6 +96,11 @@ const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem
         h(Icon, { n: "swap" })
       ),
       who(u.subB, B, "b", tb)
+    ),
+    h(
+      "div",
+      { className: "links links-c" },
+      h("button", { type: "button", className: "btn-t share", onClick: share }, h(Icon, { n: "share" }), u.share)
     ),
     h("i", { ref: mark, "aria-hidden": true, style: { display: "block" } }),
     h(

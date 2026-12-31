@@ -35,8 +35,8 @@ const OFF_UI = {
   }
 };
 // state: "" not offered here, "busy", "ready", "failed" or "none". install: the browser's own offer to install, once it has made one.
-// look: asks the device itself whether a finished copy is there.
-const OFFLINE = { state: "", install: null, look() {}, seen: new Set() };
+// link: the shared link the guide was opened with. look: asks the device itself whether a finished copy is there.
+const OFFLINE = { state: "", install: null, link: "", look() {}, seen: new Set() };
 (function () {
   let framed = true;
   try {
@@ -66,7 +66,10 @@ const OFFLINE = { state: "", install: null, look() {}, seen: new Set() };
   // Otherwise the reader decides; without an answer it is there the next time.
   const renew = ({ guide: version, full }) => {
     const eye = document.getElementById("opening");
-    if (!full && eye && window.OPENING && OPENING.on && !eye.matches(".is-leaving,.is-quick")) return location.reload();
+    if (!full && eye && window.OPENING && OPENING.on && !eye.matches(".is-leaving,.is-quick")) {
+      if (OFFLINE.link) history.replaceState(history.state, "", OFFLINE.link); // so that the newer version opens it too
+      return location.reload();
+    }
     const t = OFF_UI[document.documentElement.lang === "pt-BR" ? "pt" : "en"],
       box = document.getElementById("fresh") || document.createElement("div"),
       key = (name, f) => {

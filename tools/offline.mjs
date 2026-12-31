@@ -289,13 +289,14 @@ const groups = {
     await d.calm();
     net.publish(version("92.0"));
     await d.page.goto("about:blank");
-    await d.page.goto(SITE);
+    await d.page.goto(SITE + "#explore=lsd");
     await d.page
       .waitForFunction(() => typeof VERSION !== "undefined" && VERSION === "92.0" && document.querySelector(".app"), null, {
         timeout: 12000
       })
       .catch(() => {});
     ok((await d.version()) === "92.0 92.0", "taken over during the opening", await d.version());
+    ok((await d.page.evaluate(() => PLACE.now().selId)) === "lsd", "the newer version opens the shared link too");
     await d.calm();
     ok(!(await d.note()) && !(await d.page.locator("#opening").count()), "no message, no second opening");
     // but not once the reader has touched something
