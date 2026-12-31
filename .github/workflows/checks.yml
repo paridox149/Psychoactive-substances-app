@@ -50,6 +50,7 @@ jobs:
           - tests: axe,contrast
           - tests: lint,collide
           - tests: opening
+            browsers: chromium webkit firefox
           - tests: backdrop
           - tests: webkit,firefox
             browsers: webkit firefox

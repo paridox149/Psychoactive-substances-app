@@ -6,7 +6,7 @@
 //   an exit may start up to 60 ms before 3200 ms (three frames), and up to 250 ms and two frames after the contract's clock (a pause counts as at
 //   most 50 ms) got there; skipping may take 350 ms + 20 ms + the longest pause between two frames in that time; the exit 1000 ms, 100 less or 150 more.
 // The contract does not say how dark the dark pupil is: here it is a relative luminance under 0.03 (#303030); 1 pixel in 200 may be lighter.
-import { launch, chromium, PREF, pw, need, engine, target, ROOT } from './lib.mjs'; import { spawn } from 'child_process'; import { pathToFileURL } from 'url'; import fs from 'fs'; import os from 'os'; import path from 'path';
+import { launch, launchOther, chromium, PREF, pw, need, engine, target, ROOT } from './lib.mjs'; import { spawn } from 'child_process'; import { pathToFileURL } from 'url'; import fs from 'fs'; import os from 'os'; import path from 'path';
 const sharp = need('sharp');
 const GROUPS = ['when', 'time', 'input', 'emergency', 'clean', 'broken', 'hidden', 'fits', 'flash', 'engines', 'guide'];
 const given = process.argv[2] || ROOT, arg = /^https?:/.test(given) ? given : target(given), only = (process.argv[3] || '').split(',').filter(Boolean);
@@ -221,7 +221,7 @@ const G = {
 
   async engines() {
     
-    for (const e of ['webkit', 'firefox']) { if (!engine(e)) { note(e + ' is not installed, so it was not tested: npx playwright install ' + e); continue; } const browser = await pw[e].launch({ executablePath: engine(e) }); try {
+    for (const e of ['webkit', 'firefox']) { if (!engine(e)) { note(e + ' is not installed, so it was not tested: npx playwright install ' + e); continue; } const browser = await launchOther(e); try {
         const T = await open({ browser, gate: true, ready: true }); const plays = await T.playing(); ok(plays, e + ': plays'); if (!plays) continue; await T.until(() => __op.btn, null, 5000); const l = await T.ev(() => __op.layout()); ok(l.title.map(c => c.ch).join('') === WORDS.en[0].replace(/ /g, '') && l.skip && l.sos, e + ': title and buttons', [l.title.length, !!l.skip, !!l.sos]);
         const m = await T.end(30000), start = m.t.off - m.from, took = m.t.end - m.t.off, by = due(m, m.from, 3200) - m.from + LATE + grain(m, m.from, m.t.off); ok(m.ends === 1 && start >= 3200 - EARLY && start <= by, e + ': the exit starts when it should', { ends: m.ends, start, allowed: by }); ok(took >= OUT[0] && took <= due(m, m.t.off, 1000) - m.t.off + OUT[1], e + ': and takes about 1000 ms', took);
         await W(500); const r = await T.r(), alive = await T.ev(() => __op.pulse()); ok(!r.el && !r.cls && r.on === false && r.ends === 1, e + ': nothing left', { element: r.el, 'is-opening': r.cls, on: r.on, ends: r.ends }); ok(r.rafLast <= r.t.end + 20 && !alive.some(Boolean) && !r.kept.length, e + ': nothing running', { frames: r.rafLast - r.t.end, workers: alive, listeners: r.kept }); ok(!T.errs.length, e + ': no errors', T.errs); say(e + ' ' + browser.version() + ' ' + (r.byWorker ? 'worker' : r.draws.length ? 'canvas on the page' : 'without WebGL') + ', starts ' + ms(start) + ', takes ' + ms(took)); await T.close();

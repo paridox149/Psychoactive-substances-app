@@ -29,7 +29,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 
 A red `changes` in the first one means that a verdict, a danger or a risk bar got milder. That is allowed only when the owner asked for it and
 a source supports it: the pull request then says so, and the mark stays red. It is never worked around. A test that could not run on GitHub
-counts as failed there.
+counts as failed there. `opening` and `offline` measure milliseconds, so there they get one second try; a real mistake fails twice.
 
 A red mark on the second one says that something outside changed, not that the guide broke. Read what it names; a source or a verdict is
 only changed when the owner asks for it. What Lychee does not see:

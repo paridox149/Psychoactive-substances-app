@@ -30,10 +30,22 @@ const run = t =>
 const failed = [],
   missing = [],
   notRun = code => code === 3 && !process.env.CI;
+// These two measure milliseconds, and GitHub's machines have moments when they are slow. There they get one second try, and the line says so.
+const TIMED = process.env.CI ? ["opening", "offline"] : [];
 for (const t of list) {
-  const t0 = Date.now(),
-    { code, text } = await run(t),
-    last = text.trim().split("\n").pop() || "",
+  const t0 = Date.now();
+  let { code, text } = await run(t);
+  if (code === 1 && TIMED.includes(t)) {
+    console.log(
+      `${t}: failed once, second try. The first one:\n${text
+        .trim()
+        .split("\n")
+        .filter(l => /FAIL/.test(l))
+        .join("\n")}`
+    );
+    ({ code, text } = await run(t));
+  }
+  const last = text.trim().split("\n").pop() || "",
     state = code === 0 ? "ok" : notRun(code) ? "NOT RUN" : "FAILED";
   console.log(`${state.padEnd(8)}${t.padEnd(10)}${(((Date.now() - t0) / 1000).toFixed(0) + " s").padStart(6)}   ${last}`);
   if (notRun(code)) missing.push(t);

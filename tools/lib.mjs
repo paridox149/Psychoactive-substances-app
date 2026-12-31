@@ -121,9 +121,13 @@ export async function phone(browser, { w = 390, h = 844, dpr = 2, prefs, file, m
   return { ctx, page };
 }
 
+// On a machine without a graphics card, such as GitHub's, Firefox refuses WebGL unless told to draw with the processor.
+export const launchOther = name =>
+  pw[name].launch({ executablePath: engine(name), firefoxUserPrefs: name === "firefox" ? { "webgl.force-enabled": true } : undefined });
+
 // The same in WebKit (Safari's engine) or Firefox.
 export async function other(name, { w = 390, h = 844, dpr = 2, file, prefs, mobile = true } = {}) {
-  const b = await pw[name].launch({ executablePath: engine(name) }),
+  const b = await launchOther(name),
     o = { viewport: { width: w, height: h }, deviceScaleFactor: dpr };
   if (mobile) o.hasTouch = true;
   if (mobile && name === "webkit") Object.assign(o, { isMobile: true, userAgent: pw.devices["iPhone 15"].userAgent });
