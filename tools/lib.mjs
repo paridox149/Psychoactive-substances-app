@@ -95,6 +95,15 @@ export async function prepare(ctx, prefs) {
   await ctx.addInitScript(() => {
     window.INTRO = false;
   });
+  // STILL=1: as in a browser without WebGL, so the page keeps its still glow. run.mjs sets it on GitHub, whose machines draw the living
+  // backgrounds with the processor and get too slow for everything else.
+  if (process.env.STILL)
+    await ctx.addInitScript(() => {
+      const old = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (k, ...a) {
+        return /webgl/.test(k) ? null : old.call(this, k, ...a);
+      };
+    });
 }
 const listen = page => {
   page.errs = [];

@@ -20,7 +20,9 @@ const run = t =>
   new Promise(done => {
     const engine = ["webkit", "firefox"].includes(t),
       file = path.join(import.meta.dirname, (engine ? "other" : t) + ".mjs"),
-      p = spawn(process.execPath, engine ? [file, t] : [file]);
+      // GitHub's machines have no graphics card: the living backgrounds move there only in the tests that are about movement (see lib.mjs)
+      still = process.env.CI && !["backdrop", "opening"].includes(t) && !engine,
+      p = spawn(process.execPath, engine ? [file, t] : [file], { env: still ? { ...process.env, STILL: "1" } : process.env });
     let text = "";
     p.stdout.on("data", d => (text += d));
     p.stderr.on("data", d => (text += d));
