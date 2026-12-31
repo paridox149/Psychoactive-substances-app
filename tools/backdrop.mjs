@@ -22,7 +22,7 @@ const args = process.argv.slice(2),
     .readdirSync(path.join(dir, "js/backgrounds"))
     .map(f => f.replace(/\.js$/, ""))
     .filter(i => i !== "shared"), // every substance with a background
-  parts = asked ? asked.split(",") : PARTS,
+  parts = (asked || process.env.PARTS || PARTS.join(",")).split(","), // PARTS=same,still: for run.mjs, which passes no names on
   { ok, end } = counter();
 // The guide as it would be without the backgrounds: with them, nothing on the page may stand anywhere else
 const without = copyOf(dir, "bare-" + process.pid, d => {
@@ -162,11 +162,20 @@ const tests = {
           await compare(id + " " + (dose + 1));
           ok(await p.page.evaluate(() => "alive" in document.documentElement.dataset), `${name}: ${id} ${dose + 1} has its background`);
           if (dose !== 2) continue;
-          await both(page => wait(page, 1000)); // the guide keeps its head still for a moment after a change
-          await both(page =>
-            page.evaluate(() => (scrollTo(0, 700), document.querySelectorAll(".page-in,.main").forEach(e => (e.scrollTop = 500))))
-          );
-          await both(page => wait(page, 600)); // the head of the page has gone out of the way
+          // The guide keeps its head still for a moment after a change. On a slow machine one of the two can still be in that moment when the
+          // page is scrolled, and its head then stays: from the top again
+          for (let i = 0; i < 4; i++) {
+            await both(page =>
+              page.evaluate(() => (scrollTo(0, 0), document.querySelectorAll(".page-in,.main").forEach(e => (e.scrollTop = 0))))
+            );
+            await both(page => wait(page, 1000));
+            await both(page =>
+              page.evaluate(() => (scrollTo(0, 700), document.querySelectorAll(".page-in,.main").forEach(e => (e.scrollTop = 500))))
+            );
+            await both(page => wait(page, 600)); // the head of the page has gone out of the way
+            const [x, y] = await both(page => page.evaluate(() => document.querySelector(".app").className));
+            if (x === y) break;
+          }
           await compare(id + ", scrolled");
           await both(page =>
             page.evaluate(() => (scrollTo(0, 0), document.querySelectorAll(".page-in,.main").forEach(e => (e.scrollTop = 0))))

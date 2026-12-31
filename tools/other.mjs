@@ -28,6 +28,12 @@ const ev = (f, a) => page.evaluate(f, a);
 const click = async (s, i = 0) => {
   await ev(([s, i]) => document.querySelectorAll(s)[i].click(), [s, i]);
 };
+// True as soon as the page is so, on a slow machine after some seconds: this test is about what happens, not how fast.
+const soon = (f, a) =>
+  page.waitForFunction(f, a, { timeout: 15000 }).then(
+    () => true,
+    () => false
+  );
 const flat = async where => {
   const r = await ev(() => {
     window.scrollTo(120, scrollY);
@@ -70,28 +76,28 @@ const name = () => ev(() => document.querySelector(".hero-name")?.textContent);
 const a = await name();
 await click(".sq-step", 1);
 await W(900);
-ok((await name()) !== a, "arrow");
+ok(await soon(a => ![a, undefined].includes(document.querySelector(".hero-name")?.textContent), a), "arrow");
 for (let i = 0; i < 5; i++) await click(".sq-step", 1);
 await W(900);
 await flat("after arrows");
 if (!wide) {
   await click(".pick");
   await W(1200);
-  ok(await ev(() => !!document.querySelector(".sheet")), "finder opens");
+  ok(await soon(() => !!document.querySelector(".sheet")), "finder opens");
   await page.fill(".sheet input[type=search]", "cocaina");
   await W(600);
   await shot("finder");
   ok(
-    await ev(() => document.querySelector(".sheet .item .item-n").textContent.includes("Coca")),
+    await soon(() => document.querySelector(".sheet .item .item-n")?.textContent.includes("Coca")),
     "finds without accents",
     await ev(() => document.querySelector(".sheet .item .item-n")?.textContent)
   );
   await click(".sheet .item");
   await W(1800);
-  ok(/Coca/.test(await name()), "opens it", await name());
+  ok(await soon(() => /Coca/.test(document.querySelector(".hero-name")?.textContent)), "opens it", await name());
   await shot("picked");
   ok(
-    await ev(() => !document.querySelector(".sheet") && !document.documentElement.classList.contains("is-locked")),
+    await soon(() => !document.querySelector(".sheet") && !document.documentElement.classList.contains("is-locked")),
     "panel gone, page free"
   );
 }
@@ -100,7 +106,7 @@ await W(1000);
 await shot("settings");
 await page.keyboard.press("Escape");
 await W(700);
-ok(await ev(() => !document.querySelector(".sheet")), "settings close");
+ok(await soon(() => !document.querySelector(".sheet")), "settings close");
 await click(wide ? ".tool-emg" : ".tab-emg");
 await W(1000);
 await shot("emergency");
@@ -111,7 +117,7 @@ await W(1000);
 await shot("zoom");
 await page.keyboard.press("Escape");
 await W(700);
-ok(await ev(() => !document.querySelector(".zoom")), "enlarged closes");
+ok(await soon(() => !document.querySelector(".zoom")), "enlarged closes");
 await tab(1);
 await flat("compare");
 await shot("compare");
@@ -127,7 +133,7 @@ for (const id of ["heroin", "alcohol", "cocaine", "lsd"])
 await click(".sheet .btn-p");
 await W(1600);
 await shot("mix");
-ok((await ev(() => document.querySelectorAll(".knot").length)) === 6, "six pairs");
+ok(await soon(() => document.querySelectorAll(".knot").length === 6), "six pairs");
 await tab(3);
 await flat("durations");
 await shot("durations");
@@ -135,7 +141,7 @@ await tab(0);
 await click(".tool-theme");
 await W(1500);
 await shot("theme");
-ok(await ev(t => document.documentElement.dataset.look !== t, theme), "theme changes");
+ok(await soon(t => document.documentElement.dataset.look !== t, theme), "theme changes");
 await click(".tool-lang");
 await W(900);
 await flat("other language");
