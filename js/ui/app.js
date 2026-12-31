@@ -1,17 +1,19 @@
 /* ===== The app =====
-   App() is the guide itself: what it is showing, what the reader has chosen, and what happens when they choose something else. It is one
-   function because almost every part of it depends on the rest; the parts that do not are in three files of their own.
+   App() is the guide itself: it brings the parts together, says what happens when the reader chooses something, and draws the result.
 
-   The lists it is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. Where the reader is on the
-   page is in js/ui/screen.js. What the bars look like is in js/ui/chrome.js. */
+   It remembers only which tab is open. Everything else has one owner, which alone changes it: the settings, the message, the finders,
+   what is open over the page, the substance, Compare and Mix in js/ui/state.js; where the reader is on the page in js/ui/screen.js. What
+   touches several of them at once, such as opening a substance, is a function in here that asks each of them.
+
+   The lists the app is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. What the bars look like
+   is in js/ui/chrome.js. */
 function App() {
-  const [prefs, setPrefs] = useState(PREFS),
+  const { prefs, theme, put, keep } = usePrefs(),
+    { toast, say, hush } = useToast(),
     lang = prefs.lang,
     u = UI[lang],
     vw = useViewport(),
-    wide = vw >= 1000,
-    night = useNight(),
-    theme = usePaper() ? "light" : prefs.theme === "auto" ? (night ? "dark" : "light") : prefs.theme;
+    wide = vw >= 1000;
   const horiz = (wide ? prefs.layoutL : prefs.layoutS) === "h",
     pager = !wide && horiz,
     detail = prefs.detail ? prefs.detail === "all" : wide,
@@ -24,101 +26,39 @@ function App() {
     mainW = wide ? Math.min(room - 1, 94) - 6.6 - Math.min(19.5, room * 0.27) : 0,
     tight = wide && mainW < 40;
   const [mode, setMode] = useState(PLACE.mode || "explore"),
-    [selId, setSelId] = useState(PLACE.selId || "mescaline"),
-    [recent, setRecent] = useState([]),
-    [find, setFind] = useState(FRESH),
-    [ask, setAsk] = useState(FRESH),
-    [panel, setPanel] = useState(null),
-    [zoom, setZoom] = useState(null);
-  const [dose, setDose] = useState(0),
-    [riskDose, setRiskDose] = useState(2),
-    [mixWith, setMixWith] = useState(""),
-    [showMech, setShowMech] = useState(false),
-    [radarDose, setRadarDose] = useState("all"),
-    [mind, setMind] = useState("neutral"),
-    [place, setPlace] = useState("neutral");
-  const [cmp, setCmp] = useState(PLACE.cmp || { a: "mescaline", b: "cocaine", dose: "med", turns: 0, own: false }),
-    [mixIds, setMixIds] = useState(PLACE.mixIds || []),
-    [emgId, setEmgId] = useState(""),
-    [active, setActive] = useState("look"),
-    [tuck, setTuck] = useState(0),
-    [far, setFar] = useState(false),
-    [toast, setToast] = useState({ t: "", on: false });
-  const nav = useRef(null),
-    hero = useRef(null),
-    pages = useRef(null),
-    chrome = useRef(null),
-    top = useRef(null),
-    bars = useRef({ mast: 0, pick: 0, nav: 0 }),
-    turn = useRef({ y: 0, from: 0, dir: 0 }),
-    hold = useRef(0),
-    asked = useRef(""),
-    want = useRef(selId),
-    chose = useRef(!!PLACE.chose),
-    spots = useRef({}),
-    jump = useRef(-1),
-    reading = useRef({ id: "", f: 0 }),
-    timers = useRef({}),
-    ex = mode === "explore";
+    ex = mode === "explore",
+    it = useSubstance(),
+    { id: selId, recent, dose, riskDose, mixWith, showMech, radarDose, mind, place } = it.at,
+    pair = useCompare(),
+    cmp = pair.cmp,
+    mix = useMix(),
+    mixIds = mix.ids,
+    find = useSearch(),
+    ask = useSearch();
+  // On a phone the search is over when its panel closes; on a wide screen the list stays where it is.
+  const clean = () => {
+      if (!wide) find.forget();
+    },
+    { panel, zoom, show, hide, drop, about, enlarge, unzoom } = useLayers(clean);
   const sub = byId(selId),
     tn = React.useMemo(() => tone(sub.color, theme), [selId, theme]),
     glow = rgbOf(sub.color).join(","),
     root = document.documentElement,
     saved = prefs.saved.indexOf(selId) >= 0;
-  MOTION.off = !prefs.motion;
 
-  /* Preferences: apply, then keep. */
-  useLayoutEffect(() => {
-    root.dataset.look = theme;
-    root.dataset.motion = prefs.motion ? "on" : "off";
-    root.lang = lang === "pt" ? "pt-BR" : "en";
-    document.title = u.title + " v" + VERSION;
-    root.style.setProperty("--fs", SIZES[prefs.size]);
-    const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = theme === "dark" ? "#0f0b19" : "#f5f3fa";
-  }, [prefs, theme]);
-  useEffect(() => {
-    if (prefs !== PREFS) savePrefs(prefs);
-  }, [prefs]);
   useLayoutEffect(() => {
     const f = () => root.classList.toggle("is-short", window.innerHeight / rem < 30);
     f();
     window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, [rem]); // a phone on its side, or very large text
-  const put = p =>
-    setPrefs(o => {
-      let s = null;
-      try {
-        s = JSON.parse(localStorage.getItem(PREF_KEY)).saved;
-      } catch (e) {}
-      const n = Array.isArray(s) ? Object.assign({}, o, { saved: s.filter(id => byId(id)) }) : o;
-      return Object.assign({}, n, typeof p === "function" ? p(n) : p);
-    });
-  // A short message at the bottom, with an optional button.
-  const say = (t, a, fn) => {
-    clearTimeout(timers.current.toast);
-    setToast({ t, a, fn, on: true });
-    timers.current.toast = setTimeout(() => setToast(x => Object.assign({}, x, { on: false })), a ? 5200 : 2600);
-  };
+  // Where the reader is on the page, and everything that scrolls it: js/ui/screen.js.
+  const spot = usePlace({ wide, pager, rem, vw, lang, size: prefs.size, mode, ex, selId, want: it.want, root });
+
   const setLayout = v => {
-    const at = active;
     morph(
       () => put(wide ? { layoutL: v } : { layoutS: v }),
-      () => {
-        if (wide || !ex) return;
-        hold.current = Date.now() + 400;
-        if (v === "h") {
-          window.scrollTo(0, 0);
-          const b = pages.current;
-          if (b) b.scrollTo({ left: NAV.findIndex(n => n[0] === at) * b.clientWidth, behavior: "instant" });
-          settle(0);
-        } else if (at !== "look") goTo(at, true, true);
-        else {
-          window.scrollTo({ top: 0, behavior: "instant" });
-          settle(0);
-        }
-      }
+      () => spot.reshape(v)
     );
     const t = v === "h" ? u.horiz + ". " + (wide ? u.horizL : u.horizS) : u.vert + ". " + (wide ? u.vertL : u.vertS);
     say(!wide && !ex ? u.explore + ": " + t.charAt(0).toLowerCase() + t.slice(1) : t);
@@ -132,67 +72,31 @@ function App() {
   const flip = useFn(id => {
     id = id || selId;
     const on = prefs.saved.indexOf(id) >= 0;
-    put(o => ({ saved: on ? o.saved.filter(x => x !== id) : o.saved.concat(id) }));
-    if (on) say(u.savedOff, u.undo, () => put(o => ({ saved: o.saved.indexOf(id) < 0 ? o.saved.concat(id) : o.saved })));
+    keep(id, !on);
+    if (on) say(u.savedOff, u.undo, () => keep(id, true));
     else say(KEEPS ? u.savedOn : u.savedTmp);
   });
   const clearSaved = () => {
     const was = prefs.saved;
     put({ saved: [] });
-    setFind(f => (f.cat === "saved" ? Object.assign({}, f, { cat: "all" }) : f));
+    if (find.f.cat === "saved") find.set({ cat: "all" });
     say(u.savedGone, u.undo, () => put({ saved: was }));
   };
 
-  /* Panels. panel = {id, for, out}: out plays the closing movement, then the panel goes. */
-  const show = (id, x) => {
-    clearTimeout(timers.current.panel);
-    setPanel(Object.assign({ id }, x));
-  };
-  const clean = () => {
-    if (!wide) setFind(v => (v.query ? Object.assign({}, v, { query: "" }) : v));
-  };
-  const hide = useFn(now => {
-    clearTimeout(timers.current.panel);
-    if (now === true || calm()) {
-      setPanel(null);
-      clean();
-    } else {
-      setPanel(p => p && Object.assign({}, p, { out: true }));
-      timers.current.panel = setTimeout(() => {
-        setPanel(p => (p && p.out ? null : p));
-        clean();
-      }, 240);
-    }
-  });
+  /* What opens over the page. */
   // Emergency assumes the substance on screen only if the reader chose it. Before that nobody has said what was taken.
   const help = useFn(() => {
-    setEmgId(ex && chose.current ? selId : "");
-    show("emg");
+    show("emg", { about: ex && it.chose.current ? selId : "" });
   });
   // From the search: about names the substance typed with a word of danger, "" means something else, null nothing.
-  const helpWith = useFn(about => {
-    if (about === null) help();
-    else {
-      setEmgId(about);
-      show("emg");
-    }
-  });
-  const unzoom = useFn(() => {
-    clearTimeout(timers.current.zoom);
-    setZoom(z => z && { i: z.i, out: true });
-    timers.current.zoom = setTimeout(() => setZoom(z => (z && z.out ? null : z)), calm() ? 0 : 220);
-  });
-  const enlarge = useFn(i => {
-    clearTimeout(timers.current.zoom);
-    setZoom({ i });
-  });
+  const helpWith = useFn(id => (id === null ? help() : show("emg", { about: id })));
   // Opens the finder for something other than opening a substance: a or b (compare), with (a pair).
   const askFor = useFn(to => {
-    setAsk(FRESH);
+    ask.begin();
     show("ask", { for: to });
   });
   const browse = useFn(cat => {
-    setFind({ query: "", cat, sort: "default" });
+    find.begin({ cat });
     if (wide) {
       const l = document.querySelector(".side .list");
       if (l) l.scrollTop = 0;
@@ -200,223 +104,67 @@ function App() {
   });
 
   /* Moving around */
-  const settle = k => {
-    turn.current.dir = 0;
-    setTuck(k);
-  };
-  const wait = ms => {
-    const look = t => {
-      clearTimeout(timers.current.look);
-      timers.current.look = setTimeout(() => window.dispatchEvent(new Event("scroll")), t);
-    };
-    hold.current = Date.now() + ms;
-    look(ms + 20);
-    window.addEventListener(
-      "scrollend",
-      () => {
-        hold.current = Math.min(hold.current, Date.now() + 60);
-        look(80);
-      },
-      { once: true }
-    );
-  };
-  const goTo = (id, now, flat, bar) => {
-    const still = now || calm(),
-      move = still ? "instant" : "smooth";
-    asked.current = id;
-    if (pager && !flat) {
-      const b = pages.current,
-        k = NAV.findIndex(n => n[0] === id);
-      if (!b) return;
-      const here = Math.abs(b.scrollLeft - k * b.clientWidth) < 2;
-      setActive(id);
-      if (here) {
-        if (!now) b.children[k].scrollTo({ top: 0, behavior: move });
-        return;
-      }
-      jump.current = still ? -1 : k;
-      b.scrollTo({ left: k * b.clientWidth, behavior: move });
-      return;
-    }
-    const el = document.getElementById("sec-" + id);
-    if (!el) return;
-    setActive(id);
-    wait(still ? 200 : 1300);
-    if (wide) {
-      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - bars.current.head - rem), behavior: move });
-      return;
-    }
-    settle(bar ? 1 : 2);
-    window.scrollTo({
-      top: Math.max(
-        0,
-        el.getBoundingClientRect().top + window.scrollY - (bar ? bars.current.pick : 0) - bars.current.nav - bars.current.safe + rem * 0.9
-      ),
-      behavior: move
-    });
-  };
-  // Puts the name of the substance at the top of the page.
-  const showHero = () => {
-    const el = hero.current;
-    if (!el) return;
-    const y = el.getBoundingClientRect().top;
-    if (wide) {
-      if (y < bars.current.top || y > window.innerHeight * 0.6)
-        window.scrollTo({ top: Math.max(0, y + window.scrollY - bars.current.top - rem * 4), behavior: "instant" });
-      return;
-    }
-    wait(300);
-    const b = bars.current,
-      seen = b.pick + b.nav + b.safe,
-      p = pager && pages.current && pages.current.children[0],
-      at = Math.max(0, p ? y - p.getBoundingClientRect().top + p.scrollTop - seen : y + window.scrollY - seen),
-      far1 = at > b.mast * 0.5;
-    if (p) {
-      pages.current.scrollTo({ left: 0, behavior: "instant" });
-      p.scrollTop = far1 ? at : 0;
-    } else window.scrollTo({ top: far1 ? at : 0, behavior: "instant" });
-    settle(far1 ? 1 : 0);
-  };
   // Opens a substance. keep (arrows) stays at the section being read, so entries can be flipped through; to names a section; otherwise its
   // name is shown.
   const open = useFn((id, o) => {
     o = o || {};
     if (!byId(id)) return;
-    const r = hero.current && hero.current.getBoundingClientRect(),
-      gone = !r || r.bottom < (wide ? bars.current.top : 70) || r.left >= vw || r.right <= 0,
-      at = o.to ? o.to : o.keep && ex && gone ? (jump.current >= 0 ? NAV[jump.current][0] : active) : "",
+    const land = spot.turning(o),
       d = o.el && o.el.querySelector(".dish"),
-      was = want.current;
-    want.current = id;
-    chose.current = true;
+      turnTo = it.choose(id);
     if (d && !calm() && document.startViewTransition) {
       root.classList.add("vt-old");
       d.style.viewTransitionName = "specimen";
     }
     morph(
       () => {
-        if (id !== was) {
-          setSelId(id);
-          setRecent(l => [was].concat(l.filter(x => x !== was && x !== id)).slice(0, 6));
-          setMixWith("");
-          setShowMech(false);
-          setRadarDose("all");
-          setMind("neutral");
-          setPlace("neutral");
-        }
+        turnTo();
         setMode("explore");
-        setPanel(null);
-        if (!wide) setFind(v => (v.query ? Object.assign({}, v, { query: "" }) : v));
+        drop();
+        clean();
       },
       () => {
         if (d) d.style.viewTransitionName = "";
-        if (pager && pages.current)
-          Array.from(pages.current.children).forEach((p, i) => {
-            if (i || !o.keep || gone) p.scrollTop = o.dir ? Math.min(p.scrollTop, bars.current.mast) : 0;
-          });
-        if (at) goTo(at, true, false, !!o.dir);
-        else if (!o.keep || gone || !ex) showHero();
-        if (o.dir) freshen(o.dir);
+        land();
         if (!ex) rescue();
       },
       d ? "pick" : o.dir ? "plain" : ex ? "step" : "mode"
     );
   });
-  // Flipping through substances: the new page comes up under the bars at once, without holding back the next tap.
-  const freshen = dir => {
-    if (calm()) return;
-    const w = wide
-      ? document.querySelectorAll(".main>:not(.bar)")
-      : pager && pages.current
-        ? [pages.current.children[Math.round(pages.current.scrollLeft / pages.current.clientWidth)].firstChild]
-        : document.querySelectorAll(".flow");
-    Array.from(w).forEach(x => {
-      if (x && x.animate)
-        x.animate(
-          [
-            { opacity: 0.15, transform: pager ? "translateX(" + dir * 22 + "px)" : "translateY(8px)" },
-            { opacity: 1, transform: "none" }
-          ],
-          { duration: 300, easing: "cubic-bezier(.22,.8,.28,1)" }
-        );
-    });
-  };
   const openId = useFn(id => open(id)),
     flip1 = useFn(() => flip());
   // The arrows walk the list as filtered; if that leaves nowhere to go, they walk the whole list.
   const step = useFn(d => {
-    const cur = want.current,
-      vis = filterSort(find.query, find.cat, lang, find.sort, prefs.saved),
-      list = vis.length > 1 && vis.some(s => s.id === cur) ? vis : filterSort("", "all", lang, find.sort),
+    const cur = it.want.current,
+      vis = filterSort(find.f.query, find.f.cat, lang, find.f.sort, prefs.saved),
+      list = vis.length > 1 && vis.some(s => s.id === cur) ? vis : filterSort("", "all", lang, find.f.sort),
       i = list.findIndex(s => s.id === cur);
     open(list[(i + d + list.length) % list.length].id, { keep: true, dir: d });
   });
   // Each tab remembers where it was being read; choosing it again goes to the top. Anything open over the page closes with it.
   // before() changes the state together with the tab, after() runs when the movement is over.
-  const toTop = () => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    settle(0);
-  };
-  const leave = () => {
-    const b = pages.current;
-    spots.current[mode] = {
-      id: selId,
-      y: window.scrollY,
-      left: b ? b.scrollLeft / b.clientWidth : -1,
-      tops: b ? Array.from(b.children).map(p => p.scrollTop) : null,
-      at: Object.assign({}, reading.current)
-    };
-  };
-  const resume = m => {
-    const g = spots.current[m],
-      b = m === "explore" && pages.current;
-    if (!g || (m === "explore" && g.id !== want.current) || !!b !== !!g.tops) {
-      toTop();
-      return;
-    }
-    wait(250);
-    if (b) {
-      b.scrollTo({ left: Math.round(g.left) * b.clientWidth, behavior: "instant" });
-      Array.from(b.children).forEach((p, i) => {
-        p.scrollTop = g.tops[i];
-      });
-      settle(g.tops[Math.round(g.left)] > bars.current.mast * 0.5 ? 1 : 0);
-    } else {
-      const s = m === "explore" && g.at.id && document.getElementById("sec-" + g.at.id),
-        r = s && s.getBoundingClientRect(),
-        y = r && g.y > 0 ? Math.max(0, window.scrollY + r.top + g.at.f * r.height - readLine(bars.current, wide, rem)) : g.y;
-      window.scrollTo({ top: y, behavior: "instant" });
-      settle(y > bars.current.mast * 0.5 ? 1 : 0);
-    }
-  };
   const go = useFn((m, before, after) => {
-    if (zoom) setZoom(null);
+    if (zoom) unzoom(true);
     if (m === mode) {
       if (before) before();
       if (panel) hide(true);
-      window.scrollTo({ top: 0, behavior: calm() ? "instant" : "smooth" });
-      if (pager && ex && pages.current) {
-        goTo("look", true);
-        const p = pages.current.children[0];
-        p.scrollTo({ top: 0, behavior: calm() ? "instant" : "smooth" });
-      }
+      spot.up();
       if (after) after();
       return;
     }
     const a = MODES.findIndex(x => x[0] === mode),
       b = MODES.findIndex(x => x[0] === m);
-    leave();
+    spot.leave();
     morph(
       () => {
         if (before) before();
-        else if (m === "compare" && !cmp.own)
-          setCmp(c => Object.assign({}, c, { a: selId, b: c.b === selId ? (selId === "mescaline" ? "cocaine" : "mescaline") : c.b }));
+        else if (m === "compare") pair.follow(selId);
         setMode(m);
-        setPanel(null);
+        drop();
       },
       () => {
-        if (before) toTop();
-        else resume(m);
+        if (before) spot.toTop();
+        else spot.resume(m);
         rescue();
       },
       !wide && horiz ? (b > a ? "next" : "prev") : "mode"
@@ -425,16 +173,6 @@ function App() {
     });
   });
 
-  useEffect(() => {
-    const b = PLACE.back;
-    if (!b) return;
-    PLACE.back = null;
-    if (pager && ex) goTo(NAV.some(n => n[0] === b.at.id) ? b.at.id : "look", true);
-    else {
-      spots.current[mode] = { id: selId, y: b.y, left: -1, tops: null, at: b.at };
-      resume(mode);
-    }
-  }, []);
   // The opening (js/intro.js) waits for the app and then makes way. Its Emergency button may be pressed before the app is there.
   useEffect(() => {
     const sos = () => {
@@ -447,62 +185,47 @@ function App() {
     return () => window.removeEventListener("opening:sos", sos);
   }, []);
   useEffect(() => {
-    PLACE.now = () => ({
-      mode,
-      selId,
-      mixIds,
-      cmp: { a: cmp.a, b: cmp.b, dose: cmp.dose, own: cmp.own },
-      chose: chose.current,
-      y: pager && ex ? 1 : window.scrollY,
-      at: Object.assign({}, reading.current)
-    });
+    PLACE.now = () =>
+      Object.assign(
+        { mode, selId, mixIds, cmp: { a: cmp.a, b: cmp.b, dose: cmp.dose, own: cmp.own }, chose: it.chose.current },
+        spot.here()
+      );
   });
 
   /* Compare */
-  const setSide = (k, id) =>
-    setCmp(c => {
-      const o = k === "a" ? "b" : "a";
-      return Object.assign({}, c, { own: true, [k]: id, [o]: c[o] === id ? c[k] : c[o] });
-    });
-  const swapAB = useFn(() => setCmp(c => Object.assign({}, c, { own: true, a: c.b, b: c.a, turns: c.turns + 1 }))),
-    cmpDose = useFn(d => setCmp(c => Object.assign({}, c, { dose: d })));
   const toCompare = useFn(() =>
     go(
       "compare",
-      () => setCmp(c => Object.assign({}, c, { own: true, a: selId, b: c.b === selId ? (c.a === selId ? "cocaine" : c.a) : c.b })),
+      () => pair.against(selId),
       () => askFor("b")
     )
   );
   const answer = useFn(id => {
     const k = panel && panel.for;
-    if (k === "with") {
-      setMixWith(id);
-    } else if (k) setSide(k, id);
+    if (k === "with") it.setMixWith(id);
+    else if (k) pair.setSide(k, id);
     hide();
   });
 
   /* Mix check */
   const toggleMix = useFn(id => {
-    if (mixIds.indexOf(id) < 0 && mixIds.length >= MIX_MAX) {
-      say(u.mixFull);
-      return;
-    }
-    setMixIds(l => (l.indexOf(id) >= 0 ? l.filter(x => x !== id) : l.concat(id).slice(0, MIX_MAX)));
+    if (mix.fits(id)) mix.toggle(id);
+    else say(u.mixFull);
   });
   const addMix = useFn(() => {
-    setAsk(FRESH);
+    ask.begin();
     show("pick");
   });
-  const undoMix = (was, all) => () => setMixIds(l => (all ? was : was.concat(l.filter(x => was.indexOf(x) < 0)).slice(0, MIX_MAX)));
+  const undoMix = (was, all) => () => mix.back(was, all);
   const dropMix = useFn(id => {
     const was = mixIds;
-    setMixIds(l => l.filter(x => x !== id));
+    mix.drop(id);
     say(put1(u.mixOff, short(entById(id), lang)), u.undo, undoMix(was));
     rescue(".node:nth-of-type(" + Math.max(1, Math.min(was.indexOf(id) + 1, was.length - 1)) + ") .node-x,.node-x,.node-add");
   });
   const clearMix = useFn(() => {
     const was = mixIds;
-    setMixIds([]);
+    mix.put([]);
     say(u.mixGone, u.undo, undoMix(was));
     rescue(".node-add");
   });
@@ -510,7 +233,7 @@ function App() {
     const was = mixIds;
     go(
       "mix",
-      () => setMixIds(ids),
+      () => mix.put(ids),
       () => {
         addMix();
         if (was.some(x => ids.indexOf(x) < 0)) say(u.mixNew, u.undo, undoMix(was, true));
@@ -518,12 +241,12 @@ function App() {
     );
   });
   const joinMix = useFn(id => {
-    const full = mixIds.indexOf(id) < 0 && mixIds.length >= MIX_MAX,
-      l = full || mixIds.indexOf(id) >= 0 ? mixIds : mixIds.concat(id);
+    const full = !mix.fits(id),
+      l = full || mix.has(id) ? mixIds : mixIds.concat(id);
     go(
       "mix",
       () => {
-        setMixIds(l);
+        mix.put(l);
         clean();
       },
       full ? () => say(u.mixFull) : l.length < 2 ? addMix : null
@@ -536,7 +259,7 @@ function App() {
     go(
       "mix",
       () => {
-        setMixIds(ids);
+        mix.put(ids);
         clean();
       },
       () => {
@@ -546,10 +269,6 @@ function App() {
   });
 
   const drawHero = useFn(() => put(o => ({ rules: !o.rules }))),
-    setWith = useFn(v => {
-      setMixWith(v);
-      if (!v) setShowMech(false);
-    }),
     setAll = useFn(v => put({ detail: v ? "all" : "tap" })),
     askWith = useFn(() => askFor("with"));
 
@@ -562,7 +281,7 @@ function App() {
       if (e.key === "Escape") {
         if (zoom) unzoom();
         else if (panel && !panel.out) hide();
-        else if (typing && find.query) setFind(v => Object.assign({}, v, { query: "" }));
+        else if (typing && find.f.query) find.forget();
         else if (typing) el.blur();
         return;
       }
@@ -602,8 +321,7 @@ function App() {
     };
   });
   useEffect(() => {
-    if (wide && panel && panel.id === "find") setPanel(null);
-    settle(0);
+    if (wide && panel && panel.id === "find") drop();
   }, [wide]);
   useEffect(() => {
     const f = () => {};
@@ -611,65 +329,11 @@ function App() {
     return () => document.removeEventListener("touchstart", f);
   }, []); // lets iOS show pressed states
 
-  /* The phone's Back button closes what is open, then returns to Explore, and only then leaves. Each open layer has its own entry
-     in the browser's history, which says nothing about the substance. Skipped inside a frame, where the history is another page's. */
-  const lvl = useRef((history.state && history.state.guide) || 0),
-    layers = (zoom && !zoom.out ? 1 : 0) + (panel && !panel.out ? 1 : 0) + (ex ? 0 : 1);
-  useEffect(() => {
-    if (FRAMED) return;
-    try {
-      while (lvl.current < layers) {
-        history.pushState({ guide: lvl.current + 1 }, "");
-        lvl.current++;
-      }
-    } catch (e) {}
-  }, [layers]);
-  const back = useFn(e => {
-    const to = (e.state && e.state.guide) || 0,
-      was = lvl.current;
-    lvl.current = to;
-    if (to >= was) return; // that was Forward
+  useBackKey((zoom && !zoom.out ? 1 : 0) + (panel && !panel.out ? 1 : 0) + (ex ? 0 : 1), () => {
     if (zoom && !zoom.out) unzoom();
     else if (panel && !panel.out) hide();
     else if (!ex) go("explore");
-    else
-      try {
-        history.go(-to - 1);
-      } catch (x) {}
-  });
-  useEffect(() => {
-    if (FRAMED) return;
-    window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
-  }, []);
-
-  /* Where the reader is on the page: the heights of the bars, the section being read, the bars tucking away while reading down, the
-     pages swiped sideways, and the marker under the section names. All of it is in js/ui/screen.js. */
-  usePlace({
-    wide,
-    mode,
-    ex,
-    pager,
-    rem,
-    vw,
-    lang,
-    size: prefs.size,
-    selId,
-    active,
-    root,
-    top,
-    chrome,
-    nav,
-    pages,
-    bars,
-    turn,
-    hold,
-    asked,
-    reading,
-    jump,
-    setTuck,
-    setActive,
-    setFar
+    else return false;
   });
 
   /* Pieces */
@@ -680,16 +344,14 @@ function App() {
     ),
     snug = !wide && room < 28 && ((room - 11) * 1.72) / len < 1.45,
     shared = { sub, lang, u }; // snug: the name would not fit beside the specimen
-  const findSet = useFn(p => setFind(v => Object.assign({}, v, p))),
-    askSet = useFn(p => setAsk(v => Object.assign({}, v, p))),
-    pickItem = useFn((id, el) => open(id, { el })),
+  const pickItem = useFn((id, el) => open(id, { el })),
     toPart = useFn((id, to) => open(id || selId, { to })),
     act = { emg: helpWith, mix: showMix, med: joinMix, part: toPart },
     actEmg = { emg: helpWith };
   const finder = x =>
     h(
       Finder,
-      Object.assign({ u, lang, theme, sel: [selId], f: find, setF: findSet, saved: prefs.saved, recent, act, onPick: pickItem }, x)
+      Object.assign({ u, lang, theme, sel: [selId], f: find.f, setF: find.set, saved: prefs.saved, recent, act, onPick: pickItem }, x)
     );
   const tools = h(Tools, {
     u,
@@ -707,7 +369,7 @@ function App() {
   });
   const picker = h(Picker, { u, sub, id: selId, lang, main, ring: tn.c, onOpen: () => show("find") });
   const arrows = h(Arrows, { u, onStep: step });
-  const tabs = h(SectionTabs, { u, inner: nav, label: main, active, onGo: goTo });
+  const tabs = h(SectionTabs, { u, inner: spot.nav, label: main, active: spot.active, onGo: spot.goTo });
   const part = {
     look: () =>
       h(
@@ -716,7 +378,7 @@ function App() {
         h(Rules, { u, open: prefs.rules, onToggle: drawHero }),
         h(
           "header",
-          { className: "hero", ref: hero, style: { "--len": len } },
+          { className: "hero", ref: spot.hero, style: { "--len": len } },
           h("div", { className: "stain", key: selId, "aria-hidden": true }),
           h(Hero, Object.assign({ saved, onSave: flip1, onCompare: toCompare, onMix: toMix, onBrowse: browse, onZoom: enlarge }, shared))
         ),
@@ -729,10 +391,24 @@ function App() {
         ),
         h(Appearance, Object.assign({ onZoom: enlarge }, shared))
       ),
-    fx: () => h(Effects, Object.assign({ dose, setDose, detail, setDetail: setAll }, shared)),
-    risk: () => h(Risk, Object.assign({ riskDose, setRiskDose }, shared)),
-    mix: () => h(Mixing, Object.assign({ mixWith, setMixWith: setWith, showMech, setShowMech, open: openId, third, ask: askWith }, shared)),
-    time: () => h(OverTime, Object.assign({ color: tn.c, rem, roomy, radarDose, setRadarDose, mind, setMind, place, setPlace }, shared)),
+    fx: () => h(Effects, Object.assign({ dose, setDose: it.setDose, detail, setDetail: setAll }, shared)),
+    risk: () => h(Risk, Object.assign({ riskDose, setRiskDose: it.setRiskDose }, shared)),
+    mix: () =>
+      h(
+        Mixing,
+        Object.assign(
+          { mixWith, setMixWith: it.setMixWith, showMech, setShowMech: it.setShowMech, open: openId, third, ask: askWith },
+          shared
+        )
+      ),
+    time: () =>
+      h(
+        OverTime,
+        Object.assign(
+          { color: tn.c, rem, roomy, radarDose, setRadarDose: it.setRadarDose, mind, setMind: it.setMind, place, setPlace: it.setPlace },
+          shared
+        )
+      ),
     pharma: () => h(Pharmacology, shared),
     met: () => h(Metrics, shared),
     src: () => h(Frag, null, h(Sources, shared), h("p", { className: "foot" }, u.disc))
@@ -752,9 +428,9 @@ function App() {
             b: cmp.b,
             dose: cmp.dose,
             turns: cmp.turns,
-            setDose: cmpDose,
+            setDose: pair.setDose,
             ask: askFor,
-            swap: swapAB
+            swap: pair.swap
           })
         : mode === "mix"
           ? h(MixView, { u, lang, theme, rem, big: wide, ids: mixIds, add: addMix, drop: dropMix, clear: clearMix, open: openId })
@@ -785,7 +461,7 @@ function App() {
         (snug ? " snug" : "") +
         (pager && ex ? " pager" : "") +
         (ex ? " stained" : " bare") +
-        (tuck && !wide ? " tuck-" + tuck : ""),
+        (spot.tuck && !wide ? " tuck-" + spot.tuck : ""),
       style: {
         "--main": mainW.toFixed(1) + "rem",
         "--c": tn.c,
@@ -819,7 +495,7 @@ function App() {
           null,
           h(
             "header",
-            { className: "top", ref: top },
+            { className: "top", ref: spot.top },
             h(
               "div",
               { className: "top-in" },
@@ -853,10 +529,10 @@ function App() {
             "header",
             {
               className: "chrome",
-              ref: chrome,
+              ref: spot.chrome,
               onFocus: e => {
-                if (tuck && e.target.matches && e.target.matches(":focus-visible") && !e.target.closest(".nav"))
-                  setTuck(e.target.closest(".mast") ? 0 : 1);
+                if (spot.tuck && e.target.matches && e.target.matches(":focus-visible") && !e.target.closest(".nav"))
+                  spot.setTuck(e.target.closest(".mast") ? 0 : 1);
               }
             },
             h("div", { className: "mast" }, h("p", { className: "brand" }, u.title), tools),
@@ -866,7 +542,7 @@ function App() {
           pager && ex
             ? h(
                 "main",
-                { id: "main", className: "pages", ref: pages, key: "pages" },
+                { id: "main", className: "pages", ref: spot.pages, key: "pages" },
                 NAV.map(n => h("div", { key: n[0], className: "page" }, h("div", { className: "page-in" }, safe(part[n[0]]()))))
               )
             : h(
@@ -889,8 +565,8 @@ function App() {
           u,
           lang,
           theme,
-          f: ask,
-          setF: askSet,
+          f: ask.f,
+          setF: ask.set,
           saved: prefs.saved,
           recent:
             panel.for === "with"
@@ -931,8 +607,8 @@ function App() {
           meds: true,
           saved: prefs.saved,
           sel: mixIds,
-          f: ask,
-          setF: askSet,
+          f: ask.f,
+          setF: ask.set,
           act: actEmg,
           onPick: toggleMix
         })
@@ -957,10 +633,10 @@ function App() {
           out: panel.out,
           onClose: hide
         },
-        h(EmergencyBody, { lang, u, id: emgId, setId: setEmgId })
+        h(EmergencyBody, { lang, u, id: panel.about, setId: about })
       ),
-    zoom && h(Zoom, { sub, i: zoom.i, setI: i => setZoom({ i }), lang, u, out: zoom.out, onClose: unzoom }),
-    h(Toast, { toast, setToast }),
-    far && wide && ex && !panel && h(UpButton, { u })
+    zoom && h(Zoom, { sub, i: zoom.i, setI: enlarge, lang, u, out: zoom.out, onClose: unzoom }),
+    h(Toast, { toast, onDone: hush }),
+    spot.far && wide && ex && !panel && h(UpButton, { u })
   );
 }
