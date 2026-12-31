@@ -25,10 +25,13 @@ function App() {
   const [mode, setMode] = useState(PLACE.mode || "explore"),
     [selId, setSelId] = useState(PLACE.selId || "mescaline"),
     [recent, setRecent] = useState([]),
-    [find, setFind] = useState(FRESH),
-    [ask, setAsk] = useState(FRESH),
-    [panel, setPanel] = useState(null),
-    [zoom, setZoom] = useState(null);
+    find = useSearch(),
+    ask = useSearch();
+  // On a phone the search is over when its panel closes; on a wide screen the list stays where it is.
+  const clean = () => {
+      if (!wide) find.forget();
+    },
+    { panel, zoom, show, hide, drop, about, enlarge, unzoom } = useLayers(clean);
   const [dose, setDose] = useState(0),
     [riskDose, setRiskDose] = useState(2),
     [mixWith, setMixWith] = useState(""),
@@ -38,7 +41,6 @@ function App() {
     [place, setPlace] = useState("neutral");
   const [cmp, setCmp] = useState(PLACE.cmp || { a: "mescaline", b: "cocaine", dose: "med", turns: 0, own: false }),
     [mixIds, setMixIds] = useState(PLACE.mixIds || []),
-    [emgId, setEmgId] = useState(""),
     [active, setActive] = useState("look"),
     [tuck, setTuck] = useState(0),
     [far, setFar] = useState(false);
@@ -108,60 +110,24 @@ function App() {
   const clearSaved = () => {
     const was = prefs.saved;
     put({ saved: [] });
-    setFind(f => (f.cat === "saved" ? Object.assign({}, f, { cat: "all" }) : f));
+    if (find.f.cat === "saved") find.set({ cat: "all" });
     say(u.savedGone, u.undo, () => put({ saved: was }));
   };
 
-  /* Panels. panel = {id, for, out}: out plays the closing movement, then the panel goes. */
-  const show = (id, x) => {
-    clearTimeout(timers.current.panel);
-    setPanel(Object.assign({ id }, x));
-  };
-  const clean = () => {
-    if (!wide) setFind(v => (v.query ? Object.assign({}, v, { query: "" }) : v));
-  };
-  const hide = useFn(now => {
-    clearTimeout(timers.current.panel);
-    if (now === true || calm()) {
-      setPanel(null);
-      clean();
-    } else {
-      setPanel(p => p && Object.assign({}, p, { out: true }));
-      timers.current.panel = setTimeout(() => {
-        setPanel(p => (p && p.out ? null : p));
-        clean();
-      }, 240);
-    }
-  });
+  /* What opens over the page. */
   // Emergency assumes the substance on screen only if the reader chose it. Before that nobody has said what was taken.
   const help = useFn(() => {
-    setEmgId(ex && chose.current ? selId : "");
-    show("emg");
+    show("emg", { about: ex && chose.current ? selId : "" });
   });
   // From the search: about names the substance typed with a word of danger, "" means something else, null nothing.
-  const helpWith = useFn(about => {
-    if (about === null) help();
-    else {
-      setEmgId(about);
-      show("emg");
-    }
-  });
-  const unzoom = useFn(() => {
-    clearTimeout(timers.current.zoom);
-    setZoom(z => z && { i: z.i, out: true });
-    timers.current.zoom = setTimeout(() => setZoom(z => (z && z.out ? null : z)), calm() ? 0 : 220);
-  });
-  const enlarge = useFn(i => {
-    clearTimeout(timers.current.zoom);
-    setZoom({ i });
-  });
+  const helpWith = useFn(id => (id === null ? help() : show("emg", { about: id })));
   // Opens the finder for something other than opening a substance: a or b (compare), with (a pair).
   const askFor = useFn(to => {
-    setAsk(FRESH);
+    ask.begin();
     show("ask", { for: to });
   });
   const browse = useFn(cat => {
-    setFind({ query: "", cat, sort: "default" });
+    find.begin({ cat });
     if (wide) {
       const l = document.querySelector(".side .list");
       if (l) l.scrollTop = 0;
@@ -274,8 +240,8 @@ function App() {
           setPlace("neutral");
         }
         setMode("explore");
-        setPanel(null);
-        if (!wide) setFind(v => (v.query ? Object.assign({}, v, { query: "" }) : v));
+        drop();
+        clean();
       },
       () => {
         if (d) d.style.viewTransitionName = "";
@@ -315,8 +281,8 @@ function App() {
   // The arrows walk the list as filtered; if that leaves nowhere to go, they walk the whole list.
   const step = useFn(d => {
     const cur = want.current,
-      vis = filterSort(find.query, find.cat, lang, find.sort, prefs.saved),
-      list = vis.length > 1 && vis.some(s => s.id === cur) ? vis : filterSort("", "all", lang, find.sort),
+      vis = filterSort(find.f.query, find.f.cat, lang, find.f.sort, prefs.saved),
+      list = vis.length > 1 && vis.some(s => s.id === cur) ? vis : filterSort("", "all", lang, find.f.sort),
       i = list.findIndex(s => s.id === cur);
     open(list[(i + d + list.length) % list.length].id, { keep: true, dir: d });
   });
@@ -359,7 +325,7 @@ function App() {
     }
   };
   const go = useFn((m, before, after) => {
-    if (zoom) setZoom(null);
+    if (zoom) unzoom(true);
     if (m === mode) {
       if (before) before();
       if (panel) hide(true);
@@ -381,7 +347,7 @@ function App() {
         else if (m === "compare" && !cmp.own)
           setCmp(c => Object.assign({}, c, { a: selId, b: c.b === selId ? (selId === "mescaline" ? "cocaine" : "mescaline") : c.b }));
         setMode(m);
-        setPanel(null);
+        drop();
       },
       () => {
         if (before) toTop();
@@ -459,7 +425,7 @@ function App() {
     setMixIds(l => (l.indexOf(id) >= 0 ? l.filter(x => x !== id) : l.concat(id).slice(0, MIX_MAX)));
   });
   const addMix = useFn(() => {
-    setAsk(FRESH);
+    ask.begin();
     show("pick");
   });
   const undoMix = (was, all) => () => setMixIds(l => (all ? was : was.concat(l.filter(x => was.indexOf(x) < 0)).slice(0, MIX_MAX)));
@@ -531,7 +497,7 @@ function App() {
       if (e.key === "Escape") {
         if (zoom) unzoom();
         else if (panel && !panel.out) hide();
-        else if (typing && find.query) setFind(v => Object.assign({}, v, { query: "" }));
+        else if (typing && find.f.query) find.forget();
         else if (typing) el.blur();
         return;
       }
@@ -571,7 +537,7 @@ function App() {
     };
   });
   useEffect(() => {
-    if (wide && panel && panel.id === "find") setPanel(null);
+    if (wide && panel && panel.id === "find") drop();
     settle(0);
   }, [wide]);
   useEffect(() => {
@@ -580,37 +546,12 @@ function App() {
     return () => document.removeEventListener("touchstart", f);
   }, []); // lets iOS show pressed states
 
-  /* The phone's Back button closes what is open, then returns to Explore, and only then leaves. Each open layer has its own entry
-     in the browser's history, which says nothing about the substance. Skipped inside a frame, where the history is another page's. */
-  const lvl = useRef((history.state && history.state.guide) || 0),
-    layers = (zoom && !zoom.out ? 1 : 0) + (panel && !panel.out ? 1 : 0) + (ex ? 0 : 1);
-  useEffect(() => {
-    if (FRAMED) return;
-    try {
-      while (lvl.current < layers) {
-        history.pushState({ guide: lvl.current + 1 }, "");
-        lvl.current++;
-      }
-    } catch (e) {}
-  }, [layers]);
-  const back = useFn(e => {
-    const to = (e.state && e.state.guide) || 0,
-      was = lvl.current;
-    lvl.current = to;
-    if (to >= was) return; // that was Forward
+  useBackKey((zoom && !zoom.out ? 1 : 0) + (panel && !panel.out ? 1 : 0) + (ex ? 0 : 1), () => {
     if (zoom && !zoom.out) unzoom();
     else if (panel && !panel.out) hide();
     else if (!ex) go("explore");
-    else
-      try {
-        history.go(-to - 1);
-      } catch (x) {}
+    else return false;
   });
-  useEffect(() => {
-    if (FRAMED) return;
-    window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
-  }, []);
 
   /* Where the reader is on the page: the heights of the bars, the section being read, the bars tucking away while reading down, the
      pages swiped sideways, and the marker under the section names. All of it is in js/ui/screen.js. */
@@ -649,16 +590,14 @@ function App() {
     ),
     snug = !wide && room < 28 && ((room - 11) * 1.72) / len < 1.45,
     shared = { sub, lang, u }; // snug: the name would not fit beside the specimen
-  const findSet = useFn(p => setFind(v => Object.assign({}, v, p))),
-    askSet = useFn(p => setAsk(v => Object.assign({}, v, p))),
-    pickItem = useFn((id, el) => open(id, { el })),
+  const pickItem = useFn((id, el) => open(id, { el })),
     toPart = useFn((id, to) => open(id || selId, { to })),
     act = { emg: helpWith, mix: showMix, med: joinMix, part: toPart },
     actEmg = { emg: helpWith };
   const finder = x =>
     h(
       Finder,
-      Object.assign({ u, lang, theme, sel: [selId], f: find, setF: findSet, saved: prefs.saved, recent, act, onPick: pickItem }, x)
+      Object.assign({ u, lang, theme, sel: [selId], f: find.f, setF: find.set, saved: prefs.saved, recent, act, onPick: pickItem }, x)
     );
   const tools = h(Tools, {
     u,
@@ -858,8 +797,8 @@ function App() {
           u,
           lang,
           theme,
-          f: ask,
-          setF: askSet,
+          f: ask.f,
+          setF: ask.set,
           saved: prefs.saved,
           recent:
             panel.for === "with"
@@ -900,8 +839,8 @@ function App() {
           meds: true,
           saved: prefs.saved,
           sel: mixIds,
-          f: ask,
-          setF: askSet,
+          f: ask.f,
+          setF: ask.set,
           act: actEmg,
           onPick: toggleMix
         })
@@ -926,9 +865,9 @@ function App() {
           out: panel.out,
           onClose: hide
         },
-        h(EmergencyBody, { lang, u, id: emgId, setId: setEmgId })
+        h(EmergencyBody, { lang, u, id: panel.about, setId: about })
       ),
-    zoom && h(Zoom, { sub, i: zoom.i, setI: i => setZoom({ i }), lang, u, out: zoom.out, onClose: unzoom }),
+    zoom && h(Zoom, { sub, i: zoom.i, setI: enlarge, lang, u, out: zoom.out, onClose: unzoom }),
     h(Toast, { toast, onDone: hush }),
     far && wide && ex && !panel && h(UpButton, { u })
   );
