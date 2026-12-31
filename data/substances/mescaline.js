@@ -16,8 +16,8 @@ substance({
       { k: "powder", c: "#efe9da", en: "Off-white powder", pt: "Pó esbranquiçado" },
       { k: "capsule", c: "#e9e3d3|#fbf9f2", en: "Capsules", pt: "Cápsulas" }
     ],
-    en: "Pure mescaline is sold as a salt: white to off-white needle-like crystals or a fine powder, with a very bitter taste and almost no smell. An active amount weighs a few hundred milligrams, so it comes loose or in capsules that are visibly full. Most mescaline is still taken as cactus, which has its own entry.",
-    pt: "A mescalina pura é vendida como sal: cristais em forma de agulha ou pó fino, de branco a esbranquiçado, com gosto muito amargo e quase sem cheiro. Uma quantidade ativa pesa algumas centenas de miligramas, então ela aparece solta ou em cápsulas visivelmente cheias. A maior parte da mescalina ainda é consumida na forma de cacto, que tem entrada própria.",
+    en: "Pure mescaline is sold as a salt: white to off-white needle-like crystals or a fine powder. An active amount weighs a few hundred milligrams, so it comes loose or in capsules that are visibly full. Most mescaline is still taken as cactus, which has its own entry.",
+    pt: "A mescalina pura é vendida como sal: cristais em forma de agulha ou pó fino, de branco a esbranquiçado. Uma quantidade ativa pesa algumas centenas de miligramas, então ela aparece solta ou em cápsulas visivelmente cheias. A maior parte da mescalina ainda é consumida na forma de cacto, que tem entrada própria.",
     warn: {
       en: "A blotter or a tiny tablet sold as mescaline is too small to hold an active amount, so it has to be something else. White crystals by themselves identify nothing.",
       pt: "Um selo ou comprimido minúsculo vendido como mescalina é pequeno demais para conter uma quantidade ativa, então só pode ser outra coisa. Cristais brancos, por si só, não identificam nada."

@@ -17,8 +17,8 @@ substance({
       { k: "dropper", c: "#eef4f6", en: "Drops", pt: "Gotas" },
       { k: "ampoule", c: "#eaf3f6", en: "Clear ampoules", pt: "Ampolas transparentes" }
     ],
-    en: "Two-coloured capsules, white round or oblong tablets, drops and clear ampoules. Slow-release tablets look much the same as fast ones. The pure drug is a white, bitter crystalline powder. Colours and markings depend on the brand.",
-    pt: "Cápsulas de duas cores, comprimidos brancos redondos ou alongados, gotas e ampolas transparentes. Os de liberação lenta são parecidos com os rápidos. A droga pura é um pó branco, cristalino e amargo. Cores e marcas dependem do fabricante.",
+    en: "Two-coloured capsules, white round or oblong tablets, drops and clear ampoules. Slow-release tablets look much the same as fast ones. The pure drug is a white crystalline powder. Colours and markings depend on the brand.",
+    pt: "Cápsulas de duas cores, comprimidos brancos redondos ou alongados, gotas e ampolas transparentes. Os de liberação lenta são parecidos com os rápidos. A droga pura é um pó branco e cristalino. Cores e marcas dependem do fabricante.",
     warn: {
       en: "Loose tablets and capsules sold as tramadol may hold a different opioid or a much larger dose than any pharmacy version.",
       pt: "Comprimidos e cápsulas soltos vendidos como tramadol podem ter outro opioide ou uma dose muito maior que a de qualquer versão de farmácia."

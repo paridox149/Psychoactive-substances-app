@@ -15,8 +15,8 @@ substance({
       { k: "powder", c: "#f3ece6", en: "White to pinkish powder", pt: "Pó branco a rosado" },
       { k: "flakes", c: "#b98a4d", en: "Dried toad secretion", pt: "Secreção seca de sapo" }
     ],
-    en: "The synthetic form is a white, off-white or pinkish crystalline powder. The dried secretion of the Sonoran Desert toad looks like brittle, yellowish to brown flakes that darken with age. Either can have a faint smell of plastic or mothballs, much like DMT.",
-    pt: "A forma sintética é um pó cristalino branco, esbranquiçado ou rosado. A secreção seca do sapo do deserto de Sonora parece lascas quebradiças, de amareladas a marrons, que escurecem com o tempo. As duas podem ter leve cheiro de plástico ou naftalina, parecido com o do DMT.",
+    en: "The synthetic form is a white, off-white or pinkish crystalline powder. The dried secretion of the Sonoran Desert toad looks like brittle, yellowish to brown flakes that darken with age.",
+    pt: "A forma sintética é um pó cristalino branco, esbranquiçado ou rosado. A secreção seca do sapo do deserto de Sonora parece lascas quebradiças, de amareladas a marrons, que escurecem com o tempo.",
     warn: {
       en: "It looks almost the same as N,N-DMT but is active at a fraction of the amount, so taking one for the other is a serious overdose risk. A few milligrams matter, and that cannot be judged by eye. In Brazil, \"sapo\" can also mean kambô, a frog secretion that is a different substance with other dangers.",
       pt: "É quase idêntico ao N,N-DMT, mas age com uma fração da quantidade, então confundir um com o outro é risco sério de overdose. Poucos miligramas fazem diferença, e isso não se avalia a olho. No Brasil, \"sapo\" também pode ser o kambô, secreção de uma rã, que é outra substância, com outros perigos."

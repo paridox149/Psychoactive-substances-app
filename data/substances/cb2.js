@@ -16,8 +16,8 @@ substance({
       { k: "tablet", c: "#e6a53c", en: "Coloured tablets", pt: "Comprimidos coloridos" },
       { k: "powder", c: "#ee8fb9", en: "Pink ‘tusi’ powder", pt: "Pó rosa “tusi”" }
     ],
-    en: "The pure drug is a white to off-white powder with a strongly bitter taste. It is more often sold as small pressed tablets or capsules in many colours, sometimes stamped with a logo. ‘Tusi’, also called pink cocaine, is a bright pink, often sweet-smelling powder that borrows the 2C-B name.",
-    pt: "A droga pura é um pó de branco a esbranquiçado, com gosto bem amargo. É mais comum em comprimidos pequenos ou cápsulas de várias cores, às vezes com logotipo. A “tusi”, também chamada de cocaína rosa, é um pó rosa vivo, muitas vezes com cheiro doce, que pega emprestado o nome do 2C-B.",
+    en: "The pure drug is a white to off-white powder. It is more often sold as small pressed tablets or capsules in many colours, sometimes stamped with a logo. ‘Tusi’, also called pink cocaine, is a bright pink powder that borrows the 2C-B name.",
+    pt: "A droga pura é um pó de branco a esbranquiçado. É mais comum em comprimidos pequenos ou cápsulas de várias cores, às vezes com logotipo. A “tusi”, também chamada de cocaína rosa, é um pó rosa vivo que pega emprestado o nome do 2C-B.",
     warn: {
       en: "Pink ‘tusi’ rarely contains any 2C-B. Lab tests mostly find ketamine with MDMA, and sometimes meth, cocaine or opioids, so its dangers are those of that mixture.",
       pt: "A “tusi” rosa raramente contém 2C-B. Testes de laboratório encontram quase sempre cetamina com MDMA e, às vezes, metanfetamina, cocaína ou opioides, então os perigos são os dessa mistura."

@@ -17,8 +17,8 @@ substance({
       { k: "pouch", c: "#f4f4f1", en: "Pouches, gum", pt: "Sachês, chicletes" },
       { k: "patch", c: "#e0c3a0", en: "Skin patch", pt: "Adesivo" }
     ],
-    en: "Usually part of a product: brown shredded tobacco in cigarettes, cigars and pipes, small white pouches, gum, skin patches, or vape liquid that is clear to amber. Pure nicotine is an oily, colourless to pale-yellow liquid that turns brown in air and smells faintly of fish and tobacco.",
-    pt: "Em geral faz parte de um produto: tabaco marrom picado em cigarros, charutos e cachimbos, sachês brancos pequenos, chicletes, adesivos ou líquido de vape, de transparente a âmbar. A nicotina pura é um líquido oleoso, de incolor a amarelo-claro, que escurece no ar e cheira levemente a peixe e tabaco.",
+    en: "Usually part of a product: brown shredded tobacco in cigarettes, cigars and pipes, small white pouches, gum, skin patches, or vape liquid that is clear to amber. Pure nicotine is an oily, colourless to pale-yellow liquid that turns brown in air.",
+    pt: "Em geral faz parte de um produto: tabaco marrom picado em cigarros, charutos e cachimbos, sachês brancos pequenos, chicletes, adesivos ou líquido de vape, de transparente a âmbar. A nicotina pura é um líquido oleoso, de incolor a amarelo-claro, que escurece no ar.",
     warn: {
       en: "Vape liquid and concentrated nicotine carry the highest poisoning risk. They look like flavouring or water, pass through the skin, and a few millilitres can poison a small child.",
       pt: "Líquido de vape e nicotina concentrada têm o maior risco de intoxicação. Parecem aromatizante ou água, atravessam a pele, e poucos mililitros podem intoxicar uma criança pequena."
@@ -178,6 +178,14 @@ substance({
       desc: {
         en: "Re-evaluation of nicotine's true human lethal dose (debunks the 60mg myth)",
         pt: "Reavaliação da verdadeira dose letal de nicotina (refuta o mito dos 60mg)"
+      }
+    },
+    {
+      ref: "Smits et al. (1993) — Clinical Pharmacology & Therapeutics",
+      url: "https://doi.org/10.1038/clpt.1993.131",
+      desc: {
+        en: "Caffeine and nicotine together: blood pressure and heart rate in ten healthy volunteers",
+        pt: "Cafeína e nicotina juntas: pressão arterial e frequência cardíaca em dez voluntários saudáveis"
       }
     }
   ]

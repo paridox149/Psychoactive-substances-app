@@ -17,11 +17,11 @@ substance({
       { k: "micro", c: "#7a5aa8", en: "Microdots", pt: "Micropontos" },
       { k: "gel", c: "#d9c06a", en: "Gelatine squares", pt: "Quadrados de gelatina" }
     ],
-    en: "Almost always seen as blotter: absorbent paper printed with a design and cut into small squares, usually 6 to 10 mm wide. The drug itself is invisible, so the paper looks and weighs like plain paper. It also comes as a clear liquid in dropper bottles, as thin gelatine squares, or as tiny pellets called microdots. Real LSD has little or no taste.",
-    pt: "Quase sempre aparece como selo: papel absorvente impresso com um desenho e cortado em quadradinhos, em geral de 6 a 10 mm. A droga em si é invisível, então o papel parece e pesa como papel comum. Também existe como líquido transparente em frascos conta-gotas, quadrados finos de gelatina ou bolinhas minúsculas chamadas micropontos. O LSD de verdade tem pouco ou nenhum gosto.",
+    en: "Almost always seen as blotter: absorbent paper printed with a design and cut into small squares, usually 6 to 10 mm wide. The drug itself is invisible, so the paper looks and weighs like plain paper. It also comes as a clear liquid in dropper bottles, as thin gelatine squares, or as tiny pellets called microdots.",
+    pt: "Quase sempre aparece como selo: papel absorvente impresso com um desenho e cortado em quadradinhos, em geral de 6 a 10 mm. A droga em si é invisível, então o papel parece e pesa como papel comum. Também existe como líquido transparente em frascos conta-gotas, quadrados finos de gelatina ou bolinhas minúsculas chamadas micropontos.",
     warn: {
-      en: "A strong bitter or numbing taste points to a substitute such as an NBOMe, a group that has caused deaths at amounts small enough to fit on paper. The print says nothing about strength, and one square can hold several doses. No taste does not prove it is LSD.",
-      pt: "Gosto muito amargo ou que adormece a boca sugere um substituto, como um NBOMe, grupo que já causou mortes em quantidades que cabem no papel. O desenho não diz nada sobre a força, e um único quadrado pode conter várias doses. Não ter gosto não prova que é LSD."
+      en: "Taste is not a test, and no taste does not prove it is LSD. If one turns out strongly bitter or numbs the mouth, spit it out: it may be a substitute such as an NBOMe, a group that has caused deaths at amounts small enough to fit on paper. The print says nothing about strength, and one square can hold several doses.",
+      pt: "Gosto não é teste, e não ter gosto não prova que é LSD. Se um selo for muito amargo ou adormecer a boca, cuspa: pode ser um substituto, como um NBOMe, grupo que já causou mortes em quantidades que cabem no papel. O desenho não diz nada sobre a força, e um único quadrado pode conter várias doses."
     }
   },
   doses: [

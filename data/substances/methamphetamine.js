@@ -16,8 +16,8 @@ substance({
       { k: "powder", c: "#f1ece0", en: "White powder", pt: "Pó branco" },
       { k: "tablet", c: "#d9534a", en: "Yaba tablets", pt: "Comprimidos yaba" }
     ],
-    en: "The common form is ‘crystal’ or ‘ice’: clear to white shards like broken glass, sometimes with a blue or yellowish tint. It also appears as a white to yellowish bitter powder, and as small red, orange or green tablets known as yaba. It has little smell.",
-    pt: "A forma mais comum é o “cristal” ou “ice”: lascas transparentes a brancas, como vidro quebrado, às vezes com tom azulado ou amarelado. Também aparece como pó amargo, de branco a amarelado, e como pequenos comprimidos vermelhos, laranja ou verdes chamados yaba. Quase não tem cheiro.",
+    en: "The common form is ‘crystal’ or ‘ice’: clear to white shards like broken glass, sometimes with a blue or yellowish tint. It also appears as a white to yellowish powder, and as small red, orange or green tablets known as yaba.",
+    pt: "A forma mais comum é o “cristal” ou “ice”: lascas transparentes a brancas, como vidro quebrado, às vezes com tom azulado ou amarelado. Também aparece como pó, de branco a amarelado, e como pequenos comprimidos vermelhos, laranja ou verdes chamados yaba.",
     warn: {
       en: "Clear shards look pure but are easy to imitate. Meth is also pressed into fake Adderall and ecstasy tablets, so people can take it without knowing.",
       pt: "Lascas transparentes parecem puras, mas são fáceis de imitar. A metanfetamina também é prensada em Adderall e ecstasy falsos, então a pessoa pode tomá-la sem saber."

@@ -15,10 +15,10 @@ substance({
       { k: "powder", c: "#fafaf7", en: "White powder", pt: "Pó branco" },
       { k: "rock", c: "#f4f1ea", en: "Pressed lumps", pt: "Pedaços prensados" }
     ],
-    en: "A fine white to off-white powder, sometimes flaky or pressed into chalky lumps, with a slight chemical smell and a bitter taste. It numbs the lips and gums on contact. It is usually sold in small folded papers, plastic wraps or tiny bags.",
-    pt: "Um pó fino, de branco a esbranquiçado, às vezes em escamas ou prensado em pedaços que parecem giz, com leve cheiro químico e gosto amargo. Adormece os lábios e a gengiva ao contato. Costuma ser vendido em papelotes, trouxinhas de plástico ou pinos.",
+    en: "A fine white to off-white powder, sometimes flaky or pressed into chalky lumps. It is usually sold in small folded papers, plastic wraps or tiny bags.",
+    pt: "Um pó fino, de branco a esbranquiçado, às vezes em escamas ou prensado em pedaços que parecem giz. Costuma ser vendido em papelotes, trouxinhas de plástico ou pinos.",
     warn: {
-      en: "Numbness proves nothing, because common cutting agents such as lidocaine numb too. Shine and flakes are not signs of purity. Cuts include levamisole, which can wipe out white blood cells, and fentanyl has been found in some supplies.",
+      en: "Numbness in the mouth proves nothing, because common cutting agents such as lidocaine numb too. Shine and flakes are not signs of purity. Cuts include levamisole, which can wipe out white blood cells, and fentanyl has been found in some supplies.",
       pt: "Adormecer a boca não prova nada, porque misturas comuns como a lidocaína também adormecem. Brilho e escamas não são sinal de pureza. Entre as misturas está o levamisol, que pode destruir os glóbulos brancos, e já se encontrou fentanil em alguns lotes."
     }
   },

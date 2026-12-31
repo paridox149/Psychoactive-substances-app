@@ -9,7 +9,30 @@ var COMBO_LEVELS = {
 // substance-specific overrides for the most safety-critical pairs (keyed by sorted id pair)
 // Curated named-combo overrides. Keys may be written in ANY order: they are normalised
 // (alphabetically sorted) at load time by mkOverride(), so a mis-ordered key can never silently miss.
+// "lowrisk" is a finding, not a default: a pair may only be called that when somebody studied it, with the study in src.
+// js/check.js and tools/combos.mjs hold the guide to it.
 var COMBO_OVERRIDE_RAW = {
+  "caffeine|nicotine": {
+    lvl: "lowrisk",
+    src: "https://doi.org/10.1038/clpt.1993.131",
+    en: "Studied in a small group of people: together they raise blood pressure by about the sum of the two. That matters with heart disease or high blood pressure",
+    pt: "Estudado em um grupo pequeno de pessoas: juntas, elevam a pressão mais ou menos pela soma das duas. Isso importa para quem tem doença do coração ou pressão alta"
+  },
+  "caffeine|rape_snuff": {
+    lvl: "unknown",
+    en: "Rapé itself has not been studied together with caffeine. Its nicotine raises blood pressure, and caffeine adds to that",
+    pt: "O rapé em si não foi estudado junto com a cafeína. A nicotina dele eleva a pressão, e a cafeína soma-se a isso"
+  },
+  "nicotine|rape_snuff": {
+    lvl: "caution",
+    en: "Rapé is tobacco, so this is nicotine on top of nicotine. Too much brings nausea, vomiting, sweating and a racing heart",
+    pt: "Rapé é tabaco, então isto é nicotina sobre nicotina. Em excesso, causa náusea, vômito, suor e coração acelerado"
+  },
+  "med_lithium|thc": {
+    lvl: "unknown",
+    en: "Hardly studied: there are only reports of single cases, one of them of lithium poisoning after cannabidiol (CBD) was added. Shaking, confusion, vomiting or unsteady walking can mean too much lithium: get medical help",
+    pt: "Quase não estudado: só há relatos de casos isolados, um deles de intoxicação por lítio depois que se acrescentou canabidiol (CBD). Tremor, confusão, vômito ou andar instável podem significar lítio demais: procure ajuda médica"
+  },
   "alcohol|lanmaoa": {
     lvl: "unsafe",
     en: "Traditionally forbidden — in Yunnan, alcohol is banned alongside these mushrooms; it is associated with worse and more dangerous poisonings",
@@ -648,7 +671,8 @@ function evalCombo(idA, idB) {
   }
   return best; // may be null
 }
-var SEV_TO_LVL = { 4: "dangerous", 3: "unsafe", 2: "caution", 1: "lowrisk" };
+// A rule can only warn: none of them may call a pair low risk.
+var SEV_TO_LVL = { 4: "dangerous", 3: "unsafe", 2: "caution" };
 
 // Human-readable labels for interaction-relevant properties (for the "show mechanism" view)
 var PROP_LABELS = {
@@ -848,11 +872,11 @@ function comboForRules(idA, idB, subs) {
     if (ev) {
       base = { lvl: SEV_TO_LVL[ev.sev], en: ev.en, pt: ev.pt };
     } else {
-      // No property collision found — genuinely low-interaction pair
+      // No rule fired. That says something about the rules, nothing about the pair.
       base = {
-        lvl: "lowrisk",
-        en: "No major interaction mechanism identified — still start low and avoid stacking",
-        pt: "Nenhum mecanismo de interação importante identificado — ainda assim comece baixo e evite somar"
+        lvl: "unknown",
+        en: "This guide has no adequate evidence on this pair. That is not a sign of safety: it means nobody has checked it well enough to say",
+        pt: "Este guia não tem evidência suficiente sobre esta dupla. Isso não é sinal de segurança: significa que ninguém a verificou bem o bastante para dizer"
       };
     }
   }

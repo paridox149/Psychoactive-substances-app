@@ -129,8 +129,30 @@ function checkData(everything) {
       l.forEach(c => {
         need(/^[\d -]+$/.test(c[0]) && (typeof c[1] === "string" || (filled(c[1].en) && filled(c[1].pt))), w, c[0] + ": who answers?");
         need([undefined, "now", "talk"].indexOf(c[2]) >= 0, w, c[0] + ": unknown kind " + c[2]);
+        need(
+          CALL_SRC.some(s => s.n === c[0]),
+          w,
+          c[0] + ": no page it was looked up on (CALL_SRC)"
+        );
       });
     });
+    // Every group of emergency steps names where it comes from.
+    Object.keys(EMERGENCY).forEach(k => {
+      const src = EMERGENCY[k].src || [];
+      need(src.length > 0, "data/emergency.js, " + k, "no source (src)");
+      need(
+        /emergency services|medical care now/.test(EMERGENCY[k].actions.en[0]) &&
+          /192|atendimento médico agora/.test(EMERGENCY[k].actions.pt[0]),
+        "data/emergency.js, " + k,
+        "the first step must be the call for help"
+      );
+      src.concat(EMG_SRC_ALL).forEach(s => need(EMG_SRC[s], "data/emergency.js, " + k, "no source called " + s));
+    });
+    Object.values(EMG_SRC)
+      .concat(CALL_SRC)
+      .forEach(s =>
+        need(filled(s.ref) && /^https:\/\//.test(s.url), "data/emergency.js, " + s.ref, "a source needs a name and an https address")
+      );
     // The words of the search: ids, groups and sections exist, and what is compared without accents is written without them.
     refer(Object.keys(WORDS.more), "data/words.js, more");
     WORDS.absent.forEach(a => {
@@ -153,6 +175,8 @@ function checkData(everything) {
       ["GENERAL", GENERAL],
       ["ANY_CASE", ANY_CASE],
       ["RECOVERY", RECOVERY],
+      ["EMG_SRC", EMG_SRC],
+      ["EMG_CHECKED", EMG_CHECKED],
       ["METRICS", METRICS],
       ["SECTIONS", SECTIONS],
       ["CATS", CATS],
@@ -175,11 +199,9 @@ function checkData(everything) {
       all.slice(i).forEach(b => {
         const v = comboFor(a.id, b.id, all);
         pairs++;
-        need(
-          v && COMBO_LEVELS[v.lvl] && (v.lvl === "unknown" || (filled(v.en) && filled(v.pt))),
-          a.id + " + " + b.id,
-          "no complete verdict"
-        );
+        need(v && COMBO_LEVELS[v.lvl] && filled(v.en) && filled(v.pt), a.id + " + " + b.id, "no complete verdict");
+        // Low risk is a finding: without a study that says so, the pair is "unknown".
+        need(v.lvl !== "lowrisk" || /^https:/.test(v.src || ""), a.id + " + " + b.id, "low risk without a source (src)");
       })
     );
     bad.pairs = pairs;

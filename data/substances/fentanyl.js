@@ -5,7 +5,7 @@ substance({
   color: "#ee7050",
   name: { en: "Fentanyl", pt: "Fentanila" },
   aka: ["fent", "fentanila", "fentanil", "apache", "china white"],
-  unit: { en: "μg (micrograms)", pt: "μg (microgramas)" },
+  unit: { en: "μg for injections; μg per hour for patches", pt: "μg nas injeções; μg por hora nos adesivos" },
   desc: {
     en: "A synthetic opioid 50–100× more potent than morphine. The leading cause of overdose deaths in North America. Medically valuable for severe pain and anaesthesia but devastatingly dangerous in recreational contexts — especially as an adulterant in other drugs.",
     pt: "Opioide sintético 50–100× mais potente que a morfina. Principal causa de mortes por overdose na América do Norte. Medicamente valioso para dor severa, mas devastadoramente perigoso em contextos recreativos — especialmente como adulterante em outras drogas."
@@ -17,8 +17,8 @@ substance({
       { k: "tablet", c: "#6fa9d8", en: "Fake blue ‘M30’", pt: "Falso “M30” azul" },
       { k: "powder", c: "#e4dccf", en: "Illicit powder", pt: "Pó ilícito" }
     ],
-    en: "In medicine: clear ampoules, thin skin patches, and lozenges or tablets for the mouth. Illicit fentanyl is a white, grey, tan or brightly coloured powder or chalky lump, or is pressed into fake tablets, most often small, round, blue ones stamped ‘M’ and ‘30’. It has no useful smell or taste.",
-    pt: "Na medicina: ampolas transparentes, adesivos finos para a pele e pastilhas ou comprimidos para a boca. O fentanil ilícito é um pó ou pedaço que parece giz, branco, cinza, bege ou de cor viva, ou é prensado em comprimidos falsos, em geral pequenos, redondos e azuis, gravados com “M” e “30”. Não tem cheiro nem gosto que ajude a reconhecer.",
+    en: "In medicine: clear ampoules, thin skin patches, and lozenges or tablets for the mouth. Illicit fentanyl is a white, grey, tan or brightly coloured powder or chalky lump, or is pressed into fake tablets, most often small, round, blue ones stamped ‘M’ and ‘30’. Smell and taste do not give it away.",
+    pt: "Na medicina: ampolas transparentes, adesivos finos para a pele e pastilhas ou comprimidos para a boca. O fentanil ilícito é um pó ou pedaço que parece giz, branco, cinza, bege ou de cor viva, ou é prensado em comprimidos falsos, em geral pequenos, redondos e azuis, gravados com “M” e “30”. Cheiro e gosto não revelam que é fentanil.",
     warn: {
       en: "A deadly amount is about the size of a few grains of salt and is invisible once mixed into another drug. It spreads unevenly, so one part of a bag or pill can be weak and the next fatal. A negative test strip lowers the risk but does not remove it.",
       pt: "Uma quantidade mortal tem o tamanho de poucos grãos de sal e fica invisível quando misturada a outra droga. Ela se espalha de forma desigual, então uma parte do saquinho ou do comprimido pode ser fraca e a seguinte, fatal. Tira negativa reduz o risco, mas não o elimina."
@@ -27,25 +27,30 @@ substance({
   doses: [
     {
       id: "low",
-      range: "25–50μg (medical)",
+      name: { en: "Medical use", pt: "Uso médico" },
+      tab: { en: "Medical", pt: "Médico" },
+      range: "set by medical staff",
       fx: {
-        en: "Used in hospitals for fast, strong pain relief. Pain disappears within minutes, with calm, warmth and drowsiness. It is safe there because the dose is measured exactly and breathing is watched continuously. Neither is true of street fentanyl.",
-        pt: "Usado em hospitais para alívio rápido e forte da dor. A dor some em minutos, com calma, calor e sono. Ali é seguro porque a dose é medida com exatidão e a respiração é vigiada o tempo todo. Com o fentanil de rua, nenhuma das duas coisas acontece."
+        en: "Used for strong pain and in anaesthesia. Pain fades within minutes of an injection, with calm, warmth and drowsiness. There is no standard amount: trained staff set it for each person, by weight, age, illness, other medicines and how used the body is to opioids, and they watch the breathing, because it can slow or stop there too. Injections are measured in micrograms. Patches are labelled in micrograms per hour, act for up to 72 hours and are only for people already used to opioids. The two numbers do not mean the same and cannot be swapped.",
+        pt: "Usado contra dor forte e em anestesia. A dor passa minutos depois de uma injeção, com calma, calor e sono. Não existe uma quantidade padrão: profissionais treinados a definem para cada pessoa, conforme peso, idade, doenças, outros remédios e o quanto o corpo está acostumado a opioides, e vigiam a respiração, porque ali ela também pode ficar lenta ou parar. As injeções são medidas em microgramas. Os adesivos trazem microgramas por hora, agem por até 72 horas e são só para quem já está acostumado a opioides. Os dois números não significam a mesma coisa e não podem ser trocados."
       },
       m: [0, 0, 0, 1, 3, 3, 4, 3, 1, 0, 1, 0, 0, 3, 1, 1, 2, 3, 3, 3, 1]
     },
     {
       id: "med",
-      range: "50–100μg",
+      name: { en: "Street fentanyl", pt: "Fentanil de rua" },
+      tab: { en: "Street", pt: "Rua" },
+      range: "amount unknown",
       fx: {
-        en: "Intense warmth and sedation that hits faster and fades sooner than heroin. The person nods or stops responding, and breathing slows to a dangerous level within minutes. For people without tolerance this is already an overdose.",
-        pt: "Calor e sedação intensos, que chegam mais rápido e passam antes do que com heroína. A pessoa cabeceia ou para de responder, e a respiração cai a um nível perigoso em minutos. Para quem não tem tolerância, isso já é uma overdose."
+        en: "Nobody can tell how much is in it: the amount changes from one pill or bag to the next, and even within one. So there is no small or medium dose of street fentanyl. It brings intense warmth and sedation that hits faster and fades sooner than heroin. The person nods or stops responding, and breathing slows to a dangerous level within minutes. For people without tolerance this is already an overdose.",
+        pt: "Ninguém consegue saber quanto há nele: a quantidade muda de um comprimido ou saquinho para outro, e até dentro do mesmo. Por isso não existe dose pequena nem média de fentanil de rua. Ele traz calor e sedação intensos, que chegam mais rápido e passam antes do que com heroína. A pessoa cabeceia ou para de responder, e a respiração cai a um nível perigoso em minutos. Para quem não tem tolerância, isso já é uma overdose."
       },
       m: [0, 0, 0, 1, 4, 2, 5, 3, 1, 1, 2, 0, 0, 4, 2, 1, 3, 4, 1, 4, 1]
     },
     {
       id: "high",
-      range: "100μg+ (overdose territory)",
+      name: { en: "Overdose", pt: "Overdose" },
+      range: "possible with any amount",
       fx: {
         en: "Breathing stops, often within minutes and before the person can ask for help. Lips and fingertips turn blue or grey, and the body goes limp or the chest becomes rigid. Survival depends on someone giving naloxone, often more than once, together with rescue breaths and an ambulance. Alone, there is almost no chance.",
         pt: "A respiração para, muitas vezes em minutos e antes de a pessoa conseguir pedir ajuda. Lábios e pontas dos dedos ficam azulados ou cinza, e o corpo amolece ou o peito fica rígido. Sobreviver depende de alguém aplicar naloxona, muitas vezes mais de uma vez, com ventilação de resgate e ambulância. Sozinha, a pessoa quase não tem chance."
@@ -115,6 +120,18 @@ substance({
       ]
     },
     {
+      l: "13",
+      d: 1,
+      en: [
+        "Skin patches",
+        "Heat, such as a hot bath or a heating pad, makes the skin take in more and has caused deaths. Cutting, chewing or swallowing a patch can kill. A used patch still holds a lot of fentanyl, enough to kill a child."
+      ],
+      pt: [
+        "Adesivos para a pele",
+        "O calor, como um banho quente ou uma bolsa térmica, faz a pele absorver mais e já causou mortes. Cortar, mastigar ou engolir um adesivo pode matar. Um adesivo usado ainda contém muito fentanil, o bastante para matar uma criança."
+      ]
+    },
+    {
       l: "3",
       d: 1,
       en: [
@@ -149,7 +166,8 @@ substance({
         "Overdose que volta",
         "A naloxona pode acabar antes do fentanil. A pessoa precisa ser observada e ir ao hospital mesmo depois de acordar. Pode haver convulsões."
       ]
-    }
+    },
+    ...hiddenSedatives("23")
   ],
   timeUnit: "min",
   timeline: [
@@ -229,6 +247,31 @@ substance({
         en: "Rise in self-reported fentanyl use among people entering opioid treatment, 2012–2016",
         pt: "Aumento do uso autorrelatado de fentanil entre pessoas em início de tratamento por opioides, 2012–2016"
       }
-    }
+    },
+    {
+      ref: "Pfizer (2026) — Fentanyl Citrate Injection, prescribing information",
+      url: "https://labeling.pfizer.com/ShowLabeling.aspx?id=4446",
+      desc: {
+        en: "US label of the injection: micrograms, amount set for each person, breathing watched",
+        pt: "Bula americana da injeção: microgramas, quantidade definida para cada pessoa, respiração vigiada"
+      }
+    },
+    {
+      ref: "DailyMed (2026) — Fentanyl transdermal system, prescribing information",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=242759ef-cb6d-4e3e-9f8d-5e31efa1f289",
+      desc: {
+        en: "US label of the patch: micrograms per hour, only for people used to opioids, danger of heat, cutting and used patches",
+        pt: "Bula americana do adesivo: microgramas por hora, só para quem já está acostumado a opioides, perigo do calor, do corte e dos adesivos usados"
+      }
+    },
+    {
+      ref: "DEA — Facts about Fentanyl",
+      url: "https://www.dea.gov/resources/facts-about-fentanyl",
+      desc: {
+        en: "Two milligrams can be deadly; fake pills and how widely their content varies",
+        pt: "Dois miligramas podem matar; comprimidos falsos e o quanto o conteúdo varia"
+      }
+    },
+    ...SEDATIVE_SOURCES
   ]
 });

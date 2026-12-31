@@ -178,7 +178,8 @@ substance({
         "A naloxona reverte só metade",
         "Ela age na codeína, mas não na prometazina, então a pessoa pode continuar inconsciente. Aplique mesmo assim e chame ajuda."
       ]
-    }
+    },
+    ...hiddenSedatives("123")
   ],
   timeUnit: "h",
   timeline: [
@@ -277,6 +278,7 @@ substance({
         en: "Review of the pharmacology, effects and toxicity of misused cough syrups, including codeine with promethazine",
         pt: "Revisão da farmacologia, dos efeitos e da toxicidade do uso indevido de xaropes para tosse, incluindo codeína com prometazina"
       }
-    }
+    },
+    ...SEDATIVE_SOURCES
   ]
 });

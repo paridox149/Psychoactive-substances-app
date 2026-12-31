@@ -74,6 +74,9 @@ stay readable in that theme.
 raise it. Then `COMBO_FLOOR` (minimum for anything mixed with a very dangerous substance) and `PAIR_FLOOR_RAW` (pairs checked against
 TripSit's chart) can raise it again. `REDOSE` covers taking more of the same. Every step only raises.
 
+A pair no rule matches is `unknown`, never `lowrisk`: a missing rule says nothing about the pair. `lowrisk` needs an entry of its own with the
+study in `src`. `tools/combos.mjs` tests this for every pair.
+
 ## More, only when the task needs it
 
 This file is the part every change needs. The rest is in `notes/`, one subject per file. Open only the one the task is about.

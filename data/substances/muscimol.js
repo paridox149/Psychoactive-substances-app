@@ -8,7 +8,7 @@ substance({
   unit: { en: "g dried mushroom cap", pt: "g de cogumelo seco" },
   desc: {
     en: "Muscimol is the primary psychoactive compound in the fly agaric mushroom. Unlike classic serotonergic psychedelics, it acts on GABA-A receptors, producing a dreamy, sedating, and sometimes delirious experience unlike any other.",
-    pt: "O muscimol é o principal composto psicoativo do cogumelo matador-de-moscas. Ao contrário dos psicodélicos serotonérgicos clássicos, atua nos receptores GABA-A, produzindo uma experiência sonhadora e sedante."
+    pt: "O muscimol é o principal composto psicoativo do cogumelo matador-de-moscas. Ao contrário dos psicodélicos serotoninérgicos clássicos, atua nos receptores GABA-A, produzindo uma experiência sonhadora e sedante."
   },
   look: {
     forms: [

@@ -17,8 +17,8 @@ substance({
       { k: "vial", c: "#e9d79a", en: "Yellowish liquid", pt: "Líquido amarelado" },
       { k: "cigarette", c: "#8a6b4a", en: "Dipped cigarette", pt: "Cigarro embebido" }
     ],
-    en: "A white to tan crystalline powder, or a gummy brown mass when impure, with a bitter chemical taste. It is also seen as coloured tablets or capsules and as a clear to yellowish liquid. Cigarettes or leafy herbs dipped in the liquid look damp or stained and smell strongly of solvent.",
-    pt: "Um pó cristalino de branco a bege, ou uma massa marrom e pegajosa quando impuro, com gosto químico amargo. Também aparece como comprimidos ou cápsulas coloridos e como líquido transparente a amarelado. Cigarros ou ervas embebidos nele parecem úmidos ou manchados e têm forte cheiro de solvente.",
+    en: "A white to tan crystalline powder, or a gummy brown mass when impure. It is also seen as coloured tablets or capsules and as a clear to yellowish liquid. Cigarettes or leafy herbs dipped in the liquid look damp or stained and may give off a solvent smell.",
+    pt: "Um pó cristalino de branco a bege, ou uma massa marrom e pegajosa quando impuro. Também aparece como comprimidos ou cápsulas coloridos e como líquido transparente a amarelado. Cigarros ou ervas embebidos nele parecem úmidos ou manchados e podem soltar cheiro de solvente.",
     warn: {
       en: "It is often sold under another name or added to herbal material without saying so. Strength varies widely, and the amount on a dipped cigarette cannot be judged by looking.",
       pt: "Muitas vezes é vendido com outro nome ou adicionado a ervas sem aviso. A força varia muito, e não dá para avaliar pelo aspecto quanto há em um cigarro embebido."

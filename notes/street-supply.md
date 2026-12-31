@@ -21,8 +21,8 @@ or a source by itself.
 | Fentanyl | 581 | entry of its own; named under heroin, cocaine, pills |
 | Methamphetamine | 275 | entry of its own; fake Adderall and ecstasy named |
 | Cocaine | 114 | entry of its own |
-| Medetomidine | 48 | **only known to the search, no text** |
-| Xylazine | 30 | **only known to the search, no text** |
+| Medetomidine | 48 | warning on five opioid pages |
+| Xylazine | 30 | warning on five opioid pages |
 | Nitazenes | 24 | named under heroin, morphine, oxycodone, benzodiazepines, lean |
 | Carfentanil | 18 | **only known to the search, no text** |
 | Levamisole | 6 | named under cocaine |
@@ -30,9 +30,10 @@ or a source by itself.
 One month is a small number of samples, so a single figure moves a lot. Of the people who expected a benzodiazepine, 57 % had one in the
 sample (82 samples, all years); for fentanyl, methamphetamine and cocaine it was 87 to 88 %.
 
-## Open: a gap in the guide
+## Medetomidine and xylazine in the guide
 
-Medetomidine and xylazine are sedatives found mixed into illegal opioids. The entries of the opioids do not mention either. The CDC says of
-medetomidine (April 2026, https://www.cdc.gov/han/php/notices/han00527.html): naloxone does not reverse it but is still given, because an
-opioid is nearly always there too; what counts is that breathing returns, not that the person wakes up; stopping suddenly can need intensive
-care. That is about the USA. A text about it is a change of warnings: only when the owner asks for it, with a source for each claim.
+Since the warning the owner asked for in December 2026, the pages of fentanyl, heroin, oxycodone, morphine and lean name both
+(`hiddenSedatives` in `data/shared.js`, one text for all five). The CDC facts are about the USA. For Brazil only one study was found: xylazine
+in 6 of 140 opioid seizures in São Paulo state, all of them plant material for smoking with a nitazene (Araújo et al. 2024, table 1), and
+nothing about medetomidine. Codeine, tramadol, methadone and kratom do not carry the warning: no source was found that ties it to them.
+Carfentanil is still known only to the search.

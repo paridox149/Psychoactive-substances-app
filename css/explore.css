@@ -7,6 +7,8 @@
 .seg-btn[aria-checked="true"]{color:var(--seg-on)}
 .seg-btn:focus-visible{outline-offset:-3px;outline-color:currentColor} .rules-b:focus-visible{outline-offset:-4px} .lvg-c .chip-b:focus-visible{outline-offset:-2px}
 .seg-s .seg-btn{min-height:2.65rem}
+/* Four options with long names: less air at the sides, so that the letters stay as large as elsewhere. */
+.seg-x .seg-btn{padding-inline:.1rem;font-size:min(.96rem,calc((100cqi/var(--n) - .4rem)/var(--lw,6)/.56))}
 .stained{--sel:var(--c);--sel-on:var(--c-on)} .sheet,.top{--sel:var(--acc);--sel-on:var(--acc-on)}
 
 /* Harm reduction essentials */

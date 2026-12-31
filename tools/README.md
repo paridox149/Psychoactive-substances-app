@@ -8,6 +8,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 | --- | --- |
 | `node tools/check.mjs` | is every entry complete, in both languages, every file listed and kept for use without internet, the version and the count of substances the same everywhere? |
 | `node tools/changes.mjs [commit or folder] [--all]` | what changed in amounts, texts, warnings, all pair verdicts and risk bars, compared with the last commit; an error if anything got milder |
+| `node tools/combos.mjs` | does the combination checker ever call a pair low risk without a source, or give a verdict milder than one of its own rules? |
 | `node tools/search.mjs` | does the search understand typing mistakes, medicines, two names, words of danger and names the guide lacks? `--ask "words"` shows how it reads something |
 | `node tools/code.mjs` | mistakes in the code: a name no file defines, a function defined in two files, a key written twice (ESLint) |
 | `node tools/spelling.mjs` | spelling of every text in both languages (CSpell); right words the dictionaries lack are in `spelling.txt` |
@@ -23,7 +24,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 
 | File | When | What |
 | --- | --- | --- |
-| `.github/workflows/checks.yml` | every pull request and every change of `main` | check, search, code, spelling |
+| `.github/workflows/checks.yml` | every pull request and every change of `main` | check, combos, search, code, spelling |
 | `.github/workflows/outside.yml` | Mondays, and by hand under Actions | sources, tripsit, and dead links with [Lychee](https://github.com/lycheeverse/lychee) |
 
 A red mark on the second one says that something outside changed, not that the guide broke. Read what it names; a source or a verdict is
