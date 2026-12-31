@@ -78,7 +78,12 @@ export function engine(name) {
 
 // Settings as the app stores them.
 export const PREF = o =>
-  Object.assign({ lang: "en", theme: "dark", size: 2, layoutS: "v", layoutL: "h", detail: "", short: false, motion: true, rules: true }, o);
+  Object.assign(
+    { lang: "en", theme: "dark", size: 2, layoutS: "v", layoutL: "h", detail: "", short: false, motion: true, rules: true, meds: [] },
+    o
+  );
+// "My medicines" as a reader could have them: long names, every kind of verdict, one with a page of its own.
+export const MINE = ["med_ssri", "med_lithium", "med_stim", "benzodiazepines"];
 const KEY = "psychoactive-guide";
 
 // Before the page's own scripts: settings, and no opening animation (it has its own test, opening.mjs).

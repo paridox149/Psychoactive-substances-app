@@ -2,6 +2,11 @@
 const VERSION = "6.12",
   PREF_KEY = "psychoactive-guide",
   SIZES = [0.8, 0.9, 1, 1.12, 1.25, 1.4, 1.6];
+// The lists a reader keeps on purpose, and what may be in each.
+const LISTS = { saved: id => !!byId(id), meds: id => MY_MEDICINES.indexOf(id) >= 0 };
+function ownList(list, k) {
+  return (Array.isArray(list) ? list : []).filter((id, i, a) => LISTS[k](id) && a.indexOf(id) === i);
+}
 const PREFS = (function () {
   const d = {
     lang: /^pt/i.test(navigator.language || "") ? "pt" : "en",
@@ -13,7 +18,8 @@ const PREFS = (function () {
     short: false,
     motion: true,
     rules: true,
-    saved: []
+    saved: [],
+    meds: []
   };
   try {
     const s = JSON.parse(localStorage.getItem(PREF_KEY)) || {};
@@ -24,7 +30,7 @@ const PREFS = (function () {
   if (["dark", "light", "auto"].indexOf(d.theme) < 0) d.theme = "dark";
   if (d.layoutS !== "h") d.layoutS = "v";
   if (d.layoutL !== "v") d.layoutL = "h";
-  d.saved = (Array.isArray(d.saved) ? d.saved : []).filter((id, i, a) => byId(id) && a.indexOf(id) === i);
+  for (const k in LISTS) d[k] = ownList(d[k], k);
   return d;
 })();
 // Some browsers and previews refuse to store anything. Then the app says so instead of promising to remember.

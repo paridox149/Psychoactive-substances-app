@@ -3,7 +3,7 @@
    hands out the value together with the few things that can be done to it. App() in js/ui/app.js asks the owner and never sets a value
    itself, so whatever changes a value is found in one place.
 
-     usePrefs      the settings and the saved substances: the only things kept on the device
+     usePrefs      the settings, the saved substances and the reader's medicines: the only things kept on the device
      useToast      the short message at the foot
      useSearch     what is typed, filtered and sorted in one finder
      useLayers     what is open over the page: one panel, one enlarged drawing
@@ -19,7 +19,8 @@
 
 /* ===== Settings =====
    prefs: the settings as stored. theme: "dark" or "light", decided from the setting, the device and paper. put(p): changes some of them; p
-   is the part that changes, or a function that gets the settings and returns that part. keep(id, on): saves a substance or lets it go. */
+   is the part that changes, or a function that gets the settings and returns that part. keep(id, on, list): saves a substance or lets it go; with list "meds"
+   the same for a medicine the reader takes. */
 function usePrefs() {
   const [prefs, setPrefs] = useState(PREFS),
     night = useNight(),
@@ -39,20 +40,21 @@ function usePrefs() {
   useEffect(() => {
     if (prefs !== PREFS) savePrefs(prefs);
   }, [prefs]);
-  // The saved list is read again before every change: another tab of the guide may have added to it.
+  // The lists are read again before every change: another tab of the guide may have added to them.
   const put = useFn(p =>
     setPrefs(o => {
-      let s = null;
+      const n = Object.assign({}, o);
       try {
-        s = JSON.parse(localStorage.getItem(PREF_KEY)).saved;
+        const s = JSON.parse(localStorage.getItem(PREF_KEY));
+        for (const k in LISTS) if (Array.isArray(s[k])) n[k] = ownList(s[k], k);
       } catch (e) {}
-      const n = Array.isArray(s) ? Object.assign({}, o, { saved: s.filter(id => byId(id)) }) : o;
-      return Object.assign({}, n, typeof p === "function" ? p(n) : p);
+      return Object.assign(n, typeof p === "function" ? p(n) : p);
     })
   );
-  const keep = useFn((id, on) =>
-    put(o => ({ saved: !on ? o.saved.filter(x => x !== id) : o.saved.indexOf(id) < 0 ? o.saved.concat(id) : o.saved }))
-  );
+  const keep = useFn((id, on, list) => {
+    const k = list || "saved";
+    put(o => ({ [k]: !on ? o[k].filter(x => x !== id) : o[k].indexOf(id) < 0 ? o[k].concat(id) : o[k] }));
+  });
   return { prefs, theme, put, keep };
 }
 
@@ -84,7 +86,7 @@ function useSearch() {
 }
 
 /* ===== What is open over the page =====
-   panel: null or { id, for, about, out }. id: find, ask, pick, set or emg. for: what an answer in "ask" is for, a or b (compare) or with
+   panel: null or { id, for, about, out }. id: find, ask, pick, meds, set or emg. for: what an answer in "ask" is for, a or b (compare) or with
    (a pair). about: the substance Emergency assumes, "" for none. zoom: null or { i, out }, i being the form of the specimen shown.
    out plays the closing movement; then the panel or the drawing goes.
 

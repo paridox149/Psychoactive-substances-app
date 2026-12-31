@@ -1,5 +1,5 @@
 // Keyboard use: walks the page with Tab and looks at each stop: is it in view, clear of the bars, and is its ring whole? Then the focus after actions.   node tools/keys.mjs [page]
-import { launch, phone, PREF, target, counter } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target, counter } from "./lib.mjs";
 const file = target(process.argv[2]);
 const b = await launch();
 const { ok, end } = counter();
@@ -68,7 +68,7 @@ for (const [w, h, lay, name] of [
     dpr: 1,
     mobile: w < 1000,
     file,
-    prefs: PREF({ rules: false, layoutS: lay, layoutL: lay, motion: false })
+    prefs: PREF({ rules: false, layoutS: lay, layoutL: lay, motion: false, meds: MINE })
   });
   await page.waitForTimeout(700);
   const seen = new Map();

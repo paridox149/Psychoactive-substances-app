@@ -194,6 +194,7 @@ function checkData(everything) {
     ].forEach(t => texts(t[1], t[0]));
     for (const k in UI.en) need(filled(UI.pt[k]), "js/text.js", k + " has no Portuguese text");
     for (const k in UI.pt) need(filled(UI.en[k]), "js/text.js", k + " has no English text");
+    MY_MEDICINES.forEach(id => need(entById(id), "data/medicines.js", "MY_MEDICINES names " + id + ", which does not exist"));
     const all = allEntities();
     let pairs = 0;
     all.forEach((a, i) =>

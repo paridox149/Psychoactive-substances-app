@@ -74,7 +74,7 @@
   .wide .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.4rem;align-items:start} .wide .tray{margin-bottom:0} .wide .proof{margin-top:1rem}
   .wide .ses{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .wide .ses>:only-child{grid-column:1/-1} .wide .ses-r .sx:nth-child(2){border-top:0}
   .wide .mix-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.1rem;align-items:start} .wide .mix-out>:first-child{margin-top:0}
-  .wide .mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2rem} .wide .mix li:nth-child(2){border-top:0}
+  .wide .mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2rem} .wide .mix li:nth-child(2){border-top:0} .wide .mix li:only-child{grid-column:1/-1}
   .wide .over{grid-template-rows:auto 1fr} .wide .over>:nth-child(1){grid-area:1/1} .wide .over>:nth-child(2){grid-area:1/2/3/3} .wide .over>:nth-child(3){grid-area:2/1} .wide .over>:nth-last-child(2):first-child{grid-area:1/1/3/2} .wide .over .set-r{grid-template-columns:minmax(0,1fr)}
 }
 /* iOS zooms into fields below 16px when they are tapped */

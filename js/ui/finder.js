@@ -54,19 +54,22 @@ function Cats({ u, lang, value, onChange, saved }) {
     )
   );
 }
-// f: {query,cat,sort}. multi: several picks at once. meds: also list medicines. skip: an id to leave out. side: the permanent list on wide screens.
+// f: {query,cat,sort}. multi: several picks at once. meds: also list medicines. skip: an id to leave out.
+// only: the list "My medicines", which offers nothing but these ids and says so. side: the permanent list on wide screens.
 // act: where a search can lead besides an entry: {emg, mix, med, part}, each only where it makes sense (js/ui/answers.js).
-function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, recent, act, onPick }) {
+function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, only, side, saved, recent, act, onPick }) {
   const list = useRef(null),
     wrap = useRef(null),
     read = readQuery(f.query, lang),
     q = read.q;
-  const vis = filterSort(f.query, f.cat, lang, f.sort, saved).filter(s => s.id !== skip),
+  const vis = filterSort(f.query, f.cat, lang, f.sort, saved).filter(s => s.id !== skip && (!only || only.indexOf(s.id) >= 0)),
     found = q ? MEDS.filter(m => read.score[m.id] > 0) : MEDS,
     med = f.cat === "all" && (meds || (q && act.med)) ? found : [],
     // What rests on a guess stands apart, under "Did you mean".
     sure = s => read.guess.indexOf(s.id) < 0,
-    ans = answers({ u, lang, read, act, now: sel[0], multi, meds, setF });
+    ans = answers({ u, lang, read, act, now: sel[0], multi, meds, setF: only ? null : setF }),
+    miss = (only ? u.medsMiss : u.noResults) + " “" + f.query + "”",
+    hint = only && u.medsNote + " " + (KEEPS ? u.medsKept : u.setNoteTmp);
   const grouped = f.sort === "default" && f.cat === "all" && !q,
     on = id => sel.indexOf(id) >= 0,
     late = !q && f.cat === "all" && !multi && !side && recent ? recent.filter(id => id !== skip) : [];
@@ -75,6 +78,7 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
   // Say why an item matched when the hit was a street name or alias, not the visible name.
   const note = s => {
     const w = read.why[s.id] ? plain(read.why[s.id]) : q;
+    if (only && !w && s.eg) return s.eg[lang];
     if (!w || plain(s.name[lang]).indexOf(w) >= 0) return "";
     const has = x => plain(x).indexOf(w) >= 0,
       a = (s.aka || []).find(has),
@@ -169,6 +173,7 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
       {
         className: "find-q",
         role: "search",
+        "aria-label": side ? u.choose : undefined, // a panel over the page has a search of its own
         onSubmit: e => {
           e.preventDefault();
           enter();
@@ -218,7 +223,7 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
       : h(
           Frag,
           null,
-          h(Cats, { u, lang, value: f.cat, saved, onChange: v => setF({ cat: v }) }),
+          !only && h(Cats, { u, lang, value: f.cat, saved, onChange: v => setF({ cat: v }) }),
           !multi &&
             h(
               "div",
@@ -235,27 +240,30 @@ function Finder({ u, lang, theme, f, setF, sel, multi, meds, skip, side, saved, 
         : ans.say
             .concat(own.length ? put1(own.length === 1 ? u.found1 : u.found, own.length) : [])
             .concat(maybe.length ? u.mean + ": " + maybe.map(s => short(s, lang)).join(", ") + "?" : [])
-            .join(". ") || u.noResults + " “" + f.query + "”"
+            .join(". ") || miss
     ),
     late.length > 0 && h(Frag, null, h("p", { className: "late-h" }, u.recentL), h(Late, { ids: late, lang, theme, onPick })),
     vis.length + med.length + ans.say.length === 0
       ? h(
           "div",
           { className: "none" },
-          h("p", null, h("b", null, f.query ? u.noResults + " “" + f.query + "”." : u.noSaved + ".")),
-          h("p", { className: "note" }, f.query ? u.noResultsHint : u.savedHint),
+          h("p", null, h("b", null, f.query ? miss + "." : u.noSaved + ".")),
+          h("p", { className: "note" }, f.query ? hint || u.noResultsHint : u.savedHint),
           h("button", { type: "button", className: "btn-t", onClick: () => setF({ query: "", cat: "all" }) }, u.clearF)
         )
       : h(
           "ul",
           { className: "list", ref: list },
+          only && !q && h("li", { className: "ans-n" }, h("p", null, hint)),
+          only && med.filter(sure).map(item),
           grouped
             ? CATS.map(c => {
                 const m = vis.filter(s => s.cat === c.id);
                 return m.length ? h(Frag, { key: c.id }, h("li", { className: "list-h" }, c[lang]), m.map(item)) : null;
               })
             : h(Frag, null, ans.first, vis.filter(sure).map(item)),
-          own.length > vis.filter(sure).length &&
+          !only &&
+            own.length > vis.filter(sure).length &&
             h(Frag, null, h("li", { className: "list-h" }, meds ? u.mixMeds : u.medOnly), med.filter(sure).map(item)),
           maybe.length + ans.maybe.length > 0 && h(Frag, null, h("li", { className: "list-h" }, u.mean + "…"), ans.maybe, maybe.map(item))
         )

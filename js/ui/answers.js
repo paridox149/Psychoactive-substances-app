@@ -57,6 +57,7 @@ function answers({ u, lang, read, act, now, multi, meds, setF }) {
         { key: "no-" + a.en, className: "ans-n" },
         h("p", null, t),
         a.cat &&
+          setF &&
           h(
             "button",
             { type: "button", className: "link", onClick: () => setF({ query: "", cat: a.cat }) },

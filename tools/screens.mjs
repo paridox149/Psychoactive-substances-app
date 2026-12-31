@@ -86,6 +86,15 @@ export const GROUPS = {
   open: h => whole(h, "open", unfold),
   // the short view; pages swiped sideways do not have it
   short: async h => ((await h.count(".view")) ? whole(h, "short", h => h.tap(".view .seg-btn", 0)) : []),
+  medicines: async h =>
+    [
+      { name: "medicines", open: h => h.tap("#sec-mix .link") },
+      {
+        name: "medicines-sel",
+        open: async h => void (await h.tap('.sheet .item[data-id="med_ssri"]'), await h.tap('.sheet .item[data-id="med_lithium"]'))
+      },
+      { name: "medicines-set", open: h => h.close().then(() => h.tap(".tool-set")), scroll: SHEET }
+    ].concat(await whole(h, "with-medicines", h => h.close())),
   compare: () => [
     { name: "compare", open: h => h.tab(1), scroll: PAGE },
     { name: "compare-pick", open: h => h.tap(".who", 1) },

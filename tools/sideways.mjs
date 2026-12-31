@@ -1,5 +1,5 @@
 // In the vertical layout the page never moves sideways: measures what sticks out and really drags a finger across the page.   node tools/sideways.mjs [page]
-import { launch, phone, PREF, target, counter } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target, counter } from "./lib.mjs";
 const file = target(process.argv[2]);
 const b = await launch(),
   { ok, end } = counter();
@@ -14,7 +14,7 @@ const sizes = [
 for (const [w, h] of sizes)
   for (const size of [2, 6])
     for (const lang of ["pt", "en"]) {
-      const { page, ctx } = await phone(b, { w, h, file, prefs: PREF({ size, lang }) });
+      const { page, ctx } = await phone(b, { w, h, file, prefs: PREF({ size, lang, meds: size === 6 ? MINE : [] }) });
       await page.waitForTimeout(500);
       const cdp = await ctx.newCDPSession(page);
       const probe = () =>

@@ -228,7 +228,7 @@ function Sheet({ title, closeLabel, out, kind, onClose, children, action }) {
     )
   );
 }
-function Settings({ u, lang, prefs, set, wide, horiz, detail, clearSaved, layouts }) {
+function Settings({ u, lang, prefs, set, wide, horiz, detail, clearSaved, askMeds, clearMeds, layouts }) {
   const row = (label, body, note, k) =>
     h(
       "div",
@@ -381,6 +381,20 @@ function Settings({ u, lang, prefs, set, wide, horiz, detail, clearSaved, layout
           ["all", u.detAll]
         ]
       })
+    ),
+    row(
+      u.medsT,
+      h(
+        Frag,
+        null,
+        h("p", { className: prefs.meds.length ? null : "note" }, prefs.meds.map(id => short(entById(id), lang)).join(", ") || u.medsNone),
+        h(
+          "div",
+          { className: "links" },
+          h("button", { type: "button", className: "btn-t", onClick: askMeds }, prefs.meds.length ? u.medsChange : u.medsAdd),
+          prefs.meds.length > 0 && h("button", { type: "button", className: "btn-t", onClick: clearMeds }, u.medsClear)
+        )
+      )
     ),
     row(
       u.savedT,

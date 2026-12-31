@@ -89,6 +89,14 @@ function App() {
     say(u.savedGone, u.undo, () => put({ saved: was }));
   };
 
+  const clearMeds = () => {
+    const was = prefs.meds;
+    put({ meds: [] });
+    say(u.medsGone, u.undo, () => put({ meds: was }));
+  };
+  // At once: two medicines typed together are picked one right after the other, and each change starts from what is stored.
+  const pickMed = useFn(id => ReactDOM.flushSync(() => keep(id, prefs.meds.indexOf(id) < 0, "meds")));
+
   /* What opens over the page. */
   // Emergency assumes the substance on screen only if the reader chose it. Before that nobody has said what was taken.
   const help = useFn(() => {
@@ -100,6 +108,10 @@ function App() {
   const askFor = useFn(to => {
     ask.begin();
     show("ask", { for: to });
+  });
+  const askMeds = useFn(() => {
+    ask.begin();
+    show("meds");
   });
   const browse = useFn(cat => {
     find.begin({ cat });
@@ -402,6 +414,7 @@ function App() {
           h("span", null, u.emgTitle),
           h("i", { className: "chev-r" }, h(Icon, { n: "right" }))
         ),
+        prefs.meds.length > 0 && h(Medicines, Object.assign({ meds: prefs.meds, onChange: askMeds }, shared)),
         !pager &&
           h(Seg, {
             className: "seg-s view",
@@ -421,7 +434,16 @@ function App() {
       h(
         Mixing,
         Object.assign(
-          { mixWith, setMixWith: it.setMixWith, showMech, setShowMech: it.setShowMech, open: openId, third, ask: askWith },
+          {
+            mixWith,
+            setMixWith: it.setMixWith,
+            showMech,
+            setShowMech: it.setShowMech,
+            open: openId,
+            third,
+            ask: askWith,
+            onMeds: prefs.meds.length ? null : askMeds
+          },
           shared
         )
       ),
@@ -640,11 +662,49 @@ function App() {
         })
       ),
     panel &&
+      panel.id === "meds" &&
+      h(
+        Sheet,
+        {
+          key: "meds",
+          kind: "find",
+          title: u.medsT,
+          closeLabel: u.close,
+          out: panel.out,
+          onClose: hide,
+          action: h(
+            "button",
+            {
+              type: "button",
+              className: "btn-t btn-p",
+              onClick: () => {
+                hide();
+                if (prefs.meds.length) say(u.medsOn);
+              }
+            },
+            u.mixDone
+          )
+        },
+        h(Finder, {
+          u,
+          lang,
+          theme,
+          multi: true,
+          meds: true,
+          only: MY_MEDICINES,
+          sel: prefs.meds,
+          f: ask.f,
+          setF: ask.set,
+          act: actEmg,
+          onPick: pickMed
+        })
+      ),
+    panel &&
       panel.id === "set" &&
       h(
         Sheet,
         { key: "set", kind: "set", title: u.setT, closeLabel: u.close, out: panel.out, onClose: hide },
-        h(Settings, { u, lang, prefs, set, wide, horiz, detail, clearSaved, layouts: !wide || split })
+        h(Settings, { u, lang, prefs, set, wide, horiz, detail, clearSaved, askMeds, clearMeds, layouts: !wide || split })
       ),
     panel &&
       panel.id === "emg" &&
