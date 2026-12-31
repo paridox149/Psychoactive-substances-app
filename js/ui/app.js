@@ -375,7 +375,7 @@ function App() {
       h(
         Frag,
         null,
-        h(Rules, { u, open: prefs.rules, onToggle: drawHero }),
+        h(Rules, { u, lang, open: prefs.rules, onToggle: drawHero }),
         h(
           "header",
           { className: "hero", ref: spot.hero, style: { "--len": len } },
@@ -486,6 +486,7 @@ function App() {
       u.skip
     ),
     h("p", { className: "vh", role: "status" }, ex ? sub.name[lang] : ""),
+    h(TermCard, { lang, u, at: [mode, selId, lang, prefs.size, wide, pager, panel && panel.id].join() }),
     h(SpecimenDefs),
     ex && h(Backdrop, { sub, dose, theme }),
     !ex && h("div", { className: "stain stain-app", "aria-hidden": true }),

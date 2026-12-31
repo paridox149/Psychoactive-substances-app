@@ -32,6 +32,8 @@ jobs:
         if: success() || failure()
       - run: node tools/search.mjs
         if: success() || failure()
+      - run: node tools/terms.mjs
+        if: success() || failure()
       - run: node tools/code.mjs
         if: success() || failure()
       - run: node tools/spelling.mjs
@@ -45,7 +47,7 @@ jobs:
       matrix:
         include:
           - tests: sideways
-          - tests: keys,site,places
+          - tests: keys,plain,site,places
           - tests: behave
           - tests: behave2
           - tests: offline

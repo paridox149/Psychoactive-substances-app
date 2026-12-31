@@ -29,7 +29,7 @@ const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, 
       { type: "button", className: "hero-d", "aria-label": u.enlarge + ": " + sub.look.forms[0][lang], onClick: () => onZoom(0) },
       h(Dish, { key: sub.id, form: sub.look.forms[0], live: true })
     ),
-    h(Clamp, { text: sub.desc[lang], u }),
+    h(Clamp, { text: sub.desc[lang], lang, u }),
     h(
       "div",
       { className: "glance-w" },
@@ -58,7 +58,9 @@ const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, 
 const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom }) {
   const look = sub.look,
     reag = REAGENTS[sub.id],
-    [how, setHow] = useState(false);
+    [how, setHow] = useState(false),
+    seen = new Set(),
+    t = x => marked(x, lang, seen);
   return h(
     Section,
     { id: "look", title: u.lookT },
@@ -87,15 +89,20 @@ const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom }) {
       h(
         "div",
         null,
-        h("p", { className: "read" }, look[lang]),
-        h("div", { className: "proof" }, h(Icon, { n: "eye" }), h("p", null, h("b", null, u.proofT + ". "), look.warn[lang], " ", u.proofN))
+        h("p", { className: "read" }, t(look[lang])),
+        h(
+          "div",
+          { className: "proof" },
+          h(Icon, { n: "eye" }),
+          h("p", null, h("b", null, u.proofT + ". "), t(look.warn[lang]), " ", u.proofN)
+        )
       )
     ),
     reag &&
       h(
         "div",
         { className: "card reag-c" },
-        h("h3", { className: "h3" }, u.reagTitle),
+        h("h3", { className: "h3" }, t(u.reagTitle)),
         h(
           Seen,
           { tag: "ul", className: "reag", key: sub.id },
@@ -104,7 +111,7 @@ const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom }) {
               "li",
               { key: i },
               h("i", { className: "reag-s", "aria-hidden": true, style: { "--rc": r.c, "--i": i } }),
-              h("span", null, r.r !== "—" && h("b", null, (lang === "pt" && REAG_PT[r.r]) || r.r), r[lang])
+              h("span", null, r.r !== "—" && h("b", null, (lang === "pt" && REAG_PT[r.r]) || r.r), t(r[lang]))
             )
           )
         ),
@@ -112,7 +119,7 @@ const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom }) {
           "div",
           { className: "how" + (how ? " is-open" : "") },
           h("button", { type: "button", className: "link", "aria-expanded": how, onClick: () => setHow(o => !o) }, u.reagHow, h(Chevron)),
-          h("div", { className: "fold" }, h("div", null, h("p", { className: "note" }, u.reagNote)))
+          h("div", { className: "fold" }, h("div", null, h("p", { className: "note" }, t(u.reagNote))))
         )
       )
   );
@@ -171,7 +178,9 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
     fresh = s => !d.name && dose > 0 && s.l.indexOf(String(dose)) < 0,
     haz = here.filter(s => s.d),
     rest = here.filter(s => !s.d),
-    unit = unitNote(rangeText(d.range, lang), sub.unit[lang]);
+    unit = unitNote(rangeText(d.range, lang), sub.unit[lang]),
+    seen = new Set(),
+    t = x => marked(x, lang, seen);
   return h(
     Section,
     { id: "fx", title: u.fxT },
@@ -196,7 +205,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
             h("h3", { className: "h3" }, d.name ? d.name[lang] : u[DOSES[dose] + "Dose"]),
             h("p", { className: "fx-r" }, h("b", null, rangeText(d.range, lang)), unit && h("small", null, unit))
           ),
-          h("p", { className: "read read-1" }, d.fx[lang]),
+          h("p", { className: "read read-1" }, t(d.fx[lang])),
           haz.length > 0 &&
             h(
               "div",
@@ -209,8 +218,13 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
                   h(
                     "li",
                     { key: s.en[0], style: { "--i": i } },
-                    h("p", { className: "se-t" }, s[lang][0], fresh(s) && h("span", { className: "tag new" }, u.newHere)),
-                    h("p", { className: "se-d" }, s[lang][1])
+                    h(
+                      "p",
+                      { className: "se-t" },
+                      h("span", null, t(s[lang][0])),
+                      fresh(s) && h("span", { className: "tag new" }, u.newHere)
+                    ),
+                    h("p", { className: "se-d" }, t(s[lang][1]))
                   )
                 )
               )
@@ -232,7 +246,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
               h(
                 "ul",
                 { className: "ses ses-r" },
-                rest.map((s, i) => h(SideEffect, { key: s.en[0], t: s[lang][0], d: s[lang][1], fresh: fresh(s), all: detail, u, i }))
+                rest.map((s, i) => h(SideEffect, { key: s.en[0], t: s[lang][0], d: t(s[lang][1]), fresh: fresh(s), all: detail, u, i }))
               )
             )
         )
@@ -249,7 +263,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
           h("span", { className: "micro-r" }, rangeText(sub.micro.range, lang)),
           h("span", { className: "tag" }, u.microTag)
         ),
-        h("p", { className: "note" }, sub.micro.char[lang])
+        h("p", { className: "note" }, t(sub.micro.char[lang]))
       )
   );
 });
@@ -269,15 +283,17 @@ const HARM_WORD = {
 const HARM_VAR = ["--none", "--caution", "--risky", "--danger"];
 const Risk = React.memo(function Risk({ sub, lang, u, riskDose, setRiskDose }) {
   const r = riskProfile(sub, lang, riskDose),
-    c = CHRONIC[sub.id];
+    c = CHRONIC[sub.id],
+    seen = new Set(),
+    t = x => marked(x, lang, seen);
   const row = (k, label, why) => {
     const word = (k === "dep" || k === "tox" ? RISK_WORD_F : RISK_WORD)[lang][r[k]];
     return h(
       "div",
       { key: k, className: "risk", style: { "--lv": "var(" + RISK_VAR[r[k]] + ")" } },
-      h("div", { className: "risk-h" }, label, h("span", { className: "risk-v" }, word)),
+      h("div", { className: "risk-h" }, h("span", null, t(label)), h("span", { className: "risk-v" }, word)),
       h(Steps, { v: r[k], label: label + ": " + word }),
-      h("p", null, why)
+      h("p", null, t(why))
     );
   };
   const kind = c && (CHRONIC_KIND[c.kind] || CHRONIC_KIND.unknown)[lang];
@@ -317,9 +333,9 @@ const Risk = React.memo(function Risk({ sub, lang, u, riskDose, setRiskDose }) {
             "div",
             { className: "chr-h" },
             h("span", { className: "tag" }, HARM_WORD[lang][c.sev]),
-            kind !== HARM_WORD[lang][c.sev] && h("span", { className: "chr-k" }, kind)
+            kind !== HARM_WORD[lang][c.sev] && h("span", { className: "chr-k" }, t(kind))
           ),
-          h("p", { className: "read" }, c[lang]),
+          h("p", { className: "read" }, t(c[lang])),
           h("p", { className: "note note-top" }, u.chronicN)
         )
     )
@@ -344,6 +360,8 @@ function Verdict({ a, b, lang, u, showMech }) {
     c = comboFor(a.id, b.id, pool),
     l = lvlOf(c.lvl),
     m = showMech && comboMechanism(a.id, b.id, pool, lang),
+    seen = new Set(),
+    t = x => marked(x, lang, seen),
     props = x =>
       h(
         "div",
@@ -352,7 +370,7 @@ function Verdict({ a, b, lang, u, showMech }) {
         h(
           "div",
           { className: "chips" },
-          x.props.map((p, i) => h("span", { key: i, className: "chip" }, p))
+          x.props.map((p, i) => h("span", { key: i, className: "chip" }, t(p)))
         )
       );
   return h(
@@ -360,7 +378,7 @@ function Verdict({ a, b, lang, u, showMech }) {
     { className: "verdict verdict-" + l, role: "status", style: { "--lv": lvVar(l) } },
     h("div", { className: "verdict-l" }, h(LevelIcon, { l }), COMBO_LEVELS[l][lang]),
     h("p", { className: "verdict-p" }, short(a, lang) + " + " + short(b, lang)),
-    h("p", { className: "verdict-r" }, c[lang]),
+    h("p", { className: "verdict-r" }, t(c[lang])),
     m &&
       h(
         "div",
@@ -377,6 +395,8 @@ const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, s
     card = useRef(null),
     grp = xtolFor(sub.id),
     other = mixWith && entById(mixWith),
+    seen = new Set(),
+    t = x => marked(x, lang, seen),
     [more, setMore] = useState({ dangerous: true });
   const rows = React.useMemo(() => {
     const pool = allEntities();
@@ -492,15 +512,17 @@ const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, s
         h(
           "div",
           { className: "card" },
-          h("h3", { className: "h3" }, u.xtolTitle),
+          h("h3", { className: "h3" }, t(u.xtolTitle)),
           h(
             "p",
             { className: "note" },
-            grp[lang] +
-              ". " +
-              u.xtolShared +
-              ": " +
-              (lang === "pt" ? grp.target.replace("dopamine", "dopamina").replace("μ-opioid", "μ-opioide") : grp.target)
+            t(
+              grp[lang] +
+                ". " +
+                u.xtolShared +
+                ": " +
+                (lang === "pt" ? grp.target.replace("dopamine", "dopamina").replace("μ-opioid", "μ-opioide") : grp.target)
+            )
           ),
           h(
             "div",
@@ -521,7 +543,7 @@ const Mixing = React.memo(function Mixing({ sub, lang, u, mixWith, setMixWith, s
               )
             )
           ),
-          h("p", { className: "read" }, grp.note[lang])
+          h("p", { className: "read" }, t(grp.note[lang]))
         )
     )
   );
@@ -659,17 +681,20 @@ const FACT_KEYS = [
   ["legal", "legal"]
 ];
 const Pharmacology = React.memo(function Pharmacology({ sub, lang, u }) {
+  const seen = new Set(),
+    t = x => marked(x, lang, seen);
   return h(
     Section,
     { id: "pharma", title: u.pharma },
+    h("p", { className: "note" }, u.termNote),
     h(
       "dl",
       { className: "facts" },
-      FACT_KEYS.map(k => h("div", { key: k[0], className: "fact" }, h("dt", null, u[k[0]]), h("dd", null, sub.meta[k[1]][lang]))),
+      FACT_KEYS.map(k => h("div", { key: k[0], className: "fact" }, h("dt", null, t(u[k[0]])), h("dd", null, t(sub.meta[k[1]][lang])))),
       h(
         "div",
         { className: "fact" },
-        h("dt", null, u.dep),
+        h("dt", null, t(u.dep)),
         h(
           "dd",
           null,
@@ -768,5 +793,5 @@ const Metrics = React.memo(function Metrics({ sub, lang, u }) {
   );
 });
 const Sources = React.memo(function Sources({ sub, lang, u }) {
-  return h(Section, { id: "src", title: u.sources }, h(SourceList, { list: sub.sources, lang }));
+  return h(Section, { id: "src", title: u.sources }, h(SourceList, { list: sub.sources, lang, terms: true }));
 });

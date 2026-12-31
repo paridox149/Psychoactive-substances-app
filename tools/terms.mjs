@@ -18,7 +18,7 @@ const texts = [],
       if (typeof o.en === "string") texts.push([at, o.en, o.pt]);
       else if (Array.isArray(o.en)) o.en.forEach((x, i) => texts.push([at + "." + i, x, o.pt[i]]));
     }
-    for (const k in o) if (k !== "sources" && k !== "firstUse") walk(o[k], at + "." + k);
+    for (const k in o) if (k !== "firstUse") walk(o[k], at + "." + k);
   };
 G.get("SUBSTANCES").forEach(s => walk(s, s.id));
 for (const t of ["REAGENTS", "CHRONIC", "LASTING", "MEDS", "XTOL_GROUPS", "PROP_LABELS", "LASTING_REASON"]) walk(G.get(t), t);
@@ -114,6 +114,7 @@ TERMS.forEach(t => ok(used.en.has(t.id) || used.pt.has(t.id), t.id + ": found in
   ["pt", "Liberador de serotonina / dopamina / NA", "releaser serotonin dopamine noradrenaline"],
   ["pt", "então ir atrás do efeito", ""],
   ["pt", "Um som alto de vento ou um tom agudo", ""],
+  ["pt", "Dor aguda que passa em minutos", ""],
   ["pt", "Essa velocidade de subida e descida", ""],
   ["pt", "ansiedade e crises de pânico", ""],
   ["pt", "Agonista do receptor opioide kappa", "agonist kappa"],

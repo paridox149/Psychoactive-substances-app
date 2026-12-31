@@ -205,7 +205,7 @@ function Section({ id, title, children, lead }) {
   );
 }
 // Long text folded to a few lines; the button only appears when something is hidden.
-function Clamp({ text, u }) {
+function Clamp({ text, lang, u }) {
   const ref = useRef(null),
     [over, setOver] = useState(false),
     [open, setOpen] = useState(false),
@@ -226,13 +226,14 @@ function Clamp({ text, u }) {
   return h(
     "div",
     { className: "hero-desc" },
-    h("div", { ref: box }, h("p", { ref, className: "clamp" + (open ? " is-open" : "") }, text)),
+    h("div", { ref: box }, h("p", { ref, className: "clamp" + (open ? " is-open" : "") }, marked(text, lang, new Set(), over && !open))),
     (over || open) &&
       h("button", { type: "button", className: "link", "aria-expanded": open, onClick: () => setOpen(o => !o) }, open ? u.less : u.more)
   );
 }
-// A list of sources: [{ref, url, desc}], desc is optional.
-function SourceList({ list, lang }) {
+// A list of sources: [{ref, url, desc}], desc is optional. terms: technical terms in it can be tapped; not in Emergency.
+function SourceList({ list, lang, terms }) {
+  const seen = new Set();
   return h(
     "ul",
     { className: "srcs" },
@@ -247,7 +248,7 @@ function SourceList({ list, lang }) {
           s.ref.slice(0, at),
           h("span", { style: s.ref.length - at < 14 ? { whiteSpace: "nowrap" } : null }, s.ref.slice(at), h(Icon, { n: "out" }))
         ),
-        s.desc && h("p", null, s.desc[lang])
+        s.desc && h("p", null, terms ? marked(s.desc[lang], lang, seen) : s.desc[lang])
       );
     })
   );

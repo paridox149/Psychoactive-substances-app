@@ -15,7 +15,7 @@ function term(id, name, words, en, pt) {
 // Phrases in which a word above means something else. They stay plain text.
 const NOT_TERMS = {
   en: "NE Brazil|sugar cravings",
-  pt: "tom agudo|subida e descida|crises de pânico"
+  pt: "tom agudo|dor aguda|ardência aguda|subida e descida|crises de pânico"
 };
 
 /* ===== How a substance acts ===== */
@@ -296,10 +296,7 @@ term(
 term(
   "serotonergic",
   ["Serotonergic", "Serotoninérgico"],
-  [
-    "serotonergic|serotonergics",
-    "serotoninérgico|serotoninérgica|serotoninérgicos|serotoninérgicas|serotonérgico|serotonérgica|serotonérgicos|serotonérgicas"
-  ],
+  ["serotonergic|serotonergics", "serotoninérgico|serotoninérgica|serotoninérgicos|serotoninérgicas"],
   "Acts on the system of the messenger serotonin, by raising it or by imitating it. Combining some of these drugs can overload that system.",
   "Age no sistema do mensageiro serotonina, elevando-o ou imitando-o. Combinar algumas dessas drogas pode sobrecarregar esse sistema."
 );
@@ -494,7 +491,7 @@ term(
 term(
   "entactogen",
   ["Entactogen", "Entactógeno"],
-  ["entactogen|entactogens|entactogenic", "entactógeno|entactógenos|entactogênica|entactogênico"],
+  ["entactogen|entactogens|entactogenic", "entactógeno|entactógenos|entactogênica"],
   "Means “touching within”: brings people into contact with their own feelings and closer to others, as MDMA does.",
   "Quer dizer “que toca por dentro”: aproxima a pessoa dos próprios sentimentos e dos outros, como faz o MDMA."
 );
@@ -652,8 +649,8 @@ term(
   "naloxone",
   ["Naloxone", "Naloxona"],
   ["naloxone", "naloxona"],
-  "The antidote to an overdose of heroin, fentanyl and similar drugs, as a nose spray or an injection. It does not work on other drugs, and it can wear off before they do.",
-  "O antídoto para overdose de heroína, fentanil e drogas parecidas, em spray nasal ou injeção. Não funciona com outras drogas, e o efeito pode acabar antes do delas."
+  "The antidote to an overdose of heroin, fentanyl and similar drugs, as a nose spray or an injection. Its effect can end before theirs, and the breathing can stop again. It does not act on other drugs.",
+  "O antídoto para overdose de heroína, fentanil e drogas parecidas, em spray nasal ou injeção. O efeito pode acabar antes do efeito delas, e a respiração pode parar de novo. Não age sobre outras drogas."
 );
 term(
   "levamisole",
@@ -937,8 +934,8 @@ term(
   "acute",
   ["Acute", "Agudo"],
   ["acute|acutely", "agudo|aguda|agudos|agudas|agudamente"],
-  "Comes on quickly and passes: during or soon after use. It does not mean harmless. “Chronic”, the opposite, means long-lasting.",
-  "Aparece rápido e passa: durante o uso ou logo depois. Não quer dizer inofensivo. “Crônico”, o contrário, quer dizer duradouro."
+  "Comes on quickly, during or soon after use. It can be severe or deadly, and it does not always pass. “Chronic”, the opposite, means long-lasting.",
+  "Aparece rápido, durante o uso ou logo depois. Pode ser grave ou matar, e nem sempre passa. “Crônico”, o contrário, quer dizer duradouro."
 );
 term(
   "chronic",
@@ -1604,6 +1601,13 @@ term(
   ["cohort studies|cohort study", "estudos de coorte|estudo de coorte"],
   "A study that follows a group of people for years. It can show that two things go together, not that one causes the other.",
   "Estudo que acompanha um grupo de pessoas por anos. Pode mostrar que duas coisas andam juntas, não que uma causa a outra."
+);
+term(
+  "meta_analysis",
+  ["Meta-analysis", "Meta-análise"],
+  ["meta-analysis|meta-analyses", "meta-análise|meta-análises"],
+  "A study that puts the results of many earlier studies together and works out one overall result. It can be no better than those studies.",
+  "Estudo que junta os resultados de muitos estudos anteriores e calcula um resultado geral. Não pode ser melhor que esses estudos."
 );
 term(
   "bioassay",

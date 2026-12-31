@@ -52,7 +52,8 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 - [ ] 12. **Short view (S).** A substance page is 6 to 8 phone screens long. This shows the essentials and folds the rest. Dangers, the
   emergency button and dangerous mixes are never folded.
 - [ ] 13. **Read aloud (M).** In both languages, marking the line being read. Uses the device's own voice, nothing is sent anywhere.
-- [ ] 14. **Plain words (M).** A tap on a technical term gives a simple explanation, in both languages.
+- [x] 14. **Plain words (M).** Done, for 231 terms. A tap on a technical term gives a simple explanation, in both languages. How it
+  works: [notes/plain-words.md](notes/plain-words.md).
 - [ ] 15. **VoiceOver test (S).** The site has never been used with a real screen reader. Write a 5-minute test for the owner to do on an
   iPhone, then fix what it shows.
 - [x] 17. **Search field on phones (S).** Done in 6.12: its text is at least 16px on phones and tablets, at every text size. iPhones already
@@ -69,9 +70,10 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 
 ## Order
 
-1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16), the two phone fixes (17, 18).
+1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16), the two phone fixes (17, 18), plain
+   words (14).
 2. 12, the short view.
-3. 6, 7, 8, 11, 13, 14, 15.
+3. 6, 7, 8, 11, 13, 15.
 
 The order may change with what the owner says.
 

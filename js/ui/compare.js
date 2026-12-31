@@ -77,6 +77,8 @@ const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem
       )
     );
   const [mark, stuck] = useStuck();
+  const seen = new Set(),
+    t = x => marked(x, lang, seen);
   const facts = FACT_KEYS.map(k => [u[k[0]], A.meta[k[1]][lang], B.meta[k[1]][lang]]).concat([
     [u.dep, DEP[lang][A.meta.dep], DEP[lang][B.meta.dep]]
   ]);
@@ -234,8 +236,8 @@ const CompareView = React.memo(function CompareView({ lang, theme, u, roomy, rem
           h(
             "tbody",
             { key: i },
-            h("tr", null, h("th", { colSpan: 2, scope: "rowgroup", className: "vs-l" }, f[0])),
-            h("tr", null, h("td", null, f[1]), h("td", null, f[2]))
+            h("tr", null, h("th", { colSpan: 2, scope: "rowgroup", className: "vs-l" }, t(f[0]))),
+            h("tr", null, h("td", null, t(f[1])), h("td", null, t(f[2])))
           )
         )
       )

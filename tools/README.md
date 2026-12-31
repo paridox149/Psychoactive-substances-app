@@ -14,6 +14,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 | `node tools/spelling.mjs` | spelling of every text in both languages (CSpell); right words the dictionaries lack are in `spelling.txt` |
 | `node tools/sources.mjs` | was a study the guide cites withdrawn or corrected? Compares with the Retraction Watch list; needs internet |
 | `node tools/tripsit.mjs` | is a verdict milder than TripSit's? A second opinion that changes nothing; needs internet |
+| `node tools/terms.mjs` | is every technical term explained in both languages and found where it should be? `--where <id> [pt]` shows every text in which it is found |
 | `node tools/new.mjs <id> <group> --after <id>` | starts a new substance |
 | `node tools/version.mjs 6.6 "What changed."` | sets the version and its line in the history |
 | `node tools/single.mjs [file.html]` | the whole guide as one file that works without internet |
@@ -48,7 +49,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, search, code, spelling, sideways, behave, behave2, keys, site, places, offline |
+| `node tools/run.mjs` | the quick round: check, changes, search, terms, code, spelling, sideways, behave, behave2, keys, plain, site, places, offline |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, backdrop, webkit, firefox, opening |
 | `node tools/run.mjs outside` | sources and tripsit |
 | `node tools/run.mjs lint,axe` | only the ones named |
@@ -62,6 +63,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | sideways | the page never moves sideways: six phone sizes, normal and largest text, a finger really dragged across |
 | behave, behave2 | tabs, arrows, panels, search, saved list, Back, compare, mix, pages, text size, emergency, quick taps, reading position |
 | keys | keyboard only: every stop in view, with a whole ring, and the focus after actions |
+| plain | a tap on a technical term opens its explanation beside it, inside the screen, and what closes it; every term of two whole pages |
 | site | a missing or broken file is named, and one more substance needs one file and one line |
 | places | the emergency numbers of each country, for every substance, in both languages |
 | offline | everything opens without internet, the emergency part for every substance; a new version arrives by itself, and a failed one does no harm. Uses the small server in `serve.mjs`; groups can be named: `node tools/offline.mjs . without,update` |

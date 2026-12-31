@@ -409,7 +409,8 @@ function Settings({ u, lang, prefs, set, wide, horiz, detail, clearSaved, layout
     h("p", { className: "note" }, (KEEPS ? u.setNote : u.setNoteTmp) + " v" + VERSION)
   );
 }
-const Rules = React.memo(function Rules({ u, open, onToggle }) {
+const Rules = React.memo(function Rules({ u, lang, open, onToggle }) {
+  const seen = new Set();
   return h(
     "section",
     { className: "rules" + (open ? " is-open" : ""), "aria-label": u.hrTitle },
@@ -428,7 +429,9 @@ const Rules = React.memo(function Rules({ u, open, onToggle }) {
         h(
           "ul",
           null,
-          [u.hr1, u.hr2, u.hr3, u.hr4, u.hr5].map((t, i) => h("li", { key: i, style: { "--i": i } }, h(Icon, { n: "check" }), t))
+          [u.hr1, u.hr2, u.hr3, u.hr4, u.hr5].map((t, i) =>
+            h("li", { key: i, style: { "--i": i } }, h(Icon, { n: "check" }), h("span", null, marked(t, lang, seen)))
+          )
         )
       )
     )
