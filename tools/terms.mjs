@@ -18,7 +18,7 @@ const texts = [],
       if (typeof o.en === "string") texts.push([at, o.en, o.pt]);
       else if (Array.isArray(o.en)) o.en.forEach((x, i) => texts.push([at + "." + i, x, o.pt[i]]));
     }
-    for (const k in o) if (k !== "firstUse") walk(o[k], at + "." + k);
+    for (const k in o) if (k !== "sources" && k !== "firstUse") walk(o[k], at + "." + k);
   };
 G.get("SUBSTANCES").forEach(s => walk(s, s.id));
 for (const t of ["REAGENTS", "CHRONIC", "LASTING", "MEDS", "XTOL_GROUPS", "PROP_LABELS", "LASTING_REASON"]) walk(G.get(t), t);

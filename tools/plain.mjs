@@ -21,8 +21,12 @@ const open = async (o, prefs) => {
               last = "";
             const look = () => {
               const c = document.querySelector(".term-card"),
-                now = scrollY + " " + document.documentElement.scrollHeight + " " + (c && c.getBoundingClientRect().top);
-              same = now === last && !(c && c.getAnimations().length) ? same + 1 : 0;
+                now = scrollY + " " + document.documentElement.scrollHeight + " " + (c && c.getBoundingClientRect().top),
+                // what is still sliding into place, such as a tab that was just opened
+                moving = document
+                  .getAnimations()
+                  .some(a => a.playState === "running" && a.timeline === document.timeline && a.effect.getTiming().iterations !== Infinity);
+              same = now === last && !moving ? same + 1 : 0;
               last = now;
               if (same > 12) done();
               else requestAnimationFrame(look);

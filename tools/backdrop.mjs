@@ -487,7 +487,9 @@ const tests = {
                 old = await where();
                 const png = (
                   await page.screenshot({
-                    style: "*{color:transparent!important;-webkit-text-fill-color:transparent!important}svg{visibility:hidden!important}"
+                    // the line under a term belongs to its letters
+                    style:
+                      "*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important}svg{visibility:hidden!important}"
                   })
                 ).toString("base64");
                 r = await page.evaluate(

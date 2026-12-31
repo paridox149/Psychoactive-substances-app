@@ -793,5 +793,5 @@ const Metrics = React.memo(function Metrics({ sub, lang, u }) {
   );
 });
 const Sources = React.memo(function Sources({ sub, lang, u }) {
-  return h(Section, { id: "src", title: u.sources }, h(SourceList, { list: sub.sources, lang, terms: true }));
+  return h(Section, { id: "src", title: u.sources }, h(SourceList, { list: sub.sources, lang }));
 });

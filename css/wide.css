@@ -48,7 +48,7 @@
   .hero{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:2.8rem;padding-top:2.4rem}
   .hero>.stain{inset:-9rem -2rem auto -24rem;height:48rem} .hero>.stain::before{right:auto;left:calc(24rem + 7.5rem);top:21rem;width:60rem;height:60rem;margin:-30rem 0 0 -30rem}
   .hero-d{grid-area:1/1/5/2;align-self:center} .hero-d .dish{--d:15rem} .hero-t{grid-area:1/2} .hero-desc{grid-area:2/2;margin-top:.9rem} .glance-w{grid-area:3/2;max-width:50rem;margin-top:1.2rem} .acts-w{grid-area:4/2}
-  .hero-name{font-size:clamp(1.8rem,calc(min(100vw - 46rem,var(--name-max,46rem))/var(--len)*1.68),4.4rem)} .clamp{display:block}
+  .hero-name{font-size:clamp(1.8rem,calc(min(100vw - 46rem,var(--name-max,46rem))/var(--len)*1.68),4.4rem)} .clamp{display:block;overflow:visible}
   .tight .hero{grid-template-columns:minmax(0,1fr) auto;column-gap:1.4rem} .tight .hero-t{grid-area:1/1} .tight .hero-d{grid-area:1/2} .tight .hero-d .dish{--d:9rem} .tight :is(.hero-desc,.glance-w,.acts-w){grid-area:auto/1/auto/-1}
   .tight .hero-name{font-size:clamp(1.6rem,calc((var(--main) - 11rem)/var(--len)*1.72),3.4rem)} .tight .hero>.stain::before{left:auto;right:6.5rem;top:16rem;width:46rem;height:46rem;margin:-23rem -23rem 0 0}
   .sos{margin-top:1.4rem}

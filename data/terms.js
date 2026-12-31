@@ -1603,13 +1603,6 @@ term(
   "Estudo que acompanha um grupo de pessoas por anos. Pode mostrar que duas coisas andam juntas, não que uma causa a outra."
 );
 term(
-  "meta_analysis",
-  ["Meta-analysis", "Meta-análise"],
-  ["meta-analysis|meta-analyses", "meta-análise|meta-análises"],
-  "A study that puts the results of many earlier studies together and works out one overall result. It can be no better than those studies.",
-  "Estudo que junta os resultados de muitos estudos anteriores e calcula um resultado geral. Não pode ser melhor que esses estudos."
-);
-term(
   "bioassay",
   ["Bioassay", "Bioensaio"],
   ["bioassay|bioassays", "bioensaio|bioensaios"],
