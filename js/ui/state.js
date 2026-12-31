@@ -162,15 +162,18 @@ function useBackKey(layers, close) {
 }
 
 /* ===== The substance on the page =====
-   at: { id, recent, dose, riskDose } and what was chosen on the page of this substance alone (UNASKED). recent: the ones read before, the
-   latest first. The dose of the effects and of the risks is kept from one substance to the next; the rest starts afresh with each.
+   at: { id, recent, dose, riskDose, opened } and what was chosen on the page of this substance alone (UNASKED). recent: the ones read
+   before, the latest first. opened: the sections unfolded in the short view. The dose of the effects and of the risks and the unfolded
+   sections are kept from one substance to the next; the rest starts afresh with each.
 
    Choosing and showing are two moments, because the page may still be moving. choose(id) notes what is wanted and returns the function
    that puts it on the page. want.current: the one chosen last. chose.current: whether the reader has chosen one at all; before that the
    guide shows one by itself, and Emergency must not assume it was taken. Both are only read elsewhere. */
 const UNASKED = { mixWith: "", showMech: false, radarDose: "all", mind: "neutral", place: "neutral" };
 function useSubstance() {
-  const [at, setAt] = useState(() => Object.assign({ id: PLACE.selId || "mescaline", recent: [], dose: 0, riskDose: 2 }, UNASKED)),
+  const [at, setAt] = useState(() =>
+      Object.assign({ id: PLACE.selId || "mescaline", recent: [], dose: 0, riskDose: 2, opened: {} }, UNASKED)
+    ),
     want = useRef(at.id),
     chose = useRef(!!PLACE.chose),
     put = p => setAt(s => Object.assign({}, s, p));
@@ -195,7 +198,8 @@ function useSubstance() {
     setShowMech: useFn(showMech => put({ showMech })),
     setRadarDose: useFn(radarDose => put({ radarDose })),
     setMind: useFn(mind => put({ mind })),
-    setPlace: useFn(place => put({ place }))
+    setPlace: useFn(place => put({ place })),
+    setOpened: useFn((id, on) => setAt(s => Object.assign({}, s, { opened: Object.assign({}, s.opened, { [id]: on }) })))
   };
 }
 

@@ -10,6 +10,7 @@ const PREFS = (function () {
     layoutS: "v",
     layoutL: "h",
     detail: "",
+    short: false,
     motion: true,
     rules: true,
     saved: []

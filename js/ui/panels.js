@@ -354,6 +354,21 @@ function Settings({ u, lang, prefs, set, wide, horiz, detail, clearSaved, layout
         })
       )
     ),
+    (wide || !horiz) &&
+      row(
+        u.viewT,
+        h(Seg, {
+          className: "seg-s",
+          label: u.viewT,
+          value: prefs.short ? "short" : "full",
+          onChange: v => set({ short: v === "short" }),
+          options: [
+            ["short", u.viewShort],
+            ["full", u.viewFull]
+          ]
+        }),
+        u.viewNote
+      ),
     row(
       u.detT,
       h(Seg, {

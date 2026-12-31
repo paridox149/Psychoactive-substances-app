@@ -84,6 +84,8 @@ export const GROUPS = {
   explore: h => whole(h, "explore"),
   // the same page with everything unfolded, at the high dose
   open: h => whole(h, "open", unfold),
+  // the short view; pages swiped sideways do not have it
+  short: async h => ((await h.count(".view")) ? whole(h, "short", h => h.tap(".view .seg-btn", 0)) : []),
   compare: () => [
     { name: "compare", open: h => h.tab(1), scroll: PAGE },
     { name: "compare-pick", open: h => h.tap(".who", 1) },

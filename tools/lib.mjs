@@ -78,7 +78,7 @@ export function engine(name) {
 
 // Settings as the app stores them.
 export const PREF = o =>
-  Object.assign({ lang: "en", theme: "dark", size: 2, layoutS: "v", layoutL: "h", detail: "", motion: true, rules: true }, o);
+  Object.assign({ lang: "en", theme: "dark", size: 2, layoutS: "v", layoutL: "h", detail: "", short: false, motion: true, rules: true }, o);
 const KEY = "psychoactive-guide";
 
 // Before the page's own scripts: settings, and no opening animation (it has its own test, opening.mjs).

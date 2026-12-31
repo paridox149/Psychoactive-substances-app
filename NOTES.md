@@ -42,6 +42,7 @@ it points back here.
 | what a search leads to besides an entry: Emergency, a mix, a part of a page | `js/ui/answers.js` |
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
+| the short view: which sections fold, and what of them stays | `fold()` in `js/ui/app.js`; `folded` in `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
 | what the app does when the reader chooses something, the keyboard, and how the parts are put together | `js/ui/app.js` |
 | what the app remembers: settings and saved substances, message, finders, open panel, Back button, substance, Compare, Mix | `js/ui/state.js` |

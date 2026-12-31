@@ -55,49 +55,44 @@ const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, 
     )
   );
 });
-const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom }) {
+const Appearance = React.memo(function Appearance({ sub, lang, u, onZoom, folded, onFold }) {
   const look = sub.look,
     reag = REAGENTS[sub.id],
     [how, setHow] = useState(false),
     seen = new Set(),
     t = x => marked(x, lang, seen);
+  // Folded, the warning and the reagent tests stay.
+  const proof = () =>
+    h("div", { className: "proof" }, h(Icon, { n: "eye" }), h("p", null, h("b", null, u.proofT + ". "), t(look.warn[lang]), " ", u.proofN));
   return h(
     Section,
-    { id: "look", title: u.lookT },
-    h(
-      "div",
-      { className: "look" },
-      h(
-        Seen,
-        { className: "tray", key: sub.id },
-        look.forms.map((f, i) =>
-          h(
-            "button",
-            {
-              key: i,
-              type: "button",
-              className: "spec",
-              "aria-label": u.enlarge + ": " + f[lang],
-              style: { "--wait": i * 120 + 60 + "ms" },
-              onClick: () => onZoom(i)
-            },
-            h(Dish, { form: f, live: true }),
-            h("span", null, f[lang])
-          )
-        )
-      ),
-      h(
-        "div",
-        null,
-        h("p", { className: "read" }, t(look[lang])),
-        h(
+    { id: "look", title: u.lookT, folded, onFold },
+    folded
+      ? proof()
+      : h(
           "div",
-          { className: "proof" },
-          h(Icon, { n: "eye" }),
-          h("p", null, h("b", null, u.proofT + ". "), t(look.warn[lang]), " ", u.proofN)
-        )
-      )
-    ),
+          { className: "look" },
+          h(
+            Seen,
+            { className: "tray", key: sub.id },
+            look.forms.map((f, i) =>
+              h(
+                "button",
+                {
+                  key: i,
+                  type: "button",
+                  className: "spec",
+                  "aria-label": u.enlarge + ": " + f[lang],
+                  style: { "--wait": i * 120 + 60 + "ms" },
+                  onClick: () => onZoom(i)
+                },
+                h(Dish, { form: f, live: true }),
+                h("span", null, f[lang])
+              )
+            )
+          ),
+          h("div", null, h("p", { className: "read" }, t(look[lang])), proof())
+        ),
     reag &&
       h(
         "div",
@@ -562,7 +557,9 @@ const OverTime = React.memo(function OverTime({
   mind,
   setMind,
   place,
-  setPlace
+  setPlace,
+  folded,
+  onFold
 }) {
   const rows = sub.timeline.map(r => ({ x: toMin(r.t, sub.timeUnit), low: r.low, med: r.med, high: r.high })),
     max = rows[rows.length - 1].x,
@@ -574,97 +571,98 @@ const OverTime = React.memo(function OverTime({
     h("div", { className: "set-r" }, h("span", null, label), h(Seg, { className: "seg-s", label, value: v, onChange: set, options: o }));
   return h(
     Section,
-    { id: "time", title: u.tl },
-    h(
-      "div",
-      { className: "pair over" },
+    { id: "time", title: u.tl, folded, onFold },
+    !folded &&
       h(
         "div",
-        { className: "card" },
-        h(TimeChart, {
-          lang,
-          u,
-          max,
-          rem,
-          tall: roomy && !sets,
-          label: u.tl + ": " + sub.name[lang],
-          series: DOSES.map((k, i) => ({
-            id: k,
-            name: doseTab(sub, i, lang, u),
-            color,
-            dash: DOSE_DASH[i],
-            w: i === 2 ? 3 : 2.4,
-            o: i === 0 ? 0.85 : 1,
-            fill: i === 2,
-            pts: rows.map(r => [r.x, r[k]])
-          }))
-        }),
-        h("p", { className: "note note-top" }, u.timeAxis)
-      ),
-      h(
-        "div",
-        { className: "card" },
-        h(
-          "div",
-          { className: "row-h" },
-          h("h3", { className: "h3" }, u.profile),
-          h(
-            "div",
-            { className: "row-s" },
-            h(Seg, {
-              className: "seg-s" + (sub.doses[0].name ? " seg-x" : ""),
-              label: u.doseL,
-              value: radarDose,
-              onChange: setRadarDose,
-              options: [["all", u.rdAll]].concat(DOSES.map((k, i) => [k, doseTab(sub, i, lang, u)]))
-            })
-          )
-        ),
-        h(RadarChart, {
-          label: u.profile + ": " + sub.name[lang],
-          rem,
-          axes: RD.map(a => fxLabel(a, lang)),
-          series: DOSES.map((k, i) => ({
-            id: k,
-            name: doseTab(sub, i, lang, u),
-            color,
-            dash: all ? DOSE_DASH[i] : undefined,
-            w: i === 2 || !all ? 2.8 : 2,
-            fill: !all || i === 2,
-            show: all || radarDose === k,
-            vals: RD.map(a => val(i, a))
-          }))
-        }),
-        h("p", { className: "note note-top" }, u.varLegend)
-      ),
-      sets &&
+        { className: "pair over" },
         h(
           "div",
           { className: "card" },
-          h("h3", { className: "h3" }, u.ssTitle),
-          h("p", { className: "note" }, u.ssNote),
+          h(TimeChart, {
+            lang,
+            u,
+            max,
+            rem,
+            tall: roomy && !sets,
+            label: u.tl + ": " + sub.name[lang],
+            series: DOSES.map((k, i) => ({
+              id: k,
+              name: doseTab(sub, i, lang, u),
+              color,
+              dash: DOSE_DASH[i],
+              w: i === 2 ? 3 : 2.4,
+              o: i === 0 ? 0.85 : 1,
+              fill: i === 2,
+              pts: rows.map(r => [r.x, r[k]])
+            }))
+          }),
+          h("p", { className: "note note-top" }, u.timeAxis)
+        ),
+        h(
+          "div",
+          { className: "card" },
           h(
             "div",
-            { className: "sets" },
-            seg(u.ssSet, mind, setMind, [
-              ["exp", u.ssExp],
-              ["neutral", u.ssTypical],
-              ["nov", u.ssNov]
-            ]),
-            seg(u.ssSetting, place, setPlace, [
-              ["calm", u.ssCalm],
-              ["neutral", u.ssTypical],
-              ["chaotic", u.ssChaotic]
-            ])
-          ),
-          shift !== 0 &&
+            { className: "row-h" },
+            h("h3", { className: "h3" }, u.profile),
             h(
-              "p",
-              { className: "set-n", key: shift, role: "status", style: { color: shift < 0 ? "var(--ok)" : "var(--risky)" } },
-              shift < 0 ? u.ssDown : u.ssUp
+              "div",
+              { className: "row-s" },
+              h(Seg, {
+                className: "seg-s" + (sub.doses[0].name ? " seg-x" : ""),
+                label: u.doseL,
+                value: radarDose,
+                onChange: setRadarDose,
+                options: [["all", u.rdAll]].concat(DOSES.map((k, i) => [k, doseTab(sub, i, lang, u)]))
+              })
             )
-        )
-    )
+          ),
+          h(RadarChart, {
+            label: u.profile + ": " + sub.name[lang],
+            rem,
+            axes: RD.map(a => fxLabel(a, lang)),
+            series: DOSES.map((k, i) => ({
+              id: k,
+              name: doseTab(sub, i, lang, u),
+              color,
+              dash: all ? DOSE_DASH[i] : undefined,
+              w: i === 2 || !all ? 2.8 : 2,
+              fill: !all || i === 2,
+              show: all || radarDose === k,
+              vals: RD.map(a => val(i, a))
+            }))
+          }),
+          h("p", { className: "note note-top" }, u.varLegend)
+        ),
+        sets &&
+          h(
+            "div",
+            { className: "card" },
+            h("h3", { className: "h3" }, u.ssTitle),
+            h("p", { className: "note" }, u.ssNote),
+            h(
+              "div",
+              { className: "sets" },
+              seg(u.ssSet, mind, setMind, [
+                ["exp", u.ssExp],
+                ["neutral", u.ssTypical],
+                ["nov", u.ssNov]
+              ]),
+              seg(u.ssSetting, place, setPlace, [
+                ["calm", u.ssCalm],
+                ["neutral", u.ssTypical],
+                ["chaotic", u.ssChaotic]
+              ])
+            ),
+            shift !== 0 &&
+              h(
+                "p",
+                { className: "set-n", key: shift, role: "status", style: { color: shift < 0 ? "var(--ok)" : "var(--risky)" } },
+                shift < 0 ? u.ssDown : u.ssUp
+              )
+          )
+      )
   );
 });
 const FACT_KEYS = [
@@ -680,28 +678,33 @@ const FACT_KEYS = [
   ["first", "firstUse"],
   ["legal", "legal"]
 ];
-const Pharmacology = React.memo(function Pharmacology({ sub, lang, u }) {
+// What stays when the section is folded: here some entries tell of a danger the risk bars shorten or leave out.
+const FACT_KEPT = ["tol", "tox"];
+const Pharmacology = React.memo(function Pharmacology({ sub, lang, u, folded, onFold }) {
   const seen = new Set(),
     t = x => marked(x, lang, seen);
   return h(
     Section,
-    { id: "pharma", title: u.pharma },
-    h("p", { className: "note" }, u.termNote),
+    { id: "pharma", title: u.pharma, folded, onFold },
+    !folded && h("p", { className: "note" }, u.termNote),
     h(
       "dl",
       { className: "facts" },
-      FACT_KEYS.map(k => h("div", { key: k[0], className: "fact" }, h("dt", null, t(u[k[0]])), h("dd", null, t(sub.meta[k[1]][lang])))),
-      h(
-        "div",
-        { className: "fact" },
-        h("dt", null, t(u.dep)),
+      FACT_KEYS.filter(k => !folded || FACT_KEPT.indexOf(k[0]) >= 0).map(k =>
+        h("div", { key: k[0], className: "fact" }, h("dt", null, t(u[k[0]])), h("dd", null, t(sub.meta[k[1]][lang])))
+      ),
+      !folded &&
         h(
-          "dd",
-          null,
-          DEP[lang][sub.meta.dep],
-          h(Steps, { v: sub.meta.dep, color: depTone(sub), label: u.dep + ": " + DEP[lang][sub.meta.dep] })
+          "div",
+          { className: "fact" },
+          h("dt", null, t(u.dep)),
+          h(
+            "dd",
+            null,
+            DEP[lang][sub.meta.dep],
+            h(Steps, { v: sub.meta.dep, color: depTone(sub), label: u.dep + ": " + DEP[lang][sub.meta.dep] })
+          )
         )
-      )
     )
   );
 });
@@ -771,27 +774,28 @@ function Scale({ lang, u }) {
     [1, 2, 3, 4, 5].map(n => h("span", { key: n }, h(Steps, { v: n }), SL[lang][n]))
   );
 }
-const Metrics = React.memo(function Metrics({ sub, lang, u }) {
+const Metrics = React.memo(function Metrics({ sub, lang, u, folded, onFold }) {
   return h(
     Section,
-    { id: "met", title: u.metrics },
-    h("p", { className: "note" }, u.metNote),
-    h(Scale, { lang, u }),
-    h(
-      Folds,
-      null,
-      SECTIONS.map(s =>
-        h(MetricGroup, {
-          key: s.id,
-          section: s,
-          lang,
-          u,
-          cols: DOSES.map((k, i) => ({ head: doseTab(sub, i, lang, u), dose: sub.doses[i] }))
-        })
+    { id: "met", title: u.metrics, folded, onFold },
+    !folded && h("p", { className: "note" }, u.metNote),
+    !folded && h(Scale, { lang, u }),
+    !folded &&
+      h(
+        Folds,
+        null,
+        SECTIONS.map(s =>
+          h(MetricGroup, {
+            key: s.id,
+            section: s,
+            lang,
+            u,
+            cols: DOSES.map((k, i) => ({ head: doseTab(sub, i, lang, u), dose: sub.doses[i] }))
+          })
+        )
       )
-    )
   );
 });
-const Sources = React.memo(function Sources({ sub, lang, u }) {
-  return h(Section, { id: "src", title: u.sources }, h(SourceList, { list: sub.sources, lang }));
+const Sources = React.memo(function Sources({ sub, lang, u, folded, onFold }) {
+  return h(Section, { id: "src", title: u.sources, folded, onFold }, !folded && h(SourceList, { list: sub.sources, lang }));
 });

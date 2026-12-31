@@ -49,8 +49,9 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 
 ### Reading and accessibility
 
-- [ ] 12. **Short view (S).** A substance page is 6 to 8 phone screens long. This shows the essentials and folds the rest. Dangers, the
-  emergency button and dangerous mixes are never folded.
+- [x] 12. **Short view (S).** Done. A switch under the emergency button, and in Settings, folds the pictures, charts, pharmacology, metrics and
+  sources: on a phone 5 screens instead of 7 (median of all substances). Dangers, the emergency button and dangerous mixes are never folded.
+  The full view stays the one a new reader sees. What must stay in sight: [notes/substance.md](notes/substance.md).
 - [ ] 13. **Read aloud (M).** In both languages, marking the line being read. Uses the device's own voice, nothing is sent anywhere.
 - [x] 14. **Plain words (M).** Done, for 230 terms. A tap on a technical term gives a simple explanation, in both languages. How it
   works: [notes/plain-words.md](notes/plain-words.md).
@@ -71,9 +72,8 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 ## Order
 
 1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16), the two phone fixes (17, 18), plain
-   words (14).
-2. 12, the short view.
-3. 6, 7, 8, 11, 13, 15.
+   words (14), the short view (12).
+2. 6, 7, 8, 11, 13, 15.
 
 The order may change with what the owner says.
 

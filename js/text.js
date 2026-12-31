@@ -51,6 +51,11 @@ const UI = {
     detT: "Side effect descriptions",
     detTap: "Open on tap",
     detAll: "Always shown",
+    viewT: "Substance pages",
+    viewShort: "Short view",
+    viewFull: "Full view",
+    viewNote:
+      "The short view folds the pictures, charts, pharmacology, metrics and sources. A tap opens each one. Dangers, the emergency button and dangerous mixes stay visible.",
     setNote:
       "Settings and saved substances stay on this device only. What you open is never recorded: the recent list is gone once the page closes.",
     setNoteTmp: "This browser does not let the page store anything. Settings and saved substances last until you close it.",
@@ -327,6 +332,11 @@ const UI = {
     detT: "Descrição dos efeitos colaterais",
     detTap: "Abrir ao tocar",
     detAll: "Sempre visível",
+    viewT: "Páginas das substâncias",
+    viewShort: "Visão resumida",
+    viewFull: "Visão completa",
+    viewNote:
+      "A visão resumida recolhe imagens, gráficos, farmacologia, métricas e fontes. Um toque abre cada parte. Perigos, o botão de emergência e misturas perigosas continuam visíveis.",
     setNote:
       "Ajustes e substâncias salvas ficam só neste aparelho. O que você abre nunca é registrado: a lista de recentes some quando a página é fechada.",
     setNoteTmp: "Este navegador não deixa a página guardar nada. Ajustes e substâncias salvas duram até você fechá-la.",

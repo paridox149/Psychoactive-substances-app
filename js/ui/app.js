@@ -16,7 +16,8 @@ function App() {
     wide = vw >= 1000;
   const horiz = (wide ? prefs.layoutL : prefs.layoutS) === "h",
     pager = !wide && horiz,
-    detail = prefs.detail ? prefs.detail === "all" : wide,
+    brief = !usePaper() && prefs.short && !pager, // swiped pages show one section each, and paper shows everything
+    detail = prefs.detail ? prefs.detail === "all" : wide && !brief,
     rem = SIZES[prefs.size] * (wide ? Math.max(14.5, Math.min(18, vw * 0.004 + 9.2)) : 14);
   // On wide screens room is counted in the reader's own text size, as a zoomed browser would: two columns, words in the header, a side-by-side heading.
   const room = vw / rem,
@@ -28,7 +29,7 @@ function App() {
   const [mode, setMode] = useState(PLACE.mode || "explore"),
     ex = mode === "explore",
     it = useSubstance(),
-    { id: selId, recent, dose, riskDose, mixWith, showMech, radarDose, mind, place } = it.at,
+    { id: selId, recent, dose, riskDose, mixWith, showMech, radarDose, mind, place, opened } = it.at,
     pair = useCompare(),
     cmp = pair.cmp,
     mix = useMix(),
@@ -67,6 +68,11 @@ function App() {
     if ("layoutS" in p || "layoutL" in p) setLayout(p.layoutS || p.layoutL);
     else if ("theme" in p) morph(() => put(p), null, "theme");
     else if ("lang" in p) morph(() => put(p));
+    else if ("short" in p)
+      morph(
+        () => put(p),
+        () => ex && spot.active !== "look" && spot.goTo(spot.active, true)
+      );
     else put(p);
   });
   const flip = useFn(id => {
@@ -119,6 +125,7 @@ function App() {
     morph(
       () => {
         turnTo();
+        if (o.to) it.setOpened(o.to, true);
         setMode("explore");
         drop();
         clean();
@@ -130,6 +137,11 @@ function App() {
       },
       d ? "pick" : o.dir ? "plain" : ex ? "step" : "mode"
     );
+  });
+  // A tap on the name of a section opens it, if the short view has folded it: first, so that the page is long enough to go there.
+  const toSection = useFn(id => {
+    if (brief) ReactDOM.flushSync(() => it.setOpened(id, true));
+    spot.goTo(id);
   });
   const openId = useFn(id => open(id)),
     flip1 = useFn(() => flip());
@@ -343,7 +355,8 @@ function App() {
       main.split(/\s/).map(w => w.length * (/^[A-Z]{2,}$/.test(w) ? 1.3 : 1)) // capitals are wider: MDMA
     ),
     snug = !wide && room < 28 && ((room - 11) * 1.72) / len < 1.45,
-    shared = { sub, lang, u }; // snug: the name would not fit beside the specimen
+    shared = { sub, lang, u }, // snug: the name would not fit beside the specimen
+    fold = id => (brief ? { folded: !opened[id], onFold: it.setOpened } : null);
   const pickItem = useFn((id, el) => open(id, { el })),
     toPart = useFn((id, to) => open(id || selId, { to })),
     act = { emg: helpWith, mix: showMix, med: joinMix, part: toPart },
@@ -369,7 +382,7 @@ function App() {
   });
   const picker = h(Picker, { u, sub, id: selId, lang, main, ring: tn.c, onOpen: () => show("find") });
   const arrows = h(Arrows, { u, onStep: step });
-  const tabs = h(SectionTabs, { u, inner: spot.nav, label: main, active: spot.active, onGo: spot.goTo });
+  const tabs = h(SectionTabs, { u, inner: spot.nav, label: main, active: spot.active, onGo: toSection });
   const part = {
     look: () =>
       h(
@@ -389,7 +402,18 @@ function App() {
           h("span", null, u.emgTitle),
           h("i", { className: "chev-r" }, h(Icon, { n: "right" }))
         ),
-        h(Appearance, Object.assign({ onZoom: enlarge }, shared))
+        !pager &&
+          h(Seg, {
+            className: "seg-s view",
+            label: u.viewT,
+            value: prefs.short ? "short" : "full",
+            onChange: v => set({ short: v === "short" }),
+            options: [
+              ["short", u.viewShort],
+              ["full", u.viewFull]
+            ]
+          }),
+        h(Appearance, Object.assign({ onZoom: enlarge }, shared, fold("look")))
       ),
     fx: () => h(Effects, Object.assign({ dose, setDose: it.setDose, detail, setDetail: setAll }, shared)),
     risk: () => h(Risk, Object.assign({ riskDose, setRiskDose: it.setRiskDose }, shared)),
@@ -406,12 +430,13 @@ function App() {
         OverTime,
         Object.assign(
           { color: tn.c, rem, roomy, radarDose, setRadarDose: it.setRadarDose, mind, setMind: it.setMind, place, setPlace: it.setPlace },
-          shared
+          shared,
+          fold("time")
         )
       ),
-    pharma: () => h(Pharmacology, shared),
-    met: () => h(Metrics, shared),
-    src: () => h(Frag, null, h(Sources, shared), h("p", { className: "foot" }, u.disc))
+    pharma: () => h(Pharmacology, Object.assign({}, shared, fold("pharma"))),
+    met: () => h(Metrics, Object.assign({}, shared, fold("met"))),
+    src: () => h(Frag, null, h(Sources, Object.assign({}, shared, fold("src"))), h("p", { className: "foot" }, u.disc))
   };
   const other = () =>
     h(
