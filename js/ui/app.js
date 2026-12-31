@@ -292,6 +292,16 @@ function App() {
     );
   });
 
+  // A link to what this tab shows: js/ui/share.js.
+  const share = useFn(() => {
+    const ids = ex ? [selId] : mode === "mix" ? mixIds : [cmp.a, cmp.b];
+    shareLink(
+      linkTo(mode, ids),
+      ids.map(id => short(entById(id), lang)).join(mode === "compare" ? " vs. " : " + ") + ": " + u.title,
+      done => say(done ? u.shareOk : u.shareNo)
+    );
+  });
+
   const drawHero = useFn(() => put(o => ({ rules: !o.rules }))),
     setAll = useFn(v => put({ detail: v ? "all" : "tap" })),
     askWith = useFn(() => askFor("with"));
@@ -405,7 +415,13 @@ function App() {
           "header",
           { className: "hero", ref: spot.hero, style: { "--len": len } },
           h("div", { className: "stain", key: selId, "aria-hidden": true }),
-          h(Hero, Object.assign({ saved, onSave: flip1, onCompare: toCompare, onMix: toMix, onBrowse: browse, onZoom: enlarge }, shared))
+          h(
+            Hero,
+            Object.assign(
+              { saved, onSave: flip1, onCompare: toCompare, onMix: toMix, onShare: share, onBrowse: browse, onZoom: enlarge },
+              shared
+            )
+          )
         ),
         h(
           "button",
@@ -477,10 +493,11 @@ function App() {
             turns: cmp.turns,
             setDose: pair.setDose,
             ask: askFor,
-            swap: pair.swap
+            swap: pair.swap,
+            share
           })
         : mode === "mix"
-          ? h(MixView, { u, lang, theme, rem, big: wide, ids: mixIds, add: addMix, drop: dropMix, clear: clearMix, open: openId })
+          ? h(MixView, { u, lang, theme, rem, big: wide, ids: mixIds, add: addMix, drop: dropMix, clear: clearMix, share, open: openId })
           : h(DurationsView, { lang, theme, u, now: selId, cols: wide ? (roomy ? 2 : 1) : vw >= 640 ? 2 : 1, open: openId }),
       h("p", { className: "foot" }, u.disc)
     );

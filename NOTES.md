@@ -17,6 +17,8 @@ it points back here.
   of the Claude artifact is set when it is updated.
 - Nothing the reader looks up is stored. Only settings and what is saved on purpose (substances, "My medicines") stay, on the device, under the key
   `psychoactive-guide`. Keep that key and its field names, or readers lose their settings.
+- A shared link never says who made it or what they take, leaves the address once it is read, and is refused if one name in it is unknown: a mix
+  with one missing would look safer than it is.
 - In the vertical layout the page never moves sideways. Nothing may be wider than the screen.
 
 ## Where things are
@@ -56,6 +58,8 @@ it points back here.
 | how the backgrounds are shown, and what lets them through | `js/ui/backdrop.js`, `css/backdrop.css` |
 | use without internet, new versions, "Without internet" in Settings | `sw.js`, `js/ui/offline.js` (with its texts) |
 | name and icon on the home screen | `manifest.webmanifest`, `manifest.pt.webmanifest`, `icons/` (drawn by `tools/icon.mjs`) |
+| Share: the link to a substance, mix or comparison, and what opens it | `js/ui/share.js`; read by `js/ui/start.js` |
+| what a messenger shows with a link: picture and words | `icons/share.jpg` (`node tools/icon.mjs share`); `og:` in `index.html` |
 | colours, page, pressed states | `css/base.css` |
 | bars | `css/bars.css` |
 | sections of Explore | `css/explore.css` |

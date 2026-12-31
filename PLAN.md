@@ -46,8 +46,9 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
   silently: it shows "Did you mean". A name the guide does not cover says so. How it works: "The search" in NOTES.md.
 - [x] 10. **Offline app with its own icon (M).** Done in 6.7. How it works, and what to know when files are added or renamed: NOTES.md,
   "Without internet". Not tested on a real iPhone, only in Safari's engine on a computer.
-- [ ] 11. **Share button (S).** A link to one substance, mix or comparison, and a preview image for WhatsApp. The link is made only when Share
-  is tapped: the address does not change while reading, because what is opened is never recorded.
+- [x] 11. **Share button (S).** Done. On every substance page, in Mix and in Compare: phones open their own Share menu, computers copy the link. The
+  link is made only when Share is tapped, and leaves the address as soon as it is opened, because what is opened is never recorded. WhatsApp
+  shows one picture for every link, not one for each substance: what is shared stays between the two people.
 
 ### Reading and accessibility
 

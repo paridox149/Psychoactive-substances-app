@@ -147,6 +147,7 @@ function useBackKey(layers, close) {
     } catch (e) {}
   }, [layers]);
   const back = useFn(e => {
+    if (linked() !== null) return; // a shared link was put into the address: js/ui/start.js opens it
     const to = (e.state && e.state.guide) || 0,
       was = lvl.current;
     lvl.current = to;

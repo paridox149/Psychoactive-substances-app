@@ -36,6 +36,8 @@ for (const f of manifests) {
   }
   if (!html.includes(`"${f}"`)) bad.push(f + " is not in index.html");
 }
+// What a messenger shows with a link: it needs whole addresses, and the site needs neither without internet.
+const picture = /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1] || "";
 let offline = [];
 if (!fs.existsSync(path.join(dir, "sw.js"))) bad.push("sw.js is missing: the guide would not work without internet");
 else {
@@ -46,7 +48,14 @@ else {
     .filter(f => !/^\.|^(tools|notes|node_modules)$|\.md$|^LICENSE/.test(f.name))
     .flatMap(f => (f.isDirectory() ? under(f.name) : [f.name]));
   for (const f of site)
-    if (!offline.includes(f) && !icons.includes(f) && !manifests.includes(f) && !present.includes(f) && f !== "sw.js")
+    if (
+      !offline.includes(f) &&
+      !icons.includes(f) &&
+      !manifests.includes(f) &&
+      !present.includes(f) &&
+      f !== "sw.js" &&
+      !picture.endsWith("/" + f)
+    )
       bad.push(f + " would be missing without internet: neither index.html nor a style names it (notes/offline.md)");
   for (const f of offline)
     if (!listed.includes(f) && !fs.existsSync(path.join(dir, f)))
@@ -86,6 +95,10 @@ if (S) {
       if (!new RegExp(`vec4 ${level}\\(vec2 \\w+\\)`).test(code)) bad.push(`js/backgrounds/${id}.js has no picture ${level}()`);
   }
   if (alive.length && plain.length) console.log("without a living background, so with a still glow: " + plain.join(", "));
+  // Shared links and their picture lead to the same address, and the picture is there
+  const site = S.get("SITE");
+  if (!picture.startsWith(site) || !fs.existsSync(path.join(dir, picture.slice(site.length))))
+    bad.push(`index.html: og:image is "${picture}", which is not a file of ${site} (js/ui/share.js)`);
   // The version is the same everywhere
   const v = S.get("VERSION"),
     title = /<title>.* v([\d.]+)<\/title>/.exec(html);

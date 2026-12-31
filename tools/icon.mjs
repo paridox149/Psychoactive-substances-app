@@ -1,5 +1,6 @@
 // Draws the pictures in icons/ from the eye of the opening (js/intro.js), with fewer and larger cells so that it stays clear when small.
 //   node tools/icon.mjs            only needed when the icon should look different
+//   node tools/icon.mjs share      only icons/share.jpg, the picture a messenger shows with a link to the guide
 import { launch, need, ROOT } from "./lib.mjs";
 import fs from "fs";
 import path from "path";
@@ -12,6 +13,36 @@ const sharp = need("sharp"),
   code = eye.replace("CELLS = 18", "CELLS = 9").replace("142 / s.r", "1");
 if (!code.includes("CELLS = 9,") || !code.includes("Math.min(1, 1)"))
   throw new Error("js/intro.js has changed: this tool no longer finds the eye in it");
+
+if (process.argv[2] === "share") {
+  // The opening as it is, with the title in both languages in the pupil. Messengers may cut it to a square: everything stays in the middle.
+  const W = 1200,
+    H = 630,
+    R = 236,
+    b = await launch(),
+    page = await b.newPage({ viewport: { width: W, height: H } });
+  await page.setContent(`<style>${fs.readFileSync(path.join(ROOT, "css/fonts.css"), "utf8")}
+    body{margin:0;background:#0f0b19} canvas{position:absolute;width:${W}px;height:${H}px;filter:brightness(1.25) saturate(1.25)}
+    div{position:absolute;inset:0;display:grid;place-content:center;gap:26px;text-align:center;color:#f5f2fb;font:650 47px/1.12 Literata,Georgia,serif}
+    i{justify-self:center;width:90px;height:3px;border-radius:2px;background:#b79bf0} span{font-size:38px;color:#d9cff0}</style>
+    <canvas></canvas><div>Psychoactive<br>Substance Guide<i></i><span>Guia de Substâncias<br>Psicoativas</span></div>`);
+  await page.evaluate(
+    ([code, w, h, r, t]) => {
+      const pic = new Function("return " + code)()(document.querySelector("canvas"), true);
+      pic.size({ w, h, r, mid: 0.5, far: Math.hypot(w, h) / 2, dpr: 1 }, w);
+      pic.draw(t, 0);
+      return document.fonts.ready;
+    },
+    [eye, W, H, R, SECOND]
+  );
+  const file = path.join(ROOT, "icons/share.jpg");
+  await sharp(await page.screenshot())
+    .jpeg({ quality: 84, mozjpeg: true })
+    .toFile(file);
+  await b.close();
+  console.log("share.jpg", (fs.statSync(file).size / 1024).toFixed(1) + " KB");
+  process.exit();
+}
 
 const b = await launch(),
   page = await b.newPage();

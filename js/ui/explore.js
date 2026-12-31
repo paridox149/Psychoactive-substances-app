@@ -1,5 +1,5 @@
 /* ===== Explore sections ===== */
-const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix, onBrowse, onZoom }) {
+const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, onMix, onShare, onBrowse, onZoom }) {
   const [main, extra] = splitName(sub.name[lang]),
     cat = catLbl(sub.cat, lang),
     fact = (icon, l, v, x) => h("div", null, h("dt", null, h(Icon, { n: icon }), l), h("dd", null, v, x));
@@ -50,7 +50,8 @@ const Hero = React.memo(function Hero({ sub, lang, u, saved, onSave, onCompare, 
         { className: "acts" },
         act("save", saved ? u.saved : u.save, onSave, saved ? { "data-on": "" } : null),
         act("compare", u.compare, onCompare),
-        act("mix", u.mixTab, onMix)
+        act("mix", u.mixTab, onMix),
+        act("share", null, onShare, { "aria-label": u.share, title: u.share })
       )
     )
   );
