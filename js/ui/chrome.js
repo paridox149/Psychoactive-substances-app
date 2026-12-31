@@ -151,7 +151,7 @@ function Toast(p) {
           tabIndex: t.on ? 0 : -1,
           onClick: () => {
             const f = t.fn;
-            p.setToast(x => Object.assign({}, x, { on: false }));
+            p.onDone();
             if (f) f();
           }
         },

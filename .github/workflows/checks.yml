@@ -32,6 +32,8 @@ jobs:
         if: success() || failure()
       - run: node tools/search.mjs
         if: success() || failure()
+      - run: node tools/ask.mjs
+        if: success() || failure()
       - run: node tools/code.mjs
         if: success() || failure()
       - run: node tools/spelling.mjs

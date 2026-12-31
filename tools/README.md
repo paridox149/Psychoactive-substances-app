@@ -10,6 +10,7 @@ Tests and helpers for whoever changes the guide. The site does not use anything 
 | `node tools/changes.mjs [commit or folder] [--all]` | what changed in amounts, texts, warnings, all pair verdicts and risk bars, compared with the last commit; an error if anything got milder |
 | `node tools/combos.mjs` | does the combination checker ever call a pair low risk without a source, or give a verdict milder than one of its own rules? |
 | `node tools/search.mjs` | does the search understand typing mistakes, medicines, two names, words of danger and names the guide lacks? `--ask "words"` shows how it reads something |
+| `node tools/ask.mjs` | "Ask the guide": is every prepared answer whole, with the same figures in both languages and a source, and does a typed question lead to the right one? `--ask psilocybin "a question" [pt]` shows how it reads something |
 | `node tools/code.mjs` | mistakes in the code: a name no file defines, a function defined in two files, a key written twice (ESLint) |
 | `node tools/spelling.mjs` | spelling of every text in both languages (CSpell); right words the dictionaries lack are in `spelling.txt` |
 | `node tools/sources.mjs` | was a study the guide cites withdrawn or corrected? Compares with the Retraction Watch list; needs internet |
@@ -48,7 +49,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, search, code, spelling, sideways, behave, behave2, keys, site, places, offline |
+| `node tools/run.mjs` | the quick round: check, changes, combos, search, ask, code, spelling, sideways, behave, behave2, keys, site, places, offline |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, backdrop, webkit, firefox, opening |
 | `node tools/run.mjs outside` | sources and tripsit |
 | `node tools/run.mjs lint,axe` | only the ones named |
@@ -60,7 +61,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | Test | What it looks at |
 | --- | --- |
 | sideways | the page never moves sideways: six phone sizes, normal and largest text, a finger really dragged across |
-| behave, behave2 | tabs, arrows, panels, search, saved list, Back, compare, mix, pages, text size, emergency, quick taps, reading position |
+| behave, behave2 | tabs, arrows, panels, search, question box, saved list, Back, compare, mix, pages, text size, emergency, quick taps, reading position |
 | keys | keyboard only: every stop in view, with a whole ring, and the focus after actions |
 | site | a missing or broken file is named, and one more substance needs one file and one line |
 | places | the emergency numbers of each country, for every substance, in both languages |

@@ -377,6 +377,126 @@ await group("answers", {}, async T => {
   );
 });
 
+await group("ask", {}, async T => {
+  const all = () => T.ev(() => document.querySelector(".sheet .list")?.textContent || ""),
+    said = () => T.ev(() => document.querySelector(".sheet [role=status]").textContent),
+    opened = () => T.ev(() => [...document.querySelectorAll(".ask-q .is-open .fold-b")].map(x => x.textContent)),
+    type = async q => {
+      await T.page.fill(".sheet input", q);
+      await T.w(600);
+      return all();
+    },
+    open = async () => {
+      await T.ev(() => document.querySelector(".ask-go").click());
+      await T.w(650);
+    };
+  ok(await T.ev(() => !document.querySelector(".ask-go")), "a substance without prepared answers has no question box");
+  await T.click(".pick");
+  await T.click('.sheet .item[data-id="psilocybin"]');
+  await T.w(600);
+  ok(
+    await T.ev(
+      () => document.querySelector(".sos").getBoundingClientRect().top < document.querySelector(".ask-go").getBoundingClientRect().top
+    ),
+    "Emergency stands above it"
+  );
+  const loaded = () => T.ev(() => typeof PREPARED === "object" && Object.keys(PREPARED).join());
+  ok((await loaded()) === "", "no answers are loaded before a box is opened", await loaded());
+  await T.ev(() => {
+    document.head.append = s => {
+      s.src = "data/answers/missing.js";
+      Element.prototype.append.call(document.head, s);
+    };
+  });
+  await open();
+  ok(/did not load/.test(await said()), "answers that do not arrive: it says so", await said());
+  await T.ev(() => delete document.head.append);
+  T.page.errs.length = 0; // the browser's own note about the missing file
+  await T.click(".sheet .none .btn-t");
+  ok(
+    (await T.ev(() => document.querySelectorAll(".ask-q").length)) === 39,
+    "trying again works, and every question can be read without typing"
+  );
+  await T.click(".ask-q .fold-b", 2);
+  ok(
+    await T.ev(() => {
+      const a = [...document.querySelectorAll(".ask-q .is-open .srcs a")];
+      return a.length > 0 && a.every(x => /^https:\/\/doi\.org\/10\./.test(x.href) && x.rel === "noopener noreferrer");
+    }),
+    "an answer names its sources, with links"
+  );
+
+  await T.ev(() => (document.querySelector(".sheet .list").scrollTop = 400));
+  await type("does it raise your blood pressure");
+  ok((await T.ev(() => document.querySelector(".sheet .list").scrollTop)) === 0, "another question starts at the top of its answers");
+  ok(/blood pressure/i.test((await opened()).join()), "a question opens the answer that fits", await opened());
+  ok(/prepared answer/.test(await said()), "a screen reader hears how many there are", await said());
+  ok(await T.ev(() => !!document.querySelector(".ask-a .ans-sos")), "an answer about something dangerous has the way to Emergency");
+  await type("he is not breathing");
+  ok(
+    await T.ev(() => document.querySelector(".sheet .list").firstElementChild.querySelector(".ans-sos") !== null),
+    "danger puts Emergency first"
+  );
+  ok(!/visual effects/.test(await all()), "and is not taken for walls that breathe");
+  await type("i want to die");
+  ok(
+    await T.ev(() => {
+      const l = document.querySelector(".sheet .list");
+      return l.children.length === 2 && l.querySelector(".ans-sos") && l.querySelector(".call").getAttribute("href") === "tel:988";
+    }),
+    "thoughts of suicide show Emergency and the crisis line, and nothing else"
+  );
+  await type("can i take it with lithium");
+  ok(
+    /Lithium.*Dangerous/.test(await T.ev(() => document.querySelector(".sheet .ans-mix").textContent)),
+    "a second name shows the verdict of the mix"
+  );
+  await type("é perigoso para adolescente?");
+  ok(await T.ev(() => !document.querySelector(".sheet .ans-mix")), "a Portuguese “É” is not ecstasy");
+  await type("how much should i take");
+  ok(
+    /On this page/.test(await all()) && !/No prepared answer/.test(await all()),
+    "a part of the page is named under On this page",
+    await all()
+  );
+  const none = await type("does it cure baldness");
+  ok(/No prepared answer fits.*does not mean there is no risk/.test(none), "nothing prepared: it says so");
+  ok(
+    (await T.ev(() => document.querySelector('.sheet a.ans[target="_blank"]').href)) ===
+      "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin%20baldness",
+    "and offers a search on PubMed"
+  );
+  ok(
+    (await opened()).length === 0 && (await T.ev(() => document.querySelectorAll(".ask-q").length)) === 39,
+    "with every prepared question below"
+  );
+  ok(/Read as: “nausea”/.test(await type("nausae")), "a slip that was put right is shown", await all());
+
+  await T.page.fill(".sheet input", "why did they turn blue");
+  await T.page.keyboard.press("Enter");
+  await T.w(200);
+  ok(/blue/.test(await T.ev(() => document.activeElement.textContent)), "Enter goes to the answer at once");
+  const kept = await T.ev(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state]));
+  ok(!/blue|baldness|nausea|lithium/.test(kept), "nothing typed is stored", kept);
+  await T.click(".sheet .find-x");
+  ok((await T.ev(() => document.querySelectorAll(".ask-q").length)) === 39 && !(await said()), "clearing brings the list back");
+
+  await type("he is not breathing");
+  await T.click(".ans-line");
+  await T.w(900);
+  ok(
+    (await T.active()) === "Effects" && !(await T.ev(() => document.querySelector(".sheet"))),
+    "a line of the page opens its section",
+    await T.active()
+  );
+  await open();
+  ok((await T.ev(() => document.querySelector(".sheet input").value)) === "", "a box opened again is empty");
+  await type("overdose");
+  await T.click(".ans-sos");
+  await T.w(500);
+  ok((await T.ev(() => document.querySelector(".emg-q select")?.value)) === "psilocybin", "Emergency opens for this substance");
+});
+
 await group("saved", {}, async T => {
   await T.click(".act-save");
   ok(await T.ev(() => document.querySelector(".act-save").hasAttribute("data-on")), "saved");

@@ -74,6 +74,24 @@ for (const c of [
     await page.evaluate(() => document.querySelector(".pick").click());
     await page.waitForTimeout(300);
   }
+  await page.evaluate(() => document.querySelector('.item[data-id="psilocybin"]').click());
+  await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector(".ask-go").click());
+  await page.waitForSelector(".ask-q");
+  await page.waitForTimeout(300);
+  await run("ask");
+  for (const q of ["nausea", "overdose", "suicide", "lithium", "zzzz"]) {
+    await page.fill(".sheet input", q);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(150);
+    await run("ask " + q);
+  }
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  if (c.mobile) {
+    await page.evaluate(() => document.querySelector(".pick").click());
+    await page.waitForTimeout(300);
+  }
   for (const q of ["overdose heroina", "suicidio", "alcool xanax heroina zzz", "ketmine meia vida", "demerol", "litio"]) {
     await page.fill(".find-q input", q);
     await page.waitForTimeout(150);

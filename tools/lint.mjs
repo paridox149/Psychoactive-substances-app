@@ -161,6 +161,20 @@ for (const c of cases) {
     await page.keyboard.press("Escape");
     await page.waitForTimeout(120);
   }
+  await page.evaluate(() => (document.querySelector(".side") ? 0 : document.querySelector(".pick").click()));
+  await page.waitForTimeout(250);
+  await page.evaluate(() => document.querySelector('.item[data-id="psilocybin"]').click());
+  await page.waitForTimeout(250);
+  await page.evaluate(() => document.querySelector(".ask-go").click());
+  await page.waitForSelector(".ask-q");
+  await page.waitForTimeout(250);
+  add(await page.evaluate(check), "ask");
+  for (const q of ["nausea", "overdose lithium", "zzzz"]) {
+    await page.fill(".sheet input", q);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(150);
+    add(await page.evaluate(check), "ask " + q);
+  }
   if (page.errs.length) add(page.errs, "console");
   await ctx.close();
   console.log("done", tag);
