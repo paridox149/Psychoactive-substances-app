@@ -5,13 +5,12 @@
    The lists it is built on, and the screen the reader is given when something breaks, are in js/ui/shell.js. Where the reader is on the
    page is in js/ui/screen.js. What the bars look like is in js/ui/chrome.js. */
 function App() {
-  const [prefs, setPrefs] = useState(PREFS),
+  const { prefs, theme, put, keep } = usePrefs(),
+    { toast, say, hush } = useToast(),
     lang = prefs.lang,
     u = UI[lang],
     vw = useViewport(),
-    wide = vw >= 1000,
-    night = useNight(),
-    theme = usePaper() ? "light" : prefs.theme === "auto" ? (night ? "dark" : "light") : prefs.theme;
+    wide = vw >= 1000;
   const horiz = (wide ? prefs.layoutL : prefs.layoutS) === "h",
     pager = !wide && horiz,
     detail = prefs.detail ? prefs.detail === "all" : wide,
@@ -42,8 +41,7 @@ function App() {
     [emgId, setEmgId] = useState(""),
     [active, setActive] = useState("look"),
     [tuck, setTuck] = useState(0),
-    [far, setFar] = useState(false),
-    [toast, setToast] = useState({ t: "", on: false });
+    [far, setFar] = useState(false);
   const nav = useRef(null),
     hero = useRef(null),
     pages = useRef(null),
@@ -65,42 +63,13 @@ function App() {
     glow = rgbOf(sub.color).join(","),
     root = document.documentElement,
     saved = prefs.saved.indexOf(selId) >= 0;
-  MOTION.off = !prefs.motion;
 
-  /* Preferences: apply, then keep. */
-  useLayoutEffect(() => {
-    root.dataset.look = theme;
-    root.dataset.motion = prefs.motion ? "on" : "off";
-    root.lang = lang === "pt" ? "pt-BR" : "en";
-    document.title = u.title + " v" + VERSION;
-    root.style.setProperty("--fs", SIZES[prefs.size]);
-    const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = theme === "dark" ? "#0f0b19" : "#f5f3fa";
-  }, [prefs, theme]);
-  useEffect(() => {
-    if (prefs !== PREFS) savePrefs(prefs);
-  }, [prefs]);
   useLayoutEffect(() => {
     const f = () => root.classList.toggle("is-short", window.innerHeight / rem < 30);
     f();
     window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, [rem]); // a phone on its side, or very large text
-  const put = p =>
-    setPrefs(o => {
-      let s = null;
-      try {
-        s = JSON.parse(localStorage.getItem(PREF_KEY)).saved;
-      } catch (e) {}
-      const n = Array.isArray(s) ? Object.assign({}, o, { saved: s.filter(id => byId(id)) }) : o;
-      return Object.assign({}, n, typeof p === "function" ? p(n) : p);
-    });
-  // A short message at the bottom, with an optional button.
-  const say = (t, a, fn) => {
-    clearTimeout(timers.current.toast);
-    setToast({ t, a, fn, on: true });
-    timers.current.toast = setTimeout(() => setToast(x => Object.assign({}, x, { on: false })), a ? 5200 : 2600);
-  };
   const setLayout = v => {
     const at = active;
     morph(
@@ -132,8 +101,8 @@ function App() {
   const flip = useFn(id => {
     id = id || selId;
     const on = prefs.saved.indexOf(id) >= 0;
-    put(o => ({ saved: on ? o.saved.filter(x => x !== id) : o.saved.concat(id) }));
-    if (on) say(u.savedOff, u.undo, () => put(o => ({ saved: o.saved.indexOf(id) < 0 ? o.saved.concat(id) : o.saved })));
+    keep(id, !on);
+    if (on) say(u.savedOff, u.undo, () => keep(id, true));
     else say(KEEPS ? u.savedOn : u.savedTmp);
   });
   const clearSaved = () => {
@@ -960,7 +929,7 @@ function App() {
         h(EmergencyBody, { lang, u, id: emgId, setId: setEmgId })
       ),
     zoom && h(Zoom, { sub, i: zoom.i, setI: i => setZoom({ i }), lang, u, out: zoom.out, onClose: unzoom }),
-    h(Toast, { toast, setToast }),
+    h(Toast, { toast, onDone: hush }),
     far && wide && ex && !panel && h(UpButton, { u })
   );
 }
