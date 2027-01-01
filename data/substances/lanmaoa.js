@@ -40,8 +40,8 @@ substance({
       id: "low",
       range: "Small undercooked amount",
       fx: {
-        en: "Even a small undercooked portion is a poisoning. After a delay of hours, usually following stomach upset, people start to see small human figures that move about the room, climb on furniture or march along the floor. They look real. Thorough cooking removes the effect, and no amount is both psychoactive and safe.",
-        pt: "Mesmo uma pequena porção malcozida é uma intoxicação. Depois de algumas horas, em geral após mal-estar no estômago, a pessoa começa a ver figuras humanas pequenas que andam pelo ambiente, sobem nos móveis ou marcham pelo chão. Elas parecem reais. O cozimento completo elimina o efeito, e nenhuma quantidade é ao mesmo tempo psicoativa e segura."
+        en: "Even a small undercooked portion is a poisoning. Hours later, often only on the next day and usually following stomach upset, people start to see small human figures that move about the room, climb on furniture or march along the floor. They look real. Thorough cooking removes the effect, and no amount is both psychoactive and safe.",
+        pt: "Mesmo uma pequena porção malcozida é uma intoxicação. Horas depois, muitas vezes só no dia seguinte e em geral após mal-estar no estômago, a pessoa começa a ver figuras humanas pequenas que andam pelo ambiente, sobem nos móveis ou marcham pelo chão. Elas parecem reais. O cozimento completo elimina o efeito, e nenhuma quantidade é ao mesmo tempo psicoativa e segura."
       },
       m: [3, 3, 3, 2, 1, 3, 1, 1, 1, 0, 2, 3, 2, 3, 3, 2, 4, 2, 1, 3, 1]
     },
@@ -58,8 +58,8 @@ substance({
       id: "high",
       range: "Large / raw amount",
       fx: {
-        en: "Severe poisoning in two stages. Agitation and overactivity come first, then a long stupor filled with non-stop hallucinations and deep confusion. It usually lasts 12 to 24 hours, but some people stay ill or keep seeing things for days and need hospital care. This is toxicity, not a deeper trip.",
-        pt: "Intoxicação grave em duas fases. Primeiro vêm agitação e hiperatividade, depois um estupor longo, cheio de alucinações sem parar e confusão profunda. Costuma durar de 12 a 24 horas, mas algumas pessoas ficam doentes ou continuam vendo coisas por dias e precisam de hospital. Isto é toxicidade, não uma viagem mais profunda."
+        en: "Severe poisoning in two stages. Agitation and overactivity come first, then a long stupor filled with non-stop hallucinations and deep confusion. It usually lasts one to five days, but some people stay ill or keep seeing things for longer. Hospital care is needed. This is toxicity, not a deeper trip.",
+        pt: "Intoxicação grave em duas fases. Primeiro vêm agitação e hiperatividade, depois um estupor longo, cheio de alucinações sem parar e confusão profunda. Costuma durar de um a cinco dias, mas algumas pessoas ficam doentes ou continuam vendo coisas por mais tempo. É preciso ir ao hospital. Isto é toxicidade, não uma viagem mais profunda."
       },
       m: [4, 5, 4, 3, 2, 1, 1, 1, 1, 1, 3, 4, 2, 4, 5, 3, 5, 3, 0, 4, 2]
     }
@@ -96,10 +96,10 @@ substance({
       pt: ["Agitação e depois sonolência", "Comportamento inquieto e hiperativo que dá lugar a sono pesado."]
     },
     {
-      l: "3",
+      l: "123",
       d: 0,
-      en: ["Hallucinations for days", "Visions can return or continue for several days in severe cases."],
-      pt: ["Alucinações por dias", "As visões podem voltar ou continuar por vários dias em casos graves."]
+      en: ["Hallucinations for days", "Visions usually stop within one to five days, but can return or last longer."],
+      pt: ["Alucinações por dias", "As visões costumam parar em um a cinco dias, mas podem voltar ou durar mais."]
     },
     {
       l: "123",
@@ -141,20 +141,19 @@ substance({
   timeUnit: "h",
   timeline: [
     { t: "0", low: 0, med: 0, high: 0 },
-    { t: "1h", low: 0, med: 5, high: 8 },
-    { t: "2h", low: 0, med: 15, high: 25 },
-    { t: "3h", low: 0, med: 35, high: 50 },
-    { t: "4h", low: 0, med: 55, high: 72 },
-    { t: "6h", low: 0, med: 72, high: 88 },
-    { t: "8h", low: 0, med: 78, high: 92 },
-    { t: "10h", low: 0, med: 70, high: 88 },
-    { t: "12h", low: 0, med: 58, high: 80 },
-    { t: "16h", low: 0, med: 38, high: 62 },
-    { t: "20h", low: 0, med: 20, high: 44 },
-    { t: "24h", low: 0, med: 8, high: 28 },
-    { t: "30h", low: 0, med: 0, high: 12 },
-    { t: "36h", low: 0, med: 0, high: 4 },
-    { t: "42h", low: 0, med: 0, high: 0 }
+    { t: "6h", low: 0, med: 2, high: 5 },
+    { t: "9h", low: 5, med: 12, high: 20 },
+    { t: "12h", low: 15, med: 30, high: 45 },
+    { t: "18h", low: 35, med: 60, high: 76 },
+    { t: "24h", low: 45, med: 76, high: 90 },
+    { t: "30h", low: 46, med: 78, high: 92 },
+    { t: "36h", low: 43, med: 74, high: 89 },
+    { t: "48h", low: 34, med: 60, high: 78 },
+    { t: "60h", low: 24, med: 45, high: 64 },
+    { t: "72h", low: 15, med: 31, high: 50 },
+    { t: "96h", low: 4, med: 12, high: 25 },
+    { t: "120h", low: 0, med: 2, high: 8 },
+    { t: "144h", low: 0, med: 0, high: 0 }
   ],
   meta: {
     cls: { en: "Hallucinogenic bolete (unidentified compound)", pt: "Bolete alucinógeno (composto não identificado)" },
@@ -162,10 +161,13 @@ substance({
       en: "Unknown — not serotonergic; no psilocybin or muscimol present; novel mechanism under study",
       pt: "Desconhecido — não serotoninérgico; sem psilocibina ou muscimol; mecanismo novo em estudo"
     },
-    onset: { en: "2–6 hours (delayed; often after GI symptoms)", pt: "2–6 horas (tardio; muitas vezes após sintomas GI)" },
-    peak: { en: "Several hours", pt: "Várias horas" },
-    duration: { en: "12–24 hours (rarely up to a week)", pt: "12–24 horas (raramente até uma semana)" },
-    durationMin: 1440,
+    onset: {
+      en: "Stomach upset mostly within 6 hours; visions mostly after 12–24 hours",
+      pt: "Mal-estar no estômago em geral em até 6 horas; visões em geral após 12–24 horas"
+    },
+    peak: { en: "Not studied", pt: "Não estudado" },
+    duration: { en: "1–5 days (sometimes longer)", pt: "1–5 dias (às vezes mais)" },
+    durationMin: 7200,
     halfLife: { en: "Unknown (compound unidentified)", pt: "Desconhecida (composto não identificado)" },
     roa: { en: "Oral (undercooked mushroom)", pt: "Oral (cogumelo malcozido)" },
     tolerance: { en: "Unknown; not established", pt: "Desconhecida; não estabelecida" },
@@ -189,11 +191,19 @@ substance({
   longTerm: {
     sev: 0,
     kind: "unknown",
-    en: "No long-term effects are documented — the syndrome was only characterised recently and no follow-up studies of repeat consumers exist. Reported cases resolve fully within a day or two.",
-    pt: "Nenhum efeito de longo prazo é documentado — a síndrome só foi caracterizada recentemente e não há estudos de seguimento de consumidores repetidos. Os casos relatados resolvem por completo em um ou dois dias."
+    en: "No long-term effects are documented — the syndrome was only characterised recently and no follow-up studies of repeat consumers exist. Nearly all reported cases resolve within one to five days.",
+    pt: "Nenhum efeito de longo prazo é documentado — a síndrome só foi caracterizada recentemente e não há estudos de seguimento de consumidores repetidos. Quase todos os casos relatados se resolvem em um a cinco dias."
   },
   lasting: { sev: 1, kind: "other" },
   sources: [
+    {
+      ref: "Dai et al. (2024) — Hong Kong Journal of Emergency Medicine",
+      url: "https://doi.org/10.1002/hkj2.12046",
+      desc: {
+        en: "81 patients with this poisoning: when it begins and how long they stayed in hospital",
+        pt: "81 pacientes com esta intoxicação: quando ela começa e quanto tempo ficaram no hospital"
+      }
+    },
     {
       ref: "Natural History Museum of Utah (2025)",
       url: "https://nhmu.utah.edu/articles/experts-explore-new-mushroom-which-causes-fairytale-hallucinations",

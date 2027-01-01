@@ -1,8 +1,8 @@
 // What a Lanmaoa asiatica poisoning would look like. What each field means, and the rules for these texts: notes/trips.md.
 trips("lanmaoa", {
   scene: {
-    en: "A friend’s apartment in the evening. Hours earlier, at lunch, there was a dish with wild mushrooms. A person sits on the floor. There is a patterned rug, a lamp, a white wall and a glass of water on the table. A sober friend is there the whole time, says something now and then, and laughs.",
-    pt: "O apartamento de um amigo, à noite. Horas antes, no almoço, havia um prato com cogumelos silvestres. Uma pessoa está sentada no chão. Há um tapete estampado, um abajur, uma parede branca e um copo de água na mesa. Um amigo sóbrio está ali o tempo todo, fala alguma coisa de vez em quando e ri."
+    en: "A friend’s apartment in the evening. At dinner the day before, there was a dish with wild mushrooms. A person sits on the floor. There is a patterned rug, a lamp, a white wall and a glass of water on the table. A sober friend is there the whole time, says something now and then, and laughs.",
+    pt: "O apartamento de um amigo, à noite. No jantar do dia anterior, havia um prato com cogumelos silvestres. Uma pessoa está sentada no chão. Há um tapete estampado, um abajur, uma parede branca e um copo de água na mesa. Um amigo sóbrio está ali o tempo todo, fala alguma coisa de vez em quando e ri."
   },
   doses: [
     {
@@ -30,22 +30,25 @@ trips("lanmaoa", {
       },
       story: [
         {
-          at: { en: "2 to 5 hours after the meal", pt: "De 2 a 5 horas depois da refeição" },
-          en: "There is no good version of this, because there is no amount that has an effect and is not a poisoning. It begins with a stomach ache. The person vomits, washes their face and says that the lunch must have been off. The friend laughs and fetches water.",
-          pt: "Disto não existe versão boa, porque não há quantidade que faça efeito e não seja uma intoxicação. Começa com dor de barriga. A pessoa vomita, lava o rosto e diz que o almoço devia estar estragado. O amigo ri e busca água."
+          at: {
+            en: "The first night, mostly within 6 hours of the meal",
+            pt: "Na primeira noite, em geral até 6 horas depois da refeição"
+          },
+          en: "There is no good version of this, because there is no amount that has an effect and is not a poisoning. It begins with a stomach ache. The person vomits, washes their face and says that the dinner must have been off. The friend laughs and fetches water.",
+          pt: "Disto não existe versão boa, porque não há quantidade que faça efeito e não seja uma intoxicação. Começa com dor de barriga. A pessoa vomita, lava o rosto e diz que o jantar devia estar estragado. O amigo ri e busca água."
         },
         {
-          at: { en: "In the evening", pt: "À noite" },
+          at: { en: "The next evening, about 24 hours after the meal", pt: "Na noite seguinte, umas 24 horas depois da refeição" },
           en: "The person looks at the rug for a long time. Then they move their foot aside, carefully. “What are you doing?” “I don’t want to step on them.” Along the border of the rug a row of small people is walking, in red and blue jackets, the last one somewhat behind. One of them stops, looks up and grins. The person rubs their eyes. In the dark behind the eyelids there are more of them. The friend looks at the rug and sees a rug, and stops laughing.",
           pt: "A pessoa olha para o tapete por muito tempo. Depois tira o pé do caminho, com cuidado. “O que você está fazendo?” “Não quero pisar neles.” Pela borda do tapete anda uma fila de pessoinhas, de casacos vermelhos e azuis, a última um pouco atrás. Uma delas para, olha para cima e sorri, mostrando os dentes. A pessoa esfrega os olhos. No escuro, atrás das pálpebras, há mais delas. O amigo olha para o tapete, vê um tapete e para de rir."
         },
         {
           at: { en: "The same evening", pt: "Na mesma noite" },
-          en: "The friend asks what was in the dish. Mushrooms, vomiting after hours, and now this: that is reason enough not to wait. They go to the hospital and take along what is left of the meal. On the back seat the person keeps their hands on their knees, because somebody is sitting there.",
-          pt: "O amigo pergunta o que havia no prato. Cogumelos, vômito depois de horas, e agora isto: é motivo suficiente para não esperar. Eles vão ao hospital e levam o que sobrou da refeição. No banco de trás, a pessoa mantém as mãos nos joelhos, porque há alguém sentado ali."
+          en: "The friend asks what was in the dish. Mushrooms the day before, vomiting in the night, and now this: that is reason enough not to wait. They go to the hospital and take along what is left of the meal. On the back seat the person keeps their hands on their knees, because somebody is sitting there.",
+          pt: "O amigo pergunta o que havia no prato. Cogumelos no dia anterior, vômito de madrugada, e agora isto: é motivo suficiente para não esperar. Eles vão ao hospital e levam o que sobrou da refeição. No banco de trás, a pessoa mantém as mãos nos joelhos, porque há alguém sentado ali."
         },
         {
-          at: { en: "The next day", pt: "No dia seguinte" },
+          at: { en: "The days after, usually one to five", pt: "Nos dias seguintes, em geral de um a cinco" },
           en: "In the corridor of the clinic there are fewer and fewer of them, and at some point the last one goes round a corner. What remains is a weak body and a story that hardly anybody believes, except in Yunnan, in the south of China, where a single hospital treats hundreds of people for it every year.",
           pt: "No corredor da clínica há cada vez menos delas, e em algum momento a última dobra uma esquina. O que fica é um corpo fraco e uma história em que quase ninguém acredita, a não ser em Yunnan, no sul da China, onde um único hospital atende centenas de pessoas por isso todos os anos."
         }
@@ -70,30 +73,33 @@ trips("lanmaoa", {
           pt: "Muitos percebem que há algo muito errado com eles, e isso não ajuda. Respondem a uma pergunta e perdem a frase no meio. Falam com as pessoinhas, brigam com elas, riem delas, e um minuto depois estão chorando porque aquilo não para. Um homem da Papua-Nova Guiné, onde se conhece um cogumelo parecido, disse que elas o provocavam e que ele tentava espantá-las."
         },
         time: {
-          en: "It rises slowly over the whole evening and is at its strongest only about eight hours after the meal. After half a day it is still more than half as strong. There is no sleeping it off, because there is no quiet behind the eyelids either.",
-          pt: "Sobe devagar durante a noite inteira e só fica mais forte umas oito horas depois da refeição. Depois de meio dia ainda tem mais da metade da força. Não dá para dormir até passar, porque também não há sossego atrás das pálpebras."
+          en: "It comes late. In most people the small people appear only twelve to twenty-four hours after the meal, when nobody is thinking of the mushrooms any more. Then they stay, usually for one to five days. There is no sleeping it off, because there is no quiet behind the eyelids either.",
+          pt: "Vem tarde. Na maioria dos casos, as pessoinhas só aparecem de doze a vinte e quatro horas depois da refeição, quando ninguém mais pensa nos cogumelos. E aí elas ficam, em geral de um a cinco dias. Não dá para dormir até passar, porque também não há sossego atrás das pálpebras."
         }
       },
       story: [
         {
-          at: { en: "2 to 5 hours after the meal", pt: "De 2 a 5 horas depois da refeição" },
-          en: "There is no good version of this. The person kneels in front of the toilet, and between two fits of vomiting they see something run along the edge of the bath. They think of a mouse. It is wearing a hat.",
-          pt: "Disto não existe versão boa. A pessoa está de joelhos diante do vaso sanitário, e entre dois acessos de vômito vê alguma coisa correr pela beira da banheira. Pensa em um rato. Ele está de chapéu."
+          at: {
+            en: "The first night, mostly within 6 hours of the meal",
+            pt: "Na primeira noite, em geral até 6 horas depois da refeição"
+          },
+          en: "There is no good version of this. The person spends half the night on their knees in front of the toilet. Both think of bad food, and nobody thinks of the mushrooms.",
+          pt: "Disto não existe versão boa. A pessoa passa metade da madrugada de joelhos diante do vaso sanitário. Os dois pensam em comida estragada, e ninguém pensa nos cogumelos."
         },
         {
-          at: { en: "In the evening", pt: "À noite" },
-          en: "Dozens of them. They come marching across the rug like soldiers on parade, climb up the trouser leg and sit down in rows on the knee. The person talks to them, first politely, then loudly. They want to drink, but somebody is swimming in the glass, so they put it down again. “Do you know where you are?” asks the friend. “At yours. Tell them to get off me.” The next answer makes no sense any more.",
-          pt: "São dezenas delas. Vêm marchando pelo tapete como soldados em desfile, sobem pela perna da calça e se sentam em filas no joelho. A pessoa fala com elas, primeiro com educação, depois aos gritos. Quer beber, mas há alguém nadando no copo, e ela o põe de volta na mesa. “Você sabe onde está?”, pergunta o amigo. “Na sua casa. Manda eles saírem de cima de mim.” A resposta seguinte já não faz sentido."
+          at: { en: "The next evening, about 24 hours after the meal", pt: "Na noite seguinte, umas 24 horas depois da refeição" },
+          en: "Something runs along the edge of the rug. The person thinks of a mouse. It is wearing a hat. An hour later there are dozens of them. They come marching across the rug like soldiers on parade, climb up the trouser leg and sit down in rows on the knee. The person talks to them, first politely, then loudly. They want to drink, but somebody is swimming in the glass, so they put it down again. “Do you know where you are?” asks the friend. “At yours. Tell them to get off me.” The next answer makes no sense any more.",
+          pt: "Alguma coisa corre pela beira do tapete. A pessoa pensa em um rato. Ele está de chapéu. Uma hora depois são dezenas. Vêm marchando pelo tapete como soldados em desfile, sobem pela perna da calça e se sentam em filas no joelho. A pessoa fala com elas, primeiro com educação, depois aos gritos. Quer beber, mas há alguém nadando no copo, e ela o põe de volta na mesa. “Você sabe onde está?”, pergunta o amigo. “Na sua casa. Manda eles saírem de cima de mim.” A resposta seguinte já não faz sentido."
         },
         {
           at: { en: "The same evening", pt: "Na mesma noite" },
-          en: "The person has vomited eight times and drunk nothing. When they get up, they turn grey and slide down the wall. The friend calls an ambulance and packs the rest of the mushrooms into a bag for the hospital, because only with a sample can somebody say what it was.",
-          pt: "A pessoa vomitou oito vezes e não bebeu nada. Quando se levanta, fica pálida e escorrega pela parede. O amigo chama uma ambulância e guarda o resto dos cogumelos em um saco para o hospital, porque só com uma amostra alguém pode dizer o que era."
+          en: "The person has vomited eight times since yesterday and kept no water down. When they get up, they turn grey and slide down the wall. The friend calls an ambulance and packs the rest of the mushrooms into a bag for the hospital, because only with a sample can somebody say what it was.",
+          pt: "A pessoa vomitou oito vezes desde ontem e não segurou nem água no estômago. Quando se levanta, fica pálida e escorrega pela parede. O amigo chama uma ambulância e guarda o resto dos cogumelos em um saco para o hospital, porque só com uma amostra alguém pode dizer o que era."
         },
         {
-          at: { en: "The night and the next day", pt: "A madrugada e o dia seguinte" },
-          en: "A drip, a bed with rails, a nurse who asks for the date every hour. They walk along the tube of the drip, one behind the other. Towards morning there are gaps in the row. By the next evening it is over for most people, and for some it takes days.",
-          pt: "Soro, uma cama com grades, uma enfermeira que pergunta a data de hora em hora. Elas andam pelo tubo do soro, uma atrás da outra. Perto do amanhecer há falhas na fila. Até a noite seguinte acabou para a maioria, e para alguns leva dias."
+          at: { en: "The days in hospital", pt: "Os dias no hospital" },
+          en: "A drip, a bed with rails, a nurse who asks for the date every hour. They walk along the tube of the drip, one behind the other. On the third day there are gaps in the row. For nearly everybody it is over within five days, and for a few it takes longer.",
+          pt: "Soro, uma cama com grades, uma enfermeira que pergunta a data de hora em hora. Elas andam pelo tubo do soro, uma atrás da outra. No terceiro dia há falhas na fila. Para quase todos acaba em até cinco dias, e para alguns leva mais tempo."
         }
       ]
     },
@@ -112,30 +118,33 @@ trips("lanmaoa", {
           pt: "Não existe mais o “eu sei que isto não é real”. A pessoa não sabe que dia é, não reconhece o apartamento e às vezes nem o amigo. Raiva e medo trocam de lugar em segundos. Mais tarde, no torpor, o rosto fica vazio, e só os lábios e os dedos se mexem."
         },
         time: {
-          en: "Twelve to twenty-four hours in most cases, and in some it goes on for days or comes back after it had seemed to be over. Large parts of it are missing afterwards.",
-          pt: "De doze a vinte e quatro horas na maioria dos casos, e em alguns continua por dias ou volta quando parecia ter acabado. Depois, faltam grandes pedaços."
+          en: "One to five days in nearly all cases, and in a few it goes on for longer or comes back after it had seemed to be over. Large parts of it are missing afterwards.",
+          pt: "De um a cinco dias em quase todos os casos, e em alguns continua por mais tempo ou volta quando parecia ter acabado. Depois, faltam grandes pedaços."
         }
       },
       story: [
         {
-          at: { en: "2 to 5 hours after the meal", pt: "De 2 a 5 horas depois da refeição" },
-          en: "There is no good version of this. This is a severe poisoning and not a deeper trip. The vomiting does not stop, and the person is already pacing up and down between two fits, wet with sweat, and talks without a pause.",
-          pt: "Disto não existe versão boa. Isto é uma intoxicação grave, e não uma viagem mais profunda. O vômito não para, e entre um acesso e outro a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
+          at: {
+            en: "The first night, mostly within 6 hours of the meal",
+            pt: "Na primeira noite, em geral até 6 horas depois da refeição"
+          },
+          en: "There is no good version of this. This is a severe poisoning and not a deeper trip. The vomiting does not stop. Towards morning the person is pacing up and down between two fits, wet with sweat, and talks without a pause.",
+          pt: "Disto não existe versão boa. Isto é uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre um acesso e outro, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
         },
         {
-          at: { en: "In the evening", pt: "À noite" },
+          at: { en: "The next morning, about 12 hours after the meal", pt: "Na manhã seguinte, umas 12 horas depois da refeição" },
           en: "They are everywhere, and the person fights. They sweep the glass from the table, stamp on the rug, tear the shirt open because they are underneath it. They want to go out on the balcony, because more are coming in from there. The friend blocks the way and calls an ambulance. Nobody can look after such a person at home.",
           pt: "Elas estão por toda parte, e a pessoa luta. Varre o copo da mesa, pisoteia o tapete, rasga a camisa porque há algumas por baixo. Quer ir para a sacada, porque de lá vêm mais. O amigo bloqueia o caminho e chama uma ambulância. Ninguém consegue cuidar de uma pessoa assim em casa."
         },
         {
-          at: { en: "In the hospital at night", pt: "No hospital, de madrugada" },
+          at: { en: "In the hospital, the second night", pt: "No hospital, na segunda noite" },
           en: "The storm breaks off. The person lies on their side, does not answer and does not squeeze the hand that is put into theirs. Inside, the pictures run on. The staff run a drip, watch the breathing and send a piece of the mushroom to be identified.",
           pt: "A tempestade se interrompe. A pessoa está deitada de lado, não responde e não aperta a mão que colocam na sua. Por dentro, as imagens continuam. A equipe coloca soro, vigia a respiração e manda um pedaço do cogumelo para identificação."
         },
         {
           at: { en: "The days after", pt: "Nos dias seguintes" },
-          en: "They wake up with a dry mouth and ask who dressed them. Now and then a small figure still walks along the window sill, on the second day, on the third. Most people recover. What could have happened on the balcony is something only the friend remembers.",
-          pt: "Ela acorda com a boca seca e pergunta quem a vestiu. De vez em quando uma figurinha ainda passa pelo parapeito da janela, no segundo dia, no terceiro. A maioria se recupera. Do que poderia ter acontecido na sacada, só o amigo se lembra."
+          en: "They wake up with a dry mouth and ask who dressed them. Now and then a small figure still walks along the window sill, on the third day, on the fourth. Most people recover. What could have happened on the balcony is something only the friend remembers.",
+          pt: "Ela acorda com a boca seca e pergunta quem a vestiu. De vez em quando uma figurinha ainda passa pelo parapeito da janela, no terceiro dia, no quarto. A maioria se recupera. Do que poderia ter acontecido na sacada, só o amigo se lembra."
         }
       ]
     }
@@ -150,8 +159,8 @@ trips("lanmaoa", {
       pt: "Uma pessoa que não responde, que se debate ou que já não consegue segurar água no estômago: chame uma ambulância. Não se conhece antídoto, e a substância responsável ainda não foi encontrada. Dizem que o álcool piora a intoxicação."
     },
     {
-      en: "The hours are uncertain. This text follows the course given on this page, with the first figures after a few hours. In a study of 81 patients in Yunnan, stomach trouble mostly began within six hours. The figures and other signs in the mind came later, in about seven in ten only twelve to twenty-four hours after the meal. A quarter had no stomach trouble at all, and half stayed in hospital for three days or longer. A quiet first evening therefore does not mean that the danger is over.",
-      pt: "Os horários são incertos. Este texto segue o percurso desta página, com as primeiras figuras depois de algumas horas. Em um estudo com 81 pacientes em Yunnan, os problemas de estômago começaram na maioria das vezes em até seis horas. As figuras e outros sinais mentais vieram mais tarde, em cerca de sete em cada dez só de doze a vinte e quatro horas depois da refeição. Um quarto não teve nenhum problema de estômago, e metade ficou três dias ou mais no hospital. Uma primeira noite tranquila, portanto, não quer dizer que o perigo passou."
+      en: "The hours come from a study of 81 patients in Yunnan. Stomach trouble mostly began within six hours. The figures and other signs in the mind came later, in about seven in ten only twelve to twenty-four hours after the meal. A quarter had no stomach trouble at all, and half stayed in hospital for three days or longer. It can also begin sooner: in a smaller study the first signs came after about four hours. A quiet first evening therefore does not mean that the danger is over.",
+      pt: "Os horários vêm de um estudo com 81 pacientes em Yunnan. Os problemas de estômago começaram na maioria das vezes em até seis horas. As figuras e outros sinais mentais vieram mais tarde, em cerca de sete em cada dez só de doze a vinte e quatro horas depois da refeição. Um quarto não teve nenhum problema de estômago, e metade ficou três dias ou mais no hospital. Também pode começar antes: em um estudo menor, os primeiros sinais vieram depois de cerca de quatro horas. Uma primeira noite tranquila, portanto, não quer dizer que o perigo passou."
     }
   ],
   sources: [
@@ -199,8 +208,8 @@ trips("lanmaoa", {
       ref: "Dai et al. (2024) — Hong Kong Journal of Emergency Medicine",
       url: "https://doi.org/10.1002/hkj2.12046",
       desc: {
-        en: "81 patients with this poisoning: when the stomach trouble and the signs in the mind began, and how long they stayed in hospital. Later and longer than given here",
-        pt: "81 pacientes com esta intoxicação: quando começaram os problemas de estômago e os sinais mentais, e quanto tempo ficaram no hospital. Mais tarde e por mais tempo do que o dado aqui"
+        en: "81 patients with this poisoning: when the stomach trouble and the signs in the mind began, and how long they stayed in hospital",
+        pt: "81 pacientes com esta intoxicação: quando começaram os problemas de estômago e os sinais mentais, e quanto tempo ficaram no hospital"
       }
     }
   ]
