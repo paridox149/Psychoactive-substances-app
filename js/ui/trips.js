@@ -121,7 +121,7 @@ function TripText({ d, dose, trip, lang, u }) {
     h(
       Fold,
       { open: from, onToggle: () => setFrom(o => !o), title: u.tripFrom },
-      h("div", { className: "trip-s" }, h("p", { className: "note" }, u.tripHow), h(SourceList, { list: d.sources, lang }))
+      h("div", { className: "trip-s" }, h("p", { className: "note" }, u.tripHow), h(SourceList, { list: d.sources, lang, mark: true }))
     )
   );
 }

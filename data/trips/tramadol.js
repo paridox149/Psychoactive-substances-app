@@ -21,7 +21,7 @@ trips("tramadol", {
         },
         mood: {
           en: "A faint lift, like the first mild day after winter. Some people get livelier from it, others only woozy. In an experiment, a small amount was mostly taken for a dummy pill.",
-          pt: "Uma leve melhora, como o primeiro dia de clima agradável depois do inverno. Algumas pessoas ficam mais animadas, outras só zonzas. Em um experimento, uma quantidade pequena foi quase sempre confundida com um comprimido sem efeito."
+          pt: "Uma leve melhora, como o primeiro dia ameno depois do inverno. Algumas pessoas ficam mais animadas, outras só zonzas. Em um experimento, uma quantidade pequena foi quase sempre confundida com um comprimido sem efeito."
         },
         time: {
           en: "The thread of the conversation holds, and only a yawn cuts it now and then.",
@@ -120,7 +120,7 @@ trips("tramadol", {
         {
           at: { en: "When the jerking stops", pt: "Quando o corpo para de se sacudir" },
           en: "They roll the person onto the side. Now it is quiet, and the quiet is the next danger, because the breaths are shallow and far apart. Naloxone helps with that, so they give it, and breathe for the person if the breathing stops. It does not prevent the next seizure, so the floor stays clear.",
-          pt: "Ele vira a pessoa de lado. Agora há silêncio, e o silêncio é o próximo perigo, porque a respiração é curta e com pausas longas. Nesse caso a naloxona ajuda, então ele a aplica e faz ventilações de resgate se a respiração parar. Ela não evita a próxima convulsão, por isso o chão continua livre."
+          pt: "Ele vira a pessoa de lado. Agora há silêncio, e o silêncio é o próximo perigo, porque a respiração é curta e espaçada. Nesse caso a naloxona ajuda, então ele a aplica e faz ventilações de resgate se a respiração parar. Ela não evita a próxima convulsão, por isso o chão continua livre."
         },
         {
           at: { en: "In the hospital", pt: "No hospital" },

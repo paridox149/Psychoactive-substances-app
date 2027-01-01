@@ -46,7 +46,7 @@ trips("clonazepam", {
       parts: {
         eyes: {
           en: "No patterns, no movement in the walls. The gaze itself has become slow: it needs a moment to travel from the friend to the door, like a searchlight turned by hand. Some people see small print twice when they are this tired.",
-          pt: "Nenhum padrão, nenhum movimento nas paredes. O próprio olhar ficou lento: precisa de um instante para ir do amigo até a porta, como uma lanterna forte girada à mão. Algumas pessoas, com esse cansaço, enxergam as letras pequenas em dobro."
+          pt: "Nenhum padrão, nenhum movimento nas paredes. O próprio olhar ficou lento: precisa de um instante para ir do amigo até a porta, como um holofote girado à mão. Algumas pessoas, com esse cansaço, enxergam as letras pequenas em dobro."
         },
         body: {
           en: "Arms and legs feel filled with warm sand. Lifting the glass is a small piece of work, and it is put down half on the edge of the table. The words come out round and soft, without corners. The person would swear that they are speaking clearly. The friend has already asked twice what they said.",
@@ -87,7 +87,7 @@ trips("clonazepam", {
         },
         body: {
           en: "The person moves as if under water. They stand up, tilt and land on the armrest. The head sinks onto the chest and comes up again with a jerk. Under the heaviness the muscles have no grip left, so a fall is not caught with the hands. If there is alcohol or an opioid in the body too, the breathing becomes slower and slower, and it makes no noise about it.",
-          pt: "A pessoa se move como se estivesse debaixo da água. Ela se levanta, se inclina para um lado e cai sentada no braço do sofá. A cabeça afunda no peito e sobe de novo com um tranco. Por baixo do peso, os músculos já não têm firmeza, e as mãos não seguram uma queda. Se houver também álcool ou um opioide no corpo, a respiração fica cada vez mais lenta, sem fazer barulho."
+          pt: "A pessoa se move como se estivesse debaixo da água. Ela se levanta, pende para um lado e cai sentada no braço do sofá. A cabeça afunda no peito e sobe de novo com um tranco. Por baixo do peso, os músculos já não têm firmeza, e as mãos não seguram uma queda. Se houver também álcool ou um opioide no corpo, a respiração fica cada vez mais lenta, sem fazer barulho."
         },
         mood: {
           en: "The brake is gone, and the judgement with it. Somebody shy undresses, somebody thrifty gives money away, somebody gentle hits the door with a fist. It feels like a good idea each time. Others just lie there and want nothing.",
@@ -95,7 +95,7 @@ trips("clonazepam", {
         },
         time: {
           en: "The gap does not stop with the night. It can swallow the evening, the way home and a good part of the following day, including breakfast, a phone call and a quarrel. Pieces come back later, or never.",
-          pt: "O buraco na memória não acaba com a noite. Pode engolir a noite, o caminho para casa e boa parte do dia seguinte, com café da manhã, telefonema e briga. Alguns pedaços voltam depois, ou nunca."
+          pt: "A lacuna na memória não acaba com a noite. Pode engolir a noite, o caminho para casa e boa parte do dia seguinte, com café da manhã, telefonema e briga. Alguns pedaços voltam depois, ou nunca."
         }
       },
       story: [

@@ -32,12 +32,12 @@ trips("crack", {
         {
           at: { en: "First seconds", pt: "Primeiros segundos" },
           en: "It is just after eleven. The lungs are not even empty again, and the person already stands bolt upright with wide eyes. Everything in them says yes.",
-          pt: "Passa um pouco das onze. Os pulmões nem se esvaziaram, e a pessoa já está com as costas retas, de olhos arregalados. Tudo nela diz sim."
+          pt: "Passa um pouco das onze. Os pulmões nem se esvaziaram, e a pessoa já está ereta, de olhos arregalados. Tudo nela diz sim."
         },
         {
           at: { en: "One to four minutes in", pt: "De um a quatro minutos depois" },
           en: "The friend says something and laughs. The person sees the mouth move and nods. There is nothing to add, because nothing is missing. Then, in the middle of the same song, it starts to run out, like water from a bathtub.",
-          pt: "O amigo fala alguma coisa e ri. A pessoa vê a boca dele se mexer e faz que sim com a cabeça. Não há nada a acrescentar, porque não falta nada. Então, no meio da mesma música, aquilo começa a ir embora, como a água de uma banheira."
+          pt: "O amigo fala alguma coisa e ri. A pessoa vê a boca dele se mexer e faz que sim com a cabeça. Não há nada a acrescentar, porque não falta nada. Então, no meio da mesma música, aquilo começa a escoar, como a água de uma banheira."
         },
         {
           at: { en: "After about ten minutes", pt: "Depois de uns dez minutos" },
@@ -88,7 +88,7 @@ trips("crack", {
         {
           at: { en: "The next hours", pt: "As horas seguintes" },
           en: "In this story there is a second round, and a fifth, and a ninth. The first one never comes back. More and more, a round is only the end of the hole that the last one left. In between, the person kneels on the tiles and collects white crumbs: sugar, salt, plaster. Somebody knocks. It is only a neighbour, but the person turns off the light and puts a finger to their lips.",
-          pt: "Nesta história há uma segunda rodada, e uma quinta, e uma nona. A primeira nunca volta. Cada vez mais, uma rodada é só o fim do buraco que a anterior deixou. No intervalo, a pessoa se ajoelha no piso e cata migalhas brancas: açúcar, sal, massa de parede. Alguém bate à porta. É só um vizinho, mas a pessoa apaga a luz e põe o dedo nos lábios."
+          pt: "Nesta história há uma segunda rodada, e uma quinta, e uma nona. A primeira nunca volta. Cada vez mais, uma rodada é só o fim do buraco que a anterior deixou. No intervalo, a pessoa se ajoelha no piso e cata migalhas brancas: açúcar, sal, reboco. Alguém bate à porta. É só um vizinho, mas a pessoa apaga a luz e põe o dedo nos lábios."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },

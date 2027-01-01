@@ -225,7 +225,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 2 hours in", pt: "Parte mais forte, de 45 minutos a 2 horas depois" },
           en: "Everything that has weight stays behind: first the body, then the worries, then the name. What is left glides through a darkness that is not dark but soft, like the inside of an eyelid in the sun. Far below lies a tiny sofa with a tiny person on it, and that is fine. Then there is not even a viewer, just stillness, as wide as the sky. On the sofa somebody lies with an empty face and open eyes, does not react to their name and does not pull the arm back when it is touched. However peaceful it may be inside, from outside this is an emergency: a person who cannot be woken. The friend has laid them on their side, calls an ambulance and watches the breath without a break.",
-          pt: "Tudo o que tem peso fica para trás: primeiro o corpo, depois as preocupações, depois o nome. O que sobra desliza por uma escuridão que não é escura, e sim macia, como o lado de dentro de uma pálpebra ao sol. Bem lá embaixo há um sofá minúsculo com uma pessoa minúscula, e está tudo bem. Depois não há nem quem olhe, só calma e silêncio, do tamanho do céu. No sofá, alguém está deitado com o rosto vazio e os olhos abertos, não reage ao próprio nome e não recolhe o braço quando é tocado. Por mais tranquilo que seja por dentro, visto de fora isso é uma emergência: uma pessoa que não acorda. O amigo a deitou de lado, chama uma ambulância e observa a respiração sem parar."
+          pt: "Tudo o que tem peso fica para trás: primeiro o corpo, depois as preocupações, depois o nome. O que sobra desliza por uma escuridão que não é escura, e sim macia, como o lado de dentro de uma pálpebra ao sol. Bem lá embaixo há um sofá minúsculo com uma pessoa minúscula, e está tudo bem. Depois não há nem quem olhe, só quietude, do tamanho do céu. No sofá, alguém está deitado com o rosto vazio e os olhos abertos, não reage ao próprio nome e não recolhe o braço quando é tocado. Por mais tranquilo que seja por dentro, visto de fora isso é uma emergência: uma pessoa que não acorda. O amigo a deitou de lado, chama uma ambulância e observa a respiração sem parar."
         },
         {
           at: { en: "Coming down, 2 to 5 hours in", pt: "Descida, de 2 a 5 horas depois" },
@@ -269,7 +269,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 2 hours in", pt: "Parte mais forte, de 45 minutos a 2 horas depois" },
           en: "Blackness, and the person is alone in it, without a body and without a way out. They run like a hamster in a wheel, and nothing gets nearer. Everyone they know has never existed. They are dead, and this is what comes after, for ever. None of this can be seen. On the sofa lies somebody who seems to sleep deeply. Then this body vomits without waking up. The friend rolls it onto its side at once and clears the mouth. The breathing stays slow and gurgling, the lips look bluish, and there is no answer. The friend calls an ambulance, does what the voice on the phone says and does not leave the sofa until help comes.",
-          pt: "Escuridão, e a pessoa está sozinha nela, sem corpo e sem saída. Ela corre como um hamster na roda, e nada chega mais perto. Todos os que ela conhece nunca existiram. Ela morreu, e isto é o que vem depois, para sempre. Nada disso se vê. No sofá está alguém que parece dormir profundamente. Então esse corpo vomita sem acordar. O amigo o vira de lado na hora e limpa a boca. A respiração continua lenta e com um barulho de líquido na garganta, os lábios estão azulados, e não há resposta. O amigo chama uma ambulância, faz o que a voz ao telefone diz e não sai do lado do sofá até a ajuda chegar."
+          pt: "Escuridão, e a pessoa está sozinha nela, sem corpo e sem saída. Ela corre como um hamster na roda, e nada chega mais perto. Todos os que ela conhece nunca existiram. Ela morreu, e isto é o que vem depois, para sempre. Nada disso se vê. No sofá está alguém que parece dormir profundamente. Então esse corpo vomita sem acordar. O amigo o vira de lado na hora e limpa a boca. A respiração continua lenta e com um gorgolejo, os lábios estão azulados, e não há resposta. O amigo chama uma ambulância, faz o que a voz ao telefone diz e não sai do lado do sofá até a ajuda chegar."
         },
         {
           at: { en: "Coming down, 2 to 5 hours in", pt: "Descida, de 2 a 5 horas depois" },
@@ -279,7 +279,7 @@ trips("ketamine", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Alive, sick, with gaps. The fear of not getting back can return in dreams.",
-          pt: "Viva, enjoada, com falhas de memória. O medo de não conseguir voltar pode reaparecer nos sonhos."
+          pt: "Viva, enjoada, com lacunas na memória. O medo de não conseguir voltar pode reaparecer nos sonhos."
         }
       ]
     }

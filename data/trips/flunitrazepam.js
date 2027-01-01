@@ -136,7 +136,7 @@ trips("flunitrazepam", {
     },
     {
       en: "Nobody who has taken it every day for weeks should stop abruptly: seizures and delirium can follow, and both need an ambulance. A doctor brings the medicine down slowly.",
-      pt: "Quem tomou todos os dias por semanas não deve parar de uma vez: podem vir convulsões e confusão mental grave, e os dois exigem uma ambulância. Um médico diminui o remédio aos poucos."
+      pt: "Quem tomou todos os dias por semanas não deve parar de uma vez: podem vir convulsões e delirium, e os dois exigem uma ambulância. Um médico diminui o remédio aos poucos."
     }
   ],
   sources: [

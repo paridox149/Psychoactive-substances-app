@@ -25,7 +25,7 @@ trips("cb2", {
         },
         time: {
           en: "Bright, awake and sociable. Talking is easy, people seem nicer than usual, and the head remains clear. Somebody who comes into the room would see a person in a good mood and nothing more.",
-          pt: "Alegre, acordado e com vontade de estar com gente. Conversar é fácil, as pessoas parecem mais simpáticas do que de costume, e a cabeça continua clara. Quem entrasse na sala veria alguém de bom humor e mais nada."
+          pt: "Alegre, acordado e sociável. Conversar é fácil, as pessoas parecem mais simpáticas do que de costume, e a cabeça continua clara. Quem entrasse na sala veria alguém de bom humor e mais nada."
         }
       },
       good: [
@@ -84,7 +84,7 @@ trips("cb2", {
       parts: {
         move: {
           en: "The rug does not flow, it jitters. The whole pattern trembles finely and fast, like the surface of a glass of water on a running washing machine. While it trembles, it changes: a diamond has become a flower, the flower a star, and nobody has seen the moment in between. It begins where there is a lot of pattern and is strongest there. The wall stays quieter and only has a coloured shimmer. Looking at it makes it stronger, and looking away is hard, because something is always happening.",
-          pt: "O tapete não flui, ele treme. A estampa inteira vibra de modo fino e rápido, como a superfície de um copo de água em cima de uma máquina de lavar ligada. Enquanto vibra, ela muda: um losango virou uma flor, a flor virou uma estrela, e ninguém viu o momento entre uma coisa e outra. Começa onde há muita estampa e é mais forte ali. A parede fica mais quieta e tem só um brilho colorido que treme. Olhar deixa aquilo mais forte, e desviar o olhar é difícil, porque sempre está acontecendo alguma coisa."
+          pt: "O tapete não flui, ele treme. A estampa inteira vibra de modo fino e rápido, como a superfície de um copo de água em cima de uma máquina de lavar ligada. Enquanto vibra, ela muda: um losango virou uma flor, a flor virou uma estrela, e ninguém viu o momento entre uma coisa e outra. Começa onde há muita estampa e é mais forte ali. A parede fica mais quieta e tem só uma cintilação colorida. Olhar deixa aquilo mais forte, e desviar o olhar é difícil, porque sempre está acontecendo alguma coisa."
         },
         colour: {
           en: "This is what the eyes remember. Colours look as if they were lit from within, like boiled sweets held against a lamp, and the whole room leans towards gold and pink. Where two strong colours touch, the border flickers.",
@@ -198,7 +198,7 @@ trips("cb2", {
         },
         sound: {
           en: "Voices are shrill and come from too many directions. Questions are hard to understand, because the tone arrives and the words do not.",
-          pt: "As vozes são muito finas e altas e vêm de direções demais. As perguntas são difíceis de entender, porque o tom chega e as palavras não."
+          pt: "As vozes são estridentes e vêm de direções demais. As perguntas são difíceis de entender, porque o tom chega e as palavras não."
         },
         body: {
           en: "The buzz has become a roar. The heart pounds, sweat runs, the jaw grinds, and many people are sick. Touch, which was the best part of the smaller doses, can be unbearable. The body gets warmer and warmer and cannot sit still, which makes it warmer again. This is where the danger lies: hot skin together with confusion, or a collapse, is an emergency.",
@@ -206,7 +206,7 @@ trips("cb2", {
         },
         time: {
           en: "The mood tips from playful to anxious, often within minutes. There is too much of everything at once, and thoughts do not get through. The person loses track of the conversation and then of the place. What is treacherous about it is how small the step is: between a cheerful evening and this lies only a little more powder. The strongest part is over after three to four hours, which helps little while it is going on.",
-          pt: "O humor vira de brincalhão para ansioso, muitas vezes em poucos minutos. É tudo demais ao mesmo tempo, e os pensamentos não conseguem passar. A pessoa perde o fio da conversa e depois a noção do lugar. O que engana é que o passo é bem pequeno: entre uma noite alegre e isto há só um pouco mais de pó. A parte mais forte acaba depois de três a quatro horas, o que pouco ajuda enquanto está acontecendo."
+          pt: "O humor vira de brincalhão para ansioso, muitas vezes em poucos minutos. É tudo demais ao mesmo tempo, e os pensamentos não conseguem passar. A pessoa perde o fio da conversa e depois a noção do lugar. O traiçoeiro é que o passo é bem pequeno: entre uma noite alegre e isto há só um pouco mais de pó. A parte mais forte acaba depois de três a quatro horas, o que pouco ajuda enquanto está acontecendo."
         }
       },
       good: [

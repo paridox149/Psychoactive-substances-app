@@ -42,7 +42,7 @@ trips("cocaine", {
         {
           at: { en: "After about 40 minutes", pt: "Depois de uns 40 minutos" },
           en: "The lift drains away. Before the clock shows midnight, the party is just a party again, and a slightly dull one. The thought of taking more comes up several times.",
-          pt: "O ânimo vai embora. Antes de o relógio marcar meia-noite, a festa volta a ser só uma festa, e meio sem graça. A ideia de usar mais aparece várias vezes."
+          pt: "O ânimo escoa. Antes de o relógio marcar meia-noite, a festa volta a ser só uma festa, e meio sem graça. A ideia de usar mais aparece várias vezes."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },

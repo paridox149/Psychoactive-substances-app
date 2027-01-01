@@ -17,7 +17,7 @@ trips("dmt", {
         },
         pattern: {
           en: "A net of lines, stars and small wheels spreads over the wall from all sides at once, like frost growing on a window, only in two seconds instead of a whole night. It is exact and symmetrical, and the parts turn into each other like the cogs of a clock. With the eyes open it lies on top of things, as if a projector were throwing it there.",
-          pt: "Uma rede de linhas, estrelas e pequenas rodas se espalha pela parede, vinda de todos os lados ao mesmo tempo, como gelo fino crescendo em um vidro, só que em dois segundos em vez de uma noite inteira. Ela é exata e simétrica, e as peças giram umas nas outras como as engrenagens de um relógio. De olhos abertos, ela fica por cima das coisas, como se um projetor a lançasse ali."
+          pt: "Uma rede de linhas, estrelas e pequenas rodas se espalha pela parede, vinda de todos os lados ao mesmo tempo, como geada crescendo em um vidro, só que em dois segundos em vez de uma noite inteira. Ela é exata e simétrica, e as peças giram umas nas outras como as engrenagens de um relógio. De olhos abertos, ela fica por cima das coisas, como se um projetor a lançasse ali."
         },
         closed: {
           en: "There is more to see here. A wheel or a flower made of coloured pieces opens from the middle outwards, and while it opens, the next one is already sitting inside it. It is like looking into a kaleidoscope that somebody else is turning much too fast. At this dose it mostly stays a picture in front of the person. It does not become a place.",
@@ -29,7 +29,7 @@ trips("dmt", {
         },
         body: {
           en: "The vapour scratches in the throat, makes many people cough and tastes unpleasant. Then a fine vibration runs through the whole body, like leaning against a washing machine while it spins. There is pressure on the chest or the head, or the opposite: the body feels so light that it seems to lift off the floor. The heart beats faster.",
-          pt: "O vapor arranha a garganta, faz muita gente tossir e tem gosto ruim. Depois uma vibração fina atravessa o corpo inteiro, como encostar em uma máquina de lavar na hora em que ela gira mais rápido. Há uma pressão no peito ou na cabeça, ou o contrário: o corpo fica tão leve que parece se soltar do chão. O coração bate mais rápido."
+          pt: "O vapor arranha a garganta, faz muita gente tossir e tem gosto ruim. Depois uma vibração fina atravessa o corpo inteiro, como encostar em uma máquina de lavar na hora da centrifugação. Há uma pressão no peito ou na cabeça, ou o contrário: o corpo fica tão leve que parece se soltar do chão. O coração bate mais rápido."
         },
         time: {
           en: "Between “nothing yet” and “everything at once” there are two or three breaths, and no moment to change one’s mind. The person usually still knows where this is and what was taken, but thinking lags behind what is being seen. The minutes feel much longer than they are. After about ten of them, most of it is gone.",
@@ -221,7 +221,7 @@ trips("dmt", {
         },
         closed: {
           en: "Eyes open or closed makes no difference any more. The person is not looking at the other world. They are in it, or they have become a part of it, like one tile in a wall of tiles. Scenes follow each other without a link, each of them complete: gears, domes, stars, an operating room, a garden.",
-          pt: "Olhos abertos ou fechados já não faz diferença. A pessoa não está olhando para o outro mundo. Está dentro dele, ou virou parte dele, como um azulejo em uma parede de azulejos. As cenas se seguem sem ligação, cada uma completa: engrenagens, tetos redondos, estrelas, uma sala de cirurgia, um jardim."
+          pt: "Olhos abertos ou fechados já não faz diferença. A pessoa não está olhando para o outro mundo. Está dentro dele, ou virou parte dele, como um azulejo em uma parede de azulejos. As cenas se seguem sem ligação, cada uma completa: engrenagens, cúpulas, estrelas, uma sala de cirurgia, um jardim."
         },
         sound: {
           en: "The tone is there for the first seconds only, as loud as a siren. Somebody can call the person’s name right next to the ear and will get no answer.",
@@ -229,7 +229,7 @@ trips("dmt", {
         },
         body: {
           en: "The friend sees much more of it than the person does. The body drops back and is limp, or it stiffens, trembles and moves without control. Eyes can be half open and look at nothing. The pulse races. There may be panting, shouting or retching. Nobody in this state can swallow safely, roll over or pull a hand away from something hot.",
-          pt: "O amigo vê muito mais disso do que a própria pessoa. O corpo cai para trás e fica mole, ou fica duro, treme e se mexe sem controle. Os olhos podem ficar meio abertos, sem olhar para nada. O pulso dispara. Pode haver respiração ofegante, gritos ou ânsia de vômito. Nesse estado ninguém consegue engolir com segurança, se virar ou tirar a mão de algo quente."
+          pt: "O amigo vê muito mais disso do que a própria pessoa. O corpo cai para trás e fica mole, ou enrijece, treme e se mexe sem controle. Os olhos podem ficar entreabertos, sem olhar para nada. O pulso dispara. Pode haver respiração ofegante, gritos ou ânsia de vômito. Nesse estado ninguém consegue engolir com segurança, se virar ou tirar a mão de algo quente."
         },
         time: {
           en: "Four minutes can be a lifetime, or no time at all. The word “I” stops working. Some feel this as the greatest peace they have known, others as their own death. Large parts, sometimes everything, cannot be remembered.",
@@ -289,7 +289,7 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 8 minutes in", pt: "Parte mais forte, de 1 a 8 minutos depois" },
           en: "Terror without a person who has it. Everything that exists is being torn to pieces, again and again, and it has always been so and will never end. On the rug somebody screams, hits the table with an arm and vomits while lying on their back. This is the danger of this dose: vomit in the airway, a burn, a fall, while the person feels none of it. The friend rolls them onto their side at once and clears the mouth. If breathing stops, if the breath gargles and does not clear, or if the person is still not responding when the effect should be over, the friend calls an ambulance.",
-          pt: "Terror sem uma pessoa que o sinta. Tudo o que existe está sendo despedaçado, uma vez atrás da outra, e sempre foi assim e nunca vai acabar. No tapete alguém grita, bate com o braço na mesa e vomita deitado de costas. Esse é o perigo desta dose: vômito nas vias aéreas, uma queimadura, uma queda, enquanto a pessoa não sente nada disso. O amigo a vira de lado na hora e limpa a boca. Se a respiração parar, se ela vier com um barulho de líquido na garganta que não passa, ou se a pessoa continuar sem responder quando o efeito já deveria ter acabado, o amigo chama uma ambulância."
+          pt: "Terror sem uma pessoa que o sinta. Tudo o que existe está sendo despedaçado, uma vez atrás da outra, e sempre foi assim e nunca vai acabar. No tapete alguém grita, bate com o braço na mesa e vomita deitado de costas. Esse é o perigo desta dose: vômito nas vias aéreas, uma queimadura, uma queda, enquanto a pessoa não sente nada disso. O amigo a vira de lado na hora e limpa a boca. Se a respiração parar, se ela vier com um gorgolejo que não passa, ou se a pessoa continuar sem responder quando o efeito já deveria ter acabado, o amigo chama uma ambulância."
         },
         {
           at: { en: "Coming back, 8 to 20 minutes in", pt: "Volta, de 8 a 20 minutos depois" },

@@ -95,11 +95,11 @@ trips("heroin", {
       parts: {
         eyes: {
           en: "The person sees nothing any more. The friend sees them: half-open eyes that look at nobody, pupils like pinheads, skin that turns pale and then grey, or blue around the lips.",
-          pt: "A pessoa não vê mais nada. Quem vê é o amigo: olhos meio abertos que não olham para ninguém, pupilas como cabeças de alfinete, a pele que fica pálida e depois cinza, ou azulada em volta dos lábios."
+          pt: "A pessoa não vê mais nada. Quem vê é o amigo: olhos entreabertos que não olham para ninguém, pupilas como cabeças de alfinete, a pele que fica pálida e depois cinza, ou azulada em volta dos lábios."
         },
         sound: {
           en: "This is what gives it away. A deep, wet snoring, with a gurgle in it like a straw at the bottom of a glass. Then a pause. Then one more breath. In the pauses the television can be heard.",
-          pt: "É o som que entrega. Um ronco fundo e molhado, com um barulho de líquido, como um canudo no fundo de um copo. Depois uma pausa. Depois mais uma respiração. Nas pausas, dá para ouvir a televisão."
+          pt: "É o som que entrega. Um ronco fundo e molhado, com um gorgolejo, como um canudo no fundo de um copo. Depois uma pausa. Depois mais uma respiração. Nas pausas, dá para ouvir a televisão."
         },
         body: {
           en: "For the person it is over within moments: one heavy wave, and the light goes out. They do not notice that the air is running out, and so they cannot call for help. For the friend the body is the message. The arm falls back when it is lifted, the hand is cool and damp, and the chest rises rarely or not at all.",
@@ -141,7 +141,7 @@ trips("heroin", {
   notes: [
     {
       en: "No answer to shouting and to a hard rub on the breastbone, snoring or gurgling, blue or grey lips: call an ambulance, give naloxone, breathe for the person. Anyone who cannot give breaths presses hard and fast on the middle of the chest. Nobody sleeps off an overdose.",
-      pt: "Sem resposta a gritos nem a uma esfregada forte no osso do peito, ronco ou barulho de líquido na garganta, lábios azulados ou cinza: chame uma ambulância, aplique naloxona, faça a respiração pela pessoa. Quem não consegue soprar comprime forte e rápido o centro do peito. Overdose não passa dormindo."
+      pt: "Sem resposta a gritos nem a uma esfregada forte no osso do peito, ronco ou gorgolejo, lábios azulados ou cinza: chame uma ambulância, aplique naloxona, faça a respiração pela pessoa. Quem não consegue soprar comprime forte e rápido o centro do peito. Overdose não passa dormindo."
     },
     {
       en: "The same amount is not the same evening. After a break of days, after detox, prison or hospital, the body has lost its tolerance, and what used to be normal can kill. Alcohol, benzodiazepines and other sedatives make it far more likely that the breathing stops.",

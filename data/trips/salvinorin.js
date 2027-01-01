@@ -9,7 +9,7 @@ trips("salvinorin", {
       parts: {
         move: {
           en: "The room does not fill with colour. It tips. The wall leans to one side, like the view from a boat in a strong wind, and everything in the room seems to be drawn the same way: the door, the table, the sofa with the person on it. Sometimes a straight edge gets a crease, as if the room were printed on paper and somebody had begun to fold it. It starts within seconds and lets go again after a few minutes.",
-          pt: "A sala não se enche de cores. Ela se inclina. A parede tomba para um lado, como a vista de um barco com vento forte, e tudo na sala parece ser puxado para o mesmo lado: a porta, a mesa, o sofá com a pessoa em cima. Às vezes uma borda reta ganha uma marca de dobra, como se a sala fosse impressa em papel e alguém tivesse começado a dobrá-la. Começa em segundos e passa depois de alguns minutos."
+          pt: "A sala não se enche de cores. Ela se inclina. A parede tomba para um lado, como a vista de um barco com vento forte, e tudo na sala parece ser puxado para o mesmo lado: a porta, a mesa, o sofá com a pessoa em cima. Às vezes uma borda reta ganha um vinco, como se a sala fosse impressa em papel e alguém tivesse começado a dobrá-la. Começa em segundos e passa depois de alguns minutos."
         },
         size: {
           en: "Things lose some of their sharpness and can look like plastic copies of themselves. The space bends: the corner by the door seems to come closer, while the friend’s chair moves away, although nobody has touched it.",
@@ -243,7 +243,7 @@ trips("salvinorin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Deep astonishment and large gaps. Confusion can go on for hours. Even in the good version, nobody can look after themselves.",
-          pt: "Um espanto profundo e grandes falhas de memória. A confusão pode durar horas. Mesmo na versão boa, ninguém consegue cuidar de si."
+          pt: "Um espanto profundo e grandes lacunas na memória. A confusão pode durar horas. Mesmo na versão boa, ninguém consegue cuidar de si."
         }
       ],
       mixed: [

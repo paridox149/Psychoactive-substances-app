@@ -21,7 +21,7 @@ trips("muscimol", {
         },
         mood: {
           en: "Lazy, dreamy, some people quietly cheerful without knowing why. There is no great insight. It is more like a Sunday afternoon with a slight fever.",
-          pt: "Preguiça, cabeça nas nuvens, em algumas pessoas uma alegria quieta, sem saber por quê. Não vem nenhuma grande revelação. Lembra mais uma tarde de domingo com um pouco de febre."
+          pt: "Preguiça, devaneio, em algumas pessoas uma alegria quieta, sem saber por quê. Não vem nenhuma grande revelação. Lembra mais uma tarde de domingo com um pouco de febre."
         },
         time: {
           en: "Thoughts drift off and turn into small scenes, as just before falling asleep. Then the chin slips from the hand, and the person is back in the kitchen.",
@@ -62,7 +62,7 @@ trips("muscimol", {
         },
         body: {
           en: "Sweat runs down the back, although it is cool. Small jerks go through the calves, the shoulder, the eyelid, like a fish on a line. The stomach turns over, and many vomit. Then sleep pours into the limbs like lead, goes away, comes back.",
-          pt: "O suor escorre pelas costas, embora o ar esteja fresco. Pequenos trancos passam pela batata da perna, pelo ombro, pela pálpebra, como um peixe no anzol. O estômago revira, e muita gente vomita. Depois o sono entra nos braços e nas pernas como chumbo, vai embora, volta."
+          pt: "O suor escorre pelas costas, embora o ar esteja fresco. Pequenos trancos passam pela panturrilha, pelo ombro, pela pálpebra, como um peixe no anzol. O estômago revira, e muita gente vomita. Depois o sono entra nos braços e nas pernas como chumbo, vai embora, volta."
         },
         time: {
           en: "It goes round in circles. The person puts the glass down, picks it up, puts it down, and each time is the first.",
@@ -124,7 +124,7 @@ trips("muscimol", {
         {
           at: { en: "Hospital, the next day", pt: "Hospital, no dia seguinte" },
           en: "The person sits up, clear, and asks for breakfast. They still know something about horses. They do not know where the bruises on their hands come from.",
-          pt: "A pessoa se senta, lúcida, e pede o café da manhã. Ainda sabe alguma coisa sobre cavalos. Não sabe de onde vêm as manchas roxas nas mãos."
+          pt: "A pessoa se senta, lúcida, e pede o café da manhã. Ainda sabe alguma coisa sobre cavalos. Não sabe de onde vêm os hematomas nas mãos."
         }
       ]
     }
@@ -140,7 +140,7 @@ trips("muscimol", {
     },
     {
       en: "What most people get wrong: this is not psilocybin with a red cap. It is a sedative that can tip over into delirium. Gummies sold with its picture have contained quite different substances.",
-      pt: "O erro mais comum: isto não é psilocibina de chapéu vermelho. É um sedativo que pode virar uma confusão mental grave. Balas vendidas com a imagem dele já continham substâncias bem diferentes."
+      pt: "O erro mais comum: isto não é psilocibina de chapéu vermelho. É um sedativo que pode virar um delirium. Balas vendidas com a imagem dele já continham substâncias bem diferentes."
     },
     {
       en: "For the person the dream is real, so arguing does not help. A light, a calm voice, nothing sharp within reach and a clear floor do.",
@@ -177,7 +177,7 @@ trips("muscimol", {
       url: "https://doi.org/10.1007/s00115-023-01511-6",
       desc: {
         en: "Case report: one patient who saw himself and others huge and then tiny and believed he was riding across a steppe.",
-        pt: "Relato de caso: um paciente que via a si mesmo e os outros enormes e depois minúsculos e acreditava cavalgar por um campo sem fim."
+        pt: "Relato de caso: um paciente que via a si mesmo e os outros enormes e depois minúsculos e acreditava cavalgar por uma estepe."
       }
     },
     {

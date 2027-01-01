@@ -37,7 +37,7 @@ trips("dxm", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "A song comes on, and it has a floor that was never there before. The person gets up from the sofa and walks to it, or rather bounces. The arms swing like those of an astronaut. The friend laughs, the person laughs, and says “good, good, good” without having planned three of them. The hand on the cold glass feels nice, slightly wrapped in cotton wool. For the length of the song everything is easy.",
-          pt: "Toca uma música, e ela tem um chão que nunca existiu antes. A pessoa se levanta do sofá e anda no ritmo dela, ou melhor, pula como uma bola. Os braços balançam como os de um astronauta. O amigo ri, a pessoa ri e diz “bom, bom, bom” sem ter planejado três vezes. A mão no copo frio tem uma sensação gostosa, um pouco embrulhada em algodão. Enquanto dura a música, tudo é fácil."
+          pt: "Toca uma música, e ela tem um chão que nunca existiu antes. A pessoa se levanta do sofá e anda no ritmo dela, ou melhor, quica. Os braços balançam como os de um astronauta. O amigo ri, a pessoa ri e diz “bom, bom, bom” sem ter planejado três vezes. A mão no copo frio tem uma sensação gostosa, um pouco embrulhada em algodão. Enquanto dura a música, tudo é fácil."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -95,7 +95,7 @@ trips("dxm", {
       parts: {
         move: {
           en: "The flow of seeing is cut into pieces. A hand that waves is here, then there, then further on, with nothing in between, as under a strobe light or in a video that stutters. When the eyes move, the room jerks and needs a moment to settle. If the eyes do not rest on one point, everything can be there twice, one picture slightly beside the other.",
-          pt: "O fluxo da visão é cortado em pedaços. Uma mão que acena está aqui, depois ali, depois mais adiante, sem nada no meio, como sob uma luz de balada que pisca ou em um vídeo que trava. Quando os olhos se movem, a sala dá um tranco e precisa de um instante para se acomodar. Se o olhar não descansa em um ponto, tudo pode aparecer em dobro, uma imagem um pouco ao lado da outra."
+          pt: "O fluxo da visão é cortado em pedaços. Uma mão que acena está aqui, depois ali, depois mais adiante, sem nada no meio, como sob uma luz estroboscópica ou em um vídeo que trava. Quando os olhos se movem, a sala dá um tranco e precisa de um instante para se acomodar. Se o olhar não descansa em um ponto, tudo pode aparecer em dobro, uma imagem um pouco ao lado da outra."
         },
         size: {
           en: "Near and far lose their meaning. The door can be an arm’s length away and the person’s own feet at the other end of a street.",
@@ -107,7 +107,7 @@ trips("dxm", {
         },
         sound: {
           en: "What holds for the eyes holds for the ears. Sounds come chopped and with an echo, and a whole sentence can arrive at once, like a stack of words that fell over. Music, on the other hand, can become overwhelming: it seems to come from inside the chest and to mean something important.",
-          pt: "O que vale para os olhos vale para os ouvidos. Os sons chegam cortados em pedacinhos e com eco, e uma frase inteira pode chegar de uma vez só, como uma pilha de palavras que caiu. Já a música pode ficar emocionante: parece vir de dentro do peito e significar algo importante."
+          pt: "O que vale para os olhos vale para os ouvidos. Os sons chegam picotados e com eco, e uma frase inteira pode chegar de uma vez só, como uma pilha de palavras que caiu. Já a música pode ficar emocionante: parece vir de dentro do peito e significar algo importante."
         },
         body: {
           en: "The mind has come loose from the body, which goes on like a machine. Arms and legs are stiff, the knees hardly bend, and the person walks in small, angular steps, like a toy robot. Seen from inside, their own hand does what it is told, but it feels like a tool on a long handle. Many people itch. Many people vomit, often only after an hour and a half or later. Moving about makes it worse. The heart beats faster.",

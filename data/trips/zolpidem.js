@@ -83,7 +83,7 @@ trips("zolpidem", {
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
           en: "There is jam on the sleeve. On the phone there is an order for a garden hose, and the person has no garden. They laugh until the friend tells them about the knife. After a night like this the medicine is stopped, and a doctor is told.",
-          pt: "Há geleia na manga. No celular há um pedido de mangueira de jardim, e a pessoa não tem jardim. Ela ri até o amigo contar da faca. Depois de uma noite assim, o remédio deixa de ser tomado, e um médico precisa saber."
+          pt: "Há geleia na manga. No celular há um pedido de mangueira de jardim, e a pessoa não tem jardim. Ela ri até o amigo contar da faca. Depois de uma noite assim, o remédio é suspenso, e um médico precisa saber."
         }
       ]
     },

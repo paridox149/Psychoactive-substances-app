@@ -136,7 +136,7 @@ trips("mdma", {
         {
           at: { en: "Coming down, 3 to 5 hours in", pt: "Descida, de 3 a 5 horas depois" },
           en: "It runs out like warm water from a bathtub. The crowd is a crowd again, the light is hard, and there is a sadness that it is over.",
-          pt: "Vai embora como água morna de uma banheira. A multidão volta a ser multidão, a luz incomoda, e fica uma tristeza porque acabou."
+          pt: "Escoa como água morna de uma banheira. A multidão volta a ser multidão, a luz incomoda, e fica uma tristeza porque acabou."
         },
         {
           at: { en: "The next days", pt: "Os dias seguintes" },

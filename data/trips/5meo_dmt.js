@@ -107,7 +107,7 @@ trips("5meo_dmt", {
         },
         colour: {
           en: "For a second or two the room crumbles at the edges, black and grainy like burning paper. Then, in many accounts, there is light. It is not a lamp and not a sun, and it does not shine on anything. Everything is white, evenly, in every direction, like standing in thick fog with the sun behind it, but without feet and without a place where one stands. In others it is black in the same way.",
-          pt: "Por um ou dois segundos a sala se esfarela nas bordas, preta e cheia de grãos, como papel queimando. Depois, em muitos relatos, há luz. Não é uma lâmpada nem um sol, e não ilumina nada. Tudo é branco, por igual, em todas as direções, como estar em uma neblina densa com o sol por trás, mas sem pés e sem um lugar onde se está. Em outros é preto do mesmo jeito."
+          pt: "Por um ou dois segundos a sala se esfarela nas bordas, preta e granulada como papel queimando. Depois, em muitos relatos, há luz. Não é uma lâmpada nem um sol, e não ilumina nada. Tudo é branco, por igual, em todas as direções, como estar em uma neblina densa com o sol por trás, mas sem pés e sem um lugar onde se está. Em outros é preto do mesmo jeito."
         },
         closed: {
           en: "Open or closed eyes make little difference, and there is no film. That is the great difference from DMT: no beings that come closer, no palace, hardly any pattern. There is space without walls. Some describe it as floating in an ocean that has no surface, others as being the ocean.",
@@ -201,7 +201,7 @@ trips("5meo_dmt", {
         },
         colour: {
           en: "Those who can remember something at all speak of sudden white, like a camera flash right in front of the eyes, only that it does not go out. After that there is either one single light or nothing, and “nothing” does not mean darkness here. It means a gap.",
-          pt: "Quem consegue se lembrar de alguma coisa fala de um branco repentino, como o flash de uma câmera bem na frente dos olhos, só que ele não se apaga. Depois disso há uma única luz ou nada, e “nada” aqui não quer dizer escuridão. Quer dizer um buraco na memória."
+          pt: "Quem consegue se lembrar de alguma coisa fala de um branco repentino, como o flash de uma câmera bem na frente dos olhos, só que ele não se apaga. Depois disso há uma única luz ou nada, e “nada” aqui não quer dizer escuridão. Quer dizer uma lacuna."
         },
         sound: {
           en: "The screaming that the neighbours hear is not heard by the one who screams. The friend calls, claps and speaks into the ear, and nothing gets through for several minutes.",
@@ -247,7 +247,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Strongest part, 1 to 6 minutes in", pt: "Parte mais forte, de 1 a 6 minutos depois" },
           en: "Nothing, and then flickers: being everything, being torn, being nobody, each without a beginning. The arms row. A hand hits the table, and nobody feels it. The friend wipes saliva from the mouth and looks at the clock. Ninety seconds have passed. Even in the apartment it seemed like half the night.",
-          pt: "Nada, e depois instantes soltos: ser tudo, ser rasgado, não ser ninguém, cada um sem começo. Os braços remam. Uma mão bate na mesa, e ninguém sente. O amigo limpa a saliva da boca e olha o relógio. Passaram-se noventa segundos. Até no apartamento pareceu metade da noite."
+          pt: "Nada, e depois lampejos: ser tudo, ser rasgado, não ser ninguém, cada um sem começo. Os braços remam. Uma mão bate na mesa, e ninguém sente. O amigo limpa a saliva da boca e olha o relógio. Passaram-se noventa segundos. Até no apartamento pareceu metade da noite."
         },
         {
           at: { en: "Coming back, 6 to 20 minutes in", pt: "Volta, de 6 a 20 minutos depois" },
@@ -257,7 +257,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Something very large took place, and it is missing. The bruise on the hand is the only proof. Two weeks later, just before falling asleep, the roar returns for a few seconds.",
-          pt: "Algo muito grande aconteceu, e falta na memória. A mancha roxa na mão é a única prova. Duas semanas depois, pouco antes de dormir, o estrondo volta por alguns segundos."
+          pt: "Algo muito grande aconteceu, e falta na memória. O hematoma na mão é a única prova. Duas semanas depois, pouco antes de dormir, o estrondo volta por alguns segundos."
         }
       ],
       bad: [
@@ -269,7 +269,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Strongest part, 1 to 6 minutes in", pt: "Parte mais forte, de 1 a 6 minutos depois" },
           en: "The body fights against something that nobody can see. It screams, arches, strikes the friend in the face and vomits while on its back. The friend rolls it over at once, so that the vomit runs out and not into the lungs. Then it goes limp, the lips turn bluish, and the pulse stumbles. The friend calls an ambulance, without waiting to see if it gets better, and keeps watching the breathing. If it stops, the friend presses on the chest, as the voice on the phone says. Collapse, chest pain, an irregular pulse or breathing that stops are never part of the trip.",
-          pt: "O corpo luta contra algo que ninguém vê. Grita, curva as costas, acerta o rosto do amigo e vomita deitado de costas. O amigo o vira na hora, para que o vômito escorra para fora e não para os pulmões. Depois o corpo amolece, os lábios ficam azulados, e o pulso tropeça. O amigo chama uma ambulância, sem esperar para ver se melhora, e continua vigiando a respiração. Se ela parar, o amigo comprime o peito, como diz a voz no telefone. Desmaio, dor no peito, pulso irregular ou respiração que para nunca fazem parte da viagem."
+          pt: "O corpo luta contra algo que ninguém vê. Grita, se arqueia, acerta o rosto do amigo e vomita deitado de costas. O amigo o vira na hora, para que o vômito escorra para fora e não para os pulmões. Depois o corpo amolece, os lábios ficam azulados, e o pulso tropeça. O amigo chama uma ambulância, sem esperar para ver se melhora, e continua vigiando a respiração. Se ela parar, o amigo comprime o peito, como diz a voz no telefone. Desmaio, dor no peito, pulso irregular ou respiração que para nunca fazem parte da viagem."
         },
         {
           at: { en: "Coming back, 6 to 20 minutes in", pt: "Volta, de 6 a 20 minutos depois" },
@@ -287,7 +287,7 @@ trips("5meo_dmt", {
   notes: [
     {
       en: "Collapse, chest pain, an irregular pulse, breathing that stops or gurgles, a seizure, or a person who still does not respond after twenty minutes: call an ambulance. Pulse and blood pressure jump for several minutes, which is dangerous with heart disease.",
-      pt: "Desmaio, dor no peito, pulso irregular, respiração que para ou vem com barulho de líquido na garganta, convulsão ou uma pessoa que ainda não responde depois de vinte minutos: chame uma ambulância. O pulso e a pressão sobem de repente por vários minutos, o que é perigoso para quem tem doença do coração."
+      pt: "Desmaio, dor no peito, pulso irregular, respiração que para ou vem com gorgolejo, convulsão ou uma pessoa que ainda não responde depois de vinte minutos: chame uma ambulância. O pulso e a pressão sobem de repente por vários minutos, o que é perigoso para quem tem doença do coração."
     },
     {
       en: "In one survey about nine in ten had a moderate to strong mystical experience, and more than half had felt fear at some point.",

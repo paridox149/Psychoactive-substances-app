@@ -109,7 +109,7 @@ trips("fentanyl", {
         },
         sound: {
           en: "Perhaps a gurgle, perhaps a few gasps. Often nothing at all, and that is the worst sound in the room.",
-          pt: "Talvez um barulho de líquido na garganta, talvez alguns suspiros curtos. Muitas vezes nada, e esse é o pior som da sala."
+          pt: "Talvez um gorgolejo, talvez alguns suspiros curtos. Muitas vezes nada, e esse é o pior som da sala."
         },
         body: {
           en: "Either it is limp like a wet cloth, or the opposite: the chest and the jaw are stiff as a board. Anaesthetists call it “wooden chest”. The air is there, but the ribs do not let it in, and even someone helping has to struggle. Some bodies jerk as in a seizure, some have foam at the mouth. The heart gets slower with every missing breath.",

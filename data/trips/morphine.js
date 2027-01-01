@@ -17,7 +17,7 @@ trips("morphine", {
         },
         body: {
           en: "Pain does not disappear. It steps back, as if it had moved to the next room: it can still be heard through the wall, but it no longer gives orders. A soft warmth spreads over chest and arms, and some feel a flush or a tingling. As long as the head stays on the pillow, all is well. Sitting up makes it swim, and the stomach follows.",
-          pt: "A dor não desaparece. Ela dá um passo para trás, como se tivesse mudado para o quarto ao lado: ainda dá para ouvi-la pela parede, mas ela já não manda. Um calor suave se espalha pelo peito e pelos braços, e alguns sentem o rosto ficar vermelho ou um formigamento. Enquanto a cabeça fica no travesseiro, tudo bem. Quando a pessoa se senta, a cabeça gira, e o estômago vai atrás."
+          pt: "A dor não desaparece. Ela dá um passo para trás, como se tivesse mudado para o quarto ao lado: ainda dá para ouvi-la pela parede, mas ela já não manda. Um calor suave se espalha pelo peito e pelos braços, e alguns sentem o rosto corar ou um formigamento. Enquanto a cabeça fica no travesseiro, tudo bem. Quando a pessoa se senta, a cabeça gira, e o estômago vai atrás."
         },
         mood: {
           en: "Mostly relief. Somebody in pain feels the quiet, hardly a high. Healthy volunteers in studies were divided: some liked it, others only felt dull and slightly unwell. Conversation is friendly and short.",
@@ -54,11 +54,11 @@ trips("morphine", {
         },
         closed: {
           en: "Daydreams run like a slow film without a plot: a kitchen from childhood, a beach, somebody saying good evening. They are pale and harmless, and they can be stopped by opening the eyes.",
-          pt: "Pensamentos soltos passam como um filme lento e sem história: uma cozinha da infância, uma praia, alguém dizendo boa noite. São pálidos e inofensivos, e param quando a pessoa abre os olhos."
+          pt: "Devaneios passam como um filme lento e sem história: uma cozinha da infância, uma praia, alguém dizendo boa noite. São pálidos e inofensivos, e param quando a pessoa abre os olhos."
         },
         body: {
           en: "The limbs are so heavy that the armchair seems to have grown around them. It is warm down to the toes. The arms, the back and the scalp itch, and the nails move over the skin without hurry. Every walk through the room is paid for with nausea. Breathing is lighter, and the person does not notice it.",
-          pt: "Os braços e as pernas pesam tanto que a poltrona parece ter crescido em volta deles. O calor chega até os dedos dos pés. Os braços, as costas e o couro cabeludo coçam, e as unhas passam pela pele sem pressa. Cada ida ao outro lado da sala é paga com enjoo. A respiração está mais leve, e a pessoa não percebe."
+          pt: "Os membros pesam tanto que a poltrona parece ter crescido em volta deles. O calor chega até os dedos dos pés. Os braços, as costas e o couro cabeludo coçam, e as unhas passam pela pele sem pressa. Cada ida ao outro lado da sala é paga com enjoo. A respiração está mais leve, e a pessoa não percebe."
         },
         mood: {
           en: "Calm like a lake without wind. De Quincey, who took opium, of which morphine is the main active part, wrote of serenity and balance. Later chapters of the same book are about stomach pain, terrible dreams and the struggle to get free. The unpaid bill is on the table, and it does not concern anyone.",

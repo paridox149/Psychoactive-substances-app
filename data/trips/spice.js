@@ -163,7 +163,7 @@ trips("spice", {
         },
         body: {
           en: "It is no longer a feeling but a failure. The body goes limp and falls, or it stiffens and jerks in a seizure, even in people who never had one before. The heart races wildly or beats much too slowly. Vomit runs without being swallowed or spat out.",
-          pt: "Já não é uma sensação, é uma falha. O corpo amolece e cai, ou fica duro e se debate em uma convulsão, mesmo em quem nunca teve uma. O coração dispara sem controle ou bate devagar demais. O vômito escorre sem ser engolido nem cuspido."
+          pt: "Já não é uma sensação, é uma falha. O corpo amolece e cai, ou enrijece e se debate em uma convulsão, mesmo em quem nunca teve uma. O coração dispara sem controle ou bate devagar demais. O vômito escorre sem ser engolido nem cuspido."
         },
         mood: {
           en: "If the person is awake, then mostly in terror. They may hit out at whoever wants to help, because to them it is not help that is coming towards them.",

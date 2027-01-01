@@ -13,7 +13,7 @@ trips("oxi", {
         },
         nose: {
           en: "The smoke bites. It goes down like a dry crust of bread that is much too big, and it leaves an acrid taste on the tongue. The cough begins while the rush is still climbing.",
-          pt: "A fumaça morde. Desce como uma casca de pão seca e grande demais, e deixa um gosto forte e amargo na língua. A tosse começa enquanto a onda ainda está subindo."
+          pt: "A fumaça morde. Desce como uma casca de pão seca e grande demais, e deixa um gosto acre na língua. A tosse começa enquanto a onda ainda está subindo."
         },
         body: {
           en: "The chest tightens, as if a belt around the ribs had been pulled in by one hole. Behind it the heart takes off, from calm to racing in a few seconds. The arms and the jaw go hard.",
@@ -155,7 +155,7 @@ trips("oxi", {
     },
     {
       en: "It is often said that oxi is made with quicklime and petrol. When Brazil’s Federal Police analysed samples sold as oxi in Acre, they found ordinary coca paste or cocaine base and called such reports inaccurate and alarmist. Nobody can tell by looking at a stone what is in it.",
-      pt: "Costuma-se dizer que o oxi é feito com cal virgem e gasolina. Quando a Polícia Federal analisou amostras vendidas como oxi no Acre, encontrou pasta base ou cocaína base comuns e chamou esses relatos de pouco exatos e exagerados. Ninguém consegue saber, só de olhar para uma pedra, o que há nela."
+      pt: "Costuma-se dizer que o oxi é feito com cal virgem e gasolina. Quando a Polícia Federal analisou amostras vendidas como oxi no Acre, encontrou pasta base ou cocaína base comuns e chamou esses relatos de imprecisos e exagerados. Ninguém consegue saber, só de olhar para uma pedra, o que há nela."
     },
     {
       en: "Chest pain, collapse or a pulse without any rhythm: call an ambulance at once.",

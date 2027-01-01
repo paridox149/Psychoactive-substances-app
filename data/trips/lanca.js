@@ -87,7 +87,7 @@ trips("lanca", {
         {
           at: { en: "Up to two minutes", pt: "Até dois minutos" },
           en: "The friend says something and laughs, and the person sees only a mouth opening and closing at the end of a pipe. The knees fold. The friend gets hold of them under the arms and sits them down on the kerb, out of the way of the dancers. The water spills over both of them. The person laughs at that, a little too late.",
-          pt: "O amigo fala alguma coisa e ri, e a pessoa vê só uma boca que abre e fecha no fim de um cano. Os joelhos dobram. O amigo a segura por baixo dos braços e a faz sentar na beira da calçada, longe de quem está dançando. A água cai nos dois. A pessoa ri disso, um pouco atrasada."
+          pt: "O amigo fala alguma coisa e ri, e a pessoa vê só uma boca que abre e fecha no fim de um cano. Os joelhos dobram. O amigo a segura por baixo dos braços e a faz sentar no meio-fio, longe de quem está dançando. A água cai nos dois. A pessoa ri disso, um pouco atrasada."
         },
         {
           at: { en: "The next half hour", pt: "A meia hora seguinte" },

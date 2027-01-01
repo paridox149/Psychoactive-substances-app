@@ -1248,7 +1248,7 @@ term(
   ["Stupor", "Estupor"],
   ["stupor", "estupor"],
   "A deep daze: the person barely moves and hardly reacts.",
-  "Torpor profundo: a pessoa quase não se move nem reage."
+  "A pessoa quase não se move nem reage, como em um sono muito pesado."
 );
 term(
   "neurotoxic",
@@ -1744,7 +1744,7 @@ termPt("Célebre", "célebre", "Famoso.");
 termPt("Ceroso", "ceroso", "Parecido com cera de vela.");
 termPt("Changa", "changa", "Mistura de ervas secas com DMT, feita para fumar.");
 termPt("Chapéu-da-morte", "chapéu-da-morte", "Cogumelo muito venenoso. Destrói o fígado e pode matar.");
-termPt("Cintilar", "cintilar|cintila", "Brilhar tremendo, como uma estrela.");
+termPt("Cintilar", "cintilar|cintila|cintilação", "Brilhar tremendo, como uma estrela.");
 termPt("Clandestino", "clandestinos|clandestino|clandestina|clandestinas", "Feito escondido, sem nenhum controle.");
 termPt("Cloridrato", "cloridrato", "Forma de sal de uma substância. Muitos remédios são feitos assim.");
 termPt("Cloroetano", "cloroetano", "Líquido que vira gás muito depressa. É a base do lança-perfume tradicional.");
@@ -1969,7 +1969,11 @@ termPt(
   "retração gengival|gengival",
   "Da gengiva, a carne em volta dos dentes. Retração é quando ela encolhe e mostra a raiz do dente."
 );
-termPt("Gorgolejo", "gorgolejo|gorgolejar", "Barulho de líquido na garganta ao respirar, parecido com o de quem faz gargarejo.");
+termPt(
+  "Gorgolejo",
+  "gorgolejo|gorgolejar|gorgolejando|gorgoleja",
+  "Barulho de líquido na garganta ao respirar, parecido com o de quem faz gargarejo."
+);
 termPt("Gradual", "gradualmente|gradual", "Aos poucos.");
 termPt("Grânulos", "grânulos", "Bolinhas ou grãos bem pequenos.");
 termPt("Habitual", "habitual", "O de sempre, o mais comum.");
@@ -2157,11 +2161,11 @@ termPt("Névoa", "névoa mental|névoa", "Neblina. Névoa mental é ficar com o 
 termPt("Níveis plasmáticos", "níveis plasmáticos", "Quanto da substância ainda há no sangue.");
 termPt("Óbito", "óbitos|óbito", "Morte.");
 termPt("Obstrução", "obstrução", "Entupimento.");
-termPt("Ofegante", "ofegantes|ofegante", "Respirando rápido e com esforço, como depois de correr.");
+termPt("Ofegante", "ofegantes|ofegante|ofega", "Respirando rápido e com esforço, como depois de correr.");
 termPt("Ofuscar", "ofusca|ofuscar", "Atrapalhar a visão por ser forte demais, como um farol na cara.");
 termPt("Olfato", "olfato", "A capacidade de sentir cheiros.");
 termPt("Oliva", "oliva", "Aqui: verde-escuro, da cor da azeitona.");
-termPt("Ondular", "ondulam|ondula|ondular|onduladas", "Mexer-se em ondas.");
+termPt("Ondular", "ondulam|ondula|ondular|onduladas|ondulante", "Mexer-se em ondas.");
 termPt("Onírico", "onírica|onírico", "Parecido com um sonho.");
 termPt("Opaco", "verde-opaco|opaco|opaca", "Sem brilho ou que não deixa ver através.");
 termPt("Ópio", "ópio", "Suco seco de uma flor. Dele vem a morfina.");
@@ -2245,7 +2249,7 @@ termPt(
 );
 termPt("Quebradiço", "quebradiços|quebradiço|quebradiças", "Que quebra com facilidade.");
 termPt("Quietude", "quietude", "Calma e silêncio.");
-termPt("Ramificar", "ramificam|ramificada", "Dividir-se em vários caminhos, como os galhos de uma árvore.");
+termPt("Ramificar", "ramificam|ramificada|ramificar", "Dividir-se em vários caminhos, como os galhos de uma árvore.");
 termPt("Ranger", "ranger|rangem|rangendo|range", "Esfregar os dentes de cima nos de baixo com força.");
 termPt("Rapé", "rapé", "Pó de tabaco, puro ou com outras plantas, soprado ou puxado para dentro do nariz.");
 termPt(
@@ -2425,3 +2429,81 @@ termPt("Área cinzenta", "área cinzenta", "Situação em que a lei não diz cla
 termPt("Éter", "éter", "Líquido de cheiro forte, usado para dissolver outros produtos e, antigamente, para fazer pacientes dormirem.");
 termPt("Óxido nitroso", "óxido nitroso", "O gás do riso, usado por dentistas e em latas de chantilly.");
 termPt("Íngreme", "íngreme", "Muito inclinado. Aqui: um pouco a mais já aumenta muito o efeito.");
+// Words of the trip texts and of Emergency that stay as they are
+termPt("Acre", "gosto acre", "Forte e amargo, que arde na boca.");
+termPt("Alarde", "alarde", "Barulho para chamar atenção. “Sem alarde” é sem ninguém notar.");
+termPt("Ameno", "ameno", "Agradável, nem frio nem quente.");
+termPt("Arquear", "arqueia", "Curvar as costas para trás, como um arco.");
+termPt("Assentar", "assentar", "Voltar ao lugar, ficar calmo de novo.");
+termPt("Auréola", "auréola", "Roda de luz, como a que se pinta em volta da cabeça dos santos.");
+termPt("AVC", "AVC", "Falta de sangue ou sangramento no cérebro. Também chamado de derrame.");
+termPt("Berrante", "Berrantes", "Fortes demais, que chamam muito a atenção.");
+termPt("Bifurcar", "bifurca", "Dividir-se em dois, como um caminho.");
+termPt("Cantarolar", "cantarola", "Cantar baixinho, muitas vezes sem a letra.");
+termPt("Ceder", "cedem", "Perder a força e dobrar.");
+termPt("Centrifugação", "centrifugação", "A hora em que a máquina de lavar gira bem rápido para tirar a água da roupa.");
+termPt("Compressões", "compressões", "Empurrar com as mãos o centro do peito, forte e rápido, para o sangue continuar circulando.");
+termPt("Constranger", "constrange", "Dar vergonha.");
+termPt("Corar", "corar", "Ficar com o rosto vermelho.");
+termPt("Cordilheira", "cordilheira", "Fileira de montanhas.");
+termPt("Cúpula", "cúpulas", "Tetos redondos, como os de algumas igrejas.");
+termPt("De bruços", "de bruços", "Deitado com a barriga e o rosto para baixo.");
+termPt("Desconexo", "desconexas", "Sem ligação entre si.");
+termPt("Desenrolar", "o desenrolar", "O jeito como algo vai acontecendo, do começo ao fim.");
+termPt("Desfibrilador", "desfibrilador", "Aparelho que dá um choque no peito para tentar fazer o coração voltar ao ritmo certo.");
+termPt("Devaneio", "Devaneios|devaneio", "Pensamentos soltos, como quem sonha acordado.");
+termPt("Empalidecer", "empalidecer", "Perder a cor.");
+termPt("Enfurecer-se", "enfurece", "Ter um ataque de raiva.");
+termPt("Entreaberto", "entreabertos", "Meio abertos.");
+termPt("Ereto", "ereta", "Com as costas retas.");
+termPt("Escamoso", "escamosos", "Cheios de escamas, como a pele de um peixe ou de uma cobra.");
+termPt("Escápulas", "escápulas", "Os dois ossos largos no alto das costas, atrás dos ombros.");
+termPt("Escoar", "começa a escoar|O ânimo escoa|Escoa como|Vai escoando", "Ir embora aos poucos, como água pelo ralo.");
+termPt("Espaçado", "espaçadas|espaçada", "Com pausas longas entre uma e outra.");
+termPt("Estepe", "uma estepe", "Campo plano e sem árvores, que parece não ter fim.");
+termPt("Estridente", "estridentes", "Muito agudas e altas, que doem no ouvido.");
+termPt("Estroboscópica", "luz estroboscópica", "Luz que pisca muito rápido, como nas baladas.");
+termPt("Franjas", "franjas coloridas", "Aqui: bordas de cor em volta da luz.");
+termPt("Geada", "geada", "Camada fina de gelo que se forma em noites muito frias.");
+termPt("Granulado", "granulada", "Cheia de grãos.");
+termPt("Gritante", "Gritantes", "Fortes demais, que chamam muito a atenção.");
+termPt("Grogue", "grogue", "Meio tonto e lento, como quem acabou de acordar.");
+termPt("Hematoma", "hematomas|hematoma", "Mancha roxa na pele, causada por uma pancada.");
+termPt("Holofote", "holofote", "Lâmpada muito forte que ilumina um ponto distante.");
+termPt("Impreciso", "imprecisos", "Pouco exatos.");
+termPt("Invulnerável", "invulnerável", "Que nada consegue ferir.");
+termPt("Irrealidade", "irrealidade", "Sensação de que nada em volta é real.");
+termPt("Lacuna", "lacunas na memória|lacuna na memória|uma lacuna", "Buraco na memória: um pedaço do tempo de que a pessoa não se lembra.");
+termPt("Leme", "no leme", "A peça que dirige o navio. Quem está no leme está no comando.");
+termPt("Lubrificado", "lubrificadas", "Com óleo, para deslizar sem atrito.");
+termPt("Massagem cardíaca", "massagem cardíaca", "Empurrar o centro do peito, forte e rápido, quando a pessoa não respira normalmente.");
+termPt("Meio-fio", "meio-fio", "A beirada da calçada, junto da rua.");
+termPt("Nebuloso", "Nebuloso", "Confuso, sem clareza.");
+termPt("Oco", "ocas", "Vazias por dentro. Uma voz oca soa como se viesse de dentro de um cano.");
+termPt("Panturrilha", "panturrilhas|panturrilha", "A batata da perna.");
+termPt("Pender", "pende", "Cair ou se inclinar para um lado.");
+termPt("Picotado", "picotados", "Cortados em pedacinhos.");
+termPt("Prontidão", "prontidão", "Estar pronto para agir.");
+termPt("Quicar", "quica", "Pular como uma bola.");
+termPt("Reboco", "reboco", "A massa que cobre os tijolos da parede.");
+termPt(
+  "Respiração superficial",
+  "respiração lenta, superficial|respiração superficial",
+  "Respiração em que entra pouco ar e o peito quase não se mexe."
+);
+termPt("Semicerrado", "semicerrados", "Meio fechados.");
+termPt("Sensato", "sensata", "Que faz sentido.");
+termPt("Serpentear", "serpenteiam", "Andar fazendo curvas, como uma cobra.");
+termPt("Surda", "pressão surda|dor de cabeça surda", "Fraca e constante, sem um ponto certo.");
+termPt("Suspenso", "é suspenso", "Deixar de ser tomado.");
+termPt("Torpor", "torpor", "Estado em que a pessoa quase não sente nem reage.");
+termPt("Traiçoeiro", "traiçoeiro", "Que engana: parece seguro, mas não é.");
+termPt("Treliça", "treliça", "Grade feita de tiras cruzadas.");
+termPt("Tremulação", "tremulações", "Luzes que tremem ou piscam.");
+termPt("Uniforme", "pesado e uniforme", "Igual em toda parte.");
+termPt("Vago", "fica vago", "Pouco claro.");
+termPt("Veios", "nos veios", "As linhas da madeira.");
+termPt("Vinco", "um vinco", "Marca que fica em um papel ou tecido dobrado.");
+termPt("Virilha", "virilha", "A dobra entre a coxa e a barriga.");
+termPt("Ângulo reto", "ângulo reto", "Formando um L, como o canto de uma folha de papel.");
+termPt("Silvestre", "cogumelos silvestres", "Que nascem sozinhos na natureza, sem ninguém plantar.");

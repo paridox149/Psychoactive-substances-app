@@ -82,7 +82,7 @@
 
 /* Emergency */
 .sheet-emg .sheet-h .h3{color:var(--danger)}
-.emg-c{display:grid;gap:1.15rem;grid-template-columns:minmax(0,1fr)}
+.emg-c{position:relative;display:grid;gap:1.15rem;grid-template-columns:minmax(0,1fr)}
 .call-p{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem} .call-w{flex:0 0 100%;font-size:.9rem;color:var(--t3);font-weight:600}
 .call{flex:1 1 auto;display:flex;align-items:center;gap:.6rem;min-height:max(3.1rem,var(--tap));padding:.3rem .9rem;border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--danger-line);color:var(--t1);text-decoration:none;line-height:1.2} @media (hover:hover){ .call:hover{box-shadow:inset 0 0 0 1.5px var(--danger)} } .call .ico{color:var(--danger)}
 .call strong{display:block;white-space:nowrap} .call small{font-size:.88rem;color:var(--t2)}

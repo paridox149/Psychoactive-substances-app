@@ -54,7 +54,7 @@ trips("caffeine", {
         },
         mood: {
           en: "A feeling of being ready. Boring work is suddenly bearable, and talking is fun. With the same amount, other people only get tense, like a string that has been tuned a little too high.",
-          pt: "Uma sensação de estar pronto para tudo. O trabalho chato de repente fica suportável, e conversar é gostoso. Com a mesma quantidade, outras pessoas só ficam tensas, como uma corda esticada um pouco demais."
+          pt: "Uma sensação de prontidão. O trabalho chato de repente fica suportável, e conversar é gostoso. Com a mesma quantidade, outras pessoas só ficam tensas, como uma corda esticada um pouco demais."
         },
         time: {
           en: "Thoughts come fast and in order, one hooks into the next. Interruptions are annoying. It makes nobody cleverer, it takes the brake of tiredness off.",
@@ -120,7 +120,7 @@ trips("caffeine", {
   notes: [
     {
       en: "There is no good and bad version here, because the course depends mostly on the dose and on habit. In people who never have caffeine, the second day described can already feel like the third.",
-      pt: "Aqui não há versão boa e ruim, porque o que acontece depende sobretudo da dose e do costume. Para quem nunca consome cafeína, o segundo dia descrito já pode parecer o terceiro."
+      pt: "Aqui não há versão boa e ruim, porque o desenrolar depende sobretudo da dose e do costume. Para quem nunca consome cafeína, o segundo dia descrito já pode parecer o terceiro."
     },
     {
       en: "Serious poisoning comes almost only from powder, tablets or several strong products together, and with those it can kill.",

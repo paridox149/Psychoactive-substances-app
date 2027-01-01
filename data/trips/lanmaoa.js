@@ -107,7 +107,7 @@ trips("lanmaoa", {
       parts: {
         eyes: {
           en: "In the first stage the person looks everywhere at once. Their eyes follow things that nobody else sees, over the ceiling, down the curtain, across their own chest. In the second stage the eyes are half closed and the pictures run on without a break, people and animals and places, and nothing from outside gets in between.",
-          pt: "Na primeira fase, a pessoa olha para todos os lados ao mesmo tempo. Os olhos seguem coisas que mais ninguém vê, pelo teto, cortina abaixo, pelo próprio peito. Na segunda fase os olhos estão meio fechados e as imagens correm sem pausa, gente e bichos e lugares, e nada de fora consegue entrar no meio."
+          pt: "Na primeira fase, a pessoa olha para todos os lados ao mesmo tempo. Os olhos seguem coisas que mais ninguém vê, pelo teto, cortina abaixo, pelo próprio peito. Na segunda fase os olhos estão semicerrados e as imagens correm sem pausa, gente e bichos e lugares, e nada de fora consegue entrar no meio."
         },
         body: {
           en: "First there is too much strength, then none. For hours the person runs to and fro, tugs at their clothes, hits at the small people and at anyone who holds them. Then the body gets heavy, the speech slurs, and they sink into a state that looks like sleep and is none. Meanwhile the stomach has lost so much water that the lips crack and the pulse is thin and fast.",
@@ -115,7 +115,7 @@ trips("lanmaoa", {
         },
         mood: {
           en: "There is no more “I know that this is not real”. The person does not know the day, does not recognize the apartment, and sometimes not the friend either. Anger and fear change places within seconds. Later, in the stupor, the face is empty, and only the lips and fingers move.",
-          pt: "Não existe mais o “eu sei que isto não é real”. A pessoa não sabe que dia é, não reconhece o apartamento e às vezes nem o amigo. Raiva e medo trocam de lugar em segundos. Mais tarde, quando ela já não reage, o rosto fica vazio, e só os lábios e os dedos se mexem."
+          pt: "Não existe mais o “eu sei que isto não é real”. A pessoa não sabe que dia é, não reconhece o apartamento e às vezes nem o amigo. Raiva e medo trocam de lugar em segundos. Mais tarde, no torpor, o rosto fica vazio, e só os lábios e os dedos se mexem."
         },
         time: {
           en: "One to five days in nearly all cases, and in a few it goes on for longer or comes back after it had seemed to be over. Large parts of it are missing afterwards.",

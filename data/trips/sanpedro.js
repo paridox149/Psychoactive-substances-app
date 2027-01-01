@@ -206,7 +206,7 @@ trips("sanpedro", {
         },
         time: {
           en: "Badly stretched. The strongest part lasts for hours and feels like a plateau without an edge. Thoughts are large and slow. It can be unclear whether something is a memory, a vision or the room.",
-          pt: "Muito esticado. A parte mais forte dura horas e parece um campo plano que não acaba. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
+          pt: "Muito esticado. A parte mais forte dura horas e parece um platô que não acaba. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
         }
       },
       good: [
@@ -272,7 +272,7 @@ trips("sanpedro", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Weak for days. Somebody who still feels afraid or unreal after that should see a doctor.",
-          pt: "Fraqueza por dias. Quem ainda sente medo ou acha que nada parece real depois disso deve procurar um médico."
+          pt: "Fraqueza por dias. Quem ainda sente medo ou uma sensação de irrealidade depois disso deve procurar um médico."
         }
       ]
     }

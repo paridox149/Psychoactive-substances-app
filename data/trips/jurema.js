@@ -13,7 +13,7 @@ trips("jurema", {
         },
         body: {
           en: "Nausea often comes before anything else, as a dull pressure under the ribs. After half an hour to an hour, warmth is added, and a slight heaviness, as if somebody had laid a second blanket over the first. The hands can be cold at the same time and tremble a little. If the person vomits, it is a matter of minutes, and the warmth is still there afterwards.",
-          pt: "O enjoo costuma vir antes de tudo, como uma pressão fraca e constante debaixo das costelas. Depois de meia hora a uma hora aparece também um calor, e um leve peso, como se alguém tivesse posto um segundo cobertor por cima do primeiro. As mãos podem estar frias ao mesmo tempo e tremer um pouco. Se a pessoa vomita, é coisa de minutos, e o calor continua ali depois."
+          pt: "O enjoo costuma vir antes de tudo, como uma pressão surda debaixo das costelas. Depois de meia hora a uma hora aparece também um calor, e um leve peso, como se alguém tivesse posto um segundo cobertor por cima do primeiro. As mãos podem estar frias ao mesmo tempo e tremer um pouco. Se a pessoa vomita, é coisa de minutos, e o calor continua ali depois."
         },
         colour: {
           en: "The colours in the room become a little deeper, like a wall that is still wet from painting. The red in the rug is redder, the lamplight more golden. Most notice it only when they compare.",

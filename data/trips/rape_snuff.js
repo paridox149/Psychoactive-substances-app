@@ -2,7 +2,7 @@
 trips("rape_snuff", {
   scene: {
     en: "Outside, in the evening. Some people sit in a circle around a small fire, and somebody hums a song. A person sits on a mat, with a bucket in front of them and a glass of water beside them. A sober friend sits next to them the whole time, says something now and then, and laughs.",
-    pt: "Ao ar livre, à noite. Algumas pessoas estão sentadas em círculo em volta de uma pequena fogueira, e alguém canta baixinho uma música. Uma pessoa está sentada em uma esteira, com um balde à frente e um copo de água ao lado. Um amigo sóbrio fica sentado junto dela o tempo todo, fala alguma coisa de vez em quando e ri."
+    pt: "Ao ar livre, à noite. Algumas pessoas estão sentadas em círculo em volta de uma pequena fogueira, e alguém cantarola uma música. Uma pessoa está sentada em uma esteira, com um balde à frente e um copo de água ao lado. Um amigo sóbrio fica sentado junto dela o tempo todo, fala alguma coisa de vez em quando e ri."
   },
   doses: [
     {
@@ -46,7 +46,7 @@ trips("rape_snuff", {
       parts: {
         eyes: {
           en: "For a while they stay shut, since the lids close by themselves against the burning. When they open, the fire has a wet halo of tears. The ground may sway a little.",
-          pt: "Por um tempo ficam fechados, porque as pálpebras se fecham sozinhas contra a queimação. Quando se abrem, a fogueira tem uma roda de luz molhada de lágrimas. O chão pode balançar um pouco."
+          pt: "Por um tempo ficam fechados, porque as pálpebras se fecham sozinhas contra a queimação. Quando se abrem, a fogueira tem uma auréola molhada de lágrimas. O chão pode balançar um pouco."
         },
         nose: {
           en: "It hits like a slap from the inside. The burning shoots from the nose up into the forehead and down into the throat, and bitter slime follows. There is sneezing, spitting and more snot than one head seems able to hold.",

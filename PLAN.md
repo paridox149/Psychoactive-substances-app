@@ -56,8 +56,8 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
   sources: on a phone 5 screens instead of 7 (median of all substances). Dangers, the emergency button and dangerous mixes are never folded.
   The full view stays the one a new reader sees. What must stay in sight: [notes/substance.md](notes/substance.md).
 - [ ] 13. **Read aloud (M).** In both languages, marking the line being read. Uses the device's own voice, nothing is sent anywhere.
-- [x] 14. **Plain words (M).** Done, for 230 terms in both languages and 505 uncommon ordinary words in Portuguese. A tap on one
-  gives a simple explanation, also in the trip texts. How it works: [notes/plain-words.md](notes/plain-words.md).
+- [x] 14. **Plain words (M).** Done, for 230 terms in both languages and 578 uncommon ordinary words in Portuguese. A tap on one
+  gives a simple explanation, also in the trip texts and in Emergency. How it works: [notes/plain-words.md](notes/plain-words.md).
 - [ ] 15. **VoiceOver test (S).** The site has never been used with a real screen reader. Write a 5-minute test for the owner to do on an
   iPhone, then fix what it shows.
 - [x] 17. **Search field on phones (S).** Done in 6.12: its text is at least 16px on phones and tablets, at every text size. iPhones already

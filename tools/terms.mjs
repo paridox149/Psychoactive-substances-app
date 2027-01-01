@@ -10,7 +10,7 @@ const args = process.argv.slice(2),
   TERMS = G.get("TERMS"),
   split = (list, lang) => G.get(`${JSON.stringify(list)}.map(t => splitTerms(t, "${lang}"))`);
 
-// Every text a reader can meet outside Emergency, with the place it comes from
+// Every text a reader can meet, with the place it comes from
 const texts = [],
   walk = (o, at) => {
     if (!o || typeof o !== "object") return;
@@ -23,6 +23,8 @@ const texts = [],
 G.get("SUBSTANCES").forEach(s => walk(s, s.id));
 for (const t of ["REAGENTS", "CHRONIC", "LASTING", "MEDS", "XTOL_GROUPS", "PROP_LABELS", "LASTING_REASON"]) walk(G.get(t), t);
 walk(G.get("TRIPS"), "trips");
+for (const id in G.get("TRIPS")) walk([G.get("TRIPS")[id].sources], "trips." + id);
+for (const t of ["GENERAL", "EMERGENCY", "ANY_CASE", "RECOVERY"]) walk(G.get(t), t);
 const UI = G.get("UI");
 for (const k in UI.en) if (typeof UI.en[k] === "string") texts.push(["UI." + k, UI.en[k], UI.pt[k]]);
 G.get(

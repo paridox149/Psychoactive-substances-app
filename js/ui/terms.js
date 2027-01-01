@@ -30,7 +30,7 @@ function marked(text, lang, seen, idle) {
         )
   );
 }
-// The card itself, once per page. It belongs to the page, so it scrolls along with its word. at: changes with the screen, which closes it.
+// The card itself, once per page or in the Emergency panel. It belongs to the page, so it scrolls along with its word. at: changes with the screen, which closes it.
 function TermCard({ lang, u, at }) {
   const [el, setEl] = useState(null),
     box = useRef(null),
@@ -52,10 +52,12 @@ function TermCard({ lang, u, at }) {
       lines = el.getClientRects(),
       first = lines[0],
       last = lines[lines.length - 1],
-      root = getComputedStyle(document.documentElement),
+      view = card.closest(".sheet-b"), // the Emergency panel scrolls by itself
+      root = getComputedStyle(view || document.documentElement),
+      high = view ? view.getBoundingClientRect() : { top: 0, bottom: window.innerHeight },
       gap = 8,
-      top = first.top - (parseFloat(root.scrollPaddingTop) || 0) - gap,
-      low = window.innerHeight - (parseFloat(root.scrollPaddingBottom) || 0) - last.bottom - gap,
+      top = first.top - high.top - (parseFloat(root.scrollPaddingTop) || 0) - gap,
+      low = high.bottom - (parseFloat(root.scrollPaddingBottom) || 0) - last.bottom - gap,
       below = low >= card.offsetHeight || low >= top,
       line = below ? last : first,
       wide = card.offsetWidth,
@@ -73,6 +75,7 @@ function TermCard({ lang, u, at }) {
       },
       // Tab goes on from the word, not from the end of the page.
       key = e => {
+        if (e.key === "Escape") e.stopPropagation(); // the Emergency panel stays open
         if (e.key === "Escape" || e.key === "Tab") shut(true);
       },
       // Inside a page that scrolls by itself (horizontal layout) the card would stay behind.

@@ -99,7 +99,7 @@ trips("lean", {
         },
         body: {
           en: "Two brakes are on at the same time. The codeine slows the breathing, and the promethazine keeps the person too deeply asleep to notice and turn over. The body hangs sideways over the arm of the chair like a coat. The skin is cool, the lips are turning grey or blue, and there may be vomit that the throat does not clear. The pulse can become very slow or stumble, and a seizure can follow.",
-          pt: "Dois freios estão puxados ao mesmo tempo. A codeína deixa a respiração lenta, e a prometazina mantém o sono fundo demais para a pessoa perceber e se virar. O corpo fica caído de lado sobre o braço da poltrona como um casaco. A pele está fria, os lábios vão ficando cinza ou azulados, e pode haver vômito que a garganta não limpa. O pulso pode ficar muito lento ou tropeçar, e pode vir uma convulsão."
+          pt: "Dois freios estão puxados ao mesmo tempo. A codeína deixa a respiração lenta, e a prometazina mantém o sono fundo demais para a pessoa perceber e se virar. O corpo pende de lado sobre o braço da poltrona como um casaco. A pele está fria, os lábios vão ficando cinza ou azulados, e pode haver vômito que a garganta não limpa. O pulso pode ficar muito lento ou tropeçar, e pode vir uma convulsão."
         },
         mood: {
           en: "None that could be reported. The last thing felt is being tired, and it seems a good idea to give in to it.",

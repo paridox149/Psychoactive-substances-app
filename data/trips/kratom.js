@@ -120,7 +120,7 @@ trips("kratom", {
         {
           at: { en: "If it goes wrong", pt: "Se der errado" },
           en: "No answer comes any more, the breaths are far apart or snoring, or the body cramps and jerks. This is rare with the leaf alone and more likely with extracts, alcohol or sedatives. The friend calls an ambulance at once and says what was taken. During a seizure they clear the space around, hold nothing down and put nothing in the mouth. If the breathing is failing, they give naloxone if there is any in the house, and rescue breaths.",
-          pt: "A resposta não vem mais, as respirações ficam distantes uma da outra ou com ronco, ou o corpo se contrai e se debate. É raro só com a folha e mais provável com extratos, álcool ou sedativos. O amigo chama uma ambulância na hora e diz o que foi tomado. Durante a convulsão, afasta os objetos em volta, não segura o corpo e não põe nada na boca. Se a respiração está falhando, ele aplica naloxona, se houver em casa, e faz ventilações de resgate."
+          pt: "A resposta não vem mais, as respirações ficam espaçadas ou com ronco, ou o corpo se contrai e se debate. É raro só com a folha e mais provável com extratos, álcool ou sedativos. O amigo chama uma ambulância na hora e diz o que foi tomado. Durante a convulsão, afasta os objetos em volta, não segura o corpo e não põe nada na boca. Se a respiração está falhando, ele aplica naloxona, se houver em casa, e faz ventilações de resgate."
         },
         {
           at: { en: "4 to 8 hours in", pt: "De 4 a 8 horas depois" },

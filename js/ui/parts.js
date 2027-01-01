@@ -254,7 +254,9 @@ function Clamp({ text, lang, u }) {
   );
 }
 // A list of sources: [{ref, url, desc}], desc is optional.
-function SourceList({ list, lang }) {
+// mark: the technical terms of the descriptions are marked, as in the trip texts.
+function SourceList({ list, lang, mark }) {
+  const seen = new Set();
   return h(
     "ul",
     { className: "srcs" },
@@ -269,7 +271,7 @@ function SourceList({ list, lang }) {
           s.ref.slice(0, at),
           h("span", { style: s.ref.length - at < 14 ? { whiteSpace: "nowrap" } : null }, s.ref.slice(at), h(Icon, { n: "out" }))
         ),
-        s.desc && h("p", null, s.desc[lang])
+        s.desc && h("p", null, mark ? marked(s.desc[lang], lang, seen) : s.desc[lang])
       );
     })
   );

@@ -17,7 +17,7 @@ trips("ghb", {
         },
         body: {
           en: "A warmth spreads from the belly to the fingertips, and the joints feel oiled. The sleeve of a pullover is suddenly pleasant to stroke. Somebody watching would say that the person has been drinking, only that there is no smell of it. The mouth is dry, and a few feel dizzy or slightly sick.",
-          pt: "Um calor se espalha da barriga até as pontas dos dedos, e as articulações parecem cheias de óleo. De repente é gostoso passar a mão na manga de um suéter. Quem olha diria que a pessoa bebeu, só que não há cheiro de bebida. A boca fica seca, e algumas pessoas sentem tontura ou um leve enjoo."
+          pt: "Um calor se espalha da barriga até as pontas dos dedos, e as articulações parecem lubrificadas. De repente é gostoso passar a mão na manga de um suéter. Quem olha diria que a pessoa bebeu, só que não há cheiro de bebida. A boca fica seca, e algumas pessoas sentem tontura ou um leve enjoo."
         },
         mood: {
           en: "Open, chatty, a little too trusting. The sentence “I’ve never told anybody this” comes early. Worries are turned down, not off. Attention is turned down too, and people lose track of what they have said and what they have taken. That is how accidents begin.",
@@ -25,7 +25,7 @@ trips("ghb", {
         },
         time: {
           en: "It is short. Within two or three hours it has run out, often quite plainly, without an echo.",
-          pt: "É curto. Em duas ou três horas acaba, muitas vezes sem chamar atenção, sem eco."
+          pt: "É curto. Em duas ou três horas acaba, muitas vezes sem alarde, sem eco."
         }
       },
       story: [
@@ -144,7 +144,7 @@ trips("ghb", {
     },
     {
       en: "After daily use, stopping can bring shaking, delirium and seizures within hours. That is a case for a hospital and an ambulance, not for willpower. GHB is also used to drug people. Anyone suddenly far too drunk needs company and medical help.",
-      pt: "Depois de uso diário, parar pode trazer tremores, confusão mental grave e convulsões em poucas horas. É caso de hospital e de ambulância, não de força de vontade. O GHB também é usado para drogar outras pessoas. Quem fica bêbado demais de repente precisa de companhia e de atendimento médico."
+      pt: "Depois de uso diário, parar pode trazer tremores, delirium e convulsões em poucas horas. É caso de hospital e de ambulância, não de força de vontade. O GHB também é usado para drogar outras pessoas. Quem fica bêbado demais de repente precisa de companhia e de atendimento médico."
     }
   ],
   sources: [

@@ -42,7 +42,7 @@ trips("diphenhydramine", {
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
           en: "The alarm sounds as if it came through a wall. The tongue sticks to the gums, and the first hour feels wrapped in felt. The person takes the bus instead of the car, and that is the right decision.",
-          pt: "O despertador parece tocar do outro lado de uma parede. A língua gruda na gengiva, e a primeira hora parece embrulhada em pano grosso. A pessoa vai de ônibus em vez de ir de carro, e é a decisão certa."
+          pt: "O despertador parece tocar do outro lado de uma parede. A língua gruda na gengiva, e a primeira hora parece embrulhada em feltro. A pessoa vai de ônibus em vez de ir de carro, e é a decisão certa."
         }
       ]
     },
@@ -50,7 +50,7 @@ trips("diphenhydramine", {
       parts: {
         eyes: {
           en: "Near things are blurred, as if somebody had breathed on a pair of glasses, and the ceiling lamp dazzles. At the edge of sight something scurries: a spider, perhaps, along the skirting board. When the person looks, there is the skirting board. The shadow beside the coat has the shape of somebody waiting.",
-          pt: "O que está perto fica embaçado, como se alguém tivesse soprado nos óculos, e a lâmpada do teto incomoda os olhos. No canto do olho alguma coisa corre: uma aranha, talvez, ao longo do rodapé. Quando a pessoa olha, só há o rodapé. A sombra ao lado do casaco tem a forma de alguém esperando."
+          pt: "O que está perto fica embaçado, como se alguém tivesse soprado nos óculos, e a lâmpada do teto ofusca. No canto do olho alguma coisa corre: uma aranha, talvez, ao longo do rodapé. Quando a pessoa olha, só há o rodapé. A sombra ao lado do casaco tem a forma de alguém esperando."
         },
         nose: {
           en: "The mouth is like blotting paper. A biscuit turns to dust in it, and swallowing makes a clicking sound. Water helps for half a minute.",
@@ -58,7 +58,7 @@ trips("diphenhydramine", {
         },
         body: {
           en: "Dead tired and unable to lie still: that is the worst of it. Deep in the calves something pulls and tickles that only movement eases, for three seconds. The heart beats fast and hard, up in the throat. In front of the toilet nothing comes, although the bladder is full.",
-          pt: "Morta de cansaço e sem conseguir ficar parada: isso é o pior. No fundo das batatas da perna, alguma coisa puxa e faz cócegas, e só passa com movimento, por três segundos. O coração bate rápido e forte, lá em cima na garganta. No banheiro não sai nada, embora a bexiga esteja cheia."
+          pt: "Morta de cansaço e sem conseguir ficar parada: isso é o pior. No fundo das panturrilhas, alguma coisa puxa e faz cócegas, e só passa com movimento, por três segundos. O coração bate rápido e forte, lá em cima na garganta. No banheiro não sai nada, embora a bexiga esteja cheia."
         },
         mood: {
           en: "Uneasy, irritable, somehow wrong. Almost nobody finds this pleasant. People who try it warn others against it.",
@@ -119,7 +119,7 @@ trips("diphenhydramine", {
         {
           at: { en: "2 to 4 hours in", pt: "De 2 a 4 horas depois" },
           en: "They push the glass of water across to the empty chair and ask the visitor how the operation went. Then they crawl over the floor in search of the cigarette they have dropped. There was never one. The friend is no longer laughing. He takes their wrist: the skin burns, and the pulse is too fast to count. He calls an ambulance, opens the window, takes off their sweater and cools them with damp cloths. In the middle of this they stiffen and begin to jerk. He keeps the floor clear, puts nothing in their mouth and turns them on their side afterwards. The ambulance crew has the heart monitor ready, because with this substance the rhythm can fail without any further warning.",
-          pt: "Ela empurra o copo de água até a cadeira vazia e pergunta à visita como foi a cirurgia. Depois engatinha pelo chão à procura do cigarro que deixou cair. Nunca houve cigarro. O amigo já não ri. Ele pega o pulso dela: a pele queima, e o coração bate rápido demais para contar. Ele chama uma ambulância, abre a janela, tira o agasalho dela e a refresca com panos úmidos. No meio disso o corpo dela fica duro e começa a se debater. Ele deixa o chão livre, não põe nada na boca dela e depois a vira de lado. A equipe da ambulância já vem com o monitor cardíaco, porque com esta substância o ritmo pode falhar sem nenhum outro aviso."
+          pt: "Ela empurra o copo de água até a cadeira vazia e pergunta à visita como foi a cirurgia. Depois engatinha pelo chão à procura do cigarro que deixou cair. Nunca houve cigarro. O amigo já não ri. Ele pega o pulso dela: a pele queima, e o coração bate rápido demais para contar. Ele chama uma ambulância, abre a janela, tira o agasalho dela e a refresca com panos úmidos. No meio disso o corpo dela enrijece e começa a se debater. Ele deixa o chão livre, não põe nada na boca dela e depois a vira de lado. A equipe da ambulância já vem com o monitor cardíaco, porque com esta substância o ritmo pode falhar sem nenhum outro aviso."
         },
         {
           at: { en: "Hospital, the next day", pt: "Hospital, no dia seguinte" },
@@ -140,7 +140,7 @@ trips("diphenhydramine", {
     },
     {
       en: "It is not a trip but a delirium. Nobody watches a show here. The person does not know that they are intoxicated, and there is no good version of it.",
-      pt: "Não é uma viagem, é uma confusão mental grave. Ninguém assiste a um espetáculo aqui. A pessoa não sabe que está intoxicada, e não existe uma versão boa disso."
+      pt: "Não é uma viagem, é um delirium. Ninguém assiste a um espetáculo aqui. A pessoa não sabe que está intoxicada, e não existe uma versão boa disso."
     },
     {
       en: "Someone who cannot urinate for hours and is in pain needs medical care the same day.",
@@ -185,7 +185,7 @@ trips("diphenhydramine", {
       url: "https://doi.org/10.1191/096032700671040438",
       desc: {
         en: "282 poisonings: from sleepiness to delirium, seizures and coma.",
-        pt: "282 intoxicações: da sonolência à confusão mental grave, às convulsões e ao coma."
+        pt: "282 intoxicações: da sonolência ao delirium, às convulsões e ao coma."
       }
     },
     {

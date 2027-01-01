@@ -9,7 +9,7 @@ trips("lsd", {
       parts: {
         move: {
           en: "The room stays as it is, with a slight shimmer. It lies on even surfaces such as the white wall and looks like the air above a toaster. A second glance, and it is gone. A hand that is waved quickly may leave a faint streak.",
-          pt: "A sala continua como é, com um leve tremor de luz. Ele aparece em superfícies lisas, como a parede branca, e lembra o ar quente acima de uma torradeira. Um segundo olhar, e ele sumiu. Uma mão balançada rápido pode deixar um rastro fraco."
+          pt: "A sala continua como é, com uma leve cintilação. Ela aparece em superfícies lisas, como a parede branca, e lembra o ar quente acima de uma torradeira. Um segundo olhar, e ele sumiu. Uma mão balançada rápido pode deixar um rastro fraco."
         },
         colour: {
           en: "A little clearer and crisper, like after cleaning a pair of glasses. The edges of the pattern in the rug stand out.",
@@ -58,7 +58,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "For a while it is light and funny. Then the friend says in passing that the person looks tired, and that one word gets stuck. What did they mean by that? The thought forks, and each branch forks again. A good quarter of an hour goes by before the person dares to ask. The friend shakes their head and laughs. It was nothing. The mood goes up again at once, a bit too fast, as in a lift.",
-          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se divide em dois, e cada parte se divide de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
+          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se bifurca, e cada parte se divide de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -116,7 +116,7 @@ trips("lsd", {
         },
         time: {
           en: "Thoughts branch like lightning. Everything is connected to everything, and every detail may be a sign. That can feel like finally understanding something, and ten minutes later like being caught in a spiral. Sentences start and lose their end. Every feeling is turned up. Time is unreliable, mostly much too slow. The sense of self gets soft at the edges. The whole thing lasts ten to twelve hours, longer than most people expect.",
-          pt: "Os pensamentos se dividem em galhos como um raio. Tudo está ligado a tudo, e cada detalhe pode ser um sinal. Isso pode dar a impressão de que finalmente se entendeu alguma coisa e, dez minutos depois, de que se está preso em uma espiral. As frases começam e perdem o fim. Todo sentimento está mais forte. O tempo não é confiável, em geral passa devagar demais. A sensação de ser “eu” fica mole nas bordas. Tudo isso dura de dez a doze horas, mais do que a maioria espera."
+          pt: "Os pensamentos se ramificam como um raio. Tudo está ligado a tudo, e cada detalhe pode ser um sinal. Isso pode dar a impressão de que finalmente se entendeu alguma coisa e, dez minutos depois, de que se está preso em uma espiral. As frases começam e perdem o fim. Todo sentimento está mais forte. O tempo não é confiável, em geral passa devagar demais. A sensação de ser “eu” fica mole nas bordas. Tudo isso dura de dez a doze horas, mais do que a maioria espera."
         }
       },
       good: [
@@ -182,7 +182,7 @@ trips("lsd", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Empty and ashamed without a reason. Some people still see trails or flicker for days or weeks. If it lasts, a doctor should look at it.",
-          pt: "Vazia e com vergonha sem motivo. Algumas pessoas ainda veem rastros ou luzes que piscam por dias ou semanas. Se isso continuar, um médico deve avaliar."
+          pt: "Vazia e com vergonha sem motivo. Algumas pessoas ainda veem rastros ou tremulações por dias ou semanas. Se isso continuar, um médico deve avaliar."
         }
       ]
     },
@@ -194,7 +194,7 @@ trips("lsd", {
         },
         colour: {
           en: "Glaring and in flux, with flashes that belong to no lamp.",
-          pt: "Fortes demais e sempre mudando, com clarões que não vêm de lâmpada nenhuma."
+          pt: "Berrantes e sempre mudando, com clarões que não vêm de lâmpada nenhuma."
         },
         pattern: {
           en: "The geometry is everywhere and has depth. It folds out of the wall into the room, and the person is in the middle of it.",

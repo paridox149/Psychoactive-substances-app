@@ -189,7 +189,7 @@ trips("pcp", {
         },
         body: {
           en: "Seen from outside there are three pictures, and one can turn into the next. The person is rigid like a board. Or they rage, with a strength that hurts themselves most of all. Or they lie there with open eyes and cannot be reached. In all of them heat can build up, until the skin is hot and the overworked muscles begin to break down. What leaks out of them can block the kidneys: the urine turns dark brown. Seizures can follow, and the breathing can become slow.",
-          pt: "Visto de fora, há três quadros, e um pode virar o outro. A pessoa fica rígida como uma tábua. Ou tem um ataque de raiva, com uma força que fere sobretudo ela mesma. Ou fica deitada de olhos abertos, e nada chega até ela. Em todos eles o calor pode se acumular, até a pele ficar quente e os músculos, exigidos demais, começarem a se desfazer. O que sai deles pode entupir os rins: a urina fica marrom-escura. Podem vir convulsões, e a respiração pode ficar lenta."
+          pt: "Visto de fora, há três quadros, e um pode virar o outro. A pessoa fica rígida como uma tábua. Ou se enfurece, com uma força que fere sobretudo ela mesma. Ou fica deitada de olhos abertos, e nada chega até ela. Em todos eles o calor pode se acumular, até a pele ficar quente e os músculos, exigidos demais, começarem a se desfazer. O que sai deles pode entupir os rins: a urina fica marrom-escura. Podem vir convulsões, e a respiração pode ficar lenta."
         },
         time: {
           en: "There is no good version of this dose. It is a severe psychosis or a coma, and the confusion can last for days.",
@@ -277,7 +277,7 @@ trips("pcp", {
       url: "https://erowid.org/chemicals/pcp/pcp_effects.shtml",
       desc: {
         en: "A list of effects with times, not a study: numbness, jerking eyes, disconnected thoughts, the feeling of being invulnerable",
-        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos pulos, pensamentos desconexos, a sensação de que nada pode atingir a pessoa"
+        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos pulos, pensamentos desconexos, a sensação de ser invulnerável"
       }
     }
   ]
