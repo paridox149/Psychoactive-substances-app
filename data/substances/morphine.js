@@ -39,7 +39,7 @@ substance({
       range: "15–30mg (oral)",
       fx: {
         en: "Strong pain relief with warmth, calm and clear sedation. Worries seem far away and attention drifts into daydreams. Movements and reactions are slow, and breathing becomes lighter without the person noticing.",
-        pt: "Alívio forte da dor, com calor, calma e sedação clara. As preocupações parecem distantes e a atenção se perde em devaneios. Movimentos e reações ficam lentos, e a respiração fica mais fraca sem que a pessoa perceba."
+        pt: "Alívio forte da dor, com calor, calma e sedação clara. As preocupações parecem distantes e a atenção se perde em pensamentos soltos. Movimentos e reações ficam lentos, e a respiração fica mais fraca sem que a pessoa perceba."
       },
       m: [0, 0, 0, 1, 3, 3, 4, 3, 1, 1, 2, 0, 0, 4, 2, 1, 3, 3, 2, 4, 1]
     },

@@ -37,7 +37,7 @@ substance({
       range: "HBW ~1–3 seeds",
       fx: {
         en: "A sleepy, dreamy calm with heavy eyelids and a mild lift in mood. Edges soften, daydreams turn vivid and most people want to lie down. It resembles a sedated reverie more than a classic trip, and a queasy stomach usually comes with it.",
-        pt: "Uma calma sonolenta e sonhadora, com pálpebras pesadas e leve melhora do humor. Os contornos se suavizam, os devaneios ficam vívidos e a maioria quer se deitar. Lembra mais um devaneio sedado do que uma viagem clássica, e o estômago enjoado costuma vir junto."
+        pt: "Uma calma sonolenta e sonhadora, com pálpebras pesadas e leve melhora do humor. Os contornos ficam suaves, a imaginação fica viva e a maioria quer se deitar. Parece mais sonhar acordado, com sono, do que uma viagem clássica, e o estômago enjoado costuma vir junto."
       },
       m: [2, 1, 1, 2, 2, 4, 3, 3, 2, 0, 2, 1, 0, 3, 3, 3, 3, 2, 3, 2, 2]
     },

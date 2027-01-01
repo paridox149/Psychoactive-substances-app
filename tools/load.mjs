@@ -5,7 +5,7 @@ import vm from "vm";
 
 export function load(dir) {
   const html = fs.readFileSync(path.join(dir, "index.html"), "utf8"),
-    files = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]);
+    files = [...html.matchAll(/<(?:script[^>]*\ssrc|link rel="trips" href)="([^"]+)"/g)].map(m => m[1]);
   const noop = () => {},
     el = () => ({
       style: { setProperty: noop },

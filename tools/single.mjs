@@ -17,7 +17,8 @@ html = html.replace(
   /[ \t]*<link rel="stylesheet" href="([^"]+)">\n?/g,
   (m, f) => `<style>/* ${f} */\n${read(f).replace(/<\/(style)/gi, "<\\/$1")}</style>\n`
 );
-html = html.replace(/[ \t]*<script defer src="([^"]+)"><\/script>\n?/g, (m, f) => (later.push(f), "")); // these wait for the page, so they go to its end
+// These wait for the page, so they go to its end; so do the trips, which otherwise wait for their button.
+html = html.replace(/[ \t]*<(?:script defer src|link rel="trips" href)="([^"]+)">(?:<\/script>)?\n?/g, (m, f) => (later.push(f), ""));
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, f) => `<script>/* ${f} */\n${code(f)}</script>`);
 html = html.replace("</body>", () => later.map(f => `<script>/* ${f} */\n${code(f)}</script>\n`).join("") + "</body>");
 // The picture in the browser's tab comes along; what only the home screen needs does not.

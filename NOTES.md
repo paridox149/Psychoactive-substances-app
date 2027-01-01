@@ -45,6 +45,7 @@ it points back here.
 | panels, settings, essentials, enlarged drawing | `js/ui/panels.js` |
 | the page of one substance | `js/ui/explore.js` |
 | "My medicines": the warnings at the top of every substance page, with the sources of its one sentence of advice | `Medicines` in `js/ui/explore.js`; the panel to choose them: `"meds"` in `js/ui/app.js` |
+| "What the trip would look like": the texts of one substance; the button that loads them | `data/trips/<id>.js`; `js/ui/trips.js` |
 | the short view: which sections fold, and what of them stays | `fold()` in `js/ui/app.js`; `folded` in `js/ui/explore.js` |
 | the other tabs | `js/ui/compare.js`, `mix.js`, `durations.js`, `emergency.js` |
 | what the app does when the reader chooses something, the keyboard, and how the parts are put together | `js/ui/app.js` |
@@ -93,6 +94,7 @@ This file is the part every change needs. The rest is in `notes/`, one subject p
 | Subject | File | Read it |
 | --- | --- | --- |
 | A substance | [notes/substance.md](notes/substance.md) | before adding or editing the entry of a substance |
+| What the trip would look like | [notes/trips.md](notes/trips.md) | before writing or changing the text that describes a trip |
 | The search | [notes/search.md](notes/search.md) | before changing the search, or when it reads something wrongly |
 | Technical terms in plain words | [notes/plain-words.md](notes/plain-words.md) | before adding or changing the explanation of a term, or where terms are marked |
 | The opening | [notes/opening.md](notes/opening.md) | before changing the opening animation |

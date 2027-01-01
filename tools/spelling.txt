@@ -1,6 +1,11 @@
 # Right words that the dictionaries of tools/spelling.mjs lack, in both languages, one per line. Look a word up before adding it.
+Davy
+Humphry
+Paraíba
+Quincey
 adderall
 aergic
+agário
 alikes
 alvarius
 ambien
@@ -12,6 +17,7 @@ antimuscarínicos
 argyreia
 asiatica
 autoexperimentação
+autoexperimentos
 ayahuasca
 baby
 banisteriopsis
@@ -21,6 +27,7 @@ benzos
 black
 branca
 bromazolam
+brownies
 brugmansia
 bufo
 bwiti
@@ -42,15 +49,18 @@ colestática
 colestático
 contin
 crampy
+crocância
 cubensis
 daime
 deliriantes
 dentinger
+desrosqueada
 dextromethorphan
 dimethoxyphenethylamine
 dimethyltryptamine
 dimetiltriptamina
 dimetoxifenetilamina
+dirty
 dissociatives
 divinorum
 dock
@@ -113,6 +123,7 @@ hole
 hostilis
 houston
 hppd
+hydromorphone
 hyponatraemia
 hyponatremia
 iboga
@@ -149,6 +160,7 @@ loops
 lophophora
 lung
 macropsia
+mareação
 matcha
 mdma
 mdma's
@@ -241,6 +253,7 @@ sapo
 scaline
 scalines
 sceletium
+screw
 sedesdem
 semisynthetic
 serotonergics
@@ -258,6 +271,7 @@ snri
 speciosa
 speed
 spice
+sprite
 stilnox
 stramonium
 strassman
@@ -283,6 +297,7 @@ tropânico
 tropânicos
 tryptamine
 tryptamines
+tuim
 tusi
 tylenol
 tyramine

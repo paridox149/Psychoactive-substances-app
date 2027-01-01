@@ -73,7 +73,7 @@
 @media (hover:hover){ .sos:hover{box-shadow:inset 0 0 0 1.5px var(--danger)} }
 .sos span{flex:1} .chev-r .ico{width:1.1rem;height:1.1rem;transition:transform .25s var(--spring)} @media (hover:hover){ .sos:hover .chev-r .ico{transform:translateX(.2rem)} }
 .chev{flex:none;transition:transform .36s var(--soft)} .chev .ico{width:1.15rem;height:1.15rem}
-.is-open>.fold-b .chev,.is-open>.sx-b .chev,.is-open>.lvg-b .chev,.is-open>.link .chev,.is-open>.rules-b .chev{transform:rotate(180deg)}
+.is-open>.fold-b .chev,.is-open>.sx-b .chev,.is-open>.lvg-b .chev,.is-open>.link .chev,.is-open>.rules-b .chev,.is-open>.btn-t .chev{transform:rotate(180deg)}
 .fold{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .38s var(--ease),opacity .25s,visibility 0s .38s}
 .is-open>.fold{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
 .fold>div{overflow:hidden;min-height:0}
@@ -133,6 +133,13 @@
 .micro{margin-top:.85rem;padding:.8rem .95rem;border-radius:var(--r2);background:var(--s2);border:1px solid var(--line)}
 .micro-h{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;margin-bottom:.3rem;font-weight:700} .micro-r{font-weight:400}
 .micro-h .tag{background:var(--s3);color:var(--t2)} .micro .note{color:var(--t2)}
+
+/* What the trip would look like */
+.trip{margin-top:.85rem} .trip .btn-t .ico{width:1.15rem;height:1.15rem;flex:none}
+.trip-in{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;margin-top:.85rem;padding:1.1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trip-l{display:grid;gap:.85rem;margin-top:.5rem} .trip-in .h3+.read{margin-top:.3rem} .trip-in .seg{margin:.6rem 0 .9rem;max-width:26rem}
+.trip-n{display:grid;gap:.6rem;margin-top:.5rem;padding-left:1.1rem}
+.trip-s{padding:0 1rem .4rem}
 
 /* Risk */
 .risks{display:grid;gap:1.05rem;margin-top:1.1rem}

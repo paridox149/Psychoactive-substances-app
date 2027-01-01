@@ -1,5 +1,5 @@
 // Contrast of every text on every substance page, in both themes, by axe-core.   node tools/contrast.mjs [page] [width] [height]
-import { launch, phone, PREF, MINE, target, axeSource } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target, axeSource, openTrip } from "./lib.mjs";
 const file = target(process.argv[2]),
   W = +(process.argv[3] || 390),
   H = +(process.argv[4] || 844),
@@ -25,6 +25,7 @@ for (const theme of ["dark", "light"]) {
       document.querySelectorAll("#sec-fx .seg-btn")[2].click();
     });
     await page.waitForTimeout(40);
+    await openTrip(page);
     const r = await page.evaluate(async () => {
       const r = await axe.run(".app", { runOnly: ["color-contrast"] });
       return [

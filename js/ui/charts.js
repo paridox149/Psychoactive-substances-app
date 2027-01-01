@@ -49,8 +49,8 @@ function curveThrough(p) {
   };
 }
 function axisTicks(max, most) {
-  const steps = [0.25, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 180, 240, 360, 480, 720, 1440];
-  const s = steps.find(x => max / x <= most) || 1440;
+  const steps = [0.25, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 180, 240, 360, 480, 720, 1440, 2880];
+  const s = steps.find(x => max / x <= most) || 2880;
   const out = [];
   for (let v = 0; v <= max + 1e-6; v += s) out.push(v);
   return out;

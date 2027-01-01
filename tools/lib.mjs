@@ -152,6 +152,19 @@ export async function other(name, { w = 390, h = 844, dpr = 2, file, prefs, mobi
   return { b, ctx, page };
 }
 
+// Opens "What the trip would look like" with its sources, where the page has it.
+export const openTrip = page =>
+  page.evaluate(async () => {
+    const b = document.querySelector('.trip .btn-t[aria-expanded="false"]'),
+      wait = ms => new Promise(f => setTimeout(f, ms));
+    if (!b) return false;
+    b.click();
+    for (let i = 0; i < 100 && !document.querySelector(".trip-l"); i++) await wait(20);
+    document.querySelector(".trip .fold-b").click();
+    await wait(80);
+    return true;
+  });
+
 // Counts passes and failures; end() prints the result and sets the exit code, which run.mjs reads.
 export function counter() {
   let pass = 0,

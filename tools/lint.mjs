@@ -1,7 +1,7 @@
 // Walks every substance and every mode and looks for what is wider than the screen, cut text, labels outside their box and buttons too low
 // for a finger.
 //   node tools/lint.mjs [page] ['[{"w":390,"lang":"pt","size":2,"lay":"v","theme":"dark","mobile":true}]']
-import { launch, phone, PREF, MINE, target } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target, openTrip } from "./lib.mjs";
 const CASES = [
   { w: 320, lang: "pt", size: 2 },
   { w: 390, lang: "en", size: 2 },
@@ -127,6 +127,7 @@ for (const c of cases) {
     add(await page.evaluate(check), n);
     for (const d of [1, 2]) await page.evaluate(d => document.querySelectorAll("#sec-fx .seg-btn")[d].click(), d);
     add(await page.evaluate(check), n + " high");
+    if (await openTrip(page)) add(await page.evaluate(check), n + " trip");
     await page.evaluate(() => {
       document.querySelectorAll("#sec-fx .seg-btn")[0].click();
       document.querySelectorAll(".sq-step")[1].click();
