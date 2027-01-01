@@ -1,5 +1,5 @@
 // Accessibility rules (WCAG 2.2 AA and good practice) on every screen, by axe-core.   node tools/axe.mjs [page]
-import { launch, phone, PREF, MINE, target, axeSource } from "./lib.mjs";
+import { launch, phone, PREF, MINE, target, axeSource, openTrip } from "./lib.mjs";
 const file = target(process.argv[2]),
   src = axeSource();
 const b = await launch();
@@ -42,6 +42,13 @@ for (const c of [
   await page.waitForTimeout(200);
   await run("short");
   await page.evaluate(() => document.querySelectorAll(".view .seg-btn")[1].click());
+  await page.evaluate(() => {
+    ReactDOM.flushSync(() => document.querySelector(".pick")?.click()); // a wide screen has its list beside the page
+    document.querySelector('.item[data-id="psilocybin"]').click();
+  });
+  await page.waitForTimeout(200);
+  if (!(await openTrip(page))) throw new Error("the button for the trip is missing");
+  await run("trip");
   const tab = async i => {
     await page.evaluate(
       ([i, m]) => (m ? document.querySelectorAll(".tabs .tab") : document.querySelectorAll(".top .seg-btn"))[i].click(),

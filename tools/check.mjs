@@ -95,6 +95,36 @@ if (S) {
       if (!new RegExp(`vec4 ${level}\\(vec2 \\w+\\)`).test(code)) bad.push(`js/backgrounds/${id}.js has no picture ${level}()`);
   }
   if (alive.length && plain.length) console.log("without a living background, so with a still glow: " + plain.join(", "));
+  // What the trip would look like: a substance of the guide, a text for each of its doses, everything in both languages, named sources
+  const both = (v, at) => {
+    if (v && typeof v === "object" && ("en" in v || "pt" in v)) {
+      for (const l of ["en", "pt"]) if (typeof v[l] !== "string" || !v[l].trim()) bad.push(`${at} has no text in ${l}`);
+      if (/\d\s?(?:mg|µg|g|ml)\b/i.test(v.en + " " + v.pt)) bad.push(`${at} names an amount: doses belong to data/substances/`);
+    }
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) both(x, at + "." + k);
+  };
+  const TRIPS = S.get("TRIPS"),
+    [PARTS, WAYS] = S.get("[TRIP_PARTS, TRIP_WAYS]");
+  for (const f of present.filter(f => f.startsWith("data/trips/"))) {
+    const id = path.basename(f, ".js"),
+      d = TRIPS[id],
+      s = S.get("SUBSTANCES").find(s => s.id === id);
+    if (!d || !s) {
+      bad.push(`${f} holds no texts for a substance with the id ${id}`);
+      continue;
+    }
+    if (d.doses.length !== s.doses.length) bad.push(`${f} has ${d.doses.length} doses, the substance ${s.doses.length}`);
+    d.doses.forEach((x, i) => {
+      const parts = Object.keys(x.parts),
+        ways = Object.keys(x).filter(k => k !== "parts");
+      if (!parts.length || parts.some(k => !PARTS.includes(k))) bad.push(`${f}: dose ${i} has an unknown part among ${parts}`);
+      if (ways.join() !== "story" && ways.join() !== WAYS.join()) bad.push(`${f}: dose ${i} needs story, or ${WAYS}, not ${ways}`);
+      for (const k of ways) if (!x[k].length || x[k].some(y => !y.at)) bad.push(`${f}: dose ${i}, ${k}: every step needs its time`);
+    });
+    if (!d.scene || !d.notes.length || !d.sources.length) bad.push(`${f} lacks the scene, the notes or the sources`);
+    for (const x of d.sources) if (!/^https:\/\//.test(x.url) || !x.ref) bad.push(`${f}: a source without name or address`);
+    both(d, f);
+  }
   // Shared links and their picture lead to the same address, and the picture is there
   const site = S.get("SITE");
   if (!picture.startsWith(site) || !fs.existsSync(path.join(dir, picture.slice(site.length))))

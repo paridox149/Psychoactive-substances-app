@@ -49,7 +49,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 
 | Command | What it does |
 | --- | --- |
-| `node tools/run.mjs` | the quick round: check, changes, search, terms, code, spelling, sideways, behave, behave2, keys, plain, short, meds, share, site, places, offline |
+| `node tools/run.mjs` | the quick round: check, changes, search, terms, code, spelling, sideways, behave, behave2, keys, plain, short, meds, trips, share, site, places, offline |
 | `node tools/run.mjs full` | also lint, collide, axe, contrast, backdrop, webkit, firefox, opening |
 | `node tools/run.mjs outside` | sources and tripsit |
 | `node tools/run.mjs lint,axe` | only the ones named |
@@ -66,6 +66,7 @@ engine and Firefox `npx playwright install webkit firefox`. Where Playwright can
 | plain | a tap on a technical term opens its explanation beside it, inside the screen, and what closes it; every term of two whole pages |
 | short | the short view keeps every danger of every substance in sight, in both languages, and what it folds opens and says the same as the full view |
 | meds | every substance page begins with the verdict on each of the reader's medicines, the same as in Mix, the worst first; choosing, removing, undoing, and what is stored |
+| trips | "What the trip would look like": the button only where a text exists, the text loaded only when it is pressed, every dose and version complete in both languages, and a message when the file does not arrive |
 | share | a shared link opens the same substance, mix or comparison; one that is not whole is refused; the address stays clean, nothing is stored, nobody is said to have taken it; copying where there is no Share menu |
 | site | a missing or broken file is named, and one more substance needs one file and one line |
 | places | the emergency numbers of each country, for every substance, in both languages |

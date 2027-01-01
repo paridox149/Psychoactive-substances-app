@@ -167,7 +167,8 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
   useEffect(() => {
     prev.current = dose;
   }, [dose]);
-  const box = useSmoothHeight(sub.id + dose + lang, sub.id + lang),
+  const trip = useTrip(sub.id),
+    box = useSmoothHeight(sub.id + dose + lang + (trip.open && trip.way + trip.load), sub.id + lang),
     d = sub.doses[dose],
     lv = String(dose + 1);
   const here = sub.se.filter(s => s.l.indexOf(lv) >= 0),
@@ -202,6 +203,7 @@ const Effects = React.memo(function Effects({ sub, lang, u, dose, setDose, detai
             h("p", { className: "fx-r" }, h("b", null, rangeText(d.range, lang)), unit && h("small", null, unit))
           ),
           h("p", { className: "read read-1" }, t(d.fx[lang])),
+          tripHas(sub.id) && h(Trip, { sub, dose, trip, lang, u }),
           haz.length > 0 &&
             h(
               "div",
