@@ -1,4 +1,6 @@
 # Right words that the dictionaries of tools/spelling.mjs lack, in both languages, one per line. Look a word up before adding it.
+Davy
+Humphry
 adderall
 aergic
 alikes
