@@ -17,11 +17,11 @@ trips("heroin", {
         },
         body: {
           en: "The warmth comes in waves and runs out into arms and legs, like the first minute in a hot bath. The skin flushes. Then everything gets heavy, and lifting a hand is a decision. Hunger is gone. For many first-time users the stomach drowns out the rest: they sit with a grey face over a bucket and vomit, more than once.",
-          pt: "O calor vem em ondas e corre para os braços e as pernas, como no primeiro minuto em um banho quente. A pele fica corada. Depois tudo pesa, e levantar a mão vira uma decisão. A fome some. Para muita gente que usa pela primeira vez, o estômago abafa o resto: a pessoa fica pálida diante de um balde e vomita, mais de uma vez."
+          pt: "O calor vem em ondas e corre para os braços e as pernas, como no primeiro minuto em um banho quente. A pele fica avermelhada. Depois tudo pesa, e levantar a mão vira uma decisão. A fome some. Para muita gente que usa pela primeira vez, o estômago esconde o resto: a pessoa fica pálida diante de um balde e vomita, mais de uma vez."
         },
         mood: {
           en: "Relief. The worry is still known, but it has lost its sting, like news from a country far away. Nothing is missing, and nobody is needed either. The person answers kindly and briefly and does not ask anything back.",
-          pt: "Alívio. A pessoa ainda sabe qual é a preocupação, mas ela perdeu o ferrão, como notícia de um país distante. Nada falta, e também não se precisa de ninguém. A pessoa responde com gentileza, em poucas palavras, e não pergunta nada de volta."
+          pt: "Alívio. A pessoa ainda sabe qual é a preocupação, mas ela perdeu a força, como notícia de um país distante. Nada falta, e também não se precisa de ninguém. A pessoa responde com gentileza, em poucas palavras, e não pergunta nada de volta."
         },
         time: {
           en: "Attention drifts off in the middle of a thought and does not miss the end of it. Two hours go by in the armchair, and afterwards there is little to tell.",
@@ -50,7 +50,7 @@ trips("heroin", {
       parts: {
         eyes: {
           en: "Pinpoint pupils under lids that keep falling shut. Nothing in the room moves, and no patterns appear. The television is only a patch of light, and the eyes rest on it without following anything.",
-          pt: "Pupilas de ponta de alfinete embaixo de pálpebras que se fecham a toda hora. Nada se mexe na sala, e não surgem padrões. A televisão é só uma mancha de luz em que os olhos pousam sem acompanhar nada."
+          pt: "Pupilas de ponta de alfinete embaixo de pálpebras que se fecham a toda hora. Nada se mexe na sala, e não surgem padrões. A televisão é só uma mancha de luz em que os olhos param sem acompanhar nada."
         },
         closed: {
           en: "Behind the lids small waking dreams begin: a conversation, a street, a room. They break off as soon as the head falls.",
@@ -87,7 +87,7 @@ trips("heroin", {
         {
           at: { en: "The next day, and after some weeks", pt: "O dia seguinte, e depois de algumas semanas" },
           en: "One evening leaves a dry mouth and a hard belly. With daily use the picture turns round within weeks. Without it come aching bones, sweating, diarrhoea, sleepless nights. With it nothing good comes any more, only an end to that. “Not really getting high, just staying not sick,” said one user about the opioid tablets she took before heroin.",
-          pt: "Uma noite deixa a boca seca e a barriga presa. Com o uso diário, o quadro se inverte em semanas. Sem a droga vêm dor nos ossos, suor, diarreia, noites sem dormir. Com ela já não vem nada de bom, só o fim disso. “Nem ficava chapada, só não passava mal”, disse uma usuária sobre os comprimidos opioides que tomava antes da heroína."
+          pt: "Uma noite deixa a boca seca e a barriga presa. Com o uso diário, tudo se inverte em semanas. Sem a droga vêm dor nos ossos, suor, diarreia, noites sem dormir. Com ela já não vem nada de bom, só o fim disso. “Nem ficava chapada, só não passava mal”, disse uma usuária sobre os comprimidos opioides que tomava antes da heroína."
         }
       ]
     },
@@ -99,7 +99,7 @@ trips("heroin", {
         },
         sound: {
           en: "This is what gives it away. A deep, wet snoring, with a gurgle in it like a straw at the bottom of a glass. Then a pause. Then one more breath. In the pauses the television can be heard.",
-          pt: "É o som que entrega. Um ronco fundo e molhado, com um barulho de líquido, como um canudo no fundo de um copo. Depois uma pausa. Depois mais uma respiração. Nas pausas, dá para ouvir a televisão."
+          pt: "É o som que entrega. Um ronco fundo e molhado, com um gorgolejo, como um canudo no fundo de um copo. Depois uma pausa. Depois mais uma respiração. Nas pausas, dá para ouvir a televisão."
         },
         body: {
           en: "For the person it is over within moments: one heavy wave, and the light goes out. They do not notice that the air is running out, and so they cannot call for help. For the friend the body is the message. The arm falls back when it is lifted, the hand is cool and damp, and the chest rises rarely or not at all.",
@@ -141,7 +141,7 @@ trips("heroin", {
   notes: [
     {
       en: "No answer to shouting and to a hard rub on the breastbone, snoring or gurgling, blue or grey lips: call an ambulance, give naloxone, breathe for the person. Anyone who cannot give breaths presses hard and fast on the middle of the chest. Nobody sleeps off an overdose.",
-      pt: "Sem resposta a gritos nem a uma esfregada forte no osso do peito, ronco ou barulho de líquido na garganta, lábios azulados ou cinza: chame uma ambulância, aplique naloxona, faça a respiração pela pessoa. Quem não consegue soprar comprime forte e rápido o centro do peito. Overdose não passa dormindo."
+      pt: "Sem resposta a gritos nem a uma esfregada forte no osso do peito, ronco ou gorgolejo, lábios azulados ou cinza: chame uma ambulância, aplique naloxona, faça a respiração pela pessoa. Quem não consegue soprar comprime forte e rápido o centro do peito. Overdose não passa dormindo."
     },
     {
       en: "The same amount is not the same evening. After a break of days, after detox, prison or hospital, the body has lost its tolerance, and what used to be normal can kill. Alcohol, benzodiazepines and other sedatives make it far more likely that the breathing stops.",

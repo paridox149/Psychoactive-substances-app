@@ -13,7 +13,7 @@ trips("psilocybin", {
         },
         colour: {
           en: "Fuller, like a photo with the colour turned up a little. The red of the rug is a deeper red, and the light of the lamp looks warmer. Edges are crisp, and small things stand out: single threads of the rug, the grain of the wooden table.",
-          pt: "Mais intensas, como uma foto com a cor um pouco reforçada. O vermelho do tapete é um vermelho mais profundo, e a luz do abajur parece mais quente. Os contornos ficam nítidos, e coisas pequenas se destacam: cada fio do tapete, os veios da mesa de madeira."
+          pt: "Mais intensas, como uma foto com a cor um pouco reforçada. O vermelho do tapete é um vermelho mais profundo, e a luz do abajur parece mais quente. Os contornos ficam nítidos, e coisas pequenas se destacam: cada fio do tapete, as linhas da mesa de madeira."
         },
         closed: {
           en: "Mostly dark, but livelier than usual. Dim dots, lines or a weak grid can form and fade before they become a picture. Daydreams are more vivid, a little like the moments before falling asleep. It can also simply stay dark.",
@@ -75,7 +75,7 @@ trips("psilocybin", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "Nothing beautiful happens. A line in the rug twitches at the edge of sight, and each time the eyes jump there to check, it lies still. That is irritating, not pretty. Every feeling is turned up, and today the feeling is worry: about the stomach, about it getting stronger, about what the friend just laughed at. Music is too much and gets turned off. This is unease and low mood, not terror, and it can still be put into words.",
-          pt: "Nada de bonito acontece. Uma linha do tapete se mexe no canto do olho, e cada vez que o olhar pula para conferir, ela está parada. Isso irrita, não encanta. Todo sentimento está amplificado, e hoje o sentimento é preocupação: com o estômago, com a possibilidade de ficar mais forte, com o motivo da risada do amigo. A música incomoda e é desligada. É desconforto e desânimo, não terror, e ainda dá para pôr em palavras."
+          pt: "Nada de bonito acontece. Uma linha do tapete se mexe no canto do olho, e cada vez que o olhar pula para conferir, ela está parada. Isso irrita, não encanta. Todo sentimento está maior, e hoje o sentimento é preocupação: com o estômago, com a possibilidade de ficar mais forte, com o motivo da risada do amigo. A música incomoda e é desligada. É desconforto e desânimo, não terror, e ainda dá para pôr em palavras."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -88,7 +88,7 @@ trips("psilocybin", {
       parts: {
         move: {
           en: "Things that stand still begin to move, and the rug shows it best. Its pattern rises and sinks in a slow, even rhythm, like a chest that breathes: it swells towards the eyes and sinks back again. In another place it flows. The lines run on like a slow river, always the same way, although the rug never gets anywhere. Where two colours meet, they can run into each other like wet paint. The white wall bulges softly and goes back. All this grows while the eyes rest on one spot. When they jump away and come back, it starts again from the beginning.",
-          pt: "Coisas paradas começam a se mexer, e o tapete é o melhor exemplo. A estampa sobe e desce em um ritmo lento e regular, como um peito que respira: ela se estufa na direção dos olhos e depois afunda de novo. Em outro ponto, ela flui. As linhas correm como um rio lento, sempre para o mesmo lado, embora o tapete nunca saia do lugar. Onde duas cores se encontram, uma pode escorrer para dentro da outra, como tinta fresca. A parede branca se estufa de leve e volta. Tudo isso cresce enquanto o olhar descansa em um ponto. Quando o olhar sai e volta, recomeça do início."
+          pt: "Coisas paradas começam a se mexer, e o tapete é o melhor exemplo. A estampa sobe e desce em um ritmo lento e regular, como um peito que respira: ela incha na direção dos olhos e depois afunda de novo. Em outro ponto, ela flui. As linhas correm como um rio lento, sempre para o mesmo lado, embora o tapete nunca saia do lugar. Onde duas cores se encontram, uma pode escorrer para dentro da outra, como tinta fresca. A parede branca incha de leve e volta. Tudo isso cresce enquanto o olhar descansa em um ponto. Quando o olhar sai e volta, recomeça do início."
         },
         colour: {
           en: "Strong and bright, as if lit from inside. Colours do not stay what they are: the red of the rug slides to orange, then to violet and back, and there is no moment at which it changes. Now and then there is a small flash of light with no lamp behind it.",
@@ -104,7 +104,7 @@ trips("psilocybin", {
         },
         closed: {
           en: "Stronger than with the eyes open. It begins with simple figures: grids, honeycombs, cobwebs, spirals, tunnels. They take on colour and depth, turn like the picture in a kaleidoscope, and fold into new ones before the old ones are finished. They open from the middle outwards, now slowly, now in a rush. Sometimes they turn into something: a face, an animal, a landscape. Nobody decides what comes next.",
-          pt: "Mais forte do que de olhos abertos. Começa com figuras simples: grades, favos, teias, espirais, túneis. Elas ganham cor e profundidade, giram como a imagem de um caleidoscópio e se dobram em outras antes que as antigas terminem. Abrem-se do centro para fora, ora devagar, ora em disparada. Às vezes viram alguma coisa: um rosto, um animal, uma paisagem. Ninguém decide o que vem depois."
+          pt: "Mais forte do que de olhos abertos. Começa com figuras simples: grades, favos, teias, espirais, túneis. Elas ganham cor e profundidade, giram como a imagem de um caleidoscópio e se dobram em outras antes que as antigas terminem. Abrem-se do centro para fora, uma hora devagar, outra hora a toda velocidade. Às vezes viram alguma coisa: um rosto, um animal, uma paisagem. Ninguém decide o que vem depois."
         },
         sound: {
           en: "Sound and sight connect. The patterns twitch with every beat, and the rhythm of the music becomes the rhythm in which things move. One song can lead from joy to tears. Everyday noise changes too: the hum of the fridge gets a second, higher tone, or becomes so insistent that somebody has to close the kitchen door.",
@@ -221,12 +221,12 @@ trips("psilocybin", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The rise is steep. There is nausea, often vomiting, and a trembling that runs through the whole body. Before the hour is over, the rug has lost its edges.",
-          pt: "A subida é íngreme. Há enjoo, muitas vezes vômito, e um tremor que percorre o corpo todo. Antes de completar uma hora, o tapete já perdeu as bordas."
+          pt: "O efeito sobe muito rápido. Há enjoo, muitas vezes vômito, e um tremor que percorre o corpo todo. Antes de completar uma hora, o tapete já perdeu as bordas."
         },
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "Rug, wall and lamp have run into one moving sheet of colour. Behind it a space opens, with arches and halls that build themselves out of patterns and glide past. The friend’s laugh becomes a ripple that goes through all of it. Then the one who was watching is gone too. For a moment it feels exactly like dying, and then that is all right: there is colour, music and a very large calm. An old memory plays as if it were happening now. The glass of water stands next to a hand, and neither of them belongs to anyone. From outside, someone lies under a blanket, cries, smiles and hardly answers. This person could not find the door or notice a danger, so the friend stays the whole time.",
-          pt: "Tapete, parede e abajur se fundiram em um só manto de cor em movimento. Atrás dele se abre um espaço, com arcos e salões que se constroem a partir dos padrões e passam deslizando. A risada do amigo vira uma onda que atravessa tudo. Então quem estava olhando também some. Por um momento, a sensação é exatamente a de morrer, e depois está tudo bem: há cor, música e uma calma muito grande. Uma lembrança antiga se passa como se fosse agora. O copo de água está ao lado de uma mão, e nenhum dos dois é de ninguém. De fora, alguém está deitado sob um cobertor, chora, sorri e quase não responde. Essa pessoa não acharia a porta nem perceberia um perigo, por isso o amigo fica o tempo todo."
+          pt: "Tapete, parede e abajur se fundiram em um só pano de cor em movimento. Atrás dele se abre um espaço, com arcos e salões que se constroem a partir dos padrões e passam deslizando. A risada do amigo vira uma onda que atravessa tudo. Então quem estava olhando também some. Por um momento, a sensação é exatamente a de morrer, e depois está tudo bem: há cor, música e uma calma muito grande. Uma lembrança antiga se passa como se fosse agora. O copo de água está ao lado de uma mão, e nenhum dos dois é de ninguém. De fora, alguém está deitado embaixo de um cobertor, chora, sorri e quase não responde. Essa pessoa não acharia a porta nem perceberia um perigo, por isso o amigo fica o tempo todo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -248,7 +248,7 @@ trips("psilocybin", {
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "At first it is vast and light: colours without objects, clear and glowing, and a feeling of belonging to all of it. The friend’s laugh turns into a place. Then comes the point at which the self is supposed to disappear, and something refuses. The patterns speed up and pull, like a whirlpool. For a time without length there is only the certainty of dying. A hand holds on to the friend’s sleeve. A loss from years ago returns with full force, and the crying comes from deep down. Then the fear lets go by itself, it becomes quiet and wide, and later it all begins again.",
-          pt: "No começo é imenso e leve: cores sem objetos, claras e luminosas, e a sensação de fazer parte de tudo. A risada do amigo vira um lugar. Então chega o ponto em que o eu deveria desaparecer, e algo se recusa. Os padrões aceleram e puxam, como um redemoinho. Por um tempo sem medida, só existe a certeza de morrer. Uma mão se agarra à manga do amigo. Uma perda de anos atrás volta com toda a força, e o choro vem lá do fundo. Depois o medo se solta sozinho, tudo fica quieto e amplo, e mais tarde começa de novo."
+          pt: "No começo é imenso e leve: cores sem objetos, claras e luminosas, e a sensação de fazer parte de tudo. A risada do amigo vira um lugar. Então chega o ponto em que o eu deveria desaparecer, e algo se recusa. Os padrões aceleram e puxam, como um redemoinho. Por um tempo sem medida, só existe a certeza de morrer. Uma mão se agarra à manga do amigo. Uma perda de anos atrás volta com toda a força, e o choro vem lá do fundo. Depois o medo se solta sozinho, tudo fica quieto e espaçoso, e mais tarde começa de novo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -258,7 +258,7 @@ trips("psilocybin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Terrible and meaningful end up in the same sentence. The body is worn out, and a headache the next day is common.",
-          pt: "Terrível e significativo acabam na mesma frase. O corpo está esgotado, e dor de cabeça no dia seguinte é comum."
+          pt: "Terrível e importante acabam na mesma frase. O corpo está esgotado, e dor de cabeça no dia seguinte é comum."
         }
       ],
       bad: [

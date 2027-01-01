@@ -33,7 +33,7 @@ trips("spice", {
         {
           at: { en: "Strongest part, 10 to 30 minutes in", pt: "Parte mais forte, de 10 a 30 minutos depois" },
           en: "The shoulders drop, the sofa is soft, and for a quarter of an hour it is a dense, drowsy high. On the screen a man falls into a pool and the person giggles, later than the friend. The music of the film seems to run straight through the head. They notice how hard their heart is working, put a hand on it and wait. It gets no worse. This is the packet on a mild day. The next one with the same name can be many times stronger, and nothing on it says so.",
-          pt: "Os ombros caem, o sofá é macio, e por quinze minutos é um barato denso e sonolento. Na tela, um homem cai na piscina e a pessoa dá uma risadinha, mais tarde que o amigo. A música do filme parece atravessar a cabeça. Ela percebe como o coração está trabalhando, põe a mão no peito e espera. Não piora. Este é o pacote em um dia fraco. O próximo com o mesmo nome pode ser muitas vezes mais forte, e nada nele avisa."
+          pt: "Os ombros caem, o sofá é macio, e por quinze minutos é um barato pesado e sonolento. Na tela, um homem cai na piscina e a pessoa dá uma risadinha, mais tarde que o amigo. A música do filme parece atravessar a cabeça. Ela percebe como o coração está trabalhando, põe a mão no peito e espera. Não piora. Este é o pacote em um dia fraco. O próximo com o mesmo nome pode ser muitas vezes mais forte, e nada nele avisa."
         },
         {
           at: { en: "After about 2 hours", pt: "Depois de umas 2 horas" },
@@ -163,7 +163,7 @@ trips("spice", {
         },
         body: {
           en: "It is no longer a feeling but a failure. The body goes limp and falls, or it stiffens and jerks in a seizure, even in people who never had one before. The heart races wildly or beats much too slowly. Vomit runs without being swallowed or spat out.",
-          pt: "Já não é uma sensação, é uma falha. O corpo amolece e cai, ou fica duro e se debate em uma convulsão, mesmo em quem nunca teve uma. O coração dispara sem controle ou bate devagar demais. O vômito escorre sem ser engolido nem cuspido."
+          pt: "Já não é uma sensação, é uma falha. O corpo amolece e cai, ou enrijece e se debate em uma convulsão, mesmo em quem nunca teve uma. O coração dispara sem controle ou bate devagar demais. O vômito escorre sem ser engolido nem cuspido."
         },
         mood: {
           en: "If the person is awake, then mostly in terror. They may hit out at whoever wants to help, because to them it is not help that is coming towards them.",
@@ -178,7 +178,7 @@ trips("spice", {
         {
           at: { en: "First minutes", pt: "Primeiros minutos" },
           en: "There is no first wave to get used to. The person breathes out, puts the lighter on the table, misses the table, and tips slowly to one side. The friend thinks it is a joke about the film and laughs. Then they see the face.",
-          pt: "Não há primeira onda para se acostumar. A pessoa solta o ar, vai pôr o isqueiro na mesa, erra a mesa e tomba devagar para o lado. O amigo acha que é uma brincadeira com o filme e ri. Então vê o rosto."
+          pt: "Não há primeira onda para se acostumar. A pessoa solta o ar, vai pôr o isqueiro na mesa, erra a mesa e cai devagar para o lado. O amigo acha que é uma brincadeira com o filme e ri. Então vê o rosto."
         },
         {
           at: { en: "Strongest part, 10 to 30 minutes in", pt: "Parte mais forte, de 10 a 30 minutos depois" },

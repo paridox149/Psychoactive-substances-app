@@ -21,7 +21,7 @@ trips("ketamine", {
         },
         body: {
           en: "Numbness begins at the edges, in the fingertips, the lips and the feet, like the cheek after an injection at the dentist. The hand on the blanket can be moved, but it feels the wool as if through a thick glove. Pain fades. The body is light and seems to hover a little above the cushions. Anyone who stands up finds the floor springy, like a mattress, and has to hold on to the table. The heart beats faster, and the stomach can turn, above all when moving.",
-          pt: "A dormência começa pelas pontas, nos dedos, nos lábios e nos pés, como a bochecha depois da anestesia no dentista. A mão no cobertor ainda se mexe, mas sente a lã como através de uma luva grossa. A dor diminui. O corpo fica leve e parece flutuar um pouco acima das almofadas. Quem se levanta encontra um chão que cede, como um colchão, e precisa se apoiar na mesa. O coração bate mais rápido, e o estômago pode embrulhar, sobretudo com movimento."
+          pt: "A dormência começa pelas pontas, nos dedos, nos lábios e nos pés, como a bochecha depois da anestesia no dentista. A mão no cobertor ainda se mexe, mas sente a lã como através de uma luva grossa. A dor diminui. O corpo fica leve e parece flutuar um pouco acima das almofadas. Quem se levanta encontra um chão que afunda, como um colchão, e precisa se apoiar na mesa. O coração bate mais rápido, e o estômago pode embrulhar, sobretudo com movimento."
         },
         time: {
           en: "Thinking turns dreamy and slow, a little like being drunk but with a clearer head in the middle of it. Worries are still there, only further away, as if they were in the next room. Talking works, although words come out slowly or slightly slurred.",
@@ -59,7 +59,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 1.5 hours in", pt: "Parte mais forte, de 45 minutos a 1h30 depois" },
           en: "As long as the person lies still, it is like floating on an air mattress. They want to say something about it, and in the middle of the sentence the end is missing. The friend waits, then laughs in a friendly way. The laugh comes from far off, and for a moment the person feels alone behind a pane of glass. They get up to fetch water. The floor gives way like foam, the door frame is not quite where the shoulder expected it, and then the stomach turns. Back on the sofa, with eyes on one point of the wall, it is pleasant again.",
-          pt: "Enquanto a pessoa fica parada, é como boiar em um colchão de ar. Ela quer dizer alguma coisa sobre isso, e no meio da frase falta o fim. O amigo espera, depois ri de um jeito simpático. A risada vem de longe, e por um momento a pessoa se sente sozinha atrás de um vidro. Ela se levanta para buscar água. O chão cede como espuma, o batente da porta não está bem onde o ombro esperava, e então o estômago embrulha. De volta ao sofá, com os olhos em um ponto da parede, fica agradável de novo."
+          pt: "Enquanto a pessoa fica parada, é como boiar em um colchão de ar. Ela quer dizer alguma coisa sobre isso, e no meio da frase falta o fim. O amigo espera, depois ri de um jeito simpático. A risada vem de longe, e por um momento a pessoa se sente sozinha atrás de um vidro. Ela se levanta para buscar água. O chão cede como espuma, a moldura da porta não está bem onde o ombro esperava, e então o estômago embrulha. De volta ao sofá, com os olhos em um ponto da parede, fica agradável de novo."
         },
         {
           at: { en: "Coming down, 2 to 4 hours in", pt: "Descida, de 2 a 4 horas depois" },
@@ -81,7 +81,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 1.5 hours in", pt: "Parte mais forte, de 45 minutos a 1h30 depois" },
           en: "The room sways even when the head lies still. Closing the eyes makes it turn. The music sounds like a slowed-down tape, and the friend’s words come as if through a wall. The person vomits into the sink, holding on to the edge with hands that do not feel the edge. This is not fear but a drunken misery: dizzy, slow and cut off. They wish somebody would switch the feeling back on.",
-          pt: "A sala balança mesmo com a cabeça parada. Fechar os olhos faz tudo girar. A música parece uma fita em rotação lenta, e as palavras do amigo chegam como através de uma parede. A pessoa vomita na pia, segurando na borda com mãos que não sentem a borda. Não é medo, e sim um mal-estar de bêbado: tontura, lentidão e isolamento. Ela queria que alguém ligasse a sensibilidade de novo."
+          pt: "A sala balança mesmo com a cabeça parada. Fechar os olhos faz tudo girar. A música parece uma fita em velocidade lenta, e as palavras do amigo chegam como através de uma parede. A pessoa vomita na pia, segurando na borda com mãos que não sentem a borda. Não é medo, e sim um mal-estar de bêbado: tontura, lentidão e isolamento. Ela queria que alguém ligasse a sensibilidade de novo."
         },
         {
           at: { en: "Coming down, 2 to 4 hours in", pt: "Descida, de 2 a 4 horas depois" },
@@ -111,7 +111,7 @@ trips("ketamine", {
         },
         sound: {
           en: "A ticking heater turns into a drum. The hum of a lawnmower outside or of the fridge swells until it seems to fill the whole room. Some hear a buzzing, crackling or rushing that is not there. Voices are slow, far away and hard to put in order.",
-          pt: "O estalo de um aquecedor vira um tambor. O zumbido da geladeira, ou de um cortador de grama lá fora, cresce até parecer encher a sala inteira. Alguns ouvem um zunido, estalos ou um chiado que não existem. As vozes são lentas, distantes e difíceis de pôr em ordem."
+          pt: "O estalo de um aquecedor vira um tambor. O zumbido da geladeira, ou de um cortador de grama lá fora, cresce até parecer encher a sala inteira. Alguns ouvem um zumbido, estalos ou um chiado que não existem. As vozes são lentas, distantes e difíceis de pôr em ordem."
         },
         body: {
           en: "The hand on the blanket looks like somebody else’s hand, or like one made of rubber. The person wants to lift it, and nothing happens, or it goes up by itself a little later. The body sinks away, as on an air mattress that loses its air in one place. Near the upper end of this dose it does not obey at all for minutes at a time. Then the person looks asleep and hears every word. Nausea is common, and vomiting is a danger for somebody who cannot turn over.",
@@ -197,7 +197,7 @@ trips("ketamine", {
         },
         closed: {
           en: "People call this the K-hole. What they describe are often great empty spaces: a black hall without walls, a grey plain, a shaft into which they fall without landing, a tunnel with a light at the end. Some of these worlds are almost black and white. Some people go through them at great speed, others hang there without moving.",
-          pt: "As pessoas chamam isso de K-hole, o buraco da cetamina. O que descrevem são muitas vezes grandes espaços vazios: um salão preto sem paredes, uma planície cinzenta, um poço em que se cai sem chegar ao fundo, um túnel com uma luz no fim. Alguns desses mundos são quase em preto e branco. Umas pessoas passam por eles em alta velocidade, outras ficam paradas, suspensas."
+          pt: "As pessoas chamam isso de K-hole, o buraco da cetamina. O que descrevem são muitas vezes grandes espaços vazios: um salão preto sem paredes, uma planície cinzenta, um poço em que se cai sem chegar ao fundo, um túnel com uma luz no fim. Alguns desses mundos são quase em preto e branco. Umas pessoas passam por eles em alta velocidade, outras ficam paradas, flutuando."
         },
         sound: {
           en: "At the beginning there is often a buzzing, ringing or whistling that gets louder. Then the sounds of the room are far above, like voices on a shore heard from under water, and then there are none.",
@@ -205,7 +205,7 @@ trips("ketamine", {
         },
         body: {
           en: "There is no hand, no weight, no breathing that could be felt, and no pain. The body lies there and breathes without its owner. It cannot move, may not be able to swallow or cough up what rises in the throat, and would not wake from a burn. The eyes may stay open, jerk from side to side and water, without seeing anything.",
-          pt: "Não há mão, nem peso, nem respiração que se possa sentir, nem dor. O corpo está deitado ali e respira sem o dono. Não consegue se mexer, pode não conseguir engolir nem tossir o que sobe pela garganta e não acordaria com uma queimadura. Os olhos podem ficar abertos, se mexer aos solavancos de um lado para o outro e lacrimejar, sem ver nada."
+          pt: "Não há mão, nem peso, nem respiração que se possa sentir, nem dor. O corpo está deitado ali e respira sem o dono. Não consegue se mexer, pode não conseguir engolir nem tossir o que sobe pela garganta e não acordaria com uma queimadura. Os olhos podem ficar abertos, se mexer aos pulos de um lado para o outro e lacrimejar, sem ver nada."
         },
         mood: {
           en: "It can be the greatest calm of a life or the greatest terror, and sometimes both in one night. Reports of it are so much like those of people who came close to death that researchers have compared the two word by word.",
@@ -225,7 +225,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 2 hours in", pt: "Parte mais forte, de 45 minutos a 2 horas depois" },
           en: "Everything that has weight stays behind: first the body, then the worries, then the name. What is left glides through a darkness that is not dark but soft, like the inside of an eyelid in the sun. Far below lies a tiny sofa with a tiny person on it, and that is fine. Then there is not even a viewer, just stillness, as wide as the sky. On the sofa somebody lies with an empty face and open eyes, does not react to their name and does not pull the arm back when it is touched. However peaceful it may be inside, from outside this is an emergency: a person who cannot be woken. The friend has laid them on their side, calls an ambulance and watches the breath without a break.",
-          pt: "Tudo o que tem peso fica para trás: primeiro o corpo, depois as preocupações, depois o nome. O que sobra desliza por uma escuridão que não é escura, e sim macia, como o lado de dentro de uma pálpebra ao sol. Bem lá embaixo há um sofá minúsculo com uma pessoa minúscula, e está tudo bem. Depois não há nem quem olhe, só calma e silêncio, do tamanho do céu. No sofá, alguém está deitado com o rosto vazio e os olhos abertos, não reage ao próprio nome e não recolhe o braço quando é tocado. Por mais tranquilo que seja por dentro, visto de fora isso é uma emergência: uma pessoa que não acorda. O amigo a deitou de lado, chama uma ambulância e observa a respiração sem parar."
+          pt: "Tudo o que tem peso fica para trás: primeiro o corpo, depois as preocupações, depois o nome. O que sobra desliza por uma escuridão que não é escura, e sim macia, como o lado de dentro de uma pálpebra ao sol. Bem lá embaixo há um sofá minúsculo com uma pessoa minúscula, e está tudo bem. Depois não há nem quem olhe, só quietude, do tamanho do céu. No sofá, alguém está deitado com o rosto vazio e os olhos abertos, não reage ao próprio nome e não recolhe o braço quando é tocado. Por mais tranquilo que seja por dentro, visto de fora isso é uma emergência: uma pessoa que não acorda. O amigo a deitou de lado, chama uma ambulância e observa a respiração sem parar."
         },
         {
           at: { en: "Coming down, 2 to 5 hours in", pt: "Descida, de 2 a 5 horas depois" },
@@ -264,12 +264,12 @@ trips("ketamine", {
         {
           at: { en: "First half hour", pt: "Primeira meia hora" },
           en: "It goes wrong at once. The thought “too much” is the last one that gets finished.",
-          pt: "Dá errado logo de saída. O pensamento “foi demais” é o último que chega ao fim."
+          pt: "Dá errado logo no começo. O pensamento “foi demais” é o último que chega ao fim."
         },
         {
           at: { en: "Strongest part, 45 minutes to 2 hours in", pt: "Parte mais forte, de 45 minutos a 2 horas depois" },
           en: "Blackness, and the person is alone in it, without a body and without a way out. They run like a hamster in a wheel, and nothing gets nearer. Everyone they know has never existed. They are dead, and this is what comes after, for ever. None of this can be seen. On the sofa lies somebody who seems to sleep deeply. Then this body vomits without waking up. The friend rolls it onto its side at once and clears the mouth. The breathing stays slow and gurgling, the lips look bluish, and there is no answer. The friend calls an ambulance, does what the voice on the phone says and does not leave the sofa until help comes.",
-          pt: "Escuridão, e a pessoa está sozinha nela, sem corpo e sem saída. Ela corre como um hamster na roda, e nada chega mais perto. Todos os que ela conhece nunca existiram. Ela morreu, e isto é o que vem depois, para sempre. Nada disso se vê. No sofá está alguém que parece dormir profundamente. Então esse corpo vomita sem acordar. O amigo o vira de lado na hora e limpa a boca. A respiração continua lenta e com um barulho de líquido na garganta, os lábios estão azulados, e não há resposta. O amigo chama uma ambulância, faz o que a voz ao telefone diz e não sai do lado do sofá até a ajuda chegar."
+          pt: "Escuridão, e a pessoa está sozinha nela, sem corpo e sem saída. Ela corre como um hamster na roda, e nada chega mais perto. Todos os que ela conhece nunca existiram. Ela morreu, e isto é o que vem depois, para sempre. Nada disso se vê. No sofá está alguém que parece dormir profundamente. Então esse corpo vomita sem acordar. O amigo o vira de lado na hora e limpa a boca. A respiração continua lenta e com um gorgolejo, os lábios estão azulados, e não há resposta. O amigo chama uma ambulância, faz o que a voz ao telefone diz e não sai do lado do sofá até a ajuda chegar."
         },
         {
           at: { en: "Coming down, 2 to 5 hours in", pt: "Descida, de 2 a 5 horas depois" },
@@ -279,7 +279,7 @@ trips("ketamine", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Alive, sick, with gaps. The fear of not getting back can return in dreams.",
-          pt: "Viva, enjoada, com falhas de memória. O medo de não conseguir voltar pode reaparecer nos sonhos."
+          pt: "Viva, enjoada, com lacunas na memória. O medo de não conseguir voltar pode reaparecer nos sonhos."
         }
       ]
     }

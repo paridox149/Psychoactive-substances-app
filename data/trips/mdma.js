@@ -54,7 +54,7 @@ trips("mdma", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The wave arrives together with a slight nausea and cold hands. The person leans on the door frame and breathes until it has settled.",
-          pt: "A onda chega junto com um leve enjoo e mãos frias. A pessoa se encosta no batente da porta e respira até passar."
+          pt: "A onda chega junto com um leve enjoo e mãos frias. A pessoa se encosta na moldura da porta e respira até passar."
         },
         {
           at: { en: "Strongest part, 1.5 to 2.5 hours in", pt: "Parte mais forte, de 1h30 a 2h30 depois" },
@@ -99,7 +99,7 @@ trips("mdma", {
       parts: {
         move: {
           en: "The room stands still. It is the eyes that do not. In short bouts they flicker from side to side, far too fast to control, and then everything jitters: the letters on a phone jump, a face has two outlines, a lamp draws little strokes. Then it stops, and a while later it starts again. Reading or threading a key into a lock is impossible as long as it lasts.",
-          pt: "A sala está parada. Quem não para são os olhos. Em surtos curtos, eles tremem de um lado para o outro, rápido demais para controlar, e então tudo trepida: as letras do celular pulam, um rosto tem dois contornos, uma lâmpada desenha risquinhos. Depois para, e daqui a pouco recomeça. Ler ou enfiar uma chave na fechadura é impossível enquanto dura."
+          pt: "A sala está parada. Quem não para são os olhos. Em surtos curtos, eles tremem de um lado para o outro, rápido demais para controlar, e então tudo balança: as letras do celular pulam, um rosto tem dois contornos, uma lâmpada desenha risquinhos. Depois para, e daqui a pouco recomeça. Ler ou enfiar uma chave na fechadura é impossível enquanto dura."
         },
         colour: {
           en: "Stronger, with more detail. In a study, people found colours more intense, and flat pictures seemed to have depth, so that a poster on the wall can look like a window. Patterns that grow or walls that breathe do not usually belong to it.",
@@ -107,7 +107,7 @@ trips("mdma", {
         },
         sound: {
           en: "The person is no longer listening to the music, they are standing in it. When it builds up and breaks, the rush from the beginning can come back for a few seconds, up the spine and over the scalp. Voices are good to hear, whatever they are saying.",
-          pt: "A pessoa já não escuta a música, está dentro dela. Quando ela cresce e explode, a onda do começo pode voltar por alguns segundos, subindo pela espinha até o couro cabeludo. As vozes são boas de ouvir, não importa o que digam."
+          pt: "A pessoa já não escuta a música, está dentro dela. Quando ela cresce e explode, a onda do começo pode voltar por alguns segundos, subindo pela coluna até o couro cabeludo. As vozes são boas de ouvir, não importa o que digam."
         },
         body: {
           en: "It starts with a rush. Heat shoots from the stomach to the top of the head, the knees go soft, and for some minutes many people feel sick. After that the skin is the best part. Cloth, hair or somebody’s hand feels like warm velvet, and a slow stroke along the forearm is enough to make a person close their eyes. Behind this the body works as in hard exercise, for hours: the heart races, sweat runs, and the jaw grinds on the inside of the cheek. Heat and thirst are there, but the message does not arrive. Someone can be soaked and far too hot and feel wonderful. Too much water is a danger as well, because the drug makes the body hold on to it.",
@@ -115,7 +115,7 @@ trips("mdma", {
         },
         mood: {
           en: "It is love without an address. The friend is loved, and so are the people on the sofa, the neighbour who complains about the noise and the person themselves. There is a constant wish to hug, to thank and to explain. Everybody seems trustworthy, and that is the catch, because it includes those who should not be trusted. What was said at three in the morning can look different on Monday.",
-          pt: "É amor sem endereço. O amigo é amado, e também as pessoas no sofá, o vizinho que reclama do barulho e a própria pessoa. Há uma vontade constante de abraçar, agradecer e explicar. Todos parecem confiáveis, e aí está a armadilha, porque isso inclui quem não merece confiança. O que foi dito às três da manhã pode parecer diferente na segunda-feira."
+          pt: "É amor por todo mundo ao mesmo tempo. O amigo é amado, e também as pessoas no sofá, o vizinho que reclama do barulho e a própria pessoa. Há uma vontade constante de abraçar, agradecer e explicar. Todos parecem confiáveis, e aí está a armadilha, porque isso inclui quem não merece confiança. O que foi dito às três da manhã pode parecer diferente na segunda-feira."
         },
         time: {
           en: "Two hours feel like one song. Thoughts are warm, quick and a bit simple, and a plan that needs more than one step gets lost. The person knows what they took. What is missing is the voice that says “that is enough for now”.",
@@ -136,7 +136,7 @@ trips("mdma", {
         {
           at: { en: "Coming down, 3 to 5 hours in", pt: "Descida, de 3 a 5 horas depois" },
           en: "It runs out like warm water from a bathtub. The crowd is a crowd again, the light is hard, and there is a sadness that it is over.",
-          pt: "Vai embora como água morna de uma banheira. A multidão volta a ser multidão, a luz incomoda, e fica uma tristeza porque acabou."
+          pt: "Escoa como água morna de uma banheira. A multidão volta a ser multidão, a luz incomoda, e fica uma tristeza porque acabou."
         },
         {
           at: { en: "The next days", pt: "Os dias seguintes" },
@@ -185,7 +185,7 @@ trips("mdma", {
         {
           at: { en: "The next days", pt: "Os dias seguintes" },
           en: "Exhausted, sad and frightened. This course is rare, but it happens to healthy people, more often to women.",
-          pt: "Exausta, triste e assustada. Esse desfecho é raro, mas acontece com gente saudável, e com mais frequência com mulheres."
+          pt: "Exausta, triste e assustada. Esse final é raro, mas acontece com gente saudável, e com mais frequência com mulheres."
         }
       ]
     },
@@ -205,11 +205,11 @@ trips("mdma", {
         },
         body: {
           en: "The velvet is gone or lies far below. What is felt is the strain: the heart at a gallop, a jaw like a vice, trembling legs, nausea and sometimes vomiting. The body heats up from the inside, as with the engine running and the car standing still, and the person does not feel it as heat, only as restlessness. That is the danger of this dose. Very hot skin, confusion, stiff or jerking muscles or a collapse are not part of a trip. They are an emergency and need an ambulance.",
-          pt: "O veludo sumiu ou está lá no fundo. O que se sente é o esforço: o coração a galope, a mandíbula como um torno, as pernas trêmulas, enjoo e às vezes vômito. O corpo esquenta por dentro, como um carro parado com o motor ligado, e a pessoa não sente isso como calor, só como inquietação. Esse é o perigo desta dose. Pele muito quente, confusão, músculos rígidos ou com espasmos ou um colapso não fazem parte da viagem. São uma emergência e precisam de uma ambulância."
+          pt: "O veludo sumiu ou está lá no fundo. O que se sente é o esforço: o coração disparado, a mandíbula apertada como um alicate, as pernas trêmulas, enjoo e às vezes vômito. O corpo esquenta por dentro, como um carro parado com o motor ligado, e a pessoa não sente isso como calor, só como inquietação. Esse é o perigo desta dose. Pele muito quente, confusão, músculos rígidos ou com espasmos ou um colapso não fazem parte da viagem. São uma emergência e precisam de uma ambulância."
         },
         mood: {
           en: "More of it does not bring more love. The warmth of the smaller doses turns into haste. The person still wants to hold on to people, but the sentences come out in pieces, and a wrong look from someone is enough to tip it into fear or anger.",
-          pt: "Mais droga não traz mais amor. O calor das doses menores vira pressa. A pessoa ainda quer se agarrar aos outros, mas as frases saem aos pedaços, e um olhar atravessado basta para aquilo virar medo ou raiva."
+          pt: "Mais droga não traz mais amor. O calor das doses menores vira pressa. A pessoa ainda quer se agarrar aos outros, mas as frases saem aos pedaços, e um olhar feio basta para aquilo virar medo ou raiva."
         },
         time: {
           en: "Thoughts start and do not finish. The person walks to the kitchen and stands there, and does not know why, or looks for the friend who is next to them. Whether it is too hot, too much or time to stop is something they can no longer judge for themselves.",
@@ -247,7 +247,7 @@ trips("mdma", {
         {
           at: { en: "Strongest part, 1.5 to 2.5 hours in", pt: "Parte mais forte, de 1h30 a 2h30 depois" },
           en: "The person hugs everyone in reach and then suddenly has to get out from between all those bodies. On the way, the door frame shakes in front of their eyes and they walk into it. In the kitchen they talk without a break and lose the thread in every sentence. The friend laughs kindly, and the person asks, hurt, what that is supposed to mean. Then they cry, then they want to dance. The jaw has bitten the cheek until it bleeds. Two sips of water are all that goes down. When the friend opens the window, the cold air is the first thing for an hour that is simply good.",
-          pt: "A pessoa abraça todo mundo que alcança e de repente precisa sair do meio de todos aqueles corpos. No caminho, o batente da porta treme diante dos olhos, e ela dá de cara com ele. Na cozinha, fala sem parar e perde o fio em cada frase. O amigo ri com carinho, e a pessoa pergunta, magoada, o que aquilo quer dizer. Depois chora, depois quer dançar. Os dentes morderam a bochecha até sangrar. Dois golinhos de água é tudo o que desce. Quando o amigo abre a janela, o ar frio é a primeira coisa em uma hora que é simplesmente boa."
+          pt: "A pessoa abraça todo mundo que alcança e de repente precisa sair do meio de todos aqueles corpos. No caminho, a moldura da porta treme diante dos olhos, e a pessoa dá de cara com ela. Na cozinha, fala sem parar e perde o fio em cada frase. O amigo ri com carinho, e a pessoa pergunta, magoada, o que aquilo quer dizer. Depois chora, depois quer dançar. Os dentes morderam a bochecha até sangrar. Dois golinhos de água é tudo o que desce. Quando o amigo abre a janela, o ar frio é a primeira coisa em uma hora que é simplesmente boa."
         },
         {
           at: { en: "Coming down, 3 to 6 hours in", pt: "Descida, de 3 a 6 horas depois" },

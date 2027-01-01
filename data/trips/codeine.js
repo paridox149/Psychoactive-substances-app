@@ -17,7 +17,7 @@ trips("codeine", {
         },
         body: {
           en: "A faint warmth, like a cup of tea held in both hands, comes up during the first hour. The headache turns from a hammer into a thumb. The stomach may be slightly off. For some people, in Europe nearly one in ten, the relief never comes, because their liver hardly turns codeine into morphine: they have taken a painkiller, feel a little queasy and still have the pain.",
-          pt: "Um calor fraquinho, como uma xícara de chá segurada com as duas mãos, aparece durante a primeira hora. A dor de cabeça passa de martelo a polegar. O estômago pode ficar meio ruim. Para algumas pessoas, na Europa quase uma em cada dez, o alívio nunca chega, porque o fígado delas quase não transforma codeína em morfina: tomaram um remédio para dor, ficam um pouco enjoadas e continuam com a dor."
+          pt: "Um calor fraquinho, como uma xícara de chá segurada com as duas mãos, aparece durante a primeira hora. A dor de cabeça passa de uma martelada a um aperto de dedo. O estômago pode ficar meio ruim. Para algumas pessoas, na Europa quase uma em cada dez, o alívio nunca chega, porque o fígado delas quase não transforma codeína em morfina: tomaram um remédio para dor, ficam um pouco enjoadas e continuam com a dor."
         },
         mood: {
           en: "Calm, if anything. Somebody who did not know about the tablet would put it down to the armchair.",
@@ -42,7 +42,7 @@ trips("codeine", {
         {
           at: { en: "If the liver works too fast", pt: "Se o fígado trabalha rápido demais" },
           en: "In a few people the same packet makes a different evening. Their liver turns codeine into morphine at high speed. The words get slurred, the head sinks, the breaths become few. Nobody expects this from a cough medicine, so it is easily taken for tiredness. If the person can hardly be woken, the friend calls an ambulance, just as with a strong opioid.",
-          pt: "Em poucas pessoas, a mesma caixa dá outra noite. O fígado delas transforma codeína em morfina em alta velocidade. As palavras se enrolam, a cabeça afunda, a respiração fica espaçada. Ninguém espera isso de um remédio para tosse, então é fácil confundir com cansaço. Se é difícil acordar a pessoa, o amigo chama uma ambulância, como faria com um opioide forte."
+          pt: "Em poucas pessoas, a mesma caixa dá outra noite. O fígado delas transforma codeína em morfina em alta velocidade. As palavras se enrolam, a cabeça afunda, a respiração fica com pausas longas. Ninguém espera isso de um remédio para tosse, então é fácil confundir com cansaço. Se é difícil acordar a pessoa, o amigo chama uma ambulância, como faria com um opioide forte."
         },
         {
           at: { en: "4 to 6 hours in", pt: "De 4 a 6 horas depois" },
@@ -59,7 +59,7 @@ trips("codeine", {
         },
         body: {
           en: "The itch is the signature. Codeine makes the skin release more histamine than most opioids do: the face glows, and it prickles on the nose, behind the ears, between the shoulder blades, in the spot no hand can reach. Under it lies a real warmth and soft muscles. The stomach protests in waves, more when walking than when sitting.",
-          pt: "A coceira é a marca registrada. A codeína faz a pele liberar mais histamina do que a maioria dos opioides: o rosto arde, e formiga no nariz, atrás das orelhas, no meio das costas, naquele ponto que a mão não alcança. Por baixo há um calor de verdade e músculos moles. O estômago protesta em ondas, mais com a pessoa andando do que sentada."
+          pt: "A coceira é a marca registrada. A codeína faz a pele liberar mais histamina do que a maioria dos opioides: o rosto arde, e formiga no nariz, atrás das orelhas, entre as escápulas, naquele ponto que a mão não alcança. Por baixo há um calor de verdade e músculos moles. O estômago protesta em ondas, mais com a pessoa andando do que sentada."
         },
         mood: {
           en: "A light, woolly contentment. Worries lose their corners. The voice softens, and the person hums along with an advert. It is a small high, and it is smaller again the next time. In a study with healthy people, twice as much codeine brought hardly any more effect. The danger to the breathing does grow.",
@@ -105,7 +105,7 @@ trips("codeine", {
         },
         mood: {
           en: "In the gaps between being sick there is a dull, thick comfort. Whatever was pleasant with less is buried under the itch and the nausea, like a song under building noise. Speech runs together, and answers get shorter until they are only sounds.",
-          pt: "Nos intervalos entre um vômito e outro há um conforto espesso, sem brilho. O que era agradável com menos fica soterrado pela coceira e pelo enjoo, como uma música debaixo do barulho de uma obra. A fala se embola, e as respostas encurtam até virar só sons."
+          pt: "Nos intervalos entre um vômito e outro há um conforto pesado, sem brilho. O que era agradável com menos fica coberto pela coceira e pelo enjoo, como uma música debaixo do barulho de uma obra. A fala se embola, e as respostas encurtam até virar só sons."
         },
         time: {
           en: "Scenes without transitions: armchair, sink, armchair, floor. How much morphine the liver is still making cannot be felt. It can go on rising while the person already sleeps.",
@@ -143,7 +143,7 @@ trips("codeine", {
   notes: [
     {
       en: "Nobody knows beforehand how their liver handles codeine. Slow or snoring breaths, blue or grey lips, or a person who does not wake: call an ambulance and give naloxone, even after an ordinary amount.",
-      pt: "Ninguém sabe de antemão como o próprio fígado lida com a codeína. Respiração lenta ou com ronco, lábios azulados ou cinza, ou uma pessoa que não acorda: chame uma ambulância e aplique naloxona, mesmo depois de uma quantidade comum."
+      pt: "Ninguém sabe antes como o próprio fígado lida com a codeína. Respiração lenta ou com ronco, lábios azulados ou cinza, ou uma pessoa que não acorda: chame uma ambulância e aplique naloxona, mesmo depois de uma quantidade comum."
     },
     {
       en: "Many tablets also contain paracetamol (acetaminophen). After too much of it, hospital at once, without waiting for signs. Feeling well on the first day means nothing.",

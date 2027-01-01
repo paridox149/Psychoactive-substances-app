@@ -46,7 +46,7 @@ trips("salvinorin", {
         {
           at: { en: "Coming back, 4 to 10 minutes in", pt: "Volta, de 4 a 10 minutos depois" },
           en: "The pull lets go and the wall stands up straight again. The person moves the fingers one after the other to check that they are still there.",
-          pt: "O puxão cede e a parede volta a ficar reta. A pessoa mexe os dedos um por um para conferir se ainda estão ali."
+          pt: "O puxão diminui e a parede volta a ficar reta. A pessoa mexe os dedos um por um para conferir se ainda estão ali."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -68,7 +68,7 @@ trips("salvinorin", {
         {
           at: { en: "Coming back, 4 to 10 minutes in", pt: "Volta, de 4 a 10 minutos depois" },
           en: "It gets calmer in small jerks. The corner by the door is a corner again.",
-          pt: "Vai se acalmando aos solavancos. O canto perto da porta volta a ser um canto."
+          pt: "Vai se acalmando aos trancos. O canto perto da porta volta a ser um canto."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -85,7 +85,7 @@ trips("salvinorin", {
         {
           at: { en: "Strongest part, 1 to 4 minutes in", pt: "Parte mais forte, de 1 a 4 minutos depois" },
           en: "The pull is not a game. It feels as if somebody were pressing the person into the sofa on purpose. The wall leans over them. They want to sit up, and the body goes the other way. The friend’s laugh comes at exactly the wrong moment and sounds as if the friend were in on it. There are no monsters and no pictures, only a wrong world that looks like the right one. The person says “stop” a few times. The friend stops laughing, sits down on the floor next to the sofa, and says that it will be over in a few minutes.",
-          pt: "O puxão não é uma brincadeira. Parece que alguém está apertando a pessoa contra o sofá de propósito. A parede se debruça sobre ela. Ela quer se sentar, e o corpo vai para o outro lado. A risada do amigo vem exatamente na hora errada e soa como se ele fizesse parte daquilo. Não há monstros nem imagens, só um mundo errado que parece o certo. A pessoa diz “para” algumas vezes. O amigo para de rir, se senta no chão ao lado do sofá e diz que em poucos minutos isso vai passar."
+          pt: "O puxão não é uma brincadeira. Parece que alguém está apertando a pessoa contra o sofá de propósito. A parede se inclina sobre ela. Ela quer se sentar, e o corpo vai para o outro lado. A risada do amigo vem exatamente na hora errada e soa como se ele fizesse parte daquilo. Não há monstros nem imagens, só um mundo errado que parece o certo. A pessoa diz “para” algumas vezes. O amigo para de rir, se senta no chão ao lado do sofá e diz que em poucos minutos isso vai passar."
         },
         {
           at: { en: "Coming back, 4 to 10 minutes in", pt: "Volta, de 4 a 10 minutos depois" },
@@ -107,7 +107,7 @@ trips("salvinorin", {
         },
         pattern: {
           en: "When there are pictures, they are flat and bright like a comic or a cartoon for children. The blanket and the people in the room can become the pattern of a thick woollen carpet. The person does not look at this pattern. They are one of the stitches in it.",
-          pt: "Quando há imagens, elas são chapadas e vivas como em um gibi ou em um desenho animado infantil. O cobertor e as pessoas da sala podem virar a estampa de um tapete grosso de lã. A pessoa não olha para essa estampa. Ela é um dos pontos dela."
+          pt: "Quando há imagens, elas são planas e vivas como em um gibi ou em um desenho animado infantil. O cobertor e as pessoas da sala podem virar a estampa de um tapete grosso de lã. A pessoa não olha para essa estampa. Ela é um dos pontos dela."
         },
         size: {
           en: "Depth can disappear, so that everything is as flat as cardboard. The person may have the clear feeling of being a shape: a square, then a pyramid. Or of being a thing: a trouser leg, the cover of the sofa, paint on a drawer. It does not feel like a comparison. For a minute it is simply what they are.",
@@ -127,7 +127,7 @@ trips("salvinorin", {
         },
         time: {
           en: "Time is creased like an accordion: a minute can hold a whole afternoon. Speaking is not possible, and a question from the friend is only noise. Many people do not know at this moment that they used a drug. The other scene is not like a dream but like the real world, and the life before it was the mistake.",
-          pt: "O tempo fica pregueado como uma sanfona: um minuto pode conter uma tarde inteira. Falar não é possível, e uma pergunta do amigo é só ruído. Muita gente não sabe nesse momento que usou uma droga. A outra cena não é como um sonho, e sim como o mundo real, e a vida de antes é que era o engano."
+          pt: "O tempo fica dobrado como uma sanfona: um minuto pode conter uma tarde inteira. Falar não é possível, e uma pergunta do amigo é só ruído. Muita gente não sabe nesse momento que usou uma droga. A outra cena não é como um sonho, e sim como o mundo real, e a vida de antes é que era o engano."
         }
       },
       good: [
@@ -243,7 +243,7 @@ trips("salvinorin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Deep astonishment and large gaps. Confusion can go on for hours. Even in the good version, nobody can look after themselves.",
-          pt: "Um espanto profundo e grandes falhas de memória. A confusão pode durar horas. Mesmo na versão boa, ninguém consegue cuidar de si."
+          pt: "Um espanto profundo e grandes lacunas na memória. A confusão pode durar horas. Mesmo na versão boa, ninguém consegue cuidar de si."
         }
       ],
       mixed: [

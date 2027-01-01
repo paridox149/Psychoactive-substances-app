@@ -25,7 +25,7 @@ trips("cb2", {
         },
         time: {
           en: "Bright, awake and sociable. Talking is easy, people seem nicer than usual, and the head remains clear. Somebody who comes into the room would see a person in a good mood and nothing more.",
-          pt: "Luminoso, desperto e sociável. Conversar é fácil, as pessoas parecem mais simpáticas do que de costume, e a cabeça continua clara. Quem entrasse na sala veria alguém de bom humor e mais nada."
+          pt: "Alegre, acordado e sociável. Conversar é fácil, as pessoas parecem mais simpáticas do que de costume, e a cabeça continua clara. Quem entrasse na sala veria alguém de bom humor e mais nada."
         }
       },
       good: [
@@ -42,7 +42,7 @@ trips("cb2", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "After about five hours it is over, without a bump. The person takes the bus home, because even a light dose is no state for driving or cycling.",
-          pt: "Depois de umas cinco horas, acaba, sem solavanco. A pessoa volta de ônibus, porque nem com uma dose baixa dá para dirigir ou pedalar com segurança."
+          pt: "Depois de umas cinco horas, acaba, sem tranco. A pessoa volta de ônibus, porque nem com uma dose baixa dá para dirigir ou pedalar com segurança."
         }
       ],
       mixed: [
@@ -71,7 +71,7 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "The buzz is not a purring cat, it is a badly earthed plug. The label in the sweater scratches, the lamp is too bright, and the friend laughs too close to the ear. Everything is turned up by one notch, and that one notch is enough to make the person irritable. The jaw aches. There is nothing beautiful to see that would make up for it. Dimmer light and less noise help.",
-          pt: "O zumbido não é um gato que ronrona, é uma tomada mal aterrada. A etiqueta da blusa arranha, o abajur está claro demais, e o amigo ri perto demais do ouvido. Tudo está um ponto mais alto, e esse ponto basta para deixar a pessoa irritada. A mandíbula dói. Não há nada bonito para ver que compense. Menos luz e menos barulho ajudam."
+          pt: "O zumbido não é um gato que ronrona, é uma tomada com defeito. A etiqueta da blusa arranha, o abajur está claro demais, e o amigo ri perto demais do ouvido. Tudo está um ponto mais alto, e esse ponto basta para deixar a pessoa irritada. A mandíbula dói. Não há nada bonito para ver que compense. Menos luz e menos barulho ajudam."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -84,7 +84,7 @@ trips("cb2", {
       parts: {
         move: {
           en: "The rug does not flow, it jitters. The whole pattern trembles finely and fast, like the surface of a glass of water on a running washing machine. While it trembles, it changes: a diamond has become a flower, the flower a star, and nobody has seen the moment in between. It begins where there is a lot of pattern and is strongest there. The wall stays quieter and only has a coloured shimmer. Looking at it makes it stronger, and looking away is hard, because something is always happening.",
-          pt: "O tapete não flui, ele treme. A estampa inteira vibra de modo fino e rápido, como a superfície de um copo de água em cima de uma máquina de lavar ligada. Enquanto vibra, ela muda: um losango virou uma flor, a flor virou uma estrela, e ninguém viu o momento entre uma coisa e outra. Começa onde há muita estampa e é mais forte ali. A parede fica mais quieta e tem só um brilho colorido que treme. Olhar deixa aquilo mais forte, e desviar o olhar é difícil, porque sempre está acontecendo alguma coisa."
+          pt: "O tapete não flui, ele treme. A estampa inteira vibra de modo fino e rápido, como a superfície de um copo de água em cima de uma máquina de lavar ligada. Enquanto vibra, ela muda: um losango virou uma flor, a flor virou uma estrela, e ninguém viu o momento entre uma coisa e outra. Começa onde há muita estampa e é mais forte ali. A parede fica mais quieta e tem só uma cintilação colorida. Olhar deixa aquilo mais forte, e desviar o olhar é difícil, porque sempre está acontecendo alguma coisa."
         },
         colour: {
           en: "This is what the eyes remember. Colours look as if they were lit from within, like boiled sweets held against a lamp, and the whole room leans towards gold and pink. Where two strong colours touch, the border flickers.",
@@ -159,7 +159,7 @@ trips("cb2", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "It climbs steeply. The stomach cramps, the jaw locks, and the heart pounds.",
-          pt: "A subida é brusca. O estômago se contrai, a mandíbula trava, e o coração bate forte."
+          pt: "O efeito sobe de repente. O estômago se contrai, a mandíbula trava, e o coração bate forte."
         },
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
@@ -190,7 +190,7 @@ trips("cb2", {
         },
         pattern: {
           en: "The ornaments cover everything. The room is somewhere behind them, as behind a bead curtain that somebody keeps shaking.",
-          pt: "Os desenhos cobrem tudo. A sala está em algum lugar atrás deles, como atrás de uma cortina de contas que alguém não para de sacudir."
+          pt: "Os desenhos cobrem tudo. A sala está em algum lugar atrás deles, como atrás de uma cortina de bolinhas que alguém não para de sacudir."
         },
         closed: {
           en: "It is no rest. Behind the eyelids it flashes and turns at the same speed, only without a room around it.",
@@ -240,7 +240,7 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "It flips like a coin. Heads: a shower of golden flowers, laughter, love for the whole world. Tails: the same flowers, but they come closer, and there is no air between them. The friend’s face is now large, now tiny. The person clings to the leg of the table, because it is hard and cool and stays a table leg for the longest time. They vomit, feel better, laugh, and are afraid again. To the question of what their name is they give the right answer, after a long search.",
-          pt: "Aquilo vira como uma moeda. Cara: uma chuva de flores douradas, risos, amor pelo mundo inteiro. Coroa: as mesmas flores, mas elas chegam mais perto, e não há ar entre elas. O rosto do amigo ora é enorme, ora minúsculo. A pessoa se agarra ao pé da mesa, porque é duro e fresco e é o que fica mais tempo sendo um pé de mesa. Ela vomita, melhora, ri e sente medo de novo. Quando perguntam o nome dela, dá a resposta certa, depois de procurar muito."
+          pt: "Aquilo vira como uma moeda. Cara: uma chuva de flores douradas, risos, amor pelo mundo inteiro. Coroa: as mesmas flores, mas elas chegam mais perto, e não há ar entre elas. O rosto do amigo uma hora é enorme, outra hora minúsculo. A pessoa se agarra ao pé da mesa, porque é duro e fresco e é o que fica mais tempo sendo um pé de mesa. Ela vomita, melhora, ri e sente medo de novo. Quando perguntam o nome dela, dá a resposta certa, depois de procurar muito."
         },
         {
           at: { en: "Coming down, 3 to 7 hours in", pt: "Descida, de 3 a 7 horas depois" },

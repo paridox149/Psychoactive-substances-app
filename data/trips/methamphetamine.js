@@ -83,7 +83,7 @@ trips("methamphetamine", {
         {
           at: { en: "Two to six hours in", pt: "De duas a seis horas depois" },
           en: "The friend says something and laughs. The person is already looking past them, at the clock on the wall. Is it two minutes slow? They take it down and open it. At two it lies on the counter in pieces. At three it is whole again, and at four it is back in pieces, because one tiny wheel was not quite straight. The glass of water stands among the screws, untouched.",
-          pt: "O amigo fala alguma coisa e ri. A pessoa já está olhando para além dele, para o relógio na parede. Está dois minutos atrasado? Ela tira o relógio da parede e abre. Às duas, ele está em pedaços na bancada. Às três, está inteiro de novo, e às quatro voltou a estar em pedaços, porque uma engrenagem minúscula não estava bem reta. O copo de água está no meio dos parafusos, intocado."
+          pt: "O amigo fala alguma coisa e ri. A pessoa já está olhando para além dele, para o relógio na parede. Está dois minutos atrasado? Ela tira o relógio da parede e abre. Às duas, ele está em pedaços na bancada. Às três, está inteiro de novo, e às quatro voltou a estar em pedaços, porque uma peça minúscula não estava bem reta. O copo de água está no meio dos parafusos, intocado."
         },
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },

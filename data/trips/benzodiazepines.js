@@ -58,7 +58,7 @@ trips("benzodiazepines", {
         },
         time: {
           en: "The recording stops while the evening goes on. The person still answers, still pays for the food, still puts on a song, and none of it is kept. It does not feel like a gap. There is no moment at which a light goes out.",
-          pt: "A gravação para enquanto a noite continua. A pessoa ainda responde, ainda paga a comida, ainda escolhe uma música, e nada disso é guardado. Não parece um buraco na memória. Não há um momento em que uma luz se apague."
+          pt: "A gravação para enquanto a noite continua. A pessoa ainda responde, ainda paga a comida, ainda escolhe uma música, e nada disso é guardado. Não parece uma lacuna na memória. Não há um momento em que uma luz se apague."
         }
       },
       story: [
@@ -132,7 +132,7 @@ trips("benzodiazepines", {
     },
     {
       en: "After weeks of daily use, stopping suddenly can bring seizures and delirium. Both are a reason to call an ambulance. The way out is slow and goes through a doctor.",
-      pt: "Depois de semanas de uso diário, parar de repente pode provocar convulsões e confusão mental grave. Os dois são motivo para chamar uma ambulância. A saída é lenta e passa por um médico."
+      pt: "Depois de semanas de uso diário, parar de repente pode provocar convulsões e delirium. Os dois são motivo para chamar uma ambulância. A saída é lenta e passa por um médico."
     }
   ],
   sources: [

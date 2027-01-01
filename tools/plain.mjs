@@ -105,7 +105,7 @@ const phones = (async () => {
         out.many = document.querySelectorAll(".term-card").length;
         out.inside = [...document.querySelectorAll("button .term, a .term, .sheet .term")].length;
         out.twice = [...document.querySelectorAll("#main .sec")].flatMap(s => {
-          const ids = [...s.querySelectorAll(":scope .term")].filter(x => !x.closest(".verdict")).map(x => x.dataset.term);
+          const ids = [...s.querySelectorAll(":scope .term")].filter(x => !x.closest(".verdict, .trip")).map(x => x.dataset.term);
           return ids.filter((x, i) => ids.indexOf(x) !== i).map(x => s.id + ": " + x);
         });
         return out;
@@ -170,12 +170,60 @@ const taps = (async () => {
   await T.rest();
   ok(!(await T.card()) && !(await T.page.locator(CARD).count()), "another substance closes the card");
   ok(!(await T.ev(() => JSON.stringify(Object.assign({}, localStorage)))).match(/term|receptor/i), "what was opened is stored nowhere");
-  await T.page.locator(".tab-emg").tap();
-  await T.rest();
-  ok((await T.page.locator(".sheet").count()) === 1 && !(await T.page.locator(".sheet .term").count()), "no marked words in Emergency");
   ok(!T.page.errs.length, "taps: " + T.page.errs[0]);
   await T.done();
 })();
+// Emergency is a panel of its own: the card opens in it, and the numbers stay free
+const emergency = async (o, lang) => {
+  const T = await open(o, { lang, rules: false }),
+    at = "Emergency " + lang + " " + (o.w || "") + ": ";
+  await T.page.locator("button", { hasText: /emerg/i }).locator("visible=true").first().click();
+  await T.rest();
+  await T.page.locator(".sheet select").selectOption("heroin");
+  await T.rest();
+  ok(!(await T.page.locator(".sheet :is(a,button) .term").count()), at + "no term in a number or a button");
+  const word = T.page.locator(".sheet li .term").locator("visible=true"),
+    n = await word.count(),
+    free = () =>
+      T.ev(() => {
+        const q = document.querySelector(".call-1 .call"),
+          r = q.getBoundingClientRect(),
+          e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return q.contains(e);
+      });
+  ok(n > 4, at + "only " + n + " terms");
+  for (const i of [0, n >> 1, n - 1]) {
+    await word.nth(i).evaluate(e => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    await T.rest();
+    await word.nth(i).click();
+    await T.rest();
+    const c = await T.card(),
+      v = await T.ev(() => {
+        const r = document.querySelector(".sheet-b").getBoundingClientRect();
+        return [document.querySelectorAll(".term-card").length, r.top, r.bottom];
+      });
+    ok(c && v[0] === 1 && c.inside && !c.over && c.near < 12 && c.top >= v[1] && c.low <= v[2] + 1, at + JSON.stringify([c, v]));
+    ok(await free(), at + "the number is covered");
+    await T.page.keyboard.press("Escape");
+    await T.rest();
+    ok(!(await T.card()) && (await T.page.locator(".sheet").count()) === 1, at + "Escape closes the card alone");
+  }
+  if (lang === "pt") {
+    const g = T.page.locator(".sheet .term", { hasText: "gorgolejando" });
+    await g.evaluate(e => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    await T.rest();
+    await g.click();
+    await T.rest();
+    ok(((await T.card()) || {}).id === "pt_gorgolejo", at + "gorgolejando has no explanation");
+  }
+  await T.page.keyboard.press("Escape");
+  await T.page.keyboard.press("Escape");
+  await T.page.waitForTimeout(500);
+  ok(!(await T.page.locator(".sheet").count()), at + "the panel does not close");
+  ok(!T.page.errs.length, at + T.page.errs[0]);
+  await T.done();
+};
+const emg = Promise.all([emergency({}, "pt"), emergency({ w: 320 }, "pt"), emergency({ w: 1280, h: 800, mobile: false }, "en")]);
 const pager = (async () => {
   const T = await open({}, { layoutS: "h", lang: "pt", rules: false });
   // A page with terms that is longer than the screen
@@ -234,6 +282,6 @@ const desk = (async () => {
   ok(!T.page.errs.length, "computer: " + T.page.errs[0]);
   await T.done();
 })();
-await Promise.all([phones, taps, pager, desk]);
+await Promise.all([phones, taps, emg, pager, desk]);
 await b.close();
 end();

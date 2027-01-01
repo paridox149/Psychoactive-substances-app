@@ -21,7 +21,7 @@ trips("crack", {
         },
         mood: {
           en: "It does not rise, it hits, like a door thrown open by the wind. In a study it was strongest after about a minute and a half. Then it is pulled away again, and what stays behind is less than there was before.",
-          pt: "Não vai subindo, bate de uma vez, como uma porta escancarada pelo vento. Em um estudo, foi mais forte depois de mais ou menos um minuto e meio. Depois é arrancado, e o que fica é menos do que havia antes."
+          pt: "Não vai subindo, bate de uma vez, como uma porta que o vento abre com força. Em um estudo, foi mais forte depois de mais ou menos um minuto e meio. Depois é arrancado, e o que fica é menos do que havia antes."
         },
         time: {
           en: "Inside the rush there is no room for a thought. Afterwards there is only one, and it is there before the minute hand has moved far: again.",
@@ -37,7 +37,7 @@ trips("crack", {
         {
           at: { en: "One to four minutes in", pt: "De um a quatro minutos depois" },
           en: "The friend says something and laughs. The person sees the mouth move and nods. There is nothing to add, because nothing is missing. Then, in the middle of the same song, it starts to run out, like water from a bathtub.",
-          pt: "O amigo fala alguma coisa e ri. A pessoa vê a boca dele se mexer e faz que sim com a cabeça. Não há nada a acrescentar, porque não falta nada. Então, no meio da mesma música, aquilo começa a ir embora, como a água de uma banheira."
+          pt: "O amigo fala alguma coisa e ri. A pessoa vê a boca dele se mexer e faz que sim com a cabeça. Não há nada a acrescentar, porque não falta nada. Então, no meio da mesma música, aquilo começa a escoar, como a água de uma banheira."
         },
         {
           at: { en: "After about ten minutes", pt: "Depois de uns dez minutos" },
@@ -55,7 +55,7 @@ trips("crack", {
       parts: {
         eyes: {
           en: "Pupils wide, gaze fixed. For a minute the kitchen shines, not because its colours change but because the person is glowing inside. When that is over, the eyes sink: to the edge of the table, to the gaps between the tiles, to every white speck on the floor.",
-          pt: "Pupilas dilatadas, olhar fixo. Por um minuto a cozinha brilha, não porque as cores mudem, mas porque a pessoa está acesa por dentro. Quando isso acaba, os olhos descem: para a beirada da mesa, para os vãos entre os azulejos, para cada pontinho branco no chão."
+          pt: "Pupilas dilatadas, olhar fixo. Por um minuto a cozinha brilha, não porque as cores mudem, mas porque a pessoa está acesa por dentro. Quando isso acaba, os olhos descem: para a beirada da mesa, para os espaços entre os azulejos, para cada pontinho branco no chão."
         },
         nose: {
           en: "Hot enough to leave blisters on the lip and the tongue. The throat is raw, and a dry cough starts. Water would help for a moment, but is forgotten.",

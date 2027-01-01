@@ -13,7 +13,7 @@ trips("dxm", {
         },
         size: {
           en: "Depth is harder to judge. The hand reaches for the glass and is a centimetre short.",
-          pt: "Fica mais difícil avaliar a profundidade. A mão vai até o copo e para um centímetro antes."
+          pt: "Fica mais difícil avaliar a distância. A mão vai até o copo e para um centímetro antes."
         },
         sound: {
           en: "Music is the main thing at this dose. It sounds richer and deeper, with more bass, and the body wants to go along with it. A song can trigger a rush of joy that is out of proportion to the song.",
@@ -95,7 +95,7 @@ trips("dxm", {
       parts: {
         move: {
           en: "The flow of seeing is cut into pieces. A hand that waves is here, then there, then further on, with nothing in between, as under a strobe light or in a video that stutters. When the eyes move, the room jerks and needs a moment to settle. If the eyes do not rest on one point, everything can be there twice, one picture slightly beside the other.",
-          pt: "O fluxo da visão é cortado em pedaços. Uma mão que acena está aqui, depois ali, depois mais adiante, sem nada no meio, como sob uma luz de balada que pisca ou em um vídeo que trava. Quando os olhos se movem, a sala dá um tranco e precisa de um instante para se acomodar. Se o olhar não descansa em um ponto, tudo pode aparecer em dobro, uma imagem um pouco ao lado da outra."
+          pt: "O fluxo da visão é cortado em pedaços. Uma mão que acena está aqui, depois ali, depois mais adiante, sem nada no meio, como sob uma luz estroboscópica ou em um vídeo que trava. Quando os olhos se movem, a sala dá um tranco e precisa de um instante para se acomodar. Se o olhar não descansa em um ponto, tudo pode aparecer em dobro, uma imagem um pouco ao lado da outra."
         },
         size: {
           en: "Near and far lose their meaning. The door can be an arm’s length away and the person’s own feet at the other end of a street.",
@@ -132,7 +132,7 @@ trips("dxm", {
         {
           at: { en: "Coming down, 5 to 10 hours in", pt: "Descida, de 5 a 10 horas depois" },
           en: "The pictures join up into movement again. The robot gets its joints back.",
-          pt: "As imagens voltam a se juntar em movimento. O robô recupera as articulações."
+          pt: "As imagens voltam a se juntar em movimento. O robô recupera as juntas."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -296,7 +296,7 @@ trips("dxm", {
       url: "https://erowid.org/chemicals/dxm/faq/dxm_experience.shtml",
       desc: {
         en: "A collection of users’ descriptions by level, not a study: sight and sound chopped into frames, helium body, sentences without an end",
-        pt: "Uma coletânea de descrições de usuários por nível, não um estudo: visão e som picotados em quadros, corpo de hélio, frases sem fim"
+        pt: "Uma coletânea de descrições de usuários por nível, não um estudo: visão e som cortados em quadros separados, corpo de hélio, frases sem fim"
       }
     },
     {

@@ -33,7 +33,7 @@ trips("clonazepam", {
         {
           at: { en: "1 to 4 hours in", pt: "De 1 a 4 horas depois" },
           en: "They listen to a whole album, from the first song to the last. The person says little and does not fidget. The friend asks if everything is all right. “Yes”, they say, and it is even true, only that the yes has no melody. When the message comes that they had been afraid of for days, they read it, nod and put the phone back. They take the three steps down with a hand on the wall, more from comfort than from need.",
-          pt: "Eles escutam um álbum inteiro, da primeira música à última. A pessoa fala pouco e não se remexe. O amigo pergunta se está tudo bem. “Está”, ela diz, e é até verdade, só que o “está” não tem melodia. Quando chega a mensagem que ela temia havia dias, ela lê, faz que sim com a cabeça e guarda o celular. Desce os três degraus com a mão na parede, mais por comodidade do que por necessidade."
+          pt: "Eles escutam um álbum inteiro, da primeira música à última. A pessoa fala pouco e não se remexe. O amigo pergunta se está tudo bem. “Está”, ela diz, e é até verdade, só que o “está” não tem melodia. Quando chega a mensagem que ela temia havia dias, ela lê, faz que sim com a cabeça e guarda o celular. Desce os três degraus com a mão na parede, mais por conforto do que por necessidade."
         },
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
@@ -58,7 +58,7 @@ trips("clonazepam", {
         },
         time: {
           en: "Hours run into each other without a seam. What is said after the third song may be kept or not. The person asks where the food is, and the empty box stands in front of them.",
-          pt: "As horas se emendam sem costura. O que se diz depois da terceira música pode ficar guardado ou não. A pessoa pergunta onde está a comida, e a caixa vazia está na frente dela."
+          pt: "As horas se juntam sem intervalo. O que se diz depois da terceira música pode ficar guardado ou não. A pessoa pergunta onde está a comida, e a caixa vazia está na frente dela."
         }
       },
       story: [
@@ -87,7 +87,7 @@ trips("clonazepam", {
         },
         body: {
           en: "The person moves as if under water. They stand up, tilt and land on the armrest. The head sinks onto the chest and comes up again with a jerk. Under the heaviness the muscles have no grip left, so a fall is not caught with the hands. If there is alcohol or an opioid in the body too, the breathing becomes slower and slower, and it makes no noise about it.",
-          pt: "A pessoa se move como se estivesse debaixo da água. Ela se levanta, se inclina para um lado e cai sentada no braço do sofá. A cabeça afunda no peito e sobe de novo com um tranco. Por baixo do peso, os músculos já não têm firmeza, e as mãos não amparam uma queda. Se houver também álcool ou um opioide no corpo, a respiração fica cada vez mais lenta, sem fazer barulho."
+          pt: "A pessoa se move como se estivesse debaixo da água. Ela se levanta, pende para um lado e cai sentada no braço do sofá. A cabeça afunda no peito e sobe de novo com um tranco. Por baixo do peso, os músculos já não têm firmeza, e as mãos não seguram uma queda. Se houver também álcool ou um opioide no corpo, a respiração fica cada vez mais lenta, sem fazer barulho."
         },
         mood: {
           en: "The brake is gone, and the judgement with it. Somebody shy undresses, somebody thrifty gives money away, somebody gentle hits the door with a fist. It feels like a good idea each time. Others just lie there and want nothing.",
@@ -95,7 +95,7 @@ trips("clonazepam", {
         },
         time: {
           en: "The gap does not stop with the night. It can swallow the evening, the way home and a good part of the following day, including breakfast, a phone call and a quarrel. Pieces come back later, or never.",
-          pt: "O buraco na memória não acaba com a noite. Pode engolir a noite, o caminho para casa e boa parte do dia seguinte, com café da manhã, telefonema e briga. Alguns pedaços voltam depois, ou nunca."
+          pt: "A lacuna na memória não acaba com a noite. Pode engolir a noite, o caminho para casa e boa parte do dia seguinte, com café da manhã, telefonema e briga. Alguns pedaços voltam depois, ou nunca."
         }
       },
       story: [
@@ -107,7 +107,7 @@ trips("clonazepam", {
         {
           at: { en: "1 to 4 hours in", pt: "De 1 a 4 horas depois" },
           en: "They want to go for a drive, now, at once. At the second of the three steps the knee gives way, and the friend catches them under the arms. Back on the sofa they fall asleep in the middle of an insult. He does not go to bed. Every few minutes he says the name and touches the shoulder, and every time there is a murmur. If there were none, or if the lips turned blue, he would turn the person on their side and call an ambulance, without first looking for the reason.",
-          pt: "Ela quer sair de carro, agora, na mesma hora. No segundo dos três degraus, o joelho cede, e o amigo segura a pessoa por baixo dos braços. De volta ao sofá, ela adormece no meio de um xingamento. Ele não vai dormir. A cada poucos minutos, diz o nome dela e toca no ombro, e toda vez vem um murmúrio. Se não viesse, ou se os lábios ficassem azulados, ele viraria a pessoa de lado e chamaria uma ambulância, sem antes procurar o motivo."
+          pt: "Ela quer sair de carro, agora, na mesma hora. No segundo dos três degraus, o joelho dobra, e o amigo segura a pessoa por baixo dos braços. De volta ao sofá, ela adormece no meio de um xingamento. Ele não vai dormir. A cada poucos minutos, diz o nome dela e toca no ombro, e toda vez vem um murmúrio. Se não viesse, ou se os lábios ficassem azulados, ele viraria a pessoa de lado e chamaria uma ambulância, sem antes procurar o motivo."
         },
         {
           at: { en: "The next day", pt: "No dia seguinte" },

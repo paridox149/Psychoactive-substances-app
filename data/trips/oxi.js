@@ -155,7 +155,7 @@ trips("oxi", {
     },
     {
       en: "It is often said that oxi is made with quicklime and petrol. When Brazil’s Federal Police analysed samples sold as oxi in Acre, they found ordinary coca paste or cocaine base and called such reports inaccurate and alarmist. Nobody can tell by looking at a stone what is in it.",
-      pt: "Costuma-se dizer que o oxi é feito com cal virgem e gasolina. Quando a Polícia Federal analisou amostras vendidas como oxi no Acre, encontrou pasta base ou cocaína base comuns e chamou esses relatos de imprecisos e alarmistas. Ninguém consegue saber, só de olhar para uma pedra, o que há nela."
+      pt: "Costuma-se dizer que o oxi é feito com cal virgem e gasolina. Quando a Polícia Federal analisou amostras vendidas como oxi no Acre, encontrou pasta base ou cocaína base comuns e chamou esses relatos de imprecisos e exagerados. Ninguém consegue saber, só de olhar para uma pedra, o que há nela."
     },
     {
       en: "Chest pain, collapse or a pulse without any rhythm: call an ambulance at once.",

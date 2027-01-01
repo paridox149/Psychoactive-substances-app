@@ -13,11 +13,11 @@ trips("oxycodone", {
         },
         nose: {
           en: "A dry mouth, and now and then an itch at the side of the nose that is rubbed away like a fly.",
-          pt: "Boca seca e, de vez em quando, uma coceira no canto do nariz, espantada como uma mosca."
+          pt: "Boca seca e, de vez em quando, uma coceira no canto do nariz, mandada embora como uma mosca."
         },
         body: {
           en: "Warmth settles between the shoulder blades within half an hour, as if the back were leaning against a sunny wall. A toothache or a sore back withdraws. Muscles that have been tense since the morning notice it and let go. In others it is mainly the stomach that answers, with slight nausea, and in studies this happened to women more often than to men.",
-          pt: "Em meia hora, um calor se instala na parte de cima das costas, como se as costas estivessem encostadas em um muro ao sol. A dor de dente ou de coluna recua. Músculos tensos desde a manhã percebem isso e se soltam. Em outras pessoas quem responde é sobretudo o estômago, com um enjoo leve, e em estudos isso aconteceu mais com mulheres do que com homens."
+          pt: "Em meia hora, um calor se instala entre as escápulas, como se as costas estivessem encostadas em um muro ao sol. A dor de dente ou de coluna recua. Músculos tensos desde a manhã percebem isso e se soltam. Em outras pessoas quem responde é sobretudo o estômago, com um enjoo leve, e em estudos isso aconteceu mais com mulheres do que com homens."
         },
         mood: {
           en: "A good hour on a good day: content, a little chattier, more patient with everyone. The head stays mostly clear. Because nothing about it feels like a drug, many people trust it too early.",
@@ -54,7 +54,7 @@ trips("oxycodone", {
         },
         body: {
           en: "The warmth is everywhere now, thick and even, as if the blanket were on the inside. The legs belong to the chair. Face, neck and chest itch, and the fingers wander over them while the person talks. Standing up brings dizziness and a wave of sickness, sometimes straight to the sink. The breaths are smaller.",
-          pt: "O calor agora está em toda parte, espesso e uniforme, como se o cobertor estivesse por dentro. As pernas pertencem à poltrona. Rosto, pescoço e peito coçam, e os dedos passeiam por eles enquanto a pessoa fala. Ficar em pé traz tontura e uma onda de enjoo, às vezes direto para a pia. A respiração fica mais curta."
+          pt: "O calor agora está em toda parte, pesado e uniforme, como se o cobertor estivesse por dentro. As pernas pertencem à poltrona. Rosto, pescoço e peito coçam, e os dedos passeiam por eles enquanto a pessoa fala. Ficar em pé traz tontura e uma onda de enjoo, às vezes direto para a pia. A respiração fica mais curta."
         },
         mood: {
           en: "Problems have become small and far away, seen through the wrong end of a telescope. The person likes everyone, themselves included, and says so. This feeling is what people go back for. It wears off with use faster than the effect on the breathing does, and so the distance to an accident gets shorter without anyone feeling it.",
@@ -138,7 +138,7 @@ trips("oxycodone", {
   notes: [
     {
       en: "What most people get wrong: loud snoring under opioids is not healthy sleep. Somebody who snores or gurgles and does not wake is short of oxygen. Call an ambulance and give naloxone.",
-      pt: "O erro mais comum: ronco alto com opioides não é sono saudável. Quem ronca ou faz barulho de líquido na garganta e não acorda está sem oxigênio. Chame uma ambulância e aplique naloxona."
+      pt: "O erro mais comum: ronco alto com opioides não é sono saudável. Quem ronca ou gorgoleja e não acorda está sem oxigênio. Chame uma ambulância e aplique naloxona."
     },
     {
       en: "Together with alcohol, sleeping pills or benzodiazepines, and after any break, much less is enough to stop the breathing.",
@@ -195,7 +195,7 @@ trips("oxycodone", {
       url: "https://www.cdc.gov/stop-overdose/response/index.html",
       desc: {
         en: "Official steps: snoring or gurgling in someone who cannot be woken is a sign of overdose",
-        pt: "Passos oficiais: ronco ou barulho de líquido na garganta em quem não acorda é sinal de overdose"
+        pt: "Passos oficiais: ronco ou gorgolejo em quem não acorda é sinal de overdose"
       }
     },
     {

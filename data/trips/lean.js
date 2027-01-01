@@ -54,11 +54,11 @@ trips("lean", {
         },
         sound: {
           en: "Voices seem to lag behind the lips. In Houston, where lean comes from, a whole style of music grew up beside it: songs slowed down until the singers sound like giants. That is the tempo of this evening.",
-          pt: "As vozes parecem atrasadas em relação aos lábios. Em Houston, de onde vem o lean, um estilo inteiro de música cresceu ao lado dele: canções desaceleradas até os cantores soarem como gigantes. É esse o andamento desta noite."
+          pt: "As vozes parecem atrasadas em relação aos lábios. Em Houston, de onde vem o lean, um estilo inteiro de música cresceu ao lado dele: canções desaceleradas até os cantores soarem como gigantes. É esse o ritmo desta noite."
         },
         body: {
           en: "The drink has its name from this: the body leans. Sitting, it tips to one side, slowly, and is caught just before it falls. Standing, it sways like a tree. The knees are late, and a doorframe gets in the way. It is hot in the face and furry in the mouth. In some people a muscle suddenly locks, in the neck, the jaw or the eyes: a cramp that hurts and that a hospital can undo quickly.",
-          pt: "O nome da bebida vem daí: “to lean” é se inclinar. Sentado, o corpo tomba para um lado, devagar, e é segurado pouco antes de cair. Em pé, balança como uma árvore. Os joelhos se atrasam, e o batente da porta aparece no caminho. O rosto está quente, a boca, áspera. Em algumas pessoas um músculo trava de repente, no pescoço, na mandíbula ou nos olhos: um espasmo que dói e que o hospital desfaz rápido."
+          pt: "O nome da bebida vem daí: “to lean” é se inclinar. Sentado, o corpo tomba para um lado, devagar, e é segurado pouco antes de cair. Em pé, balança como uma árvore. Os joelhos se atrasam, e a moldura da porta aparece no caminho. O rosto está quente, a boca, áspera. Em algumas pessoas um músculo trava de repente, no pescoço, na mandíbula ou nos olhos: um espasmo que dói e que o hospital desfaz rápido."
         },
         mood: {
           en: "Far away and unbothered. People speak to the person as if through a closed window. It is calm, but there is not much of anyone inside the calm.",
@@ -81,7 +81,7 @@ trips("lean", {
           pt: "A pessoa se encosta na lateral da poltrona, depois passa dela. O copo fica torto na mão, e o amigo o tira. Ele ri uma vez da lentidão com que a pessoa diz a palavra “luz”, depois para de rir e olha para o peito dela, que se mexe, devagar. O nome, dito bem alto, traz um resmungo e uma sobrancelha levantada. Ir ao banheiro exige duas pessoas."
         },
         {
-          at: { en: "The long tail", pt: "A longa cauda" },
+          at: { en: "The long tail", pt: "O fim demorado" },
           en: "After midnight the opioid leaves, and the sleepiness stays into the next day. The friend stays in the same room and checks the breathing again and again. Blue lips or no hum any more: they would call an ambulance and not wait for morning.",
           pt: "Depois da meia-noite o opioide vai embora, e a sonolência entra pelo dia seguinte. O amigo fica no mesmo cômodo e confere a respiração o tempo todo. Lábios azulados ou nenhum resmungo: ele chamaria uma ambulância, sem esperar a manhã."
         }
@@ -99,11 +99,11 @@ trips("lean", {
         },
         body: {
           en: "Two brakes are on at the same time. The codeine slows the breathing, and the promethazine keeps the person too deeply asleep to notice and turn over. The body hangs sideways over the arm of the chair like a coat. The skin is cool, the lips are turning grey or blue, and there may be vomit that the throat does not clear. The pulse can become very slow or stumble, and a seizure can follow.",
-          pt: "Dois freios estão puxados ao mesmo tempo. A codeína deixa a respiração lenta, e a prometazina mantém o sono fundo demais para a pessoa perceber e se virar. O corpo fica caído de lado sobre o braço da poltrona como um casaco. A pele está fria, os lábios vão ficando cinza ou azulados, e pode haver vômito que a garganta não limpa. O pulso pode ficar muito lento ou tropeçar, e pode vir uma convulsão."
+          pt: "Dois freios estão puxados ao mesmo tempo. A codeína deixa a respiração lenta, e a prometazina mantém o sono fundo demais para a pessoa perceber e se virar. O corpo pende de lado sobre o braço da poltrona como um casaco. A pele está fria, os lábios vão ficando cinza ou azulados, e pode haver vômito que a garganta não limpa. O pulso pode ficar muito lento ou tropeçar, e pode vir uma convulsão."
         },
         mood: {
           en: "None that could be reported. The last thing felt is being tired, and it seems a good idea to give in to it.",
-          pt: "Nenhum que se possa contar. A última sensação é de cansaço, e ceder a ele parece uma boa ideia."
+          pt: "Nenhum que se possa contar. A última sensação é de cansaço, e se entregar a ele parece uma boa ideia."
         },
         time: {
           en: "It ends without an edge. Two, three hours can pass like this, and in the other room people say: “Let them sleep.”",

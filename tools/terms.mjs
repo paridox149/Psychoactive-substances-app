@@ -10,7 +10,7 @@ const args = process.argv.slice(2),
   TERMS = G.get("TERMS"),
   split = (list, lang) => G.get(`${JSON.stringify(list)}.map(t => splitTerms(t, "${lang}"))`);
 
-// Every text a reader can meet outside Emergency, with the place it comes from
+// Every text a reader can meet, with the place it comes from
 const texts = [],
   walk = (o, at) => {
     if (!o || typeof o !== "object") return;
@@ -22,6 +22,9 @@ const texts = [],
   };
 G.get("SUBSTANCES").forEach(s => walk(s, s.id));
 for (const t of ["REAGENTS", "CHRONIC", "LASTING", "MEDS", "XTOL_GROUPS", "PROP_LABELS", "LASTING_REASON"]) walk(G.get(t), t);
+walk(G.get("TRIPS"), "trips");
+for (const id in G.get("TRIPS")) walk([G.get("TRIPS")[id].sources], "trips." + id);
+for (const t of ["GENERAL", "EMERGENCY", "ANY_CASE", "RECOVERY"]) walk(G.get(t), t);
 const UI = G.get("UI");
 for (const k in UI.en) if (typeof UI.en[k] === "string") texts.push(["UI." + k, UI.en[k], UI.pt[k]]);
 G.get(
@@ -58,7 +61,8 @@ const bad = [],
 const LONGEST = 280;
 TERMS.forEach((t, i) => {
   ok(/^[a-z0-9_]+$/.test(t.id) && TERMS.findIndex(x => x.id === t.id) === i, t.id + ": id must be small letters and used once");
-  for (const l of ["en", "pt"]) {
+  // A word with termPt() belongs to the Portuguese texts alone.
+  for (const l of t.words.en ? ["en", "pt"] : ["pt"]) {
     ok(t.name[l] && t.name[l].trim() && t.words[l] && t.txt[l] && t.txt[l].trim(), `${t.id}: something is missing in ${l}`);
     ok(
       /[.!?]$/.test(t.txt[l]) && t.txt[l].length <= LONGEST,
@@ -67,16 +71,20 @@ TERMS.forEach((t, i) => {
     ok(!/[—]|  |^\s|\s$/.test(t.txt[l]), `${t.id}: a dash or a stray space in the ${l} text`);
     t.words[l].split("|").forEach(w => {
       ok(w && w === w.trim(), `${t.id}: an empty spelling or a stray space in ${l}`);
-      const also = TERMS.find(x => x !== t && x.words[l].split("|").includes(w));
+      const also = TERMS.find(x => x !== t && x.words[l].split("|").some(y => y.toLowerCase() === w.toLowerCase()));
       ok(!also, `"${w}" (${l}) belongs to ${t.id} and to ${also && also.id}`);
     });
   }
 });
 
 // An explanation must not need another explanation. These words may stand in one, because the sentence itself makes them clear.
-const CLEAR = "serotonin dopamine noradrenaline adrenaline acetylcholine histamine benzodiazepine reuptake toxicity acute chronic".split(
-  " "
-);
+const CLEAR = (
+  "serotonin dopamine noradrenaline adrenaline acetylcholine histamine benzodiazepine reuptake toxicity acute chronic " +
+  // Names of drugs, given as examples
+  "pt_ghb pt_fentanil pt_tramadol pt_dxm pt_diazepam pt_psilocibina pt_shulgin " +
+  // Explained in the same card
+  "pt_paranoia"
+).split(" ");
 for (const l of ["en", "pt"])
   split(
     TERMS.map(t => t.txt[l]),
@@ -118,7 +126,9 @@ TERMS.forEach(t => ok(used.en.has(t.id) || used.pt.has(t.id), t.id + ": found in
   ["pt", "Essa velocidade de subida e descida", ""],
   ["pt", "ansiedade e crises de pânico", ""],
   ["pt", "Agonista do receptor opioide kappa", "agonist kappa"],
-  ["pt", "Delírios e paranoia", "delusion"],
+  ["pt", "Delírios e paranoia", "delusion pt_paranoia"],
+  ["pt", "Ronco ou gorgolejo", "pt_gorgolejo"],
+  ["en", "Ronco ou gorgolejo", ""],
   ["pt", "Delírio completo.", "delirium"],
   ["pt", "Depressor do SNC (benzodiazepínico de alta potência)", "depressant cns benzodiazepine potency"]
 ].forEach(c => {

@@ -196,7 +196,17 @@ function EmergencyBody({ lang, u, id, setId }) {
     sub = id && byId(id),
     info = sub ? EMERGENCY[sub.emgKey || sub.cat] : GENERAL,
     order = countries(lang),
-    tell = t => hereCall(t, order[0]);
+    tell = t => hereCall(t, order[0]),
+    // Each block marks its terms anew. The numbers and buttons have none.
+    block = () => {
+      const seen = new Set();
+      return t => marked(tell(t), lang, seen);
+    },
+    act = block(),
+    anyT = block(),
+    sign = block(),
+    recT = block(),
+    also = block();
   const names = SUBSTANCES.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)),
     more = sub ? sub.se.filter(s => s.d && !s.later) : [],
     [any, setAny] = useState(false),
@@ -242,7 +252,7 @@ function EmergencyBody({ lang, u, id, setId }) {
         h(
           "ol",
           null,
-          info.actions[lang].map((s, i) => h("li", { key: i, style: { "--i": i } }, tell(s)))
+          info.actions[lang].map((s, i) => h("li", { key: i, style: { "--i": i } }, act(s)))
         ),
         sub &&
           h(
@@ -258,7 +268,7 @@ function EmergencyBody({ lang, u, id, setId }) {
                 h(
                   "ul",
                   null,
-                  ANY_CASE[lang].map((s, i) => h("li", { key: i }, tell(s)))
+                  ANY_CASE[lang].map((s, i) => h("li", { key: i }, anyT(s)))
                 )
               )
             )
@@ -271,7 +281,7 @@ function EmergencyBody({ lang, u, id, setId }) {
         h(
           "ul",
           null,
-          info.signs[lang].map((s, i) => h("li", { key: i }, tell(s)))
+          info.signs[lang].map((s, i) => h("li", { key: i }, sign(s)))
         )
       )
     ),
@@ -284,7 +294,7 @@ function EmergencyBody({ lang, u, id, setId }) {
       h(
         "ol",
         null,
-        RECOVERY[lang].map((s, i) => h("li", { key: i }, s))
+        RECOVERY[lang].map((s, i) => h("li", { key: i }, recT(s)))
       )
     ),
     more.length > 0 &&
@@ -296,7 +306,7 @@ function EmergencyBody({ lang, u, id, setId }) {
           "ul",
           { className: "ses" },
           more.map(s =>
-            h("li", { key: s.en[0] }, h("p", { className: "se-t" }, s[lang][0]), h("p", { className: "se-d" }, tell(s[lang][1])))
+            h("li", { key: s.en[0] }, h("p", { className: "se-t" }, also(s[lang][0])), h("p", { className: "se-d" }, also(s[lang][1])))
           )
         )
       ),
@@ -328,6 +338,7 @@ function EmergencyBody({ lang, u, id, setId }) {
         )
       )
     ),
-    h("p", { className: "note" }, u.emgDisc)
+    h("p", { className: "note" }, u.emgDisc),
+    h(TermCard, { lang, u, at: id })
   );
 }

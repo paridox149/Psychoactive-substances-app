@@ -84,7 +84,7 @@ trips("thc", {
       parts: {
         eyes: {
           en: "The room is the same, but the gaze gets stuck. A fold in the curtain or the grain of the table top turns out to be interesting, and out of the marks in the wood comes a face, as with clouds. It does not move. It is an idea, and everybody else would see wood.",
-          pt: "A sala é a mesma, mas o olhar empaca. Uma dobra da cortina ou os veios do tampo da mesa se revelam interessantes, e das marcas da madeira sai um rosto, como nas nuvens. Ele não se mexe. É uma ideia, e qualquer outra pessoa veria madeira."
+          pt: "A sala é a mesma, mas o olhar trava. Uma dobra da cortina ou as linhas da madeira da mesa se revelam interessantes, e das marcas da madeira sai um rosto, como nas nuvens. Ele não se mexe. É uma ideia, e qualquer outra pessoa veria madeira."
         },
         colour: {
           en: "Fuller. The red of a jacket in the film looks freshly painted. The brightness of the screen is almost too much for the dry eyes.",
@@ -92,7 +92,7 @@ trips("thc", {
         },
         closed: {
           en: "In some people, pictures come more easily: a street, a face, a piece of a cartoon. They are pale, like a daydream, and go when the eyes open.",
-          pt: "Em algumas pessoas, as imagens vêm com mais facilidade: uma rua, um rosto, um pedaço de desenho animado. São pálidas, como quando se sonha acordado, e somem quando os olhos se abrem."
+          pt: "Em algumas pessoas, as imagens vêm com mais facilidade: uma rua, um rosto, um pedaço de desenho animado. São pálidas, como um devaneio, e somem quando os olhos se abrem."
         },
         sound: {
           en: "Each instrument has its own place, and small noises come forward, the fridge, the bubbles in the glass. A voice can be listened to like music, with the result that nobody knows what it said.",
@@ -183,7 +183,7 @@ trips("thc", {
         },
         mood: {
           en: "For most people it is too much. Laughter is far away. What is left is fear or a dull numbness, and the fear has a very clear message: this time something is really wrong.",
-          pt: "Para a maioria é forte demais. O riso está longe. O que sobra é medo ou uma sensação de estar anestesiado, e o medo tem um recado muito claro: desta vez tem alguma coisa errada de verdade."
+          pt: "Para a maioria é forte demais. O riso está longe. O que sobra é medo ou um torpor, e o medo tem um recado muito claro: desta vez tem alguma coisa errada de verdade."
         },
         time: {
           en: "A minute has no end. The same three thoughts go in a circle, and each time they come round they seem new. The person asks what time it is, hears the answer and has lost it before the friend has closed their mouth. That it will stop again is something they know and cannot believe.",

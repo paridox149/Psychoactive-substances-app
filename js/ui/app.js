@@ -550,7 +550,8 @@ function App() {
       u.skip
     ),
     h("p", { className: "vh", role: "status" }, ex ? sub.name[lang] : ""),
-    h(TermCard, { lang, u, at: [mode, selId, lang, prefs.size, wide, pager, panel && panel.id].join() }),
+    // In Emergency the card belongs to the panel, and there is only one card at a time.
+    (!panel || panel.id !== "emg") && h(TermCard, { lang, u, at: [mode, selId, lang, prefs.size, wide, pager, panel && panel.id].join() }),
     h(SpecimenDefs),
     ex && h(Backdrop, { sub, dose, theme }),
     !ex && h("div", { className: "stain stain-app", "aria-hidden": true }),

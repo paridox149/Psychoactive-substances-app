@@ -33,7 +33,7 @@ trips("rape_snuff", {
         {
           at: { en: "Strongest part, 2 to 5 minutes in", pt: "Parte mais forte, de 2 a 5 minutos depois" },
           en: "They sit upright, with their hands on their knees, and the burning turns into pressure and then into quiet. The humming on the other side of the fire is clear, every single note. The person could get up, but there is no reason to. For a regular smoker it is a familiar calm, for somebody else there is a little dizziness in it.",
-          pt: "Ela está sentada ereta, com as mãos nos joelhos, e o ardor vira pressão e depois silêncio. O canto do outro lado da fogueira está nítido, nota por nota. A pessoa poderia se levantar, mas não há motivo. Para quem fuma sempre é uma calma conhecida, para os outros vem com um pouco de tontura."
+          pt: "Ela está sentada com as costas retas e as mãos nos joelhos, e a queimação vira pressão e depois silêncio. O canto do outro lado da fogueira está nítido, nota por nota. A pessoa poderia se levantar, mas não há motivo. Para quem fuma sempre é uma calma conhecida, para os outros vem com um pouco de tontura."
         },
         {
           at: { en: "After half an hour", pt: "Depois de meia hora" },
@@ -46,15 +46,15 @@ trips("rape_snuff", {
       parts: {
         eyes: {
           en: "For a while they stay shut, since the lids close by themselves against the burning. When they open, the fire has a wet halo of tears. The ground may sway a little.",
-          pt: "Por um tempo ficam fechados, porque as pálpebras se fecham sozinhas contra o ardor. Quando se abrem, a fogueira tem uma auréola molhada de lágrimas. O chão pode balançar um pouco."
+          pt: "Por um tempo ficam fechados, porque as pálpebras se fecham sozinhas contra a queimação. Quando se abrem, a fogueira tem uma auréola molhada de lágrimas. O chão pode balançar um pouco."
         },
         nose: {
           en: "It hits like a slap from the inside. The burning shoots from the nose up into the forehead and down into the throat, and bitter slime follows. There is sneezing, spitting and more snot than one head seems able to hold.",
-          pt: "Bate como um tapa pelo lado de dentro. O ardor dispara do nariz para a testa e desce até a garganta, e atrás vem um catarro amargo. A pessoa espirra, cospe e assoa mais do que uma cabeça parece capaz de guardar."
+          pt: "Bate como um tapa pelo lado de dentro. A queimação dispara do nariz para a testa e desce até a garganta, e atrás vem um catarro amargo. A pessoa espirra, cospe e assoa mais do que uma cabeça parece capaz de guardar."
         },
         body: {
           en: "Behind the forehead stands a pressure, as when diving too deep. The heart hammers, sweat breaks out within a minute, and the palms are wet. Out of this comes nausea, and with many people the stomach empties itself. Afterwards the body is soft and heavy like a wet cloth.",
-          pt: "Atrás da testa há uma pressão, como ao mergulhar fundo demais. O coração martela, o suor brota em menos de um minuto, e as palmas ficam molhadas. Disso vem o enjoo, e em muita gente o estômago se esvazia. Depois o corpo fica mole e pesado como um pano molhado."
+          pt: "Atrás da testa há uma pressão, como ao mergulhar fundo demais. O coração martela, o suor aparece em menos de um minuto, e as palmas ficam molhadas. Disso vem o enjoo, e em muita gente o estômago se esvazia. Depois o corpo fica mole e pesado como um pano molhado."
         },
         mood: {
           en: "Two minutes of pure alertness, almost alarm, in which nobody thinks of anything else. Then it tips over into calm. In ceremonies the vomiting is seen as cleansing, and many do feel lighter after it. Others only feel that they have been sick.",
@@ -65,7 +65,7 @@ trips("rape_snuff", {
         {
           at: { en: "The first minute", pt: "O primeiro minuto" },
           en: "The blow comes harder than expected. The person’s head goes back, a hand flies to the face, and for some breaths they do not get any air through the nose. The friend’s hand is flat on their back.",
-          pt: "O sopro vem mais forte do que o esperado. A cabeça da pessoa vai para trás, a mão voa para o rosto, e por algumas respirações não entra ar pelo nariz. A mão do amigo está espalmada nas costas dela."
+          pt: "O sopro vem mais forte do que o esperado. A cabeça da pessoa vai para trás, a mão voa para o rosto, e por algumas respirações não entra ar pelo nariz. A mão do amigo está aberta nas costas dela."
         },
         {
           at: { en: "Strongest part, 2 to 5 minutes in", pt: "Parte mais forte, de 2 a 5 minutos depois" },

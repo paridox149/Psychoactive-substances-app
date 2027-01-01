@@ -78,7 +78,7 @@ trips("tramadol", {
         {
           at: { en: "Strongest part, 2 to 3 hours in", pt: "Parte mais forte, de 2 a 3 horas depois" },
           en: "They sort the books by colour, explain a business idea and wipe the forehead with the sleeve. The friend hands them books and laughs. On the side they do two things: they push the glass table away from the armchair, and they ask about other medicines. A seizure with tramadol does not announce itself, and no feeling says that it is near. If one came, or shaking, fever and confusion, the friend would call an ambulance at once.",
-          pt: "Ela separa os livros por cor, explica uma ideia de negócio e enxuga a testa com a manga. O amigo passa os livros e ri. Ao mesmo tempo, faz duas coisas: afasta a mesa de vidro da poltrona e pergunta por outros remédios. A convulsão com tramadol não se anuncia, e nenhuma sensação diz que ela está perto. Se viesse uma, ou tremores, febre e confusão, o amigo chamaria uma ambulância na hora."
+          pt: "Ela separa os livros por cor, explica uma ideia de negócio e enxuga a testa com a manga. O amigo passa os livros e ri. Ao mesmo tempo, faz duas coisas: afasta a mesa de vidro da poltrona e pergunta por outros remédios. A convulsão com tramadol não dá aviso, e nenhuma sensação diz que ela está perto. Se viesse uma, ou tremores, febre e confusão, o amigo chamaria uma ambulância na hora."
         },
         {
           at: { en: "The night and the days after", pt: "A noite e os dias seguintes" },
@@ -118,7 +118,7 @@ trips("tramadol", {
           pt: "“E aí o homem do balcão…” Não vem mais nada. O olhar endurece, o corpo inteiro se estica, escorrega da poltrona e começa a se debater. O copo se quebra. O amigo afasta a mesa com o pé, põe uma almofada debaixo da cabeça e olha o relógio. Não segura a pessoa e não põe nada na boca dela. Chama uma ambulância."
         },
         {
-          at: { en: "When the jerking stops", pt: "Quando os abalos param" },
+          at: { en: "When the jerking stops", pt: "Quando o corpo para de se sacudir" },
           en: "They roll the person onto the side. Now it is quiet, and the quiet is the next danger, because the breaths are shallow and far apart. Naloxone helps with that, so they give it, and breathe for the person if the breathing stops. It does not prevent the next seizure, so the floor stays clear.",
           pt: "Ele vira a pessoa de lado. Agora há silêncio, e o silêncio é o próximo perigo, porque a respiração é curta e espaçada. Nesse caso a naloxona ajuda, então ele a aplica e faz ventilações de resgate se a respiração parar. Ela não evita a próxima convulsão, por isso o chão continua livre."
         },

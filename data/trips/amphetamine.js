@@ -109,7 +109,7 @@ trips("amphetamine", {
         },
         body: {
           en: "The heart bangs, and now and then it seems to stumble. Sweat runs down the back while fingers and toes are cold or numb. The person sits down and is on their feet again ten seconds later. The hands look for work: a bottle cap is screwed on and off, on and off.",
-          pt: "O coração bate com força e, de vez em quando, parece tropeçar. O suor escorre pelas costas enquanto os dedos das mãos e dos pés estão frios ou dormentes. A pessoa se senta e dez segundos depois já está em pé. As mãos procuram o que fazer: uma tampinha é rosqueada e desrosqueada, sem parar."
+          pt: "O coração bate com força e, de vez em quando, parece tropeçar. O suor escorre pelas costas enquanto os dedos das mãos e dos pés estão frios ou dormentes. A pessoa se senta e dez segundos depois já está em pé. As mãos procuram o que fazer: uma tampinha é fechada e aberta, sem parar."
         },
         mood: {
           en: "There is a high, but a tight and hard one, like a string that is wound too far. Pleasure and fear lie side by side, and as the hours pass fear takes up more of the space. Every question sounds like a test.",

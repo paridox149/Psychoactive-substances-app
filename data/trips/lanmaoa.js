@@ -66,7 +66,7 @@ trips("lanmaoa", {
         },
         body: {
           en: "It is a serious stomach poisoning at the same time. Vomiting comes in fits, the belly cramps, the knees are weak, and standing up makes everything turn. With every hour the body loses water. Dark urine, a dry tongue and black spots on standing up are the signs that it can no longer catch up by drinking and needs medical care.",
-          pt: "É ao mesmo tempo uma intoxicação séria do estômago. O vômito vem em acessos, a barriga se contrai, os joelhos ficam fracos, e se levantar faz tudo girar. A cada hora o corpo perde água. Urina escura, língua seca e a vista escurecendo ao se levantar são os sinais de que ele já não consegue repor só bebendo e precisa de atendimento médico."
+          pt: "É ao mesmo tempo uma intoxicação séria do estômago. O vômito vem em crises, a barriga se contrai, os joelhos ficam fracos, e se levantar faz tudo girar. A cada hora o corpo perde água. Urina escura, língua seca e a vista escurecendo ao se levantar são os sinais de que ele já não consegue repor só bebendo e precisa de atendimento médico."
         },
         mood: {
           en: "Many notice that something is badly wrong with them, and that does not help. They answer a question and lose the sentence halfway. They talk to the small people, scold them, laugh at them, and a minute later they are in tears because it will not stop. A man in Papua New Guinea, where a similar mushroom is known, said that they teased him and that he tried to chase them away.",
@@ -107,7 +107,7 @@ trips("lanmaoa", {
       parts: {
         eyes: {
           en: "In the first stage the person looks everywhere at once. Their eyes follow things that nobody else sees, over the ceiling, down the curtain, across their own chest. In the second stage the eyes are half closed and the pictures run on without a break, people and animals and places, and nothing from outside gets in between.",
-          pt: "Na primeira fase, a pessoa olha para todos os lados ao mesmo tempo. Os olhos seguem coisas que mais ninguém vê, pelo teto, cortina abaixo, pelo próprio peito. Na segunda fase os olhos estão meio fechados e as imagens correm sem pausa, gente e bichos e lugares, e nada de fora consegue entrar no meio."
+          pt: "Na primeira fase, a pessoa olha para todos os lados ao mesmo tempo. Os olhos seguem coisas que mais ninguém vê, pelo teto, cortina abaixo, pelo próprio peito. Na segunda fase os olhos estão semicerrados e as imagens correm sem pausa, gente e bichos e lugares, e nada de fora consegue entrar no meio."
         },
         body: {
           en: "First there is too much strength, then none. For hours the person runs to and fro, tugs at their clothes, hits at the small people and at anyone who holds them. Then the body gets heavy, the speech slurs, and they sink into a state that looks like sleep and is none. Meanwhile the stomach has lost so much water that the lips crack and the pulse is thin and fast.",
@@ -115,7 +115,7 @@ trips("lanmaoa", {
         },
         mood: {
           en: "There is no more “I know that this is not real”. The person does not know the day, does not recognize the apartment, and sometimes not the friend either. Anger and fear change places within seconds. Later, in the stupor, the face is empty, and only the lips and fingers move.",
-          pt: "Não existe mais o “eu sei que isto não é real”. A pessoa não sabe que dia é, não reconhece o apartamento e às vezes nem o amigo. Raiva e medo trocam de lugar em segundos. Mais tarde, quando ela já não reage, o rosto fica vazio, e só os lábios e os dedos se mexem."
+          pt: "Não existe mais o “eu sei que isto não é real”. A pessoa não sabe que dia é, não reconhece o apartamento e às vezes nem o amigo. Raiva e medo trocam de lugar em segundos. Mais tarde, no torpor, o rosto fica vazio, e só os lábios e os dedos se mexem."
         },
         time: {
           en: "One to five days in nearly all cases, and in a few it goes on for longer or comes back after it had seemed to be over. Large parts of it are missing afterwards.",
@@ -129,7 +129,7 @@ trips("lanmaoa", {
             pt: "Na primeira noite, em geral até 6 horas depois da refeição"
           },
           en: "There is no good version of this. This is a severe poisoning and not a deeper trip. The vomiting does not stop. Towards morning the person is pacing up and down between two fits, wet with sweat, and talks without a pause.",
-          pt: "Não existe versão boa disto. É uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre um acesso e outro, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
+          pt: "Não existe versão boa disto. É uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre uma crise e outra, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
         },
         {
           at: { en: "The next morning, about 12 hours after the meal", pt: "Na manhã seguinte, umas 12 horas depois da refeição" },

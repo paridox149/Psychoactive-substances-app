@@ -88,11 +88,11 @@ trips("sanpedro", {
         },
         colour: {
           en: "Deep and rich, as if they had been painted a second time. Green has a dozen shades, and the wood of the table is gold and red. Around the lamp stands a ring of warm light that spreads in waves. Shadows take on colour, mostly violet or green.",
-          pt: "Profundas e cheias, como se tivessem recebido uma segunda demão de tinta. O verde tem uma dúzia de tons, e a madeira da mesa é dourada e vermelha. Em volta do abajur há um anel de luz quente que se espalha em ondas. As sombras ganham cor, em geral violeta ou verde."
+          pt: "Profundas e cheias, como se tivessem recebido uma segunda camada de tinta. O verde tem uma dúzia de tons, e a madeira da mesa é dourada e vermelha. Em volta do abajur há um anel de luz quente que se espalha em ondas. As sombras ganham cor, em geral violeta ou verde."
         },
         pattern: {
           en: "Where a surface is rough, geometry grows out of it: stars, diamonds and rows of points in the weave of the rug and in the bark outside. They look as if they had always been there.",
-          pt: "Onde uma superfície é áspera, brotam dela formas geométricas: estrelas, losangos e fileiras de pontos na trama do tapete e na casca da árvore. Parece que sempre estiveram ali."
+          pt: "Onde uma superfície é áspera, aparecem nela formas geométricas: estrelas, losangos e fileiras de pontos nos fios do tapete e na casca da árvore. Parece que sempre estiveram ali."
         },
         closed: {
           en: "Richer than with the eyes open. At first there is only a play of light and dark. Then come fields of gold with red and green stones, flowers that grow out of the stones, butterfly wings that shimmer. They move slowly and are very sharp. In between, something personal can appear: a house from childhood, or the face of somebody who matters.",
@@ -125,7 +125,7 @@ trips("sanpedro", {
         {
           at: { en: "Coming down, 7 to 12 hours in", pt: "Descida, de 7 a 12 horas depois" },
           en: "Outside it is dark. The patterns draw back into the rug. What remains is quiet and a wish for soup.",
-          pt: "Lá fora está escuro. Os padrões se recolhem no tapete. Ficam o silêncio e a vontade de uma sopa."
+          pt: "Lá fora está escuro. Os padrões voltam para dentro do tapete. Ficam o silêncio e a vontade de uma sopa."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -142,7 +142,7 @@ trips("sanpedro", {
         {
           at: { en: "Strongest part, 3 to 7 hours in", pt: "Parte mais forte, de 3 a 7 horas depois" },
           en: "The leaves outside breathe, and for a while there is nothing but peace. Then, behind closed eyes, the father’s face appears and stays, and with it a conversation that never took place. The person sobs for a quarter of an hour. The friend sits next to them and does not say much. Afterwards it is lighter and also tender, like skin under a plaster. The belly grumbles, the back hurts, and sitting is as wrong as lying. Gold and green go on weaving in the rug.",
-          pt: "As folhas lá fora respiram, e por um tempo só há paz. Então, por trás dos olhos fechados, aparece o rosto do pai e fica, e com ele uma conversa que nunca aconteceu. A pessoa soluça por quinze minutos. O amigo se senta ao lado e não fala muito. Depois disso fica mais leve e também sensível, como a pele embaixo de um curativo. A barriga ronca, as costas doem, e ficar sentada é tão ruim quanto ficar deitada. O dourado e o verde continuam se entrelaçando no tapete."
+          pt: "As folhas lá fora respiram, e por um tempo só há paz. Então, por trás dos olhos fechados, aparece o rosto do pai e fica, e com ele uma conversa que nunca aconteceu. A pessoa soluça por quinze minutos. O amigo se senta ao lado e não fala muito. Depois disso fica mais leve e também sensível, como a pele embaixo de um curativo. A barriga ronca, as costas doem, e ficar sentada é tão ruim quanto ficar deitada. O dourado e o verde continuam se cruzando no tapete."
         },
         {
           at: { en: "Coming down, 7 to 12 hours in", pt: "Descida, de 7 a 12 horas depois" },
@@ -164,7 +164,7 @@ trips("sanpedro", {
         {
           at: { en: "Strongest part, 3 to 7 hours in", pt: "Parte mais forte, de 3 a 7 horas depois" },
           en: "The colours have arrived, and the person could not care less. The pattern in the rug moves and makes the stomach turn. One leg suddenly feels as heavy and solid as a log. The heart thumps, and with it comes the thought that it might stop. The friend’s laugh sounds from far away, as if at a funeral. There are still seven or eight hours to go, and the person knows it. When they stand up, the room goes black for a moment. Nothing stays down, and the urine is dark: that is no longer part of the trip but lack of water, so the friend takes them to a doctor.",
-          pt: "As cores chegaram, e a pessoa não quer saber delas. A estampa do tapete se mexe e revira o estômago. Uma perna de repente parece pesada e maciça como um tronco. O coração bate forte, e com ele vem o pensamento de que pode parar. A risada do amigo soa de longe, como em um enterro. Ainda faltam sete ou oito horas, e a pessoa sabe disso. Quando se levanta, tudo escurece por um momento. Nada para no estômago, e a urina está escura: isso já não faz parte da viagem, é falta de água, então o amigo a leva a um médico."
+          pt: "As cores chegaram, e a pessoa não quer saber delas. A estampa do tapete se mexe e revira o estômago. Uma perna de repente parece pesada e dura como um tronco. O coração bate forte, e com ele vem o pensamento de que pode parar. A risada do amigo soa de longe, como em um enterro. Ainda faltam sete ou oito horas, e a pessoa sabe disso. Quando se levanta, tudo escurece por um momento. Nada para no estômago, e a urina está escura: isso já não faz parte da viagem, é falta de água, então o amigo a leva a um médico."
         },
         {
           at: { en: "Coming down, 7 to 12 hours in", pt: "Descida, de 7 a 12 horas depois" },
@@ -182,7 +182,7 @@ trips("sanpedro", {
       parts: {
         move: {
           en: "Everything seems alive, and nothing stands still. The rug flows like a slow river, and the wall bulges and breathes. Solid things look insubstantial, as if a hand could pass through them.",
-          pt: "Tudo parece vivo, e nada fica parado. O tapete corre como um rio lento, e a parede se estufa e respira. As coisas sólidas parecem sem substância, como se a mão pudesse atravessá-las."
+          pt: "Tudo parece vivo, e nada fica parado. O tapete corre como um rio lento, e a parede incha e respira. As coisas sólidas parecem sem substância, como se a mão pudesse atravessá-las."
         },
         colour: {
           en: "Overpowering. Light runs along every edge. In an early account, a biscuit held in the hand flared up in blue flames.",
@@ -206,7 +206,7 @@ trips("sanpedro", {
         },
         time: {
           en: "Badly stretched. The strongest part lasts for hours and feels like a plateau without an edge. Thoughts are large and slow. It can be unclear whether something is a memory, a vision or the room.",
-          pt: "Muito esticado. A parte mais forte dura horas e parece um campo plano que não acaba. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
+          pt: "Muito esticado. A parte mais forte dura horas e parece um platô que não acaba. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
         }
       },
       good: [
@@ -272,7 +272,7 @@ trips("sanpedro", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Weak for days. Somebody who still feels afraid or unreal after that should see a doctor.",
-          pt: "Fraqueza por dias. Quem ainda sente medo ou acha que nada parece real depois disso deve procurar um médico."
+          pt: "Fraqueza por dias. Quem ainda sente medo ou uma sensação de irrealidade depois disso deve procurar um médico."
         }
       ]
     }

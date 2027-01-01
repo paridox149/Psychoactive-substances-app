@@ -66,14 +66,14 @@ trips("datura", {
         },
         time: {
           en: "Morning and evening are mixed up. It goes on for more than a day, and only scraps of it remain.",
-          pt: "Manhã e noite se confundem. Dura mais de um dia, e só restam retalhos."
+          pt: "Manhã e noite se confundem. Dura mais de um dia, e só restam pedaços."
         }
       },
       story: [
         {
           at: { en: "30 minutes to 4 hours in", pt: "De 30 minutos a 4 horas depois" },
           en: "The person holds the glass right up to their eyes, then far away. They bump into the door frame and apologise to it. The friend laughs. They do not.",
-          pt: "A pessoa segura o copo bem perto dos olhos, depois longe. Esbarra no batente da porta e pede desculpas a ele. O amigo ri. Ela não."
+          pt: "A pessoa segura o copo bem perto dos olhos, depois longe. Esbarra na moldura da porta e pede desculpas à porta. O amigo ri. Ela não."
         },
         {
           at: { en: "4 to 8 hours in", pt: "De 4 a 8 horas depois" },
@@ -104,7 +104,7 @@ trips("datura", {
         },
         body: {
           en: "The body boils dry. The skin glows red, without a drop of sweat, so it cannot cool itself. The heart hammers, much too fast. The person fights with a strength that nobody would have expected, falls, gets up, does not feel the blood on their knee. Then the movements become jerks, the whole body stiffens in a seizure, and after that they lie there and no longer react.",
-          pt: "O corpo ferve a seco. A pele está em brasa, sem uma gota de suor, e por isso não consegue se resfriar. O coração martela, rápido demais. A pessoa luta com uma força que ninguém esperaria, cai, se levanta, não sente o sangue no joelho. Depois os movimentos viram trancos, o corpo inteiro fica duro em uma convulsão, e então ela fica caída e já não reage."
+          pt: "O corpo ferve a seco. A pele está em brasa, sem uma gota de suor, e por isso não consegue se resfriar. O coração martela, rápido demais. A pessoa luta com uma força que ninguém esperaria, cai, se levanta, não sente o sangue no joelho. Depois os movimentos viram trancos, o corpo inteiro enrijece em uma convulsão, e então ela fica caída e já não reage."
         },
         mood: {
           en: "Naked fear, as far as anyone can tell. Not for one second is it something that anybody would want.",
@@ -163,7 +163,7 @@ trips("datura", {
       url: "https://doi.org/10.1007/BF00421398",
       desc: {
         en: "Volunteers were given atropine or scopolamine, the active substances of these plants: the delirium they cause, compared.",
-        pt: "Voluntários receberam atropina ou escopolamina, as substâncias ativas dessas plantas: comparação da confusão mental grave que elas causam."
+        pt: "Voluntários receberam atropina ou escopolamina, as substâncias ativas dessas plantas: comparação do delirium que elas causam."
       }
     },
     {
@@ -179,7 +179,7 @@ trips("datura", {
       url: "https://doi.org/10.1016/j.lpm.2008.01.019",
       desc: {
         en: "Two teenagers: one could not see clearly up close for days, the other had a gap in memory for months.",
-        pt: "Dois adolescentes: um passou dias sem enxergar bem de perto, o outro ficou meses com um buraco na memória."
+        pt: "Dois adolescentes: um passou dias sem enxergar bem de perto, o outro ficou meses com uma lacuna na memória."
       }
     },
     {
@@ -187,7 +187,7 @@ trips("datura", {
       url: "https://doi.org/10.1093/pch/13.3.193",
       desc: {
         en: "Four teenagers in Canada with delirium, about two days in hospital.",
-        pt: "Quatro adolescentes no Canadá com confusão mental grave, cerca de dois dias no hospital."
+        pt: "Quatro adolescentes no Canadá com delirium, cerca de dois dias no hospital."
       }
     },
     {

@@ -50,7 +50,7 @@ trips("kanna", {
         {
           at: { en: "Strongest part, 30 to 60 minutes in", pt: "Parte mais forte, de 30 a 60 minutos depois" },
           en: "The person is calmer, that much is true. They are also sleepier than they wanted to be, and behind the forehead sits a dull pressure, as on a day with too little water. The friend tells a long story, and the person likes hearing the voice and loses interest in the plot. Or it goes the other way, and they are oddly awake and keep getting up to change the song. Which of the two it will be is hard to know the first time.",
-          pt: "A pessoa está mais calma, isso é verdade. Também está com mais sono do que queria, e atrás da testa há uma pressão surda, como em um dia com pouca água. O amigo conta uma história comprida, e a pessoa gosta de ouvir a voz e perde o interesse pelo enredo. Ou acontece o contrário, e ela fica estranhamente desperta e se levanta toda hora para trocar a música. Qual das duas vai ser é difícil saber na primeira vez."
+          pt: "A pessoa está mais calma, isso é verdade. Também está com mais sono do que queria, e atrás da testa há uma pressão surda, como em um dia com pouca água. O amigo conta uma história comprida, e a pessoa gosta de ouvir a voz e perde o interesse pelo assunto. Ou acontece o contrário, e ela fica estranhamente desperta e se levanta toda hora para trocar a música. Qual das duas vai ser é difícil saber na primeira vez."
         },
         {
           at: { en: "Later, from about 2 hours in", pt: "Mais tarde, a partir de umas 2 horas" },
@@ -99,12 +99,12 @@ trips("kanna", {
         {
           at: { en: "First half hour", pt: "Primeira meia hora" },
           en: "A small lift, as when good news is on its way. The person sits up straighter and talks faster.",
-          pt: "Uma pequena subida, como quando uma boa notícia está chegando. A pessoa se senta mais ereta e fala mais rápido."
+          pt: "Uma pequena subida, como quando uma boa notícia está chegando. A pessoa se senta mais reta e fala mais rápido."
         },
         {
           at: { en: "Strongest part, 30 to 60 minutes in", pt: "Parte mais forte, de 30 a 60 minutos depois" },
           en: "They show the friend a song from their school days and tell the story that goes with it, including the embarrassing part, and it is not embarrassing. The friend laughs so hard that the sofa shakes. The person feels light and entirely themselves. Then the lively part is over, and they pull the blanket up to their chin and only listen. The water tastes good, because the tongue is dry.",
-          pt: "A pessoa mostra ao amigo uma música dos tempos de escola e conta a história que vem com ela, inclusive a parte constrangedora, que não constrange. O amigo ri tanto que o sofá balança. A pessoa se sente leve e totalmente ela mesma. Depois a parte animada acaba, e ela puxa o cobertor até o queixo e só escuta. A água está gostosa, porque a língua está seca."
+          pt: "A pessoa mostra ao amigo uma música dos tempos de escola e conta a história que vem com ela, inclusive a parte vergonhosa, que não constrange. O amigo ri tanto que o sofá balança. A pessoa se sente leve e totalmente ela mesma. Depois a parte animada acaba, e ela puxa o cobertor até o queixo e só escuta. A água está gostosa, porque a língua está seca."
         },
         {
           at: { en: "Later, from about 2 hours in", pt: "Mais tarde, a partir de umas 2 horas" },
@@ -138,7 +138,7 @@ trips("kanna", {
         {
           at: { en: "Strongest part, 30 to 60 minutes in", pt: "Parte mais forte, de 30 a 60 minutos depois" },
           en: "The person sits with their elbows on their knees and looks at the floor. Each time the friend laughs, it knocks against the headache from the inside. There is a lightness somewhere, but it cannot be enjoyed while the mouth fills with water. They ask for the window to be opened and for quiet. Nothing about it is uncanny, and the thoughts stay clear. It is a bad stomach on an evening that was meant to be nice.",
-          pt: "A pessoa está sentada com os cotovelos nos joelhos, olhando para o chão. Cada vez que o amigo ri, a risada bate na dor de cabeça pelo lado de dentro. Há uma leveza em algum lugar, mas não dá para aproveitar enquanto a boca se enche de água. Ela pede a janela aberta e silêncio. Nada disso é sinistro, e os pensamentos continuam claros. É um estômago ruim em uma noite que era para ser boa."
+          pt: "A pessoa está sentada com os cotovelos nos joelhos, olhando para o chão. Cada vez que o amigo ri, a risada bate na dor de cabeça pelo lado de dentro. Há uma leveza em algum lugar, mas não dá para aproveitar enquanto a boca se enche de água. Ela pede a janela aberta e silêncio. Nada disso é assustador, e os pensamentos continuam claros. É um estômago ruim em uma noite que era para ser boa."
         },
         {
           at: { en: "Later, from about 2 hours in", pt: "Mais tarde, a partir de umas 2 horas" },
@@ -167,7 +167,7 @@ trips("kanna", {
         },
         time: {
           en: "Foggy, as when woken from a deep afternoon nap. The person knows where they are and who is with them, but a question with two parts is one part too many.",
-          pt: "Tudo meio confuso, como ao ser acordado de um cochilo pesado à tarde. A pessoa sabe onde está e quem está com ela, mas em uma pergunta com duas partes, uma já é demais."
+          pt: "Nebuloso, como ao ser acordado de um cochilo pesado à tarde. A pessoa sabe onde está e quem está com ela, mas em uma pergunta com duas partes, uma já é demais."
         }
       },
       good: [

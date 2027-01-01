@@ -54,7 +54,7 @@ trips("caffeine", {
         },
         mood: {
           en: "A feeling of being ready. Boring work is suddenly bearable, and talking is fun. With the same amount, other people only get tense, like a string that has been tuned a little too high.",
-          pt: "Uma sensação de prontidão. O trabalho chato de repente fica suportável, e conversar é gostoso. Com a mesma quantidade, outras pessoas só ficam tensas, como uma corda afinada um pouco acima do tom."
+          pt: "Uma sensação de prontidão. O trabalho chato de repente fica suportável, e conversar é gostoso. Com a mesma quantidade, outras pessoas só ficam tensas, como uma corda esticada um pouco demais."
         },
         time: {
           en: "Thoughts come fast and in order, one hooks into the next. Interruptions are annoying. It makes nobody cleverer, it takes the brake of tiredness off.",
@@ -65,7 +65,7 @@ trips("caffeine", {
         {
           at: { en: "First half hour", pt: "Primeira meia hora" },
           en: "The plate from lunch is still on the desk, and with it the heaviness after eating. After a quarter of an hour the person sits up straighter without having decided to.",
-          pt: "O prato do almoço ainda está na mesa, e com ele o peso de depois da comida. Depois de uns quinze minutos, a pessoa se senta mais ereta sem ter decidido isso."
+          pt: "O prato do almoço ainda está na mesa, e com ele o peso de depois da comida. Depois de uns quinze minutos, a pessoa se senta mais reta sem ter decidido isso."
         },
         {
           at: { en: "Strongest part, about 1 hour in", pt: "Parte mais forte, cerca de 1 hora depois" },

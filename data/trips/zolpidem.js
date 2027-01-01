@@ -46,7 +46,7 @@ trips("zolpidem", {
       parts: {
         move: {
           en: "This is only seen by those who fight the sleep. The wall behind the lamp leans forward slowly and goes back, like a curtain at an open window. The door frame bends in the middle.",
-          pt: "Só vê isto quem luta contra o sono. A parede atrás da luminária se inclina devagar para a frente e volta, como uma cortina em janela aberta. O batente da porta se curva no meio."
+          pt: "Só vê isto quem luta contra o sono. A parede atrás da luminária se inclina devagar para a frente e volta, como uma cortina em janela aberta. A moldura da porta se curva no meio."
         },
         pattern: {
           en: "The stripes on the cushion swim like water plants, and the checks on the friend’s shirt will not stay in their rows.",
@@ -95,7 +95,7 @@ trips("zolpidem", {
         },
         move: {
           en: "The floor rises and falls like a landing stage. The doorway wanders to the left when the person walks towards it.",
-          pt: "O chão sobe e desce como um píer flutuante. O vão da porta foge para a esquerda quando a pessoa vai na direção dele."
+          pt: "O chão sobe e desce como uma ponte flutuante. A abertura da porta foge para a esquerda quando a pessoa vai na direção dela."
         },
         body: {
           en: "The feet walk, the hands turn on taps and stoves, and nobody is steering. The person staggers, hits the table and does not stop for it. From outside they look awake, only clumsy and slow.",

@@ -95,7 +95,7 @@ trips("kratom", {
         },
         body: {
           en: "Arms and legs are heavy, and yet they shake. Sweat runs down the back, hot and cold in turns. The ears feel blocked, as in a landing plane. The stomach empties itself, and then tries again with nothing left in it. Pain is hardly felt.",
-          pt: "Braços e pernas pesam, e mesmo assim tremem. O suor escorre pelas costas, ora quente, ora frio. Os ouvidos parecem tampados, como em um avião que pousa. O estômago se esvazia e depois tenta de novo, já sem nada dentro. A dor quase não é sentida."
+          pt: "Braços e pernas pesam, e mesmo assim tremem. O suor escorre pelas costas, às vezes quente, às vezes frio. Os ouvidos parecem tampados, como em um avião que pousa. O estômago se esvazia e depois tenta de novo, já sem nada dentro. A dor quase não é sentida."
         },
         mood: {
           en: "There is a dull, sleepy comfort in it for some people, in the minutes between two waves of nausea. For others there is none. They only want the picture to stand still. Speech is slow and trails off.",
@@ -141,7 +141,7 @@ trips("kratom", {
     },
     {
       en: "Yellow eyes or skin, dark urine, strong itching or pain under the right ribs point to the liver, usually after weeks of regular use. That needs a doctor soon, and no more kratom.",
-      pt: "Olhos ou pele amarelados, urina escura, coceira forte ou dor embaixo das costelas do lado direito indicam o fígado, em geral depois de semanas de uso regular. É preciso ir ao médico logo e parar o kratom."
+      pt: "Olhos ou pele amarelados, urina escura, coceira forte ou dor embaixo das costelas do lado direito apontam para o fígado, em geral depois de semanas de uso regular. É preciso ir ao médico logo e parar o kratom."
     }
   ],
   sources: [

@@ -9,7 +9,7 @@ trips("lsd", {
       parts: {
         move: {
           en: "The room stays as it is, with a slight shimmer. It lies on even surfaces such as the white wall and looks like the air above a toaster. A second glance, and it is gone. A hand that is waved quickly may leave a faint streak.",
-          pt: "A sala continua como é, com um leve tremor de luz. Ele aparece em superfícies lisas, como a parede branca, e lembra o ar quente acima de uma torradeira. Um segundo olhar, e ele sumiu. Uma mão balançada rápido pode deixar um rastro fraco."
+          pt: "A sala continua como é, com uma leve cintilação. Ela aparece em superfícies lisas, como a parede branca, e lembra o ar quente acima de uma torradeira. Um segundo olhar, e ele sumiu. Uma mão balançada rápido pode deixar um rastro fraco."
         },
         colour: {
           en: "A little clearer and crisper, like after cleaning a pair of glasses. The edges of the pattern in the rug stand out.",
@@ -58,7 +58,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "For a while it is light and funny. Then the friend says in passing that the person looks tired, and that one word gets stuck. What did they mean by that? The thought forks, and each branch forks again. A good quarter of an hour goes by before the person dares to ask. The friend shakes their head and laughs. It was nothing. The mood goes up again at once, a bit too fast, as in a lift.",
-          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se divide em dois, e cada parte se divide de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
+          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se bifurca, e cada parte se divide de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -75,7 +75,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "The person was worried beforehand, and now the worry has a loudspeaker. A message that nobody has answered means that a friendship is over. The reasons for it are found faster than they can be refuted. The laugh from the sofa hurts. Nothing strange can be seen, apart from a slight flicker on the wall, so it does not even look like a drug, it looks like the truth. Hands cold, jaw tight, and the clock says that it is early afternoon.",
-          pt: "A pessoa já estava preocupada antes, e agora a preocupação tem um alto-falante. Uma mensagem que ninguém respondeu significa que uma amizade acabou. Os motivos aparecem mais rápido do que podem ser contestados. A risada no sofá machuca. Não há nada de estranho para ver, fora um leve tremor na parede, então nem parece efeito de droga, parece a verdade. As mãos estão frias, a mandíbula apertada, e o relógio diz que é começo da tarde."
+          pt: "A pessoa já estava preocupada antes, e agora a preocupação tem um alto-falante. Uma mensagem que ninguém respondeu significa que uma amizade acabou. Os motivos aparecem mais rápido do que dá para discordar deles. A risada no sofá machuca. Não há nada de estranho para ver, fora um leve tremor na parede, então nem parece efeito de droga, parece a verdade. As mãos estão frias, a mandíbula apertada, e o relógio diz que é começo da tarde."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -108,7 +108,7 @@ trips("lsd", {
         },
         sound: {
           en: "Sounds become visible. A door that falls shut is a brown wave, a car outside draws a stripe, and the music builds something behind the eyelids with each note. It also means more: in studies, music under LSD brought wonder and tenderness, and even pieces that had meant nothing to people began to mean something.",
-          pt: "Os sons ficam visíveis. Uma porta que bate é uma onda marrom, um carro lá fora traça uma faixa, e a música constrói algo por trás das pálpebras a cada nota. Ela também significa mais: em estudos, a música com LSD trouxe encantamento e ternura, e até peças que não diziam nada às pessoas passaram a dizer."
+          pt: "Os sons ficam visíveis. Uma porta que bate é uma onda marrom, um carro lá fora traça uma faixa, e a música constrói algo por trás das pálpebras a cada nota. Ela também significa mais: em estudos, a música com LSD trouxe encantamento e carinho, e até peças que não diziam nada às pessoas passaram a dizer."
         },
         body: {
           en: "Tense and light. The jaw clenches, warm and cold take turns without any fever, goosebumps run over the arms. The effect comes in waves, with calmer minutes in between. The pulse is a little higher. The stomach may feel tight. The one thing the body will not do is sleep.",
@@ -116,7 +116,7 @@ trips("lsd", {
         },
         time: {
           en: "Thoughts branch like lightning. Everything is connected to everything, and every detail may be a sign. That can feel like finally understanding something, and ten minutes later like being caught in a spiral. Sentences start and lose their end. Every feeling is turned up. Time is unreliable, mostly much too slow. The sense of self gets soft at the edges. The whole thing lasts ten to twelve hours, longer than most people expect.",
-          pt: "Os pensamentos se ramificam como um raio. Tudo está ligado a tudo, e cada detalhe pode ser um sinal. Isso pode dar a impressão de que finalmente se entendeu alguma coisa e, dez minutos depois, de que se está preso em uma espiral. As frases começam e perdem o fim. Todo sentimento está amplificado. O tempo não é confiável, em geral passa devagar demais. A sensação de ser “eu” fica mole nas bordas. Tudo isso dura de dez a doze horas, mais do que a maioria espera."
+          pt: "Os pensamentos se ramificam como um raio. Tudo está ligado a tudo, e cada detalhe pode ser um sinal. Isso pode dar a impressão de que finalmente se entendeu alguma coisa e, dez minutos depois, de que se está preso em uma espiral. As frases começam e perdem o fim. Todo sentimento está mais forte. O tempo não é confiável, em geral passa devagar demais. A sensação de ser “eu” fica mole nas bordas. Tudo isso dura de dez a doze horas, mais do que a maioria espera."
         }
       },
       good: [
@@ -128,7 +128,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "The friend pours water, and the jet is a chain of glass beads, each of them standing still. “Do that again,” the person says, and both laugh until they have to lie down. The rug turns its wheels. A guitar on the record sends golden threads through the room, and with closed eyes they become a fountain. An idea comes that explains everything, how the rug, the song and their grandmother belong together. The person writes it down. Now and then a wave is too high, and the heart beats faster. They hold on to the friend’s sleeve, and it goes down again.",
-          pt: "O amigo serve água, e o jato é uma corrente de contas de vidro, cada uma parada no ar. “Faz de novo”, diz a pessoa, e os dois riem até precisar deitar. O tapete gira suas engrenagens. Uma guitarra no disco manda fios dourados pela sala, e de olhos fechados eles viram uma fonte. Vem uma ideia que explica tudo: como o tapete, a música e a avó fazem parte da mesma coisa. A pessoa anota. De vez em quando uma onda sobe demais, e o coração bate mais rápido. Ela segura a manga do amigo, e a onda baixa de novo."
+          pt: "O amigo serve água, e o jato é uma corrente de bolinhas de vidro, cada uma parada no ar. “Faz de novo”, diz a pessoa, e os dois riem até precisar deitar. O tapete gira suas engrenagens. Uma guitarra no disco manda fios dourados pela sala, e de olhos fechados eles viram uma fonte. Vem uma ideia que explica tudo: como o tapete, a música e a avó fazem parte da mesma coisa. A pessoa anota. De vez em quando uma onda sobe demais, e o coração bate mais rápido. Ela segura a manga do amigo, e a onda baixa de novo."
         },
         {
           at: { en: "Coming down, 6 to 11 hours in", pt: "Descida, de 6 a 11 horas depois" },
@@ -182,7 +182,7 @@ trips("lsd", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Empty and ashamed without a reason. Some people still see trails or flicker for days or weeks. If it lasts, a doctor should look at it.",
-          pt: "Vazia e com vergonha sem motivo. Algumas pessoas ainda veem rastros ou luzes que piscam por dias ou semanas. Se isso continuar, um médico deve avaliar."
+          pt: "Vazia e com vergonha sem motivo. Algumas pessoas ainda veem rastros ou tremulações por dias ou semanas. Se isso continuar, um médico deve avaliar."
         }
       ]
     },
@@ -198,7 +198,7 @@ trips("lsd", {
         },
         pattern: {
           en: "The geometry is everywhere and has depth. It folds out of the wall into the room, and the person is in the middle of it.",
-          pt: "A geometria está em toda parte e tem profundidade. Ela se desdobra da parede para dentro da sala, e a pessoa está no meio dela."
+          pt: "A geometria está em toda parte e tem profundidade. Ela se abre da parede para dentro da sala, e a pessoa está no meio dela."
         },
         size: {
           en: "Faces change into other faces, younger, older, or into something that is no face. Furniture takes on threatening shapes. People who are thought of can seem to be in the room.",
@@ -274,7 +274,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "The lamp is alive, the chairs have moved closer, and the one who says that they are a friend has a stranger’s eyes. Each word the person thinks is heard by everybody. They have to get away from here. They throw the glass, run to the door and pull at it, and then turn to the window. Most of the serious harm with LSD happens in this way: falls, traffic, water. The friend stands between them and the window, speaks slowly, makes no sudden movement and does not hold them down. But the person hits out, recognises nobody and then no longer answers at all. The friend calls an ambulance.",
-          pt: "O abajur está vivo, as cadeiras chegaram mais perto, e aquele que diz ser um amigo tem os olhos de um estranho. Cada palavra que a pessoa pensa é ouvida por todos. Ela precisa sair dali. Joga o copo, corre até a porta e a puxa, e depois se vira para a janela. É assim que acontece a maior parte dos danos graves com LSD: quedas, trânsito, água. O amigo fica entre ela e a janela, fala devagar, não faz nenhum movimento brusco e não a segura à força. Mas a pessoa bate, não reconhece ninguém e depois já não responde nada. O amigo chama uma ambulância."
+          pt: "O abajur está vivo, as cadeiras chegaram mais perto, e aquele que diz ser um amigo tem os olhos de um estranho. Cada palavra que a pessoa pensa é ouvida por todos. Ela precisa sair dali. Joga o copo, corre até a porta e a puxa, e depois se vira para a janela. É assim que acontece a maior parte dos danos graves com LSD: quedas, trânsito, água. O amigo fica entre ela e a janela, fala devagar, não faz nenhum movimento rápido e não a segura à força. Mas a pessoa bate, não reconhece ninguém e depois já não responde nada. O amigo chama uma ambulância."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },
@@ -325,7 +325,7 @@ trips("lsd", {
       url: "https://doi.org/10.1007/s00213-015-4014-y",
       desc: {
         en: "Ten volunteers: music brings stronger feelings, above all wonder and tenderness",
-        pt: "Dez voluntários: a música traz sentimentos mais fortes, principalmente encantamento e ternura"
+        pt: "Dez voluntários: a música traz sentimentos mais fortes, principalmente encantamento e carinho"
       }
     },
     {

@@ -21,7 +21,7 @@ trips("muscimol", {
         },
         mood: {
           en: "Lazy, dreamy, some people quietly cheerful without knowing why. There is no great insight. It is more like a Sunday afternoon with a slight fever.",
-          pt: "Preguiça, cabeça nas nuvens, em algumas pessoas uma alegria quieta, sem saber por quê. Não vem nenhuma grande revelação. Lembra mais uma tarde de domingo com um pouco de febre."
+          pt: "Preguiça, devaneio, em algumas pessoas uma alegria quieta, sem saber por quê. Não vem nenhuma grande revelação. Lembra mais uma tarde de domingo com um pouco de febre."
         },
         time: {
           en: "Thoughts drift off and turn into small scenes, as just before falling asleep. Then the chin slips from the hand, and the person is back in the kitchen.",
@@ -119,7 +119,7 @@ trips("muscimol", {
         {
           at: { en: "2 to 4 hours in", pt: "De 2 a 4 horas depois" },
           en: "They beat on the table with both hands and shout that the horses must be let out. The friend pushes chair, glass and knives aside, does not hold them down and does not contradict. Suddenly it is quiet. They lie beside the table, and neither his voice nor a hard pinch gets an answer. A leg begins to jerk, then the whole body. He calls an ambulance, pushes a cushion under the head, puts nothing in the mouth and turns them on their side as soon as the jerking stops. He does not try to make them vomit. He has the rest of the mushroom ready in a bag for the doctors.",
-          pt: "Ela bate na mesa com as duas mãos e grita que é preciso soltar os cavalos. O amigo afasta a cadeira, o copo e as facas, não a segura à força e não a contradiz. De repente, silêncio. Ela está deitada ao lado da mesa, e nem a voz dele nem um beliscão forte têm resposta. Uma perna começa a dar trancos, depois o corpo inteiro. Ele chama uma ambulância, põe uma almofada debaixo da cabeça, não coloca nada na boca e vira a pessoa de lado assim que os trancos param. Não tenta provocar vômito. Deixa o resto do cogumelo em um saco para os médicos."
+          pt: "Ela bate na mesa com as duas mãos e grita que é preciso soltar os cavalos. O amigo afasta a cadeira, o copo e as facas, não a segura à força e não discute com ela. De repente, silêncio. Ela está deitada ao lado da mesa, e nem a voz dele nem um beliscão forte têm resposta. Uma perna começa a dar trancos, depois o corpo inteiro. Ele chama uma ambulância, põe uma almofada debaixo da cabeça, não coloca nada na boca e vira a pessoa de lado assim que os trancos param. Não tenta provocar vômito. Deixa o resto do cogumelo em um saco para os médicos."
         },
         {
           at: { en: "Hospital, the next day", pt: "Hospital, no dia seguinte" },
@@ -140,7 +140,7 @@ trips("muscimol", {
     },
     {
       en: "What most people get wrong: this is not psilocybin with a red cap. It is a sedative that can tip over into delirium. Gummies sold with its picture have contained quite different substances.",
-      pt: "O erro mais comum: isto não é psilocibina de chapéu vermelho. É um sedativo que pode virar uma confusão mental grave. Balas vendidas com a imagem dele já continham substâncias bem diferentes."
+      pt: "O erro mais comum: isto não é psilocibina de chapéu vermelho. É um sedativo que pode virar um delirium. Balas vendidas com a imagem dele já continham substâncias bem diferentes."
     },
     {
       en: "For the person the dream is real, so arguing does not help. A light, a calm voice, nothing sharp within reach and a clear floor do.",
@@ -177,7 +177,7 @@ trips("muscimol", {
       url: "https://doi.org/10.1007/s00115-023-01511-6",
       desc: {
         en: "Case report: one patient who saw himself and others huge and then tiny and believed he was riding across a steppe.",
-        pt: "Relato de caso: um paciente que via a si mesmo e os outros enormes e depois minúsculos e acreditava cavalgar por um campo sem fim."
+        pt: "Relato de caso: um paciente que via a si mesmo e os outros enormes e depois minúsculos e acreditava cavalgar por uma estepe."
       }
     },
     {
