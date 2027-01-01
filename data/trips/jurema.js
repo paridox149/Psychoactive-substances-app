@@ -115,7 +115,7 @@ trips("jurema", {
         },
         time: {
           en: "The self becomes thinner. “I” is still there, but it is one voice among several, and not the loudest. The person can forget for minutes that they are in an apartment, and then remembers it with a start. The high waves come between one and a half and three hours, the last small ones after about five.",
-          pt: "O eu fica mais tênue. O “eu” ainda está ali, mas é uma voz entre várias, e não a mais alta. A pessoa pode esquecer por minutos que está em um apartamento, e então se lembra com um susto. As ondas altas vêm entre uma hora e meia e três horas, as últimas pequenas depois de umas cinco."
+          pt: "O eu fica mais fraco. O “eu” ainda está ali, mas é uma voz entre várias, e não a mais alta. A pessoa pode esquecer por minutos que está em um apartamento, e então se lembra com um susto. As ondas altas vêm entre uma hora e meia e três horas, as últimas pequenas depois de umas cinco."
         }
       },
       good: [
@@ -227,7 +227,7 @@ trips("jurema", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Slow, moved and not quite arrived. It takes days to find out what belongs in daily life and what does not.",
-          pt: "Lentidão, comoção, ainda sem ter chegado de todo. Leva dias para descobrir o que cabe na vida comum e o que não cabe."
+          pt: "Lentidão, emoção, ainda sem ter chegado de todo. Leva dias para descobrir o que cabe na vida comum e o que não cabe."
         }
       ],
       mixed: [

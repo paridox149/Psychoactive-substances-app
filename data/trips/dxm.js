@@ -25,7 +25,7 @@ trips("dxm", {
         },
         time: {
           en: "Like being mildly drunk, but more awake. The mood is looser. Words or syllables get repeated by accident, and the person loses track of time easily. Reactions are slower than they feel.",
-          pt: "Como uma embriaguez leve, só que mais acordada. O humor fica mais solto. Palavras ou sílabas se repetem sem querer, e a pessoa perde facilmente a noção do tempo. As reações são mais lentas do que parecem."
+          pt: "Como uma bebedeira leve, só que mais acordada. O humor fica mais solto. Palavras ou sílabas se repetem sem querer, e a pessoa perde facilmente a noção do tempo. As reações são mais lentas do que parecem."
         }
       },
       good: [
@@ -95,7 +95,7 @@ trips("dxm", {
       parts: {
         move: {
           en: "The flow of seeing is cut into pieces. A hand that waves is here, then there, then further on, with nothing in between, as under a strobe light or in a video that stutters. When the eyes move, the room jerks and needs a moment to settle. If the eyes do not rest on one point, everything can be there twice, one picture slightly beside the other.",
-          pt: "O fluxo da visão é cortado em pedaços. Uma mão que acena está aqui, depois ali, depois mais adiante, sem nada no meio, como sob uma luz estroboscópica ou em um vídeo que trava. Quando os olhos se movem, a sala dá um tranco e precisa de um instante para se acomodar. Se o olhar não descansa em um ponto, tudo pode aparecer em dobro, uma imagem um pouco ao lado da outra."
+          pt: "O fluxo da visão é cortado em pedaços. Uma mão que acena está aqui, depois ali, depois mais adiante, sem nada no meio, como sob uma luz de balada que pisca ou em um vídeo que trava. Quando os olhos se movem, a sala dá um tranco e precisa de um instante para se acomodar. Se o olhar não descansa em um ponto, tudo pode aparecer em dobro, uma imagem um pouco ao lado da outra."
         },
         size: {
           en: "Near and far lose their meaning. The door can be an arm’s length away and the person’s own feet at the other end of a street.",
@@ -107,11 +107,11 @@ trips("dxm", {
         },
         sound: {
           en: "What holds for the eyes holds for the ears. Sounds come chopped and with an echo, and a whole sentence can arrive at once, like a stack of words that fell over. Music, on the other hand, can become overwhelming: it seems to come from inside the chest and to mean something important.",
-          pt: "O que vale para os olhos vale para os ouvidos. Os sons chegam picotados e com eco, e uma frase inteira pode chegar de uma vez só, como uma pilha de palavras que caiu. Já a música pode ficar arrebatadora: parece vir de dentro do peito e significar algo importante."
+          pt: "O que vale para os olhos vale para os ouvidos. Os sons chegam picotados e com eco, e uma frase inteira pode chegar de uma vez só, como uma pilha de palavras que caiu. Já a música pode ficar emocionante: parece vir de dentro do peito e significar algo importante."
         },
         body: {
           en: "The mind has come loose from the body, which goes on like a machine. Arms and legs are stiff, the knees hardly bend, and the person walks in small, angular steps, like a toy robot. Seen from inside, their own hand does what it is told, but it feels like a tool on a long handle. Many people itch. Many people vomit, often only after an hour and a half or later. Moving about makes it worse. The heart beats faster.",
-          pt: "A mente se soltou do corpo, que continua funcionando como uma máquina. Braços e pernas ficam duros, os joelhos quase não dobram, e a pessoa anda com passos curtos e angulosos, como um robô de brinquedo. Vista de dentro, a própria mão faz o que se manda, mas parece uma ferramenta em um cabo comprido. Muita gente sente coceira. Muita gente vomita, com frequência só depois de uma hora e meia ou mais. Ficar andando piora. O coração bate mais rápido."
+          pt: "A mente se soltou do corpo, que continua funcionando como uma máquina. Braços e pernas ficam duros, os joelhos quase não dobram, e a pessoa anda com passos curtos e duros, como um robô de brinquedo. Vista de dentro, a própria mão faz o que se manda, mas parece uma ferramenta em um cabo comprido. Muita gente sente coceira. Muita gente vomita, com frequência só depois de uma hora e meia ou mais. Ficar andando piora. O coração bate mais rápido."
         },
         time: {
           en: "Thoughts are like those shortly before falling asleep: each follows from the one before, and after three of them nobody knows where it started. Talking becomes hard, and a long sentence may go on and on without reaching its point. Large pieces of time disappear. Feelings can be very deep or oddly far away.",

@@ -232,7 +232,7 @@ trips("mal", {
         {
           at: { en: "Strongest part, 2 to 7 hours in", pt: "Parte mais forte, de 2 a 7 horas depois" },
           en: "Splendour and torture take turns without a break. A neon city grows up out of the rug, so real that they want to walk into it. Then the back cramps, and the city is a mouth. They crawl across the floor because crawling is better than lying. For a stretch they are four years old, in a garden, and it is completely quiet. Then it is loud again. The friend speaks their name, and sometimes there is an answer.",
-          pt: "Esplendor e tortura se alternam sem pausa. Uma cidade de neon cresce do tapete, tão real que a pessoa quer entrar nela. Então dá cãibra nas costas, e a cidade é uma boca. Ela engatinha pelo chão porque engatinhar é melhor do que ficar deitada. Por um tempo, tem quatro anos de idade, em um jardim, e tudo está em silêncio. Depois fica barulhento de novo. O amigo diz o nome dela, e às vezes vem uma resposta."
+          pt: "Beleza e tortura se alternam sem pausa. Uma cidade de neon cresce do tapete, tão real que a pessoa quer entrar nela. Então dá cãibra nas costas, e a cidade é uma boca. Ela engatinha pelo chão porque engatinhar é melhor do que ficar deitada. Por um tempo, tem quatro anos de idade, em um jardim, e tudo está em silêncio. Depois fica barulhento de novo. O amigo diz o nome dela, e às vezes vem uma resposta."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },

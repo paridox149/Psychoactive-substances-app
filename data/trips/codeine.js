@@ -59,11 +59,11 @@ trips("codeine", {
         },
         body: {
           en: "The itch is the signature. Codeine makes the skin release more histamine than most opioids do: the face glows, and it prickles on the nose, behind the ears, between the shoulder blades, in the spot no hand can reach. Under it lies a real warmth and soft muscles. The stomach protests in waves, more when walking than when sitting.",
-          pt: "A coceira é a marca registrada. A codeína faz a pele liberar mais histamina do que a maioria dos opioides: o rosto arde, e formiga no nariz, atrás das orelhas, entre as escápulas, naquele ponto que a mão não alcança. Por baixo há um calor de verdade e músculos moles. O estômago protesta em ondas, mais com a pessoa andando do que sentada."
+          pt: "A coceira é a marca registrada. A codeína faz a pele liberar mais histamina do que a maioria dos opioides: o rosto arde, e formiga no nariz, atrás das orelhas, no meio das costas, naquele ponto que a mão não alcança. Por baixo há um calor de verdade e músculos moles. O estômago protesta em ondas, mais com a pessoa andando do que sentada."
         },
         mood: {
           en: "A light, woolly contentment. Worries lose their corners. The voice softens, and the person hums along with an advert. It is a small high, and it is smaller again the next time. In a study with healthy people, twice as much codeine brought hardly any more effect. The danger to the breathing does grow.",
-          pt: "Um contentamento leve, de lã. As preocupações perdem as quinas. A voz amacia, e a pessoa cantarola junto com uma propaganda. É um barato pequeno, e fica menor ainda na vez seguinte. Em um estudo com pessoas saudáveis, o dobro de codeína quase não trouxe mais efeito. Já o perigo para a respiração cresce."
+          pt: "Uma satisfação leve, de lã. As preocupações perdem as quinas. A voz amacia, e a pessoa cantarola junto com uma propaganda. É um barato pequeno, e fica menor ainda na vez seguinte. Em um estudo com pessoas saudáveis, o dobro de codeína quase não trouxe mais efeito. Já o perigo para a respiração cresce."
         },
         time: {
           en: "Sleepy, dreamy, with longer pauses. Reading does not work any more, listening does.",

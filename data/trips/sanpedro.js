@@ -21,11 +21,11 @@ trips("sanpedro", {
         },
         body: {
           en: "This comes first, and it is not pleasant. The mouth keeps the bitter, slimy taste of the plant. For an hour or two the stomach is heavy and uneasy, as on a boat, with cramps that come and go. Later the body hums softly, like a fridge in the next room, and does not find a position that stays comfortable. The hands may tremble. The pupils are wide, and a bright window is unpleasant.",
-          pt: "Isto vem primeiro, e não é agradável. A boca guarda o gosto amargo e viscoso da planta. Por uma ou duas horas, o estômago fica pesado e inquieto, como em um barco, com cólicas que vão e voltam. Mais tarde o corpo vibra de leve, como uma geladeira no cômodo ao lado, e não encontra uma posição que continue confortável. As mãos podem tremer. As pupilas estão dilatadas, e uma janela clara incomoda."
+          pt: "Isto vem primeiro, e não é agradável. A boca guarda o gosto amargo e grudento da planta. Por uma ou duas horas, o estômago fica pesado e inquieto, como em um barco, com cólicas que vão e voltam. Mais tarde o corpo vibra de leve, como uma geladeira no cômodo ao lado, e não encontra uma posição que continue confortável. As mãos podem tremer. As pupilas estão dilatadas, e uma janela clara incomoda."
         },
         time: {
           en: "Clear enough for an ordinary conversation. Attention moves away from tasks and towards people, music and whatever grows outside. The day seems long, in a friendly way.",
-          pt: "Claro o bastante para uma conversa comum. A atenção se afasta das tarefas e vai para as pessoas, a música e o que cresce lá fora. O dia parece longo, de um jeito amistoso."
+          pt: "Claro o bastante para uma conversa comum. A atenção se afasta das tarefas e vai para as pessoas, a música e o que cresce lá fora. O dia parece longo, de um jeito amigável."
         }
       },
       good: [
@@ -96,7 +96,7 @@ trips("sanpedro", {
         },
         closed: {
           en: "Richer than with the eyes open. At first there is only a play of light and dark. Then come fields of gold with red and green stones, flowers that grow out of the stones, butterfly wings that shimmer. They move slowly and are very sharp. In between, something personal can appear: a house from childhood, or the face of somebody who matters.",
-          pt: "Mais rico do que de olhos abertos. No início há só um jogo de claro e escuro. Depois vêm campos de ouro com pedras vermelhas e verdes, flores que nascem das pedras, asas de borboleta que cintilam. Movem-se devagar e são muito nítidos. No meio disso pode aparecer algo pessoal: uma casa da infância ou o rosto de alguém importante."
+          pt: "Mais rico do que de olhos abertos. No início há só um jogo de claro e escuro. Depois vêm campos de ouro com pedras vermelhas e verdes, flores que nascem das pedras, asas de borboleta que brilham. Movem-se devagar e são muito nítidos. No meio disso pode aparecer algo pessoal: uma casa da infância ou o rosto de alguém importante."
         },
         sound: {
           en: "Louder and closer. A bird in front of the window is in the room. Music goes straight to the feelings.",
@@ -206,7 +206,7 @@ trips("sanpedro", {
         },
         time: {
           en: "Badly stretched. The strongest part lasts for hours and feels like a plateau without an edge. Thoughts are large and slow. It can be unclear whether something is a memory, a vision or the room.",
-          pt: "Muito esticado. A parte mais forte dura horas e parece um platô sem borda. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
+          pt: "Muito esticado. A parte mais forte dura horas e parece um campo plano que não acaba. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
         }
       },
       good: [
@@ -240,7 +240,7 @@ trips("sanpedro", {
         {
           at: { en: "Strongest part, 3 to 8 hours in", pt: "Parte mais forte, de 3 a 8 horas depois" },
           en: "The visions come in chapters. In one, animals stand in a circle, and it is solemn and good. In the next, the person sees their own life as if from a hill, with everything they have done to others, and there is no way to look elsewhere. They groan, and the friend takes their hand. Hours later this chapter closes, and there is only green light and a deep tiredness. The body never joins in: it shakes, turns from side to side and freezes under two blankets.",
-          pt: "As visões vêm em capítulos. Em um deles, animais estão em círculo, e é solene e bom. No seguinte, a pessoa vê a própria vida como se estivesse no alto de um morro, com tudo o que fez aos outros, e não há como olhar para outro lado. Ela geme, e o amigo pega a mão dela. Horas depois esse capítulo se fecha, e só há uma luz verde e um cansaço profundo. O corpo nunca acompanha: treme, vira de um lado para o outro e sente frio embaixo de dois cobertores."
+          pt: "As visões vêm em capítulos. Em um deles, animais estão em círculo, e é sério e bom. No seguinte, a pessoa vê a própria vida como se estivesse no alto de um morro, com tudo o que fez aos outros, e não há como olhar para outro lado. Ela geme, e o amigo pega a mão dela. Horas depois esse capítulo se fecha, e só há uma luz verde e um cansaço profundo. O corpo nunca acompanha: treme, vira de um lado para o outro e sente frio embaixo de dois cobertores."
         },
         {
           at: { en: "Coming down, 8 to 16 hours in", pt: "Descida, de 8 a 16 horas depois" },
@@ -262,7 +262,7 @@ trips("sanpedro", {
         {
           at: { en: "Strongest part, 3 to 8 hours in", pt: "Parte mais forte, de 3 a 8 horas depois" },
           en: "What comes behind the closed eyes is dark and has no end: corridors, teeth, faces that melt. With open eyes it is the same, only with a wash basin in it. The friend speaks, and the voice has no meaning. The person is sure that they have been poisoned and are dying. They cannot say how long it has been, and it has hours to go. Later they can no longer stand up, the lips are cracked, and they answer with single words that fit nothing. Then they press a hand to the chest and say that it hurts. The friend does not wait for the plateau to end and calls an ambulance. Chest pain, or a person who keeps nothing down and is hardly responsive, needs one at once.",
-          pt: "O que vem por trás dos olhos fechados é escuro e não tem fim: corredores, dentes, rostos que derretem. De olhos abertos é igual, só que com uma pia no meio. O amigo fala, e a voz não tem sentido. A pessoa tem certeza de que foi envenenada e está morrendo. Ela não sabe dizer há quanto tempo dura, e ainda faltam horas. Mais tarde já não consegue ficar de pé, os lábios estão rachados, e responde com palavras soltas que não combinam com nada. Então leva a mão ao peito e diz que dói. O amigo não espera o platô acabar e chama uma ambulância. Dor no peito, ou uma pessoa que não segura nada no estômago e quase não reage, é caso de ambulância na hora."
+          pt: "O que vem por trás dos olhos fechados é escuro e não tem fim: corredores, dentes, rostos que derretem. De olhos abertos é igual, só que com uma pia no meio. O amigo fala, e a voz não tem sentido. A pessoa tem certeza de que foi envenenada e está morrendo. Ela não sabe dizer há quanto tempo dura, e ainda faltam horas. Mais tarde já não consegue ficar de pé, os lábios estão rachados, e responde com palavras soltas que não combinam com nada. Então leva a mão ao peito e diz que dói. O amigo não espera essa fase acabar e chama uma ambulância. Dor no peito, ou uma pessoa que não segura nada no estômago e quase não reage, é caso de ambulância na hora."
         },
         {
           at: { en: "Coming down, 8 to 16 hours in", pt: "Descida, de 8 a 16 horas depois" },
@@ -272,7 +272,7 @@ trips("sanpedro", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Weak for days. Somebody who still feels afraid or unreal after that should see a doctor.",
-          pt: "Fraqueza por dias. Quem ainda sente medo ou irrealidade depois disso deve procurar um médico."
+          pt: "Fraqueza por dias. Quem ainda sente medo ou acha que nada parece real depois disso deve procurar um médico."
         }
       ]
     }

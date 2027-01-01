@@ -45,12 +45,12 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "The wall is covered with a turning lattice of bright lines. It is so exact and so lively that the person laughs out loud. With the eyes closed, one coloured wheel opens inside the other. The body hums and weighs nothing. The friend laughs too, and the laugh fits. The glass of water on the table glitters as if it had been polished. Nobody reaches for it, because the hands have been forgotten.",
-          pt: "A parede está coberta por uma treliça de linhas brilhantes que gira. É tão exata e tão viva que a pessoa ri alto. De olhos fechados, uma roda colorida se abre dentro da outra. O corpo zumbe e não pesa nada. O amigo ri também, e a risada combina com tudo. O copo de água na mesa brilha como se tivesse sido polido. Ninguém o pega, porque as mãos foram esquecidas."
+          pt: "A parede está coberta por uma grade de linhas brilhantes que gira. É tão exata e tão viva que a pessoa ri alto. De olhos fechados, uma roda colorida se abre dentro da outra. O corpo zumbe e não pesa nada. O amigo ri também, e a risada combina com tudo. O copo de água na mesa brilha como se tivesse sido polido. Ninguém o pega, porque as mãos foram esquecidas."
         },
         {
           at: { en: "Fading, 5 to 12 minutes in", pt: "Passando, de 5 a 12 minutos depois" },
           en: "The lattice gets thinner, first at the edges and then in the middle. The tone stops. The rug moves only when it is stared at.",
-          pt: "A treliça vai afinando, primeiro nas bordas e depois no meio. O som para. O tapete só se mexe quando é encarado."
+          pt: "A grade vai afinando, primeiro nas bordas e depois no meio. O som para. O tapete só se mexe quando é encarado."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -115,11 +115,11 @@ trips("dmt", {
         },
         pattern: {
           en: "Patterns are no longer on a surface. Everything is made of them. Many people describe a tunnel that they shoot through, or a wall of turning ornaments that holds for a moment and then gives way. Behind it, walls are built from tiles that keep changing places, with wheels inside wheels and signs like a script that nobody can read.",
-          pt: "Os padrões não estão mais em uma superfície. Tudo é feito deles. Muita gente descreve um túnel que atravessa em disparada, ou uma parede de ornamentos girando que resiste por um momento e depois cede. Atrás dela há paredes feitas de ladrilhos que trocam de lugar sem parar, com rodas dentro de rodas e sinais como uma escrita que ninguém consegue ler."
+          pt: "Os padrões não estão mais em uma superfície. Tudo é feito deles. Muita gente descreve um túnel que atravessa em disparada, ou uma parede de desenhos girando que resiste por um momento e depois cede. Atrás dela há paredes feitas de ladrilhos que trocam de lugar sem parar, com rodas dentro de rodas e sinais como uma escrita que ninguém consegue ler."
         },
         size: {
           en: "In nearly half of the reports of a large collection, somebody is there. It may be a woman made of light, a jester, a robot, something like a huge insect, or a being without a clear shape that is only felt, as one feels that somebody is standing behind the door. They come to the person, not the other way round. They beckon, show things, bend over the body like doctors, or talk without words. Most seem friendly, a few are threatening. To the person they are as real as the friend in the apartment.",
-          pt: "Em quase metade dos relatos de uma grande coleção, há alguém ali. Pode ser uma mulher feita de luz, um bobo da corte, um robô, algo como um inseto enorme, ou um ser sem forma clara que só se sente, como se sente que alguém está parado atrás da porta. São eles que vêm até a pessoa, não o contrário. Chamam com a mão, mostram coisas, se inclinam sobre o corpo como médicos ou falam sem palavras. A maioria parece amistosa, alguns são ameaçadores. Para a pessoa, são tão reais quanto o amigo no apartamento."
+          pt: "Em quase metade dos relatos de uma grande coleção, há alguém ali. Pode ser uma mulher feita de luz, um bobo da corte, um robô, algo como um inseto enorme, ou um ser sem forma clara que só se sente, como se sente que alguém está parado atrás da porta. São eles que vêm até a pessoa, não o contrário. Chamam com a mão, mostram coisas, se inclinam sobre o corpo como médicos ou falam sem palavras. A maioria parece amigável, alguns são ameaçadores. Para a pessoa, são tão reais quanto o amigo no apartamento."
         },
         closed: {
           en: "Most people shut their eyes, and then it is not a picture any more but a place: a bright room in which one seems to be expected, a hall with patterned walls, a landscape, or an empty space that is completely white or black. It has depth, and one can look around in it.",
@@ -147,7 +147,7 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "The wall of ornaments opens like a door. Behind it is a hall in which everything moves and shines, and figures come closer with obvious joy, as if somebody had come home after a long time. One of them shows something in its hands that keeps turning into something else. The person understands that it matters, but not what it is. There is amazement and a great tenderness. In the apartment, tears run down a smiling face. The friend sits close by, moves the glass out of the way and says nothing.",
-          pt: "A parede de ornamentos se abre como uma porta. Atrás há um salão em que tudo se move e brilha, e figuras se aproximam com uma alegria evidente, como se alguém tivesse voltado para casa depois de muito tempo. Uma delas mostra nas mãos algo que não para de virar outra coisa. A pessoa entende que aquilo importa, mas não o que é. Há espanto e uma ternura enorme. No apartamento, lágrimas correm por um rosto que sorri. O amigo está sentado bem perto, tira o copo do caminho e não diz nada."
+          pt: "A parede de desenhos se abre como uma porta. Atrás há um salão em que tudo se move e brilha, e figuras se aproximam com uma alegria evidente, como se alguém tivesse voltado para casa depois de muito tempo. Uma delas mostra nas mãos algo que não para de virar outra coisa. A pessoa entende que aquilo importa, mas não o que é. Há espanto e uma ternura enorme. No apartamento, lágrimas correm por um rosto que sorri. O amigo está sentado bem perto, tira o copo do caminho e não diz nada."
         },
         {
           at: { en: "Coming back, 5 to 15 minutes in", pt: "Volta, de 5 a 15 minutos depois" },
@@ -191,7 +191,7 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "The person does not know that this is a drug. What they know is that they have died, or are dying right now. The patterns come from all sides like teeth of a machine. Something is there and is not friendly. There is no door, no body to run with and no voice to call with. In the apartment, a scream comes out, and the legs kick. The friend pushes the table and the glass away, holds nothing down by force, turns the person on their side when they retch, and speaks calmly, although nobody is listening.",
-          pt: "A pessoa não sabe que isto é uma droga. O que ela sabe é que morreu, ou que está morrendo agora. Os padrões vêm de todos os lados como dentes de uma máquina. Algo está ali e não é amistoso. Não há porta, nem corpo para correr, nem voz para chamar. No apartamento sai um grito, e as pernas chutam. O amigo afasta a mesa e o copo, não segura ninguém à força, vira a pessoa de lado quando vem a ânsia de vômito e fala com calma, mesmo que ninguém esteja ouvindo."
+          pt: "A pessoa não sabe que isto é uma droga. O que ela sabe é que morreu, ou que está morrendo agora. Os padrões vêm de todos os lados como dentes de uma máquina. Algo está ali e não é amigável. Não há porta, nem corpo para correr, nem voz para chamar. No apartamento sai um grito, e as pernas chutam. O amigo afasta a mesa e o copo, não segura ninguém à força, vira a pessoa de lado quando vem a ânsia de vômito e fala com calma, mesmo que ninguém esteja ouvindo."
         },
         {
           at: { en: "Coming back, 5 to 15 minutes in", pt: "Volta, de 5 a 15 minutos depois" },
@@ -229,7 +229,7 @@ trips("dmt", {
         },
         body: {
           en: "The friend sees much more of it than the person does. The body drops back and is limp, or it stiffens, trembles and moves without control. Eyes can be half open and look at nothing. The pulse races. There may be panting, shouting or retching. Nobody in this state can swallow safely, roll over or pull a hand away from something hot.",
-          pt: "O amigo vê muito mais disso do que a própria pessoa. O corpo cai para trás e fica mole, ou enrijece, treme e se mexe sem controle. Os olhos podem ficar entreabertos, sem olhar para nada. O pulso dispara. Pode haver respiração ofegante, gritos ou ânsia de vômito. Nesse estado ninguém consegue engolir com segurança, se virar ou tirar a mão de algo quente."
+          pt: "O amigo vê muito mais disso do que a própria pessoa. O corpo cai para trás e fica mole, ou fica duro, treme e se mexe sem controle. Os olhos podem ficar entreabertos, sem olhar para nada. O pulso dispara. Pode haver respiração ofegante, gritos ou ânsia de vômito. Nesse estado ninguém consegue engolir com segurança, se virar ou tirar a mão de algo quente."
         },
         time: {
           en: "Four minutes can be a lifetime, or no time at all. The word “I” stops working. Some feel this as the greatest peace they have known, others as their own death. Large parts, sometimes everything, cannot be remembered.",
@@ -255,7 +255,7 @@ trips("dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Half an hour later the head is clear enough for walking. What was seen stays for days and can be moving in a good way. Even so, this body was helpless for a quarter of an hour, and only the friend made it safe.",
-          pt: "Meia hora depois, a cabeça está clara o bastante para andar. O que foi visto fica por dias e pode comover de um jeito bom. Mesmo assim, esse corpo ficou indefeso por quinze minutos, e só o amigo o manteve em segurança."
+          pt: "Meia hora depois, a cabeça está clara o bastante para andar. O que foi visto fica por dias e pode emocionar de um jeito bom. Mesmo assim, esse corpo ficou indefeso por quinze minutos, e só o amigo o manteve em segurança."
         }
       ],
       mixed: [
@@ -289,7 +289,7 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 8 minutes in", pt: "Parte mais forte, de 1 a 8 minutos depois" },
           en: "Terror without a person who has it. Everything that exists is being torn to pieces, again and again, and it has always been so and will never end. On the rug somebody screams, hits the table with an arm and vomits while lying on their back. This is the danger of this dose: vomit in the airway, a burn, a fall, while the person feels none of it. The friend rolls them onto their side at once and clears the mouth. If breathing stops, if the breath gargles and does not clear, or if the person is still not responding when the effect should be over, the friend calls an ambulance.",
-          pt: "Terror sem uma pessoa que o sinta. Tudo o que existe está sendo despedaçado, uma vez atrás da outra, e sempre foi assim e nunca vai acabar. No tapete alguém grita, bate com o braço na mesa e vomita deitado de costas. Esse é o perigo desta dose: vômito nas vias aéreas, uma queimadura, uma queda, enquanto a pessoa não sente nada disso. O amigo a vira de lado na hora e limpa a boca. Se a respiração parar, se ela vier com um gorgolejo que não passa, ou se a pessoa continuar sem responder quando o efeito já deveria ter acabado, o amigo chama uma ambulância."
+          pt: "Terror sem uma pessoa que o sinta. Tudo o que existe está sendo despedaçado, uma vez atrás da outra, e sempre foi assim e nunca vai acabar. No tapete alguém grita, bate com o braço na mesa e vomita deitado de costas. Esse é o perigo desta dose: vômito nas vias aéreas, uma queimadura, uma queda, enquanto a pessoa não sente nada disso. O amigo a vira de lado na hora e limpa a boca. Se a respiração parar, se ela vier com um barulho de líquido na garganta que não passa, ou se a pessoa continuar sem responder quando o efeito já deveria ter acabado, o amigo chama uma ambulância."
         },
         {
           at: { en: "Coming back, 8 to 20 minutes in", pt: "Volta, de 8 a 20 minutos depois" },

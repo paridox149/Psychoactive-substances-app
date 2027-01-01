@@ -119,7 +119,7 @@ trips("salvinorin", {
         },
         sound: {
           en: "The friend’s words no longer arrive, or arrive as something else, for example as a children’s song. Some people hear voices that know their name and talk to them, often in a friendly and teasing way. They may say: come with us.",
-          pt: "As palavras do amigo não chegam mais, ou chegam como outra coisa, por exemplo como uma música infantil. Algumas pessoas ouvem vozes que sabem o nome delas e falam com elas, muitas vezes de um jeito amistoso e brincalhão. Podem dizer: vem com a gente."
+          pt: "As palavras do amigo não chegam mais, ou chegam como outra coisa, por exemplo como uma música infantil. Algumas pessoas ouvem vozes que sabem o nome delas e falam com elas, muitas vezes de um jeito amigável e brincalhão. Podem dizer: vem com a gente."
         },
         body: {
           en: "The pull from the low dose has become a force. It pins the person down, twists them, stretches them like chewing gum or divides them down the middle, with one half here and one half far away. It does not hurt. Heat and sweat come with it. Meanwhile the real body lies there, or pushes, crawls, gets up and walks, and the person knows nothing about it.",
@@ -243,7 +243,7 @@ trips("salvinorin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Deep astonishment and large gaps. Confusion can go on for hours. Even in the good version, nobody can look after themselves.",
-          pt: "Um espanto profundo e grandes lacunas. A confusão pode durar horas. Mesmo na versão boa, ninguém consegue cuidar de si."
+          pt: "Um espanto profundo e grandes falhas de memória. A confusão pode durar horas. Mesmo na versão boa, ninguém consegue cuidar de si."
         }
       ],
       mixed: [
@@ -344,7 +344,7 @@ trips("salvinorin", {
       url: "https://www.psypost.org/gardens-morphing-spirals-researchers-examine-what-its-like-to-trip-on-salvia-divinorum/",
       desc: {
         en: "People smoke Salvia in a study: an abrupt change, being folded along with the universe, feeling like part of the carpet",
-        pt: "Pessoas fumam sálvia em um estudo: uma mudança abrupta, ser dobrado junto com o universo, sentir-se parte do tapete"
+        pt: "Pessoas fumam sálvia em um estudo: uma mudança repentina, ser dobrado junto com o universo, sentir-se parte do tapete"
       }
     },
     {

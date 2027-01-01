@@ -21,7 +21,7 @@ trips("clonazepam", {
         },
         time: {
           en: "This is the long one of the family. The evening passes, the night passes, and in the morning a remainder is still there: a slight dullness, as if the day had been printed with too little ink. Anyone driving to work with it is driving slower in the head than in the car.",
-          pt: "Este é o mais demorado da família. A noite passa, a madrugada passa, e de manhã ainda há um resto: um leve embotamento, como se o dia tivesse sido impresso com pouca tinta. Quem dirige para o trabalho assim está com a cabeça mais lenta do que o carro."
+          pt: "Este é o mais demorado da família. A noite passa, a madrugada passa, e de manhã ainda há um resto: uma leve lerdeza, como se o dia tivesse sido impresso com pouca tinta. Quem dirige para o trabalho assim está com a cabeça mais lenta do que o carro."
         }
       },
       story: [
@@ -87,15 +87,15 @@ trips("clonazepam", {
         },
         body: {
           en: "The person moves as if under water. They stand up, tilt and land on the armrest. The head sinks onto the chest and comes up again with a jerk. Under the heaviness the muscles have no grip left, so a fall is not caught with the hands. If there is alcohol or an opioid in the body too, the breathing becomes slower and slower, and it makes no noise about it.",
-          pt: "A pessoa se move como se estivesse debaixo da água. Ela se levanta, pende para um lado e cai sentada no braço do sofá. A cabeça afunda no peito e sobe de novo com um tranco. Por baixo do peso, os músculos já não têm firmeza, e as mãos não amparam uma queda. Se houver também álcool ou um opioide no corpo, a respiração fica cada vez mais lenta, sem fazer barulho."
+          pt: "A pessoa se move como se estivesse debaixo da água. Ela se levanta, se inclina para um lado e cai sentada no braço do sofá. A cabeça afunda no peito e sobe de novo com um tranco. Por baixo do peso, os músculos já não têm firmeza, e as mãos não amparam uma queda. Se houver também álcool ou um opioide no corpo, a respiração fica cada vez mais lenta, sem fazer barulho."
         },
         mood: {
           en: "The brake is gone, and the judgement with it. Somebody shy undresses, somebody thrifty gives money away, somebody gentle hits the door with a fist. It feels like a good idea each time. Others just lie there and want nothing.",
-          pt: "O freio sumiu, e o bom senso foi junto. Alguém tímido tira a roupa, alguém econômico distribui dinheiro, alguém pacato dá um soco na porta. A cada vez parece uma boa ideia. Outras pessoas só ficam deitadas e não querem nada."
+          pt: "O freio sumiu, e o bom senso foi junto. Alguém tímido tira a roupa, alguém econômico distribui dinheiro, alguém calmo dá um soco na porta. A cada vez parece uma boa ideia. Outras pessoas só ficam deitadas e não querem nada."
         },
         time: {
           en: "The gap does not stop with the night. It can swallow the evening, the way home and a good part of the following day, including breakfast, a phone call and a quarrel. Pieces come back later, or never.",
-          pt: "A lacuna não acaba com a noite. Pode engolir a noite, o caminho para casa e boa parte do dia seguinte, com café da manhã, telefonema e briga. Alguns pedaços voltam depois, ou nunca."
+          pt: "O buraco na memória não acaba com a noite. Pode engolir a noite, o caminho para casa e boa parte do dia seguinte, com café da manhã, telefonema e briga. Alguns pedaços voltam depois, ou nunca."
         }
       },
       story: [
@@ -181,7 +181,7 @@ trips("clonazepam", {
       url: "https://www.drogarianovaesperanca.com.br/bulas/bula-rivotril/",
       desc: {
         en: "The Brazilian leaflet, not a study: sleepiness, slowness, soft muscles, slurred speech, double vision, memory gaps, and the ban on alcohol.",
-        pt: "A bula brasileira, não é um estudo: sono, lentidão, músculos fracos, fala arrastada, visão dupla, lapsos de memória e a proibição do álcool."
+        pt: "A bula brasileira, não é um estudo: sono, lentidão, músculos fracos, fala arrastada, visão dupla, falhas de memória e a proibição do álcool."
       }
     },
     {

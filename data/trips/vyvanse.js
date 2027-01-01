@@ -67,7 +67,7 @@ trips("vyvanse", {
         },
         mood: {
           en: "Lighter and more talkative than on other mornings, with real pleasure in a tidy table of figures. Later the same drive has less patience. A question from the next desk feels like being shaken awake.",
-          pt: "Mais leve e com mais vontade de conversar do que em outras manhãs, com prazer de verdade em uma tabela bem arrumada. Mais tarde, a mesma energia tem menos paciência. Uma pergunta da mesa ao lado dá a sensação de ser acordada com um sacolejo."
+          pt: "Mais leve e com mais vontade de conversar do que em outras manhãs, com prazer de verdade em uma tabela bem arrumada. Mais tarde, a mesma energia tem menos paciência. Uma pergunta da mesa ao lado dá a sensação de ser acordada com uma sacudida."
         },
         time: {
           en: "Three hours feel like one. Thoughts do not race, they march in single file. The trouble is that they march just as willingly behind the wrong task.",
@@ -101,7 +101,7 @@ trips("vyvanse", {
       parts: {
         eyes: {
           en: "The pupils are wide, and the white page on the screen glares. The letters do not swim, and nothing appears that is not there. But the eyes hardly leave the page. When somebody stands next to the desk, the person sees it only when they are spoken to, and jumps.",
-          pt: "As pupilas estão dilatadas, e a página branca na tela ofusca. As letras não balançam, e não aparece nada que não exista. Mas os olhos quase não saem da página. Quando alguém para ao lado da mesa, a pessoa só vê quando falam com ela, e leva um susto."
+          pt: "As pupilas estão dilatadas, e a página branca na tela incomoda os olhos. As letras não balançam, e não aparece nada que não exista. Mas os olhos quase não saem da página. Quando alguém para ao lado da mesa, a pessoa só vê quando falam com ela, e leva um susto."
         },
         nose: {
           en: "The mouth is dry right down to the gums, and words need a sip of water first. The teeth press together for hours, so that the jaw is sore by evening. The smell of the lunch is almost unpleasant.",

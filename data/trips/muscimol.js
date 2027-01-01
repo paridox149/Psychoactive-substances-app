@@ -21,7 +21,7 @@ trips("muscimol", {
         },
         mood: {
           en: "Lazy, dreamy, some people quietly cheerful without knowing why. There is no great insight. It is more like a Sunday afternoon with a slight fever.",
-          pt: "Preguiça, devaneio, em algumas pessoas uma alegria quieta, sem saber por quê. Não vem nenhuma grande revelação. Lembra mais uma tarde de domingo com um pouco de febre."
+          pt: "Preguiça, cabeça nas nuvens, em algumas pessoas uma alegria quieta, sem saber por quê. Não vem nenhuma grande revelação. Lembra mais uma tarde de domingo com um pouco de febre."
         },
         time: {
           en: "Thoughts drift off and turn into small scenes, as just before falling asleep. Then the chin slips from the hand, and the person is back in the kitchen.",
@@ -50,7 +50,7 @@ trips("muscimol", {
       parts: {
         size: {
           en: "Things lose their size. The glass is as big as a bucket, and the person reaches for it with both arms. A minute later it is a thimble. The doorstep to the hall rises like a wall, and the foot is lifted to the knee to get over it. Their own hand lies on the table, far away and tiny.",
-          pt: "As coisas perdem o tamanho. O copo é grande como um balde, e a pessoa estende os dois braços para pegá-lo. Um minuto depois, ele é um dedal. A soleira da porta do corredor sobe como um muro, e o pé se levanta até a altura do joelho para passar por cima. A própria mão está sobre a mesa, distante e minúscula."
+          pt: "As coisas perdem o tamanho. O copo é grande como um balde, e a pessoa estende os dois braços para pegá-lo. Um minuto depois, ele é uma tampinha. O degrau da porta do corredor sobe como um muro, e o pé se levanta até a altura do joelho para passar por cima. A própria mão está sobre a mesa, distante e minúscula."
         },
         closed: {
           en: "The lids have hardly closed and a dream is running, loud and sharp, with voices and bright places. It does not stop when the eyes open: for a few seconds the river flows on across the white wall.",
@@ -78,12 +78,12 @@ trips("muscimol", {
         {
           at: { en: "2 to 4 hours in", pt: "De 2 a 4 horas depois" },
           en: "They fall asleep at the table. Ten minutes later they sit up and ask whether the boat has left. They go to the door, lift the foot over the doorstep, step back, lift the foot over the doorstep, step back. The friend counts eleven times. He talks to them softly and keeps the way clear. Then they lie down on the floor and sleep so deeply that it takes him a long time to get a “hm”. He turns them on their side, in case they vomit again. As long as the “hm” comes, he waits. If it did not, or if the twitching turned into a seizure, he would call an ambulance.",
-          pt: "Ela adormece na mesa. Dez minutos depois, endireita o corpo e pergunta se o barco já saiu. Vai até a porta, levanta o pé por cima da soleira, volta, levanta o pé por cima da soleira, volta. O amigo conta onze vezes. Ele fala baixo com ela e deixa o caminho livre. Depois ela se deita no chão e dorme tão fundo que ele demora para conseguir um “hum”. Ele a vira de lado, para o caso de vomitar de novo. Enquanto o “hum” vem, ele espera. Se não viesse, ou se os trancos virassem convulsão, ele chamaria uma ambulância."
+          pt: "Ela adormece na mesa. Dez minutos depois, endireita o corpo e pergunta se o barco já saiu. Vai até a porta, levanta o pé por cima do degrau, volta, levanta o pé por cima do degrau, volta. O amigo conta onze vezes. Ele fala baixo com ela e deixa o caminho livre. Depois ela se deita no chão e dorme tão fundo que ele demora para conseguir um “hum”. Ele a vira de lado, para o caso de vomitar de novo. Enquanto o “hum” vem, ele espera. Se não viesse, ou se os trancos virassem convulsão, ele chamaria uma ambulância."
         },
         {
           at: { en: "5 to 10 hours in", pt: "De 5 a 10 horas depois" },
           en: "All at once the eyes are open and clear. The glass is a glass. The person is thirsty, aches all over and asks why there is a chair in front of the door. Until the next day everything stays a bit dull.",
-          pt: "De repente os olhos estão abertos e lúcidos. O copo é um copo. A pessoa está com sede, com o corpo dolorido, e pergunta por que há uma cadeira na frente da porta. Até o dia seguinte, tudo fica um pouco embotado."
+          pt: "De repente os olhos estão abertos e lúcidos. O copo é um copo. A pessoa está com sede, com o corpo dolorido, e pergunta por que há uma cadeira na frente da porta. Até o dia seguinte, tudo fica um pouco apagado."
         }
       ]
     },
@@ -140,7 +140,7 @@ trips("muscimol", {
     },
     {
       en: "What most people get wrong: this is not psilocybin with a red cap. It is a sedative that can tip over into delirium. Gummies sold with its picture have contained quite different substances.",
-      pt: "O erro mais comum: isto não é psilocibina de chapéu vermelho. É um sedativo que pode virar delirium. Balas vendidas com a imagem dele já continham substâncias bem diferentes."
+      pt: "O erro mais comum: isto não é psilocibina de chapéu vermelho. É um sedativo que pode virar uma confusão mental grave. Balas vendidas com a imagem dele já continham substâncias bem diferentes."
     },
     {
       en: "For the person the dream is real, so arguing does not help. A light, a calm voice, nothing sharp within reach and a clear floor do.",
@@ -177,7 +177,7 @@ trips("muscimol", {
       url: "https://doi.org/10.1007/s00115-023-01511-6",
       desc: {
         en: "Case report: one patient who saw himself and others huge and then tiny and believed he was riding across a steppe.",
-        pt: "Relato de caso: um paciente que via a si mesmo e os outros enormes e depois minúsculos e acreditava cavalgar por uma estepe."
+        pt: "Relato de caso: um paciente que via a si mesmo e os outros enormes e depois minúsculos e acreditava cavalgar por um campo sem fim."
       }
     },
     {

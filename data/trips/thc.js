@@ -92,7 +92,7 @@ trips("thc", {
         },
         closed: {
           en: "In some people, pictures come more easily: a street, a face, a piece of a cartoon. They are pale, like a daydream, and go when the eyes open.",
-          pt: "Em algumas pessoas, as imagens vêm com mais facilidade: uma rua, um rosto, um pedaço de desenho animado. São pálidas, como um devaneio, e somem quando os olhos se abrem."
+          pt: "Em algumas pessoas, as imagens vêm com mais facilidade: uma rua, um rosto, um pedaço de desenho animado. São pálidas, como quando se sonha acordado, e somem quando os olhos se abrem."
         },
         sound: {
           en: "Each instrument has its own place, and small noises come forward, the fridge, the bubbles in the glass. A voice can be listened to like music, with the result that nobody knows what it said.",
@@ -183,7 +183,7 @@ trips("thc", {
         },
         mood: {
           en: "For most people it is too much. Laughter is far away. What is left is fear or a dull numbness, and the fear has a very clear message: this time something is really wrong.",
-          pt: "Para a maioria é forte demais. O riso está longe. O que sobra é medo ou um torpor surdo, e o medo tem um recado muito claro: desta vez tem alguma coisa errada de verdade."
+          pt: "Para a maioria é forte demais. O riso está longe. O que sobra é medo ou uma sensação de estar anestesiado, e o medo tem um recado muito claro: desta vez tem alguma coisa errada de verdade."
         },
         time: {
           en: "A minute has no end. The same three thoughts go in a circle, and each time they come round they seem new. The person asks what time it is, hears the answer and has lost it before the friend has closed their mouth. That it will stop again is something they know and cannot believe.",

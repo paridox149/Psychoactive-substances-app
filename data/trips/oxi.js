@@ -101,7 +101,7 @@ trips("oxi", {
       parts: {
         eyes: {
           en: "The cheeks have sunk in, and the eyes are huge in the face. Now they also see things that are not there. Doctors in Lima described this stage in people who had smoked coca paste for hours or days: after the joy and the gloom come false images, and after those the delusion of being hunted.",
-          pt: "As bochechas afundaram, e os olhos ficam enormes no rosto. Agora eles também veem coisas que não existem. Médicos em Lima descreveram essa fase em pessoas que tinham fumado pasta de coca por horas ou dias: depois da alegria e do abatimento vêm imagens falsas, e depois delas o delírio de estar sendo perseguido."
+          pt: "As bochechas afundaram, e os olhos ficam enormes no rosto. Agora eles também veem coisas que não existem. Médicos em Lima descreveram essa fase em pessoas que tinham fumado pasta de coca por horas ou dias: depois da alegria e do desânimo vêm imagens falsas, e depois delas o delírio de estar sendo perseguido."
         },
         sound: {
           en: "Voices come out of the noise of the street. They speak about this person, and they know the name.",
@@ -113,7 +113,7 @@ trips("oxi", {
         },
         body: {
           en: "Thirsty, starved and sleepless, and still driven on. The heart no longer beats in time: it races, trips, races again. The mouth and the skin are dry, and standing up makes the room go black for a second.",
-          pt: "Com sede, com fome e sem dormir, e mesmo assim empurrado para a frente. O coração já não bate no compasso: dispara, tropeça, dispara de novo. A boca e a pele estão secas, e ao levantar tudo fica preto por um segundo."
+          pt: "Com sede, com fome e sem dormir, e mesmo assim empurrado para a frente. O coração já não bate no ritmo: dispara, tropeça, dispara de novo. A boca e a pele estão secas, e ao levantar tudo fica preto por um segundo."
         },
         mood: {
           en: "Of the joy, only the memory is left. What is there is terror, and a terrified person can strike out. They would like to stop and cannot, and both are true at the same time.",

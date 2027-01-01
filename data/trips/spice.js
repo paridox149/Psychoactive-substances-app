@@ -88,7 +88,7 @@ trips("spice", {
         },
         sound: {
           en: "The world is under a glass bell. Words bump against it from outside and slide off, while the sound of the television comes in quite clearly, as if there were a hole for it.",
-          pt: "O mundo está embaixo de uma redoma de vidro. As palavras batem nela por fora e escorrem, enquanto o som da televisão entra bem nítido, como se houvesse um buraco só para ele."
+          pt: "O mundo está atrás de um vidro grosso. As palavras batem nele por fora e escorrem, enquanto o som da televisão entra bem nítido, como se houvesse um buraco só para ele."
         },
         body: {
           en: "The arms are like cooked spaghetti, and the hands lie there like somebody else’s. Nausea rises, often to the point of vomiting. The heart is the loudest thing in the room, and it feels as if it wanted to break out of the chest. Now and then a muscle twitches.",
@@ -163,7 +163,7 @@ trips("spice", {
         },
         body: {
           en: "It is no longer a feeling but a failure. The body goes limp and falls, or it stiffens and jerks in a seizure, even in people who never had one before. The heart races wildly or beats much too slowly. Vomit runs without being swallowed or spat out.",
-          pt: "Já não é uma sensação, é uma falha. O corpo amolece e cai, ou enrijece e se debate em uma convulsão, mesmo em quem nunca teve uma. O coração dispara sem controle ou bate devagar demais. O vômito escorre sem ser engolido nem cuspido."
+          pt: "Já não é uma sensação, é uma falha. O corpo amolece e cai, ou fica duro e se debate em uma convulsão, mesmo em quem nunca teve uma. O coração dispara sem controle ou bate devagar demais. O vômito escorre sem ser engolido nem cuspido."
         },
         mood: {
           en: "If the person is awake, then mostly in terror. They may hit out at whoever wants to help, because to them it is not help that is coming towards them.",

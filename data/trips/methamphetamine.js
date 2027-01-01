@@ -109,7 +109,7 @@ trips("methamphetamine", {
         },
         body: {
           en: "The heart hammers, the breath is short, the skin is hot and wet. The teeth are clamped together. Later something seems to crawl under the skin of the arms, like ants. The person scratches and digs for it, and what they find is the wound they have just made.",
-          pt: "O coração bate com violência, a respiração é curta, a pele está quente e molhada. Os dentes estão cerrados. Mais tarde, algo parece andar sob a pele dos braços, como formigas. A pessoa coça e cutuca à procura disso, e o que encontra é a ferida que acabou de fazer."
+          pt: "O coração bate com violência, a respiração é curta, a pele está quente e molhada. Os dentes estão apertados. Mais tarde, algo parece andar sob a pele dos braços, como formigas. A pessoa coça e cutuca à procura disso, e o que encontra é a ferida que acabou de fazer."
         },
         mood: {
           en: "The high is huge and cannot be turned off. A hardness forms around it: first irritation, then suspicion, and in the end the certainty of being hunted. To the person that is not a fear but a fact.",

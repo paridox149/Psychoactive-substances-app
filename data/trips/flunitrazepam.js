@@ -50,7 +50,7 @@ trips("flunitrazepam", {
         },
         body: {
           en: "Arms and legs belong to somebody else. The steps are those of a person crossing the deck of a ship at night, and the words slide into each other. Anyone who did not know better would say: far too drunk. This mistake is made often, and it costs time.",
-          pt: "Os braços e as pernas são de outra pessoa. Os passos são os de quem atravessa o convés de um navio à noite, e as palavras escorregam umas nas outras. Quem não soubesse diria: bebeu demais. Esse engano é comum e custa tempo."
+          pt: "Os braços e as pernas são de outra pessoa. Os passos são os de quem atravessa o chão de um navio à noite, e as palavras escorregam umas nas outras. Quem não soubesse diria: bebeu demais. Esse engano é comum e custa tempo."
         },
         mood: {
           en: "What is missing is fear, and with it the sense of danger. An open window, a car, a stranger: none of it rings a bell. The person says yes, because no would take a decision, and decisions are no longer possible. Such a yes is worth nothing. Nobody in this state can agree to anything.",
@@ -136,7 +136,7 @@ trips("flunitrazepam", {
     },
     {
       en: "Nobody who has taken it every day for weeks should stop abruptly: seizures and delirium can follow, and both need an ambulance. A doctor brings the medicine down slowly.",
-      pt: "Quem tomou todos os dias por semanas não deve parar de uma vez: podem vir convulsões e delirium, e os dois exigem uma ambulância. Um médico diminui o remédio aos poucos."
+      pt: "Quem tomou todos os dias por semanas não deve parar de uma vez: podem vir convulsões e confusão mental grave, e os dois exigem uma ambulância. Um médico diminui o remédio aos poucos."
     }
   ],
   sources: [

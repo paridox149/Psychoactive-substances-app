@@ -144,7 +144,7 @@ trips("ghb", {
     },
     {
       en: "After daily use, stopping can bring shaking, delirium and seizures within hours. That is a case for a hospital and an ambulance, not for willpower. GHB is also used to drug people. Anyone suddenly far too drunk needs company and medical help.",
-      pt: "Depois de uso diário, parar pode trazer tremores, delirium e convulsões em poucas horas. É caso de hospital e de ambulância, não de força de vontade. O GHB também é usado para drogar outras pessoas. Quem fica bêbado demais de repente precisa de companhia e de atendimento médico."
+      pt: "Depois de uso diário, parar pode trazer tremores, confusão mental grave e convulsões em poucas horas. É caso de hospital e de ambulância, não de força de vontade. O GHB também é usado para drogar outras pessoas. Quem fica bêbado demais de repente precisa de companhia e de atendimento médico."
     }
   ],
   sources: [

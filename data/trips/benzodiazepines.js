@@ -54,11 +54,11 @@ trips("benzodiazepines", {
         },
         mood: {
           en: "Everything weighs the same. Good news and bad news both weigh about as much as a leaflet in the letterbox. The brake is loose as well: things are said that would otherwise stay inside, without heat and without blushing. For some people it goes the other way, and they become irritable and restless, over nothing.",
-          pt: "Tudo pesa igual. Notícia boa e notícia ruim pesam mais ou menos o mesmo que um folheto na caixa de correio. O freio também está frouxo: saem coisas que normalmente ficariam guardadas, sem exaltação e sem vergonha. Com algumas pessoas acontece o contrário, e elas ficam irritadas e inquietas, por nada."
+          pt: "Tudo pesa igual. Notícia boa e notícia ruim pesam mais ou menos o mesmo que um folheto na caixa de correio. O freio também está frouxo: saem coisas que normalmente ficariam guardadas, sem empolgação e sem vergonha. Com algumas pessoas acontece o contrário, e elas ficam irritadas e inquietas, por nada."
         },
         time: {
           en: "The recording stops while the evening goes on. The person still answers, still pays for the food, still puts on a song, and none of it is kept. It does not feel like a gap. There is no moment at which a light goes out.",
-          pt: "A gravação para enquanto a noite continua. A pessoa ainda responde, ainda paga a comida, ainda escolhe uma música, e nada disso é guardado. Não parece uma lacuna. Não há um momento em que uma luz se apague."
+          pt: "A gravação para enquanto a noite continua. A pessoa ainda responde, ainda paga a comida, ainda escolhe uma música, e nada disso é guardado. Não parece um buraco na memória. Não há um momento em que uma luz se apague."
         }
       },
       story: [
@@ -95,7 +95,7 @@ trips("benzodiazepines", {
         },
         time: {
           en: "Hours are cut out, clean, without a frayed edge. The person had their eyes open during some of them, and they spoke. What they did they will learn from others, from the bank account or from the bruises.",
-          pt: "Horas inteiras são recortadas, sem nem deixar rebarba. Em algumas delas a pessoa estava de olhos abertos e falava. O que fez, ela vai saber pelos outros, pelo extrato do banco ou pelos hematomas."
+          pt: "Horas inteiras são recortadas, sem deixar nem a beirada. Em algumas delas a pessoa estava de olhos abertos e falava. O que fez, ela vai saber pelos outros, pelo extrato do banco ou pelos hematomas."
         }
       },
       story: [
@@ -132,7 +132,7 @@ trips("benzodiazepines", {
     },
     {
       en: "After weeks of daily use, stopping suddenly can bring seizures and delirium. Both are a reason to call an ambulance. The way out is slow and goes through a doctor.",
-      pt: "Depois de semanas de uso diário, parar de repente pode provocar convulsões e delirium. Os dois são motivo para chamar uma ambulância. A saída é lenta e passa por um médico."
+      pt: "Depois de semanas de uso diário, parar de repente pode provocar convulsões e confusão mental grave. Os dois são motivo para chamar uma ambulância. A saída é lenta e passa por um médico."
     }
   ],
   sources: [

@@ -123,7 +123,7 @@ trips("pcp", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "Nothing hurts, nothing presses, nothing is missing. The person lies there like a stone on the bed of a river, and everything flows over them: music, years, the friend’s laugh. The hand on the blanket is very small and belongs to the landscape. Once they are sure that they could lift the whole house, and that is a friendly thought. For twenty minutes they do not move at all. The friend waves a hand in front of the open eyes, and they do not follow it. From now on the friend watches the breath and the skin: slow breathing, heat or a seizure would mean an ambulance. That is what the good version looks like from the chair: a person who stares, sweats and cannot say what their name is.",
-          pt: "Nada dói, nada aperta, nada falta. A pessoa está deitada ali como uma pedra no fundo de um rio, e tudo passa por cima dela: a música, os anos, a risada do amigo. A mão no cobertor é muito pequena e faz parte da paisagem. Uma vez ela tem certeza de que conseguiria levantar a casa inteira, e é um pensamento amistoso. Por vinte minutos não se mexe nem um pouco. O amigo passa a mão na frente dos olhos abertos, e eles não a acompanham. A partir daí, o amigo vigia a respiração e a pele: respiração lenta, calor ou convulsão seriam motivo para uma ambulância. Assim é a versão boa vista da cadeira: uma pessoa que olha fixo para o nada, está suada e não sabe dizer o próprio nome."
+          pt: "Nada dói, nada aperta, nada falta. A pessoa está deitada ali como uma pedra no fundo de um rio, e tudo passa por cima dela: a música, os anos, a risada do amigo. A mão no cobertor é muito pequena e faz parte da paisagem. Uma vez ela tem certeza de que conseguiria levantar a casa inteira, e é um pensamento amigável. Por vinte minutos não se mexe nem um pouco. O amigo passa a mão na frente dos olhos abertos, e eles não a acompanham. A partir daí, o amigo vigia a respiração e a pele: respiração lenta, calor ou convulsão seriam motivo para uma ambulância. Assim é a versão boa vista da cadeira: uma pessoa que olha fixo para o nada, está suada e não sabe dizer o próprio nome."
         },
         {
           at: { en: "Coming down, 4 to 7 hours in", pt: "Descida, de 4 a 7 horas depois" },
@@ -277,7 +277,7 @@ trips("pcp", {
       url: "https://erowid.org/chemicals/pcp/pcp_effects.shtml",
       desc: {
         en: "A list of effects with times, not a study: numbness, jerking eyes, disconnected thoughts, the feeling of being invulnerable",
-        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos solavancos, pensamentos desconexos, a sensação de ser invulnerável"
+        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos solavancos, pensamentos desconexos, a sensação de que nada pode atingir a pessoa"
       }
     }
   ]

@@ -9,7 +9,7 @@ trips("lsd", {
       parts: {
         move: {
           en: "The room stays as it is, with a slight shimmer. It lies on even surfaces such as the white wall and looks like the air above a toaster. A second glance, and it is gone. A hand that is waved quickly may leave a faint streak.",
-          pt: "A sala continua como é, com uma leve cintilação. Ela aparece em superfícies lisas, como a parede branca, e lembra o ar quente acima de uma torradeira. Um segundo olhar, e ela sumiu. Uma mão balançada rápido pode deixar um rastro fraco."
+          pt: "A sala continua como é, com um leve tremor de luz. Ele aparece em superfícies lisas, como a parede branca, e lembra o ar quente acima de uma torradeira. Um segundo olhar, e ele sumiu. Uma mão balançada rápido pode deixar um rastro fraco."
         },
         colour: {
           en: "A little clearer and crisper, like after cleaning a pair of glasses. The edges of the pattern in the rug stand out.",
@@ -21,7 +21,7 @@ trips("lsd", {
         },
         sound: {
           en: "Music is more absorbing. It is hard to do something else at the same time, because the next bar is always interesting.",
-          pt: "A música prende mais. É difícil fazer outra coisa ao mesmo tempo, porque o próximo compasso é sempre interessante."
+          pt: "A música prende mais. É difícil fazer outra coisa ao mesmo tempo, porque o próximo trecho é sempre interessante."
         },
         body: {
           en: "Awake and a little wired, like after a strong coffee on a holiday. The jaw is slightly tight, and the tongue keeps feeling along the teeth. The pupils are large for most of the day. There is no tiredness, and there will be none for a long time.",
@@ -41,7 +41,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "Everything is a little more interesting than it deserves to be. The label on a bottle is read aloud, and both find it very funny. The friend laughs, the person laughs at the laugh, and that goes on. The rug looks as if somebody had designed it with great care, and the person is touched by that stranger. A song is played three times in a row. The glass of water has a bright edge.",
-          pt: "Tudo é um pouco mais interessante do que merece. O rótulo de uma garrafa é lido em voz alta, e os dois acham muita graça. O amigo ri, a pessoa ri da risada, e isso continua. O tapete parece ter sido desenhado por alguém com muito cuidado, e a pessoa se comove com esse desconhecido. Uma música é tocada três vezes seguidas. O copo de água tem uma borda brilhante."
+          pt: "Tudo é um pouco mais interessante do que merece. O rótulo de uma garrafa é lido em voz alta, e os dois acham muita graça. O amigo ri, a pessoa ri da risada, e isso continua. O tapete parece ter sido desenhado por alguém com muito cuidado, e a pessoa se emociona com esse desconhecido. Uma música é tocada três vezes seguidas. O copo de água tem uma borda brilhante."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -58,7 +58,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "For a while it is light and funny. Then the friend says in passing that the person looks tired, and that one word gets stuck. What did they mean by that? The thought forks, and each branch forks again. A good quarter of an hour goes by before the person dares to ask. The friend shakes their head and laughs. It was nothing. The mood goes up again at once, a bit too fast, as in a lift.",
-          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se bifurca, e cada ramo se bifurca de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
+          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se divide em dois, e cada parte se divide de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -75,7 +75,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "The person was worried beforehand, and now the worry has a loudspeaker. A message that nobody has answered means that a friendship is over. The reasons for it are found faster than they can be refuted. The laugh from the sofa hurts. Nothing strange can be seen, apart from a slight flicker on the wall, so it does not even look like a drug, it looks like the truth. Hands cold, jaw tight, and the clock says that it is early afternoon.",
-          pt: "A pessoa já estava preocupada antes, e agora a preocupação tem um alto-falante. Uma mensagem que ninguém respondeu significa que uma amizade acabou. Os motivos aparecem mais rápido do que podem ser contestados. A risada no sofá machuca. Não há nada de estranho para ver, fora um leve tremular na parede, então nem parece efeito de droga, parece a verdade. As mãos estão frias, a mandíbula apertada, e o relógio diz que é começo da tarde."
+          pt: "A pessoa já estava preocupada antes, e agora a preocupação tem um alto-falante. Uma mensagem que ninguém respondeu significa que uma amizade acabou. Os motivos aparecem mais rápido do que podem ser contestados. A risada no sofá machuca. Não há nada de estranho para ver, fora um leve tremor na parede, então nem parece efeito de droga, parece a verdade. As mãos estão frias, a mandíbula apertada, e o relógio diz que é começo da tarde."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -182,7 +182,7 @@ trips("lsd", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Empty and ashamed without a reason. Some people still see trails or flicker for days or weeks. If it lasts, a doctor should look at it.",
-          pt: "Vazia e com vergonha sem motivo. Algumas pessoas ainda veem rastros ou tremulações por dias ou semanas. Se isso continuar, um médico deve avaliar."
+          pt: "Vazia e com vergonha sem motivo. Algumas pessoas ainda veem rastros ou luzes que piscam por dias ou semanas. Se isso continuar, um médico deve avaliar."
         }
       ]
     },

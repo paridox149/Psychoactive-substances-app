@@ -17,7 +17,7 @@ trips("psilocybin", {
         },
         closed: {
           en: "Mostly dark, but livelier than usual. Dim dots, lines or a weak grid can form and fade before they become a picture. Daydreams are more vivid, a little like the moments before falling asleep. It can also simply stay dark.",
-          pt: "Quase tudo escuro, mas com mais vida do que o normal. Pontos fracos, linhas ou uma grade apagada podem se formar e sumir antes de virar uma imagem. Os devaneios são mais vivos, um pouco como nos momentos antes de pegar no sono. Também pode continuar simplesmente escuro."
+          pt: "Quase tudo escuro, mas com mais vida do que o normal. Pontos fracos, linhas ou uma grade apagada podem se formar e sumir antes de virar uma imagem. A imaginação fica mais viva, um pouco como nos momentos antes de pegar no sono. Também pode continuar simplesmente escuro."
         },
         sound: {
           en: "Music sounds closer and has more texture. Single instruments are easier to follow, and a voice seems to have more tones in it. A song that was only background is suddenly listened to from beginning to end.",
@@ -46,7 +46,7 @@ trips("psilocybin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "It goes as quietly as it came. After five or six hours the rug is only a rug. What remains is tiredness and often a soft, friendly mood.",
-          pt: "Vai embora tão de mansinho quanto veio. Depois de cinco ou seis horas, o tapete é só um tapete. Ficam o cansaço e, muitas vezes, um humor suave e amistoso."
+          pt: "Vai embora tão de mansinho quanto veio. Depois de cinco ou seis horas, o tapete é só um tapete. Ficam o cansaço e, muitas vezes, um humor suave e amigável."
         }
       ],
       mixed: [
@@ -96,7 +96,7 @@ trips("psilocybin", {
         },
         pattern: {
           en: "On empty surfaces something appears that is not there. A fine net lies over the white wall, like honeycombs or a lattice, pale at first and later in colour. It moves along when the eyes move. The pattern of the rug can copy itself: one figure becomes four, mirrored as in a kaleidoscope, most clearly at the edge of sight.",
-          pt: "Em superfícies vazias aparece algo que não está ali. Uma rede fina cobre a parede branca, como favos de mel ou uma treliça, primeiro pálida e depois colorida. Ela acompanha o movimento dos olhos. A estampa do tapete pode se copiar: uma figura vira quatro, espelhadas como em um caleidoscópio, com mais clareza no canto do olho."
+          pt: "Em superfícies vazias aparece algo que não está ali. Uma rede fina cobre a parede branca, como favos de mel ou uma grade, primeiro pálida e depois colorida. Ela acompanha o movimento dos olhos. A estampa do tapete pode se copiar: uma figura vira quatro, espelhadas como em um caleidoscópio, com mais clareza no canto do olho."
         },
         size: {
           en: "None of them is reliable. The glass of water seems very close, then far away. The room can open up and later move in. Ordinary things look like something else for a moment: the shadow of the lamp is an arm that stretches. Even a familiar face can shift a little, as if it were made of soft wax.",
@@ -128,7 +128,7 @@ trips("psilocybin", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The rug breathes, and watching it is like looking into clear water. The friend says something and laughs. That starts a laughing fit that goes on until the stomach hurts, and nobody could say what was funny. Then the eyes close, and the shapes open and turn in time with the music. Somebody from long ago comes to mind, with a rush of love, and tears run without any sadness. Reaching for the water is a small journey: the glass looks close, the hand takes a long time to arrive, and the cold can be felt all the way down. When a wave rises, there is a flicker of fear. It passes with the wave.",
-          pt: "O tapete respira, e olhar para ele é como olhar para dentro de água limpa. O amigo diz alguma coisa e ri. Isso provoca um ataque de riso que dura até a barriga doer, e ninguém saberia dizer qual era a graça. Então os olhos se fecham, e as formas se abrem e giram no ritmo da música. Alguém de muito tempo atrás vem à mente, com uma onda de amor, e as lágrimas correm sem tristeza nenhuma. Alcançar a água é uma pequena viagem: o copo parece perto, a mão demora a chegar, e dá para sentir o frio descendo até o fim. Quando uma onda sobe, há um lampejo de medo. Ele passa com a onda."
+          pt: "O tapete respira, e olhar para ele é como olhar para dentro de água limpa. O amigo diz alguma coisa e ri. Isso provoca um ataque de riso que dura até a barriga doer, e ninguém saberia dizer qual era a graça. Então os olhos se fecham, e as formas se abrem e giram no ritmo da música. Alguém de muito tempo atrás vem à mente, com uma onda de amor, e as lágrimas correm sem tristeza nenhuma. Alcançar a água é uma pequena viagem: o copo parece perto, a mão demora a chegar, e dá para sentir o frio descendo até o fim. Quando uma onda sobe, vem um instante de medo. Ele passa com a onda."
         },
         {
           at: { en: "Coming down, 4 to 6 hours in", pt: "Descida, de 4 a 6 horas depois" },
@@ -202,7 +202,7 @@ trips("psilocybin", {
         },
         closed: {
           en: "There is no longer a picture in front of the person. The person is inside it. Patterns open from the centre and rush past, as in a flight through a tunnel. They build halls, arcades, gardens and whole landscapes in strong colours. Scenes from the past can play as if they were happening now. At the strongest point even this can dissolve into bright light, or into something people have no words for.",
-          pt: "Já não há uma imagem na frente da pessoa. A pessoa está dentro dela. Os padrões se abrem do centro e passam correndo, como em um voo por um túnel. Constroem salões, arcadas, jardins e paisagens inteiras em cores fortes. Cenas do passado podem se passar como se fossem agora. No ponto mais forte, até isso pode se dissolver em uma luz intensa, ou em algo para o qual as pessoas não têm palavras."
+          pt: "Já não há uma imagem na frente da pessoa. A pessoa está dentro dela. Os padrões se abrem do centro e passam correndo, como em um voo por um túnel. Constroem salões, arcos, jardins e paisagens inteiras em cores fortes. Cenas do passado podem se passar como se fossem agora. No ponto mais forte, até isso pode se dissolver em uma luz intensa, ou em algo para o qual as pessoas não têm palavras."
         },
         sound: {
           en: "Music does not come from the speaker any more. It is the place itself, and when it changes, everything changes with it. Voices arrive, but often not what they say. A short noise can turn the whole scene into another one.",
@@ -226,7 +226,7 @@ trips("psilocybin", {
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "Rug, wall and lamp have run into one moving sheet of colour. Behind it a space opens, with arches and halls that build themselves out of patterns and glide past. The friend’s laugh becomes a ripple that goes through all of it. Then the one who was watching is gone too. For a moment it feels exactly like dying, and then that is all right: there is colour, music and a very large calm. An old memory plays as if it were happening now. The glass of water stands next to a hand, and neither of them belongs to anyone. From outside, someone lies under a blanket, cries, smiles and hardly answers. This person could not find the door or notice a danger, so the friend stays the whole time.",
-          pt: "Tapete, parede e abajur se fundiram em um só manto de cor em movimento. Atrás dele se abre um espaço, com arcos e salões que se constroem a partir dos padrões e passam deslizando. A risada do amigo vira uma ondulação que atravessa tudo. Então quem estava olhando também some. Por um momento, a sensação é exatamente a de morrer, e depois está tudo bem: há cor, música e uma calma muito grande. Uma lembrança antiga se passa como se fosse agora. O copo de água está ao lado de uma mão, e nenhum dos dois é de ninguém. De fora, alguém está deitado sob um cobertor, chora, sorri e quase não responde. Essa pessoa não acharia a porta nem perceberia um perigo, por isso o amigo fica o tempo todo."
+          pt: "Tapete, parede e abajur se fundiram em um só manto de cor em movimento. Atrás dele se abre um espaço, com arcos e salões que se constroem a partir dos padrões e passam deslizando. A risada do amigo vira uma onda que atravessa tudo. Então quem estava olhando também some. Por um momento, a sensação é exatamente a de morrer, e depois está tudo bem: há cor, música e uma calma muito grande. Uma lembrança antiga se passa como se fosse agora. O copo de água está ao lado de uma mão, e nenhum dos dois é de ninguém. De fora, alguém está deitado sob um cobertor, chora, sorri e quase não responde. Essa pessoa não acharia a porta nem perceberia um perigo, por isso o amigo fica o tempo todo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -337,7 +337,7 @@ trips("psilocybin", {
       url: "https://doi.org/10.1162/089976602317250861",
       desc: {
         en: "The basic patterns: tunnels, spirals, lattices with honeycombs, cobwebs",
-        pt: "Os padrões básicos: túneis, espirais, treliças com favos, teias"
+        pt: "Os padrões básicos: túneis, espirais, grades com favos, teias"
       }
     },
     {
@@ -361,7 +361,7 @@ trips("psilocybin", {
       url: "https://doi.org/10.3389/fpsyt.2025.1726818",
       desc: {
         en: "Interviews after a clinical study: kaleidoscope patterns, memories replayed, faces that melt and shift",
-        pt: "Entrevistas depois de um estudo clínico: padrões de caleidoscópio, memórias revividas, rostos que derretem e mudam"
+        pt: "Entrevistas depois de um estudo clínico: padrões de caleidoscópio, lembranças que voltam, rostos que derretem e mudam"
       }
     },
     {

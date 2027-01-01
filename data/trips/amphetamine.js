@@ -59,7 +59,7 @@ trips("amphetamine", {
         },
         nose: {
           en: "The tongue sticks to the roof of the mouth, and the lips are licked over and over. Chewing bread would be like chewing cardboard. The back teeth press together, and the person notices it only when the jaw begins to ache.",
-          pt: "A língua gruda no céu da boca, e a pessoa umedece os lábios toda hora. Mastigar pão seria como mastigar papelão. Os dentes de trás se apertam, e a pessoa só percebe quando a mandíbula começa a doer."
+          pt: "A língua gruda no céu da boca, e a pessoa molha os lábios toda hora. Mastigar pão seria como mastigar papelão. Os dentes de trás se apertam, e a pessoa só percebe quando a mandíbula começa a doer."
         },
         body: {
           en: "A warm push from inside, while the hands stay cold, as if they had just been in the fridge. The heart beats clearly faster. One foot keeps tapping, also when the song is over.",
@@ -139,7 +139,7 @@ trips("amphetamine", {
         {
           at: { en: "If it does not", pt: "Se não correr" },
           en: "The chest hurts, or the heartbeat runs wild and out of step, or one side of the body suddenly goes weak. Or the skin is burning hot and the person no longer knows where they are. The friend calls an ambulance, says what was taken, and does not leave the person alone. An overheated body has to be cooled at once: out of the crowded room, thick clothes off, water on the skin, until help is there.",
-          pt: "O peito dói, ou o coração dispara fora do compasso, ou um lado do corpo perde a força de repente. Ou a pele está ardendo de quente e a pessoa já não sabe onde está. O amigo chama uma ambulância, diz o que foi usado e não deixa a pessoa sozinha. Um corpo superaquecido precisa ser resfriado na hora: sair do lugar cheio, tirar a roupa grossa, molhar a pele, até a ajuda chegar."
+          pt: "O peito dói, ou o coração dispara fora do ritmo, ou um lado do corpo perde a força de repente. Ou a pele está ardendo de quente e a pessoa já não sabe onde está. O amigo chama uma ambulância, diz o que foi usado e não deixa a pessoa sozinha. Um corpo superaquecido precisa ser resfriado na hora: sair do lugar cheio, tirar a roupa grossa, molhar a pele, até a ajuda chegar."
         }
       ]
     }
@@ -147,7 +147,7 @@ trips("amphetamine", {
   notes: [
     {
       en: "How strongly it is felt differs from person to person. In one study, fearless people felt more of the lift than cautious ones after the same amount.",
-      pt: "A intensidade varia de pessoa para pessoa. Em um estudo, pessoas destemidas sentiram mais ânimo do que pessoas cautelosas com a mesma quantidade."
+      pt: "A intensidade varia de pessoa para pessoa. Em um estudo, pessoas corajosas sentiram mais ânimo do que pessoas cautelosas com a mesma quantidade."
     },
     {
       en: "Feeling fine says little about the heart. Chest pain, fainting, an irregular heartbeat or sudden weakness on one side can happen to young people as well: call an ambulance.",

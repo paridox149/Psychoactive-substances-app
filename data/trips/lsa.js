@@ -13,7 +13,7 @@ trips("lsa", {
         },
         closed: {
           en: "This is where the evening takes place. Daydreams get vivid, as in the minutes before falling asleep: a path, a voice, a face, and then the next thing. They come and go by themselves, without bright colours or patterns.",
-          pt: "É aqui que a noite acontece. Os devaneios ficam vivos, como nos minutos antes de dormir: um caminho, uma voz, um rosto, e depois outra coisa. Vêm e vão sozinhos, sem cores fortes nem padrões."
+          pt: "É aqui que a noite acontece. A pessoa sonha acordada, como nos minutos antes de dormir: um caminho, uma voz, um rosto, e depois outra coisa. As imagens vêm e vão sozinhas, sem cores fortes nem padrões."
         },
         body: {
           en: "Heavy. The stomach feels queasy and bloated in the first hour or two, as if something too big had been eaten. Then the eyelids get heavy, the arms too, and lying down is the best idea. Fingers and toes are cool and tingle a little, because less warm blood reaches them.",
@@ -50,7 +50,7 @@ trips("lsa", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "The daydreams are pleasant, but each time the person sinks into one, a cramp fetches them back. Two sweaters do not help against the cold hands. The friend asks a question, and the answer comes after such a long pause that both have to laugh.",
-          pt: "Os devaneios são agradáveis, mas cada vez que a pessoa afunda em um deles, uma cólica a traz de volta. Duas blusas não ajudam contra as mãos frias. O amigo faz uma pergunta, e a resposta demora tanto que os dois acabam rindo."
+          pt: "Sonhar acordado é agradável, mas cada vez que a pessoa afunda em um deles, uma cólica a traz de volta. Duas blusas não ajudam contra as mãos frias. O amigo faz uma pergunta, e a resposta demora tanto que os dois acabam rindo."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -174,7 +174,7 @@ trips("lsa", {
       parts: {
         move: {
           en: "The view swims. The rug sways, the wall is foggy, and with the eyes open there is a mixture of room and dream that can hardly be separated.",
-          pt: "A visão fica turva. O tapete balança, a parede está enevoada, e de olhos abertos há uma mistura de sala e sonho que mal dá para separar."
+          pt: "A visão fica turva. O tapete balança, a parede está embaçada, e de olhos abertos há uma mistura de sala e sonho que mal dá para separar."
         },
         closed: {
           en: "Deep, heavy dream states, often dark ones: endless corridors, people without faces, water. They take hold like a dream in a fever, and it is hard to wake up from them.",
@@ -277,7 +277,7 @@ trips("lsa", {
       url: "https://unodc.org/unodc/en/data-and-analysis/bulletin/bulletin_1971-01-01_1_page003.html",
       desc: {
         en: "The chemist who found LSA in morning glory seeds reports self-experiments: a sedating effect with LSA, and tiredness, emptiness and unreality with a sister substance from the seeds",
-        pt: "O químico que encontrou o LSA em sementes de glória-da-manhã relata autoexperimentos: efeito sedativo com o LSA, e cansaço, vazio e irrealidade com uma substância irmã das sementes"
+        pt: "O químico que encontrou o LSA em sementes de glória-da-manhã relata autoexperimentos: efeito sedativo com o LSA, e cansaço, vazio e a sensação de que nada é real com uma substância irmã das sementes"
       }
     },
     {

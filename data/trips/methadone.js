@@ -93,7 +93,7 @@ trips("methadone", {
         {
           at: { en: "The days after", pt: "Os dias seguintes" },
           en: "On the third day the same amount feels stronger, because the earlier ones are still there. Stopping after long use means a milder withdrawal than with heroin, but one that goes on much longer.",
-          pt: "No terceiro dia a mesma quantidade parece mais forte, porque as anteriores ainda estão lá. Parar depois de muito tempo significa uma abstinência mais branda que a da heroína, mas que dura muito mais."
+          pt: "No terceiro dia a mesma quantidade parece mais forte, porque as anteriores ainda estão lá. Parar depois de muito tempo significa uma abstinência mais fraca que a da heroína, mas que dura muito mais."
         }
       ]
     },
@@ -109,7 +109,7 @@ trips("methadone", {
         },
         body: {
           en: "For hours it is only heaviness. Then, when everybody thinks the worst is behind them, the breathing goes on getting slower, quietly, over half a night. The skin turns cold, the lips grey or blue, and brown fluid can come from the mouth or nose. Separately from this, the heart can fall out of step, and the person faints.",
-          pt: "Durante horas é só peso. Depois, quando todos acham que o pior já passou, a respiração continua ficando mais lenta, em silêncio, por metade da noite. A pele esfria, os lábios ficam cinza ou azulados, e pode sair um líquido marrom da boca ou do nariz. Além disso, o coração pode perder o compasso, e a pessoa desmaia."
+          pt: "Durante horas é só peso. Depois, quando todos acham que o pior já passou, a respiração continua ficando mais lenta, em silêncio, por metade da noite. A pele esfria, os lábios ficam cinza ou azulados, e pode sair um líquido marrom da boca ou do nariz. Além disso, o coração pode perder o ritmo, e a pessoa desmaia."
         },
         mood: {
           en: "Content, tired, then nothing. There is no alarm inside. Whoever is in this state does not ask for help, because nothing feels wrong.",

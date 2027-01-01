@@ -54,7 +54,7 @@ trips("morphine", {
         },
         closed: {
           en: "Daydreams run like a slow film without a plot: a kitchen from childhood, a beach, somebody saying good evening. They are pale and harmless, and they can be stopped by opening the eyes.",
-          pt: "Devaneios passam como um filme lento e sem enredo: uma cozinha da infância, uma praia, alguém dizendo boa noite. São pálidos e inofensivos, e param quando a pessoa abre os olhos."
+          pt: "Pensamentos soltos passam como um filme lento e sem enredo: uma cozinha da infância, uma praia, alguém dizendo boa noite. São pálidos e inofensivos, e param quando a pessoa abre os olhos."
         },
         body: {
           en: "The limbs are so heavy that the armchair seems to have grown around them. It is warm down to the toes. The arms, the back and the scalp itch, and the nails move over the skin without hurry. Every walk through the room is paid for with nausea. Breathing is lighter, and the person does not notice it.",
@@ -62,7 +62,7 @@ trips("morphine", {
         },
         mood: {
           en: "Calm like a lake without wind. De Quincey, who took opium, of which morphine is the main active part, wrote of serenity and balance. Later chapters of the same book are about stomach pain, terrible dreams and the struggle to get free. The unpaid bill is on the table, and it does not concern anyone.",
-          pt: "Calma como um lago sem vento. De Quincey, que tomava ópio, cuja principal substância ativa é a morfina, escreveu sobre serenidade e equilíbrio. Capítulos posteriores do mesmo livro falam de dor no estômago, de sonhos terríveis e da luta para se livrar da droga. A conta atrasada está na mesa, e não diz respeito a ninguém."
+          pt: "Calma como um lago sem vento. De Quincey, que tomava ópio, cuja principal substância ativa é a morfina, escreveu sobre calma e equilíbrio. Capítulos posteriores do mesmo livro falam de dor no estômago, de sonhos terríveis e da luta para se livrar da droga. A conta atrasada está na mesa, e não diz respeito a ninguém."
         },
         time: {
           en: "A question needs several seconds to arrive, and the answer needs as many to come out. The person would say that half an hour has passed. It was two.",
@@ -158,7 +158,7 @@ trips("morphine", {
       url: "https://pubmed.ncbi.nlm.nih.gov/8301543/",
       desc: {
         en: "Twelve healthy volunteers: flushing, dry mouth, tingling, high first and sleepy later; liking differed widely",
-        pt: "Doze voluntários saudáveis: rubor, boca seca, formigamento, barato no início e sono depois; gostar ou não variou muito"
+        pt: "Doze voluntários saudáveis: vermelhidão, boca seca, formigamento, barato no início e sono depois; gostar ou não variou muito"
       }
     },
     {
@@ -174,7 +174,7 @@ trips("morphine", {
       url: "https://doi.org/10.1007/s002130000500",
       desc: {
         en: "Morphine and hydromorphone compared: dry mouth, flushing, nodding, both pleasant and unpleasant feelings",
-        pt: "Morfina e hidromorfona comparadas: boca seca, rubor, cochilos, sensações agradáveis e desagradáveis"
+        pt: "Morfina e hidromorfona comparadas: boca seca, vermelhidão, cochilos, sensações agradáveis e desagradáveis"
       }
     },
     {
@@ -200,7 +200,7 @@ trips("morphine", {
       url: "https://standardebooks.org/ebooks/thomas-de-quincey/confessions-of-an-english-opium-eater/text/part-2",
       desc: {
         en: "A writer’s account of opium, not a study: serenity at first, then illness, dreams and dependence",
-        pt: "Relato de um escritor sobre o ópio, não um estudo: serenidade no início, depois doença, sonhos e dependência"
+        pt: "Relato de um escritor sobre o ópio, não um estudo: calma no início, depois doença, sonhos e dependência"
       }
     }
   ]

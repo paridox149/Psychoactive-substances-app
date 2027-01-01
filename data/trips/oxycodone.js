@@ -17,7 +17,7 @@ trips("oxycodone", {
         },
         body: {
           en: "Warmth settles between the shoulder blades within half an hour, as if the back were leaning against a sunny wall. A toothache or a sore back withdraws. Muscles that have been tense since the morning notice it and let go. In others it is mainly the stomach that answers, with slight nausea, and in studies this happened to women more often than to men.",
-          pt: "Em meia hora, um calor se instala entre as escápulas, como se as costas estivessem encostadas em um muro ao sol. A dor de dente ou de coluna recua. Músculos tensos desde a manhã percebem isso e se soltam. Em outras pessoas quem responde é sobretudo o estômago, com um enjoo leve, e em estudos isso aconteceu mais com mulheres do que com homens."
+          pt: "Em meia hora, um calor se instala na parte de cima das costas, como se as costas estivessem encostadas em um muro ao sol. A dor de dente ou de coluna recua. Músculos tensos desde a manhã percebem isso e se soltam. Em outras pessoas quem responde é sobretudo o estômago, com um enjoo leve, e em estudos isso aconteceu mais com mulheres do que com homens."
         },
         mood: {
           en: "A good hour on a good day: content, a little chattier, more patient with everyone. The head stays mostly clear. Because nothing about it feels like a drug, many people trust it too early.",
@@ -100,7 +100,7 @@ trips("oxycodone", {
         },
         body: {
           en: "Every muscle is slack. The head hangs to one side, and a thread of saliva runs onto the blanket. The skin turns cold and clammy, the nails bluish. Inside, oxygen is running out, and the person does not feel it, because the drug has also silenced the hunger for air.",
-          pt: "Todos os músculos estão frouxos. A cabeça pende para um lado, e um fio de saliva escorre no cobertor. A pele fica fria e pegajosa, as unhas azuladas. Por dentro o oxigênio está acabando, e a pessoa não sente, porque a droga também calou a fome de ar."
+          pt: "Todos os músculos estão frouxos. A cabeça cai para um lado, e um fio de saliva escorre no cobertor. A pele fica fria e pegajosa, as unhas azuladas. Por dentro o oxigênio está acabando, e a pessoa não sente, porque a droga também calou a fome de ar."
         },
         mood: {
           en: "A short, heavy sweetness at most, then absence. From here on it is no longer about a feeling.",
@@ -120,7 +120,7 @@ trips("oxycodone", {
         {
           at: { en: "1 to 2 hours in, seen by the friend", pt: "De 1 a 2 horas depois, visto pelo amigo" },
           en: "“At least they are sleeping now,” thinks the friend, and turns to the film. Ten minutes later something is different. The snore breaks off, and nothing follows. Then a gasp. The friend switches on the big light: the lips have the colour of slate. Shouting changes nothing, and neither does a hard rub on the chest bone.",
-          pt: "“Pelo menos agora está dormindo”, pensa o amigo, e volta ao filme. Dez minutos depois, alguma coisa mudou. O ronco se interrompe, e nada vem depois. Então uma puxada de ar. O amigo acende a luz forte: os lábios estão da cor de ardósia. Gritar não muda nada, e esfregar com força o osso do peito também não."
+          pt: "“Pelo menos agora está dormindo”, pensa o amigo, e volta ao filme. Dez minutos depois, alguma coisa mudou. O ronco se interrompe, e nada vem depois. Então uma puxada de ar. O amigo acende a luz forte: os lábios estão cinza-azulados. Gritar não muda nada, e esfregar com força o osso do peito também não."
         },
         {
           at: { en: "What the friend does", pt: "O que o amigo faz" },
@@ -138,7 +138,7 @@ trips("oxycodone", {
   notes: [
     {
       en: "What most people get wrong: loud snoring under opioids is not healthy sleep. Somebody who snores or gurgles and does not wake is short of oxygen. Call an ambulance and give naloxone.",
-      pt: "O erro mais comum: ronco alto com opioides não é sono saudável. Quem ronca ou gorgoleja e não acorda está sem oxigênio. Chame uma ambulância e aplique naloxona."
+      pt: "O erro mais comum: ronco alto com opioides não é sono saudável. Quem ronca ou faz barulho de líquido na garganta e não acorda está sem oxigênio. Chame uma ambulância e aplique naloxona."
     },
     {
       en: "Together with alcohol, sleeping pills or benzodiazepines, and after any break, much less is enough to stop the breathing.",
@@ -195,7 +195,7 @@ trips("oxycodone", {
       url: "https://www.cdc.gov/stop-overdose/response/index.html",
       desc: {
         en: "Official steps: snoring or gurgling in someone who cannot be woken is a sign of overdose",
-        pt: "Passos oficiais: ronco ou gorgolejo em quem não acorda é sinal de overdose"
+        pt: "Passos oficiais: ronco ou barulho de líquido na garganta em quem não acorda é sinal de overdose"
       }
     },
     {
@@ -208,7 +208,7 @@ trips("oxycodone", {
       url: "https://www.adf.org.au/drug-facts/oxycodone",
       desc: {
         en: "Official overview: drowsiness, dry mouth, flushing, itching, nausea, withdrawal",
-        pt: "Visão geral oficial: sonolência, boca seca, rubor, coceira, enjoo, abstinência"
+        pt: "Visão geral oficial: sonolência, boca seca, vermelhidão, coceira, enjoo, abstinência"
       }
     }
   ]

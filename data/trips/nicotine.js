@@ -28,7 +28,7 @@ trips("nicotine", {
         {
           at: { en: "The first minute", pt: "O primeiro minuto" },
           en: "Ten past ten on the clock. The person has been snappish with the friend since half past nine and has read nothing properly. Outside the door, the first breath, and somewhere around the tenth second the neck gets softer.",
-          pt: "Dez e dez no relógio. A pessoa está ríspida com o amigo desde as nove e meia e não leu nada direito. Do lado de fora, a primeira tragada, e lá pelo décimo segundo o pescoço amolece."
+          pt: "Dez e dez no relógio. A pessoa responde mal ao amigo desde as nove e meia e não leu nada direito. Do lado de fora, a primeira tragada, e lá pelo décimo segundo o pescoço amolece."
         },
         {
           at: { en: "Strongest part, 3 to 10 minutes in", pt: "Parte mais forte, de 3 a 10 minutos depois" },
@@ -38,7 +38,7 @@ trips("nicotine", {
         {
           at: { en: "After half an hour", pt: "Depois de meia hora" },
           en: "It trickles away. Before noon the hand feels for the pocket on its own, before any thought of it.",
-          pt: "Vai se escoando. Antes do meio-dia, a mão procura o bolso sozinha, antes de qualquer pensamento."
+          pt: "Vai sumindo aos poucos. Antes do meio-dia, a mão procura o bolso sozinha, antes de qualquer pensamento."
         }
       ]
     },
@@ -50,7 +50,7 @@ trips("nicotine", {
         },
         body: {
           en: "The blood seems to leave the head and come back in one surge. The legs feel hollow, the lips tingle, and the heart beats noticeably faster. For a person without the habit this is where it turns: the hands become clammy and a slow, rolling nausea starts low in the stomach, like in the back seat of a car on a winding road. Someone who uses nicotine every day feels hardly any of this, except perhaps with the first of the day.",
-          pt: "O sangue parece sair da cabeça e voltar de uma vez. As pernas parecem ocas, os lábios formigam, e o coração bate nitidamente mais rápido. Para quem não tem o hábito, é aqui que a coisa vira: as mãos ficam úmidas, e um enjoo lento e ondulante começa no fundo do estômago, como no banco de trás de um carro em uma estrada cheia de curvas. Quem usa nicotina todo dia quase não sente nada disso, a não ser, talvez, com a primeira dose do dia."
+          pt: "O sangue parece sair da cabeça e voltar de uma vez. As pernas parecem ocas, os lábios formigam, e o coração bate nitidamente mais rápido. Para quem não tem o hábito, é aqui que a coisa vira: as mãos ficam úmidas, e um enjoo lento, que vem em ondas, começa no fundo do estômago, como no banco de trás de um carro em uma estrada cheia de curvas. Quem usa nicotina todo dia quase não sente nada disso, a não ser, talvez, com a primeira dose do dia."
         },
         mood: {
           en: "A short lift, wide awake and pleased, with a smile that has no reason. It lasts for a few breaths. Beginners are more often tense than happy, and many ask themselves what people like about it.",

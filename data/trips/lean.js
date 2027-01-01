@@ -78,7 +78,7 @@ trips("lean", {
         {
           at: { en: "Strongest part, 2 to 3 hours in", pt: "Parte mais forte, de 2 a 3 horas depois" },
           en: "The person leans against the side of the armchair, then beyond it. The cup hangs crooked in the hand, and the friend takes it away. They laugh once about how slowly the person says the word “lamp”, then stop laughing and watch the chest. It moves, slowly. The name, said loudly, brings a hum and a raised eyebrow. Walking to the toilet takes two people.",
-          pt: "A pessoa se encosta na lateral da poltrona, depois passa dela. O copo pende torto na mão, e o amigo o tira. Ele ri uma vez da lentidão com que a pessoa diz a palavra “luz”, depois para de rir e olha para o peito dela, que se mexe, devagar. O nome, dito bem alto, traz um resmungo e uma sobrancelha levantada. Ir ao banheiro exige duas pessoas."
+          pt: "A pessoa se encosta na lateral da poltrona, depois passa dela. O copo fica torto na mão, e o amigo o tira. Ele ri uma vez da lentidão com que a pessoa diz a palavra “luz”, depois para de rir e olha para o peito dela, que se mexe, devagar. O nome, dito bem alto, traz um resmungo e uma sobrancelha levantada. Ir ao banheiro exige duas pessoas."
         },
         {
           at: { en: "The long tail", pt: "A longa cauda" },
@@ -95,11 +95,11 @@ trips("lean", {
         },
         sound: {
           en: "Snoring with a rattle in it. The television goes on talking, and nobody in the armchair hears either of them.",
-          pt: "Um ronco com um gorgolejo no meio. A televisão continua falando, e quem está na poltrona não ouve nem uma coisa nem outra."
+          pt: "Um ronco com barulho de líquido no meio. A televisão continua falando, e quem está na poltrona não ouve nem uma coisa nem outra."
         },
         body: {
           en: "Two brakes are on at the same time. The codeine slows the breathing, and the promethazine keeps the person too deeply asleep to notice and turn over. The body hangs sideways over the arm of the chair like a coat. The skin is cool, the lips are turning grey or blue, and there may be vomit that the throat does not clear. The pulse can become very slow or stumble, and a seizure can follow.",
-          pt: "Dois freios estão puxados ao mesmo tempo. A codeína deixa a respiração lenta, e a prometazina mantém o sono fundo demais para a pessoa perceber e se virar. O corpo pende de lado sobre o braço da poltrona como um casaco. A pele está fria, os lábios vão ficando cinza ou azulados, e pode haver vômito que a garganta não limpa. O pulso pode ficar muito lento ou tropeçar, e pode vir uma convulsão."
+          pt: "Dois freios estão puxados ao mesmo tempo. A codeína deixa a respiração lenta, e a prometazina mantém o sono fundo demais para a pessoa perceber e se virar. O corpo fica caído de lado sobre o braço da poltrona como um casaco. A pele está fria, os lábios vão ficando cinza ou azulados, e pode haver vômito que a garganta não limpa. O pulso pode ficar muito lento ou tropeçar, e pode vir uma convulsão."
         },
         mood: {
           en: "None that could be reported. The last thing felt is being tired, and it seems a good idea to give in to it.",

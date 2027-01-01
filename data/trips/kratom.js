@@ -58,7 +58,7 @@ trips("kratom", {
         },
         mood: {
           en: "Content without a reason. Nothing needs to be fixed tonight. The person is friendly and speaks more slowly, and a laugh arrives a little late but is meant warmly. For some people the nausea covers all of this, and the evening is simply unpleasant.",
-          pt: "Satisfação sem motivo. Nada precisa ser resolvido hoje. A pessoa está simpática e fala mais devagar, e a risada chega um pouco atrasada, mas é sincera. Para algumas pessoas, o enjoo encobre tudo isso, e a noite é apenas desagradável."
+          pt: "Satisfação sem motivo. Nada precisa ser resolvido hoje. A pessoa está simpática e fala mais devagar, e a risada chega um pouco atrasada, mas é sincera. Para algumas pessoas, o enjoo cobre tudo isso, e a noite é apenas desagradável."
         },
         time: {
           en: "Thinking wades through water. The person goes into the kitchen and no longer knows what for. What the friend said ten minutes ago is gone. Two hours pass without leaving much behind.",

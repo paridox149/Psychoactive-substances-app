@@ -38,6 +38,8 @@ whole rest of the guide: that is why they wait for the button.
 - Concrete: "the pattern rises and sinks like a chest that breathes", not "the rug moves". A comparison with something everyday helps most.
 - No amounts, nothing about how to take it, no advice on how to make it better. `check.mjs` finds amounts.
 - The person is "the person", the present tense, plain words. No "you".
+- Portuguese in everyday words a Brazilian teenager knows: "sonha acordado", not "devaneios"; "barulho de líquido na garganta", not
+  "gorgolejo"; "fica duro", not "enrijece". The owner asked for this.
 - The good version hides nothing: nausea and fear belong to it, and at a high dose it says that nobody can look after themselves.
 - Signs that the page calls an emergency lead to an ambulance in the text too, with the first steps of `data/emergency.js`. Somebody who cannot
   be woken is an emergency in every version, however peaceful it is inside; with DMT and 5-MeO-DMT, once their usual minutes are over.

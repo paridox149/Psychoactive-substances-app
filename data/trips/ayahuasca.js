@@ -103,11 +103,11 @@ trips("ayahuasca", {
       parts: {
         body: {
           en: "First comes the cold. Around the first hour the teeth chatter, sweat stands on the forehead, and the limbs feel as heavy as wet sand. Then a force seems to enter the body, and many feel it as something with a will of its own, which looks around in there. When it gets to the stomach, the purge comes: deep, loud retching that grips the whole body and brings up more than seems possible. And then, often quite suddenly, it turns round. The nausea is gone, the chest is wide open, and people describe a clear, almost cheerful peace.",
-          pt: "Primeiro vem o frio. Perto da primeira hora os dentes batem, o suor fica na testa, e braços e pernas pesam como areia molhada. Depois uma força parece entrar no corpo, e muitos a sentem como algo com vontade própria, que fica olhando tudo lá dentro. Quando ela chega ao estômago, vem a purga: ânsias fundas e barulhentas que tomam o corpo inteiro e põem para fora mais do que parecia possível. E então, muitas vezes de repente, tudo vira. O enjoo some, o peito se abre, e as pessoas descrevem uma paz clara, quase alegre."
+          pt: "Primeiro vem o frio. Perto da primeira hora os dentes batem, o suor fica na testa, e braços e pernas pesam como areia molhada. Depois uma força parece entrar no corpo, e muitos a sentem como algo com vontade própria, que fica olhando tudo lá dentro. Quando ela chega ao estômago, vem o vômito, que no ritual se chama purga: ânsias fundas e barulhentas que tomam o corpo inteiro e põem para fora mais do que parecia possível. E então, muitas vezes de repente, tudo vira. O enjoo some, o peito se abre, e as pessoas descrevem uma paz clara, quase alegre."
         },
         closed: {
           en: "The visions live behind the eyelids. It begins with coloured lines that wind and braid themselves, often like snakes, and these turn into whole scenes: a forest at night, a house from childhood, a face that changes into an animal. They are so clear that a brain scan shows the visual area working as if the person were looking at a real photograph. They cannot be steered. When the eyes open, most of it goes out like a screen, and the room is there.",
-          pt: "As visões moram atrás das pálpebras. Começa com linhas coloridas que serpenteiam e se trançam, muitas vezes como cobras, e elas viram cenas inteiras: uma mata à noite, uma casa da infância, um rosto que se transforma em animal. São tão nítidas que um exame do cérebro mostra a área da visão trabalhando como se a pessoa olhasse para uma foto de verdade. Não dá para dirigi-las. Quando os olhos se abrem, quase tudo se apaga como uma tela, e a sala está ali."
+          pt: "As visões moram atrás das pálpebras. Começa com linhas coloridas que fazem curvas e se trançam, muitas vezes como cobras, e elas viram cenas inteiras: uma mata à noite, uma casa da infância, um rosto que se transforma em animal. São tão nítidas que um exame do cérebro mostra a área da visão trabalhando como se a pessoa olhasse para uma foto de verdade. Não dá para dirigi-las. Quando os olhos se abrem, quase tudo se apaga como uma tela, e a sala está ali."
         },
         colour: {
           en: "With open eyes the light can have fringes. Around the lamp, and around the friend’s shoulders, there are then thin layers of colour, one around the other like the rings of a rainbow. In the dark, white and yellow flashes can seem to come from far away.",
@@ -119,7 +119,7 @@ trips("ayahuasca", {
         },
         sound: {
           en: "Hearing is very sharp. The retching of another person, a cough, a song: everything lands in the middle of the belly and can change the vision in an instant. Singing can give the whole thing an order. When the voice goes up, the lines rise. When it stops, they fall apart.",
-          pt: "A audição fica muito aguçada. A ânsia de outra pessoa, uma tosse, uma canção: tudo cai no meio da barriga e pode mudar a visão em um instante. O canto pode dar ordem a tudo. Quando a voz sobe, as linhas sobem. Quando ela para, elas se desfazem."
+          pt: "A audição fica muito sensível. A ânsia de outra pessoa, uma tosse, uma canção: tudo cai no meio da barriga e pode mudar a visão em um instante. O canto pode dar ordem a tudo. Quando a voz sobe, as linhas sobem. Quando ela para, elas se desfazem."
         },
         mood: {
           en: "It changes in waves: fear, then gratitude, then grief, then laughing about the fear. People cry hard, with their whole body, as children do. Often there is the feeling that somebody is there, older and wiser, who shows one thing after another, and that it is not possible to lie to this somebody.",
@@ -171,7 +171,7 @@ trips("ayahuasca", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Vivid dreams and a thin skin. Small things are touching, and noise is hard to bear.",
-          pt: "Sonhos vívidos e nervos à flor da pele. Coisas pequenas comovem, e barulho é difícil de aguentar."
+          pt: "Sonhos vívidos e nervos à flor da pele. Coisas pequenas emocionam, e barulho é difícil de aguentar."
         }
       ],
       bad: [
@@ -243,7 +243,7 @@ trips("ayahuasca", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Moved, slow, not yet made for the supermarket. It takes days to settle.",
-          pt: "Comoção, lentidão, ainda sem condições de enfrentar o supermercado. Leva dias para assentar."
+          pt: "Emoção, lentidão, ainda sem condições de enfrentar o supermercado. Leva dias para assentar."
         }
       ],
       mixed: [
@@ -320,7 +320,7 @@ trips("ayahuasca", {
       url: "https://kodu.ut.ee/~hellex/aya/kirjandus/kogemus/kjellgren2009.pdf",
       desc: {
         en: "Written accounts of 25 people: the bitter taste, chills, fear of dying, the purge and the peace after it, snakes and other animals",
-        pt: "Relatos escritos de 25 pessoas: o gosto amargo, calafrios, medo de morrer, a purga e a paz depois dela, cobras e outros animais"
+        pt: "Relatos escritos de 25 pessoas: o gosto amargo, calafrios, medo de morrer, o vômito e a paz depois dele, cobras e outros animais"
       }
     },
     {

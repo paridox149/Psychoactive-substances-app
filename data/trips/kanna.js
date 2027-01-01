@@ -167,7 +167,7 @@ trips("kanna", {
         },
         time: {
           en: "Foggy, as when woken from a deep afternoon nap. The person knows where they are and who is with them, but a question with two parts is one part too many.",
-          pt: "Nebuloso, como ao ser acordado de um cochilo pesado à tarde. A pessoa sabe onde está e quem está com ela, mas em uma pergunta com duas partes, uma já é demais."
+          pt: "Tudo meio confuso, como ao ser acordado de um cochilo pesado à tarde. A pessoa sabe onde está e quem está com ela, mas em uma pergunta com duas partes, uma já é demais."
         }
       },
       good: [

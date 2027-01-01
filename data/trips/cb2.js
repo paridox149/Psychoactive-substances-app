@@ -9,7 +9,7 @@ trips("cb2", {
       parts: {
         move: {
           en: "Almost nothing moves. If the eyes rest on the rug for a while, its pattern shimmers a little, like a silk scarf that is turned in the light. The lines stay where they are, only the shine wanders over them. On the white wall there is nothing to see.",
-          pt: "Quase nada se mexe. Se os olhos descansam no tapete por um tempo, a estampa cintila um pouco, como um lenço de seda virado contra a luz. As linhas ficam no lugar, só o brilho passeia por cima delas. Na parede branca não há nada para ver."
+          pt: "Quase nada se mexe. Se os olhos descansam no tapete por um tempo, a estampa brilha um pouco, como um lenço de seda virado contra a luz. As linhas ficam no lugar, só o brilho passeia por cima delas. Na parede branca não há nada para ver."
         },
         colour: {
           en: "Richer and a bit warmer, as in the last hour before sunset. The red in the rug looks ripe, like a strawberry, and the lamplight covers everything like honey.",
@@ -37,7 +37,7 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "The lamp makes the room golden. The person tells a story, the friend laughs, and it is the kind of evening in which every story works. The fingers keep going back to the rug, against the pile and with it, because both feel so different. When nobody speaks, the pattern gives a slight shimmer, as if it were winking. The water in the glass is cold, wet and wonderful.",
-          pt: "O abajur deixa a sala dourada. A pessoa conta uma história, o amigo ri, e é daquelas noites em que toda história dá certo. Os dedos voltam sempre ao tapete, no sentido dos pelos e no sentido contrário, porque são duas sensações tão diferentes. Quando ninguém fala, a estampa cintila de leve, como se piscasse um olho. A água do copo é fria, molhada e maravilhosa."
+          pt: "O abajur deixa a sala dourada. A pessoa conta uma história, o amigo ri, e é daquelas noites em que toda história dá certo. Os dedos voltam sempre ao tapete, no sentido dos pelos e no sentido contrário, porque são duas sensações tão diferentes. Quando ninguém fala, a estampa brilha de leve, como se piscasse um olho. A água do copo é fria, molhada e maravilhosa."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -84,11 +84,11 @@ trips("cb2", {
       parts: {
         move: {
           en: "The rug does not flow, it jitters. The whole pattern trembles finely and fast, like the surface of a glass of water on a running washing machine. While it trembles, it changes: a diamond has become a flower, the flower a star, and nobody has seen the moment in between. It begins where there is a lot of pattern and is strongest there. The wall stays quieter and only has a coloured shimmer. Looking at it makes it stronger, and looking away is hard, because something is always happening.",
-          pt: "O tapete não flui, ele treme. A estampa inteira vibra de modo fino e rápido, como a superfície de um copo de água em cima de uma máquina de lavar ligada. Enquanto vibra, ela muda: um losango virou uma flor, a flor virou uma estrela, e ninguém viu o momento entre uma coisa e outra. Começa onde há muita estampa e é mais forte ali. A parede fica mais quieta e tem só uma cintilação colorida. Olhar deixa aquilo mais forte, e desviar o olhar é difícil, porque sempre está acontecendo alguma coisa."
+          pt: "O tapete não flui, ele treme. A estampa inteira vibra de modo fino e rápido, como a superfície de um copo de água em cima de uma máquina de lavar ligada. Enquanto vibra, ela muda: um losango virou uma flor, a flor virou uma estrela, e ninguém viu o momento entre uma coisa e outra. Começa onde há muita estampa e é mais forte ali. A parede fica mais quieta e tem só um brilho colorido que treme. Olhar deixa aquilo mais forte, e desviar o olhar é difícil, porque sempre está acontecendo alguma coisa."
         },
         colour: {
           en: "This is what the eyes remember. Colours look as if they were lit from within, like boiled sweets held against a lamp, and the whole room leans towards gold and pink. Where two strong colours touch, the border flickers.",
-          pt: "É disso que os olhos se lembram. As cores parecem iluminadas por dentro, como balas coloridas contra a luz, e a sala inteira puxa para o dourado e o rosa. Onde duas cores fortes se tocam, a borda tremula."
+          pt: "É disso que os olhos se lembram. As cores parecem iluminadas por dentro, como balas coloridas contra a luz, e a sala inteira puxa para o dourado e o rosa. Onde duas cores fortes se tocam, a borda treme."
         },
         size: {
           en: "Shapes get rounder and softer, as if the furniture had been made of dough. Distances are not quite reliable: the glass is a little nearer than it looks, then a little further away.",
@@ -96,7 +96,7 @@ trips("cb2", {
         },
         closed: {
           en: "Lights pulse and flash, often in time with the music. After a while they join up to form ornaments like those on heavy, expensive cloth, and these slide over one another and change their colours.",
-          pt: "Luzes pulsam e piscam, muitas vezes no ritmo da música. Depois de um tempo elas se juntam e formam ornamentos como os de um tecido pesado e caro, que deslizam uns sobre os outros e mudam de cor."
+          pt: "Luzes pulsam e piscam, muitas vezes no ritmo da música. Depois de um tempo elas se juntam e formam desenhos como os de um tecido pesado e caro, que deslizam uns sobre os outros e mudam de cor."
         },
         sound: {
           en: "Everything is turned up. Music seems to be felt on the skin as well, and a laugh is bigger than usual. In a quiet room that is a pleasure. In a full and loud one it soon becomes too much.",
@@ -182,7 +182,7 @@ trips("cb2", {
       parts: {
         move: {
           en: "Everything flickers at once, in every corner, so fast that the eyes find no place to rest. Objects change their shape and size while they are being looked at: the table leg bends, the lamp swells, the glass shrinks to a thimble. Faces, stairs and cars can no longer be read, and walking about is dangerous.",
-          pt: "Tudo tremula ao mesmo tempo, em todos os cantos, tão rápido que os olhos não acham onde descansar. Os objetos mudam de forma e tamanho enquanto a pessoa olha para eles: o pé da mesa se dobra, o abajur incha, o copo encolhe até virar um dedal. Já não dá para interpretar rostos, escadas e carros, e andar por aí é perigoso."
+          pt: "Tudo pisca ao mesmo tempo, em todos os cantos, tão rápido que os olhos não acham onde descansar. Os objetos mudam de forma e tamanho enquanto a pessoa olha para eles: o pé da mesa se dobra, o abajur incha, o copo encolhe até virar uma tampinha. Já não dá para interpretar rostos, escadas e carros, e andar por aí é perigoso."
         },
         colour: {
           en: "Too bright, like fireworks seen from too close. They no longer belong to the things but lie in front of them.",
@@ -190,7 +190,7 @@ trips("cb2", {
         },
         pattern: {
           en: "The ornaments cover everything. The room is somewhere behind them, as behind a bead curtain that somebody keeps shaking.",
-          pt: "Os ornamentos cobrem tudo. A sala está em algum lugar atrás deles, como atrás de uma cortina de contas que alguém não para de sacudir."
+          pt: "Os desenhos cobrem tudo. A sala está em algum lugar atrás deles, como atrás de uma cortina de contas que alguém não para de sacudir."
         },
         closed: {
           en: "It is no rest. Behind the eyelids it flashes and turns at the same speed, only without a room around it.",
@@ -262,12 +262,12 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "There is no room any more, only a flickering that screams. The friend’s face is taken apart into pieces which change places. Every touch burns, so the person hits the hand away. They want to get out of this and run, into the table, into the wall. The shirt is soaked, the skin is hot to the touch, and the answers do not fit the questions: “What is your name?” “Turn off the red.” This is no longer a bad mood that passes, this is overheating. The friend calls an ambulance, takes off the person’s sweater, cools the skin with wet towels and keeps doing it until help comes.",
-          pt: "Já não há sala, só um tremular que grita. O rosto do amigo se desmonta em pedaços que trocam de lugar. Cada toque queima, então a pessoa afasta a mão dele com um tapa. Ela quer sair daquilo e corre, contra a mesa, contra a parede. A camiseta está encharcada, a pele queima ao toque, e as respostas não combinam com as perguntas: “Qual é o seu nome?” “Apaga o vermelho.” Isso já não é um mau momento que passa, isso é superaquecimento. O amigo chama uma ambulância, tira a blusa da pessoa, esfria a pele com toalhas molhadas e continua até a ajuda chegar."
+          pt: "Já não há sala, só um pisca-pisca que grita. O rosto do amigo se desmonta em pedaços que trocam de lugar. Cada toque queima, então a pessoa afasta a mão dele com um tapa. Ela quer sair daquilo e corre, contra a mesa, contra a parede. A camiseta está encharcada, a pele queima ao toque, e as respostas não combinam com as perguntas: “Qual é o seu nome?” “Apaga o vermelho.” Isso já não é um mau momento que passa, isso é superaquecimento. O amigo chama uma ambulância, tira a blusa da pessoa, esfria a pele com toalhas molhadas e continua até a ajuda chegar."
         },
         {
           at: { en: "Coming down, 3 to 7 hours in", pt: "Descida, de 3 a 7 horas depois" },
           en: "In hospital the temperature falls. The flickering withdraws into the corners and then goes out.",
-          pt: "No hospital a temperatura cai. O tremular se recolhe para os cantos e depois se apaga."
+          pt: "No hospital a temperatura cai. O pisca-pisca recua para os cantos e depois se apaga."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -337,7 +337,7 @@ trips("cb2", {
       url: "https://www.erowid.org/pihkal/pihkal020.shtml",
       desc: {
         en: "Notes of a small circle of testers, not a study: golden and pink tones, rounder shapes, warmth in the body, ornaments behind closed eyes",
-        pt: "Anotações de um pequeno círculo de testadores, não um estudo: tons dourados e rosados, formas mais redondas, calor no corpo, ornamentos de olhos fechados"
+        pt: "Anotações de um pequeno círculo de testadores, não um estudo: tons dourados e rosados, formas mais redondas, calor no corpo, desenhos de olhos fechados"
       }
     }
   ]

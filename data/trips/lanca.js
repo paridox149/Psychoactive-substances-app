@@ -188,7 +188,7 @@ trips("lanca", {
       url: "https://doi.org/10.5492/wjccm.v10.i3.43",
       desc: {
         en: "Ethyl chloride: smell of ether, sudden drunkenness, euphoria, false images, dizziness, unsteady walking, loss of consciousness",
-        pt: "Cloroetano: cheiro de éter, embriaguez repentina, euforia, imagens falsas, tontura, andar instável, perda de consciência"
+        pt: "Cloroetano: cheiro de éter, bebedeira repentina, euforia, imagens falsas, tontura, andar instável, perda de consciência"
       }
     },
     {
