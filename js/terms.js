@@ -11,7 +11,7 @@ function termIndex(lang) {
     by.get(k).push({ w, id, any: w === w.toLowerCase() });
   };
   NOT_TERMS[lang].split("|").forEach(w => add(w, ""));
-  TERMS.forEach(t => t.words[lang].split("|").forEach(w => add(w, t.id)));
+  TERMS.filter(t => t.words[lang]).forEach(t => t.words[lang].split("|").forEach(w => add(w, t.id)));
   by.forEach(l => l.sort((a, b) => b.w.length - a.w.length));
   return by;
 }

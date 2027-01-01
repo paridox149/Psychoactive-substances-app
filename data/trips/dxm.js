@@ -13,7 +13,7 @@ trips("dxm", {
         },
         size: {
           en: "Depth is harder to judge. The hand reaches for the glass and is a centimetre short.",
-          pt: "Fica mais difícil avaliar a profundidade. A mão vai até o copo e para um centímetro antes."
+          pt: "Fica mais difícil avaliar a distância. A mão vai até o copo e para um centímetro antes."
         },
         sound: {
           en: "Music is the main thing at this dose. It sounds richer and deeper, with more bass, and the body wants to go along with it. A song can trigger a rush of joy that is out of proportion to the song.",
@@ -37,7 +37,7 @@ trips("dxm", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "A song comes on, and it has a floor that was never there before. The person gets up from the sofa and walks to it, or rather bounces. The arms swing like those of an astronaut. The friend laughs, the person laughs, and says “good, good, good” without having planned three of them. The hand on the cold glass feels nice, slightly wrapped in cotton wool. For the length of the song everything is easy.",
-          pt: "Toca uma música, e ela tem um chão que nunca existiu antes. A pessoa se levanta do sofá e anda no ritmo dela, ou melhor, quica. Os braços balançam como os de um astronauta. O amigo ri, a pessoa ri e diz “bom, bom, bom” sem ter planejado três vezes. A mão no copo frio tem uma sensação gostosa, um pouco embrulhada em algodão. Enquanto dura a música, tudo é fácil."
+          pt: "Toca uma música, e ela tem um chão que nunca existiu antes. A pessoa se levanta do sofá e anda no ritmo dela, ou melhor, pula como uma bola. Os braços balançam como os de um astronauta. O amigo ri, a pessoa ri e diz “bom, bom, bom” sem ter planejado três vezes. A mão no copo frio tem uma sensação gostosa, um pouco embrulhada em algodão. Enquanto dura a música, tudo é fácil."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -107,7 +107,7 @@ trips("dxm", {
         },
         sound: {
           en: "What holds for the eyes holds for the ears. Sounds come chopped and with an echo, and a whole sentence can arrive at once, like a stack of words that fell over. Music, on the other hand, can become overwhelming: it seems to come from inside the chest and to mean something important.",
-          pt: "O que vale para os olhos vale para os ouvidos. Os sons chegam picotados e com eco, e uma frase inteira pode chegar de uma vez só, como uma pilha de palavras que caiu. Já a música pode ficar emocionante: parece vir de dentro do peito e significar algo importante."
+          pt: "O que vale para os olhos vale para os ouvidos. Os sons chegam cortados em pedacinhos e com eco, e uma frase inteira pode chegar de uma vez só, como uma pilha de palavras que caiu. Já a música pode ficar emocionante: parece vir de dentro do peito e significar algo importante."
         },
         body: {
           en: "The mind has come loose from the body, which goes on like a machine. Arms and legs are stiff, the knees hardly bend, and the person walks in small, angular steps, like a toy robot. Seen from inside, their own hand does what it is told, but it feels like a tool on a long handle. Many people itch. Many people vomit, often only after an hour and a half or later. Moving about makes it worse. The heart beats faster.",
@@ -132,7 +132,7 @@ trips("dxm", {
         {
           at: { en: "Coming down, 5 to 10 hours in", pt: "Descida, de 5 a 10 horas depois" },
           en: "The pictures join up into movement again. The robot gets its joints back.",
-          pt: "As imagens voltam a se juntar em movimento. O robô recupera as articulações."
+          pt: "As imagens voltam a se juntar em movimento. O robô recupera as juntas."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -296,7 +296,7 @@ trips("dxm", {
       url: "https://erowid.org/chemicals/dxm/faq/dxm_experience.shtml",
       desc: {
         en: "A collection of users’ descriptions by level, not a study: sight and sound chopped into frames, helium body, sentences without an end",
-        pt: "Uma coletânea de descrições de usuários por nível, não um estudo: visão e som picotados em quadros, corpo de hélio, frases sem fim"
+        pt: "Uma coletânea de descrições de usuários por nível, não um estudo: visão e som cortados em quadros separados, corpo de hélio, frases sem fim"
       }
     },
     {

@@ -21,7 +21,7 @@ trips("crack", {
         },
         mood: {
           en: "It does not rise, it hits, like a door thrown open by the wind. In a study it was strongest after about a minute and a half. Then it is pulled away again, and what stays behind is less than there was before.",
-          pt: "Não vai subindo, bate de uma vez, como uma porta escancarada pelo vento. Em um estudo, foi mais forte depois de mais ou menos um minuto e meio. Depois é arrancado, e o que fica é menos do que havia antes."
+          pt: "Não vai subindo, bate de uma vez, como uma porta que o vento abre com força. Em um estudo, foi mais forte depois de mais ou menos um minuto e meio. Depois é arrancado, e o que fica é menos do que havia antes."
         },
         time: {
           en: "Inside the rush there is no room for a thought. Afterwards there is only one, and it is there before the minute hand has moved far: again.",
@@ -32,7 +32,7 @@ trips("crack", {
         {
           at: { en: "First seconds", pt: "Primeiros segundos" },
           en: "It is just after eleven. The lungs are not even empty again, and the person already stands bolt upright with wide eyes. Everything in them says yes.",
-          pt: "Passa um pouco das onze. Os pulmões nem se esvaziaram, e a pessoa já está ereta, de olhos arregalados. Tudo nela diz sim."
+          pt: "Passa um pouco das onze. Os pulmões nem se esvaziaram, e a pessoa já está com as costas retas, de olhos arregalados. Tudo nela diz sim."
         },
         {
           at: { en: "One to four minutes in", pt: "De um a quatro minutos depois" },
@@ -55,7 +55,7 @@ trips("crack", {
       parts: {
         eyes: {
           en: "Pupils wide, gaze fixed. For a minute the kitchen shines, not because its colours change but because the person is glowing inside. When that is over, the eyes sink: to the edge of the table, to the gaps between the tiles, to every white speck on the floor.",
-          pt: "Pupilas dilatadas, olhar fixo. Por um minuto a cozinha brilha, não porque as cores mudem, mas porque a pessoa está acesa por dentro. Quando isso acaba, os olhos descem: para a beirada da mesa, para os vãos entre os azulejos, para cada pontinho branco no chão."
+          pt: "Pupilas dilatadas, olhar fixo. Por um minuto a cozinha brilha, não porque as cores mudem, mas porque a pessoa está acesa por dentro. Quando isso acaba, os olhos descem: para a beirada da mesa, para os espaços entre os azulejos, para cada pontinho branco no chão."
         },
         nose: {
           en: "Hot enough to leave blisters on the lip and the tongue. The throat is raw, and a dry cough starts. Water would help for a moment, but is forgotten.",
@@ -88,7 +88,7 @@ trips("crack", {
         {
           at: { en: "The next hours", pt: "As horas seguintes" },
           en: "In this story there is a second round, and a fifth, and a ninth. The first one never comes back. More and more, a round is only the end of the hole that the last one left. In between, the person kneels on the tiles and collects white crumbs: sugar, salt, plaster. Somebody knocks. It is only a neighbour, but the person turns off the light and puts a finger to their lips.",
-          pt: "Nesta história há uma segunda rodada, e uma quinta, e uma nona. A primeira nunca volta. Cada vez mais, uma rodada é só o fim do buraco que a anterior deixou. No intervalo, a pessoa se ajoelha no piso e cata migalhas brancas: açúcar, sal, reboco. Alguém bate à porta. É só um vizinho, mas a pessoa apaga a luz e põe o dedo nos lábios."
+          pt: "Nesta história há uma segunda rodada, e uma quinta, e uma nona. A primeira nunca volta. Cada vez mais, uma rodada é só o fim do buraco que a anterior deixou. No intervalo, a pessoa se ajoelha no piso e cata migalhas brancas: açúcar, sal, massa de parede. Alguém bate à porta. É só um vizinho, mas a pessoa apaga a luz e põe o dedo nos lábios."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },

@@ -21,7 +21,7 @@ trips("lsa", {
         },
         time: {
           en: "Slow and sleepy. Thoughts drift and do not want to be finished. The mood is a little lighter. Anyone who asks gets a sensible answer, only late.",
-          pt: "Lento e sonolento. Os pensamentos andam à deriva e não querem ser terminados. O humor fica um pouco mais leve. Quem pergunta recebe uma resposta sensata, só que atrasada."
+          pt: "Lento e sonolento. Os pensamentos andam sem rumo e não querem ser terminados. O humor fica um pouco mais leve. Quem pergunta recebe uma resposta que faz sentido, só que atrasada."
         }
       },
       good: [
@@ -100,7 +100,7 @@ trips("lsa", {
         },
         time: {
           en: "Half awake. The person can lose track of whether it is ten or two o’clock and whether the last sentence was said or dreamed. Feelings are strong and a little blurred. They can be tender, and they can be empty: the chemist who found LSA in the seeds tried a sister substance from the same seeds and described tiredness, emptiness and a sense that the world outside was unreal and without meaning.",
-          pt: "Meio acordado. A pessoa pode já não saber se são dez ou duas horas nem se a última frase foi dita ou sonhada. Os sentimentos são fortes e um pouco borrados. Podem ser ternos, e podem ser vazios: o químico que encontrou o LSA nas sementes experimentou uma substância irmã, das mesmas sementes, e descreveu cansaço, vazio e a sensação de que o mundo lá fora era irreal e sem sentido."
+          pt: "Meio acordado. A pessoa pode já não saber se são dez ou duas horas nem se a última frase foi dita ou sonhada. Os sentimentos são fortes e um pouco borrados. Podem ser carinhosos, e podem ser vazios: o químico que encontrou o LSA nas sementes experimentou uma substância irmã, das mesmas sementes, e descreveu cansaço, vazio e a sensação de que o mundo lá fora era irreal e sem sentido."
         }
       },
       good: [
@@ -112,7 +112,7 @@ trips("lsa", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "When the stomach gives in, the dreams begin. The person sinks into the rug as into warm mud. Behind the eyelids a crowd of shadows becomes a market, the market becomes a ship, and a teacher from school stands at the wheel and nods. It is not surprising, as nothing is surprising in a dream. The friend laughs, and on the ship somebody laughs. A longing rises and dissolves into tears. When the person wants to drink, the hand is so cold and heavy that they need both to hold the glass.",
-          pt: "Quando o estômago cede, começam os sonhos. A pessoa afunda no tapete como em lama morna. Por trás das pálpebras, um monte de sombras vira uma feira, a feira vira um navio, e uma professora dos tempos de escola está no leme e acena com a cabeça. Não é surpreendente, como nada é surpreendente em um sonho. O amigo ri, e no navio alguém ri. Uma saudade sobe e se desfaz em lágrimas. Quando a pessoa quer beber, a mão está tão fria e pesada que ela precisa das duas para segurar o copo."
+          pt: "Quando o estômago melhora, começam os sonhos. A pessoa afunda no tapete como em lama morna. Por trás das pálpebras, um monte de sombras vira uma feira, a feira vira um navio, e uma professora dos tempos de escola está dirigindo o navio e acena com a cabeça. Não é surpreendente, como nada é surpreendente em um sonho. O amigo ri, e no navio alguém ri. Uma saudade sobe e se desfaz em lágrimas. Quando a pessoa quer beber, a mão está tão fria e pesada que ela precisa das duas para segurar o copo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -134,7 +134,7 @@ trips("lsa", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "Half of it is dream and half is sickbed. For a few minutes the person floats through rooms that they know from nowhere, and it is peaceful. Then the calves pull, and they lie on the floor of an apartment with a sour taste in the mouth. They rub their feet, which do not get warm. They try to tell the friend about the rooms, and after three words it is gone. A sadness about nothing in particular lies over everything.",
-          pt: "Metade é sonho e metade é cama de doente. Por alguns minutos a pessoa flutua por quartos que não conhece de lugar nenhum, e é tranquilo. Depois as panturrilhas repuxam, e ela está no chão de um apartamento com um gosto azedo na boca. Esfrega os pés, que não esquentam. Tenta contar ao amigo sobre os quartos, e depois de três palavras aquilo sumiu. Uma tristeza sem motivo cobre tudo."
+          pt: "Metade é sonho e metade é cama de doente. Por alguns minutos a pessoa flutua por quartos que não conhece de lugar nenhum, e é tranquilo. Depois as batatas da perna repuxam, e ela está no chão de um apartamento com um gosto azedo na boca. Esfrega os pés, que não esquentam. Tenta contar ao amigo sobre os quartos, e depois de três palavras aquilo sumiu. Uma tristeza sem motivo cobre tudo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -174,7 +174,7 @@ trips("lsa", {
       parts: {
         move: {
           en: "The view swims. The rug sways, the wall is foggy, and with the eyes open there is a mixture of room and dream that can hardly be separated.",
-          pt: "A visão fica turva. O tapete balança, a parede está embaçada, e de olhos abertos há uma mistura de sala e sonho que mal dá para separar."
+          pt: "A visão fica borrada. O tapete balança, a parede está embaçada, e de olhos abertos há uma mistura de sala e sonho que mal dá para separar."
         },
         closed: {
           en: "Deep, heavy dream states, often dark ones: endless corridors, people without faces, water. They take hold like a dream in a fever, and it is hard to wake up from them.",
@@ -193,7 +193,7 @@ trips("lsa", {
         {
           at: { en: "First two hours", pt: "Primeiras duas horas" },
           en: "Vomiting, three, four times, with cold sweat on the forehead. Then the limbs give way, and the person lies where they are.",
-          pt: "Vômito, três, quatro vezes, com suor frio na testa. Depois braços e pernas cedem, e a pessoa fica deitada onde está."
+          pt: "Vômito, três, quatro vezes, com suor frio na testa. Depois braços e pernas perdem a força, e a pessoa fica deitada onde está."
         },
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
@@ -220,7 +220,7 @@ trips("lsa", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "Dream and room change places. In the dream it is warm, and somebody is singing. In the room the feet are like ice, and the calves are as hard as wood. The person calls the friend by their brother’s name and asks when the train leaves. For a moment they understand where they are, are ashamed and then sink away again. Once it is beautiful, a field of snow in the moonlight, and it is not clear whether the cold comes from there.",
-          pt: "Sonho e sala trocam de lugar. No sonho faz calor, e alguém canta. Na sala os pés são gelo, e as panturrilhas estão duras como madeira. A pessoa chama o amigo pelo nome do irmão e pergunta a que horas sai o trem. Por um momento entende onde está, sente vergonha e afunda de novo. Uma vez é bonito, um campo de neve ao luar, e não fica claro se o frio vem de lá."
+          pt: "Sonho e sala trocam de lugar. No sonho faz calor, e alguém canta. Na sala os pés são gelo, e as batatas da perna estão duras como madeira. A pessoa chama o amigo pelo nome do irmão e pergunta a que horas sai o trem. Por um momento entende onde está, sente vergonha e afunda de novo. Uma vez é bonito, um campo de neve ao luar, e não fica claro se o frio vem de lá."
         },
         {
           at: { en: "Coming down, 5 to 10 hours in", pt: "Descida, de 5 a 10 horas depois" },

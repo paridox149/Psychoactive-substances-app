@@ -88,7 +88,7 @@ trips("cocaine", {
         {
           at: { en: "After about 40 minutes", pt: "Depois de uns 40 minutos" },
           en: "It is the same kitchen, but the friend’s laugh has an edge to it. A remark that was funny before is annoying now. The wish for more is stronger than the pleasure was.",
-          pt: "É a mesma cozinha, mas a risada do amigo soa atravessada. Um comentário que antes era engraçado agora irrita. A vontade de mais é maior do que foi o prazer."
+          pt: "É a mesma cozinha, mas a risada do amigo soa estranha. Um comentário que antes era engraçado agora irrita. A vontade de mais é maior do que foi o prazer."
         },
         {
           at: { en: "The rest of the night", pt: "O resto da noite" },

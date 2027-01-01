@@ -264,7 +264,7 @@ trips("mal", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Bruises, aching muscles and a gap in the memory.",
-          pt: "Hematomas, músculos doloridos e um buraco na memória."
+          pt: "Manchas roxas, músculos doloridos e um buraco na memória."
         }
       ]
     }

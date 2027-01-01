@@ -25,7 +25,7 @@ trips("fentanyl", {
         },
         mood: {
           en: "Calm, and a little surprised at how quickly fear can stop. What the hands of the doctor are doing seems to concern someone else.",
-          pt: "Calma, e um pouco de surpresa com a rapidez com que o medo para. O que as mãos do médico estão fazendo parece dizer respeito a outra pessoa."
+          pt: "Calma, e um pouco de surpresa com a rapidez com que o medo para. O que as mãos do médico estão fazendo parece ser com outra pessoa."
         },
         time: {
           en: "Short. After half an hour most of it has gone, and the pain reports back.",
@@ -51,7 +51,7 @@ trips("fentanyl", {
         {
           at: { en: "After half an hour", pt: "Depois de meia hora" },
           en: "Dry mouth, a cardboard bowl for the nausea. At home there is no monitor: if someone with a fentanyl patch breathes slowly or can hardly be woken, whoever is there calls an ambulance.",
-          pt: "Boca seca, uma cuba de papelão para o enjoo. Em casa não há monitor: se alguém com um adesivo de fentanila respira devagar ou quase não acorda, quem estiver por perto chama uma ambulância."
+          pt: "Boca seca, uma bacia de papelão para o enjoo. Em casa não há monitor: se alguém com um adesivo de fentanila respira devagar ou quase não acorda, quem estiver por perto chama uma ambulância."
         }
       ]
     },
@@ -67,7 +67,7 @@ trips("fentanyl", {
         },
         body: {
           en: "It does not come, it hits, within seconds or a few minutes. Heat shoots from the chest into the face, which burns as if from shame, and the scalp prickles with pins and needles. The chest gets tight, sweat breaks out. One user in an interview called the feeling “mucky” and “dirty”, another says: “like you can’t breathe”. Others are seen standing for ten or twenty minutes, drooling, almost falling, and walking on as if nothing had been.",
-          pt: "Não vem, bate, em segundos ou poucos minutos. O calor dispara do peito para o rosto, que arde como de vergonha, e o couro cabeludo formiga. O peito aperta, o suor brota. Um usuário, em uma entrevista, chamou a sensação de suja, e outro conta que é como não conseguir respirar. Outros são vistos parados em pé por dez ou vinte minutos, babando, quase caindo, e depois seguem andando como se nada tivesse acontecido."
+          pt: "Não vem, bate, em segundos ou poucos minutos. O calor dispara do peito para o rosto, que arde como de vergonha, e o couro cabeludo formiga. O peito aperta, o suor aparece. Um usuário, em uma entrevista, chamou a sensação de suja, e outro conta que é como não conseguir respirar. Outros são vistos parados em pé por dez ou vinte minutos, babando, quase caindo, e depois seguem andando como se nada tivesse acontecido."
         },
         mood: {
           en: "An instant of warmth in which everything is fine, for some an instant of panic: “What have I done?” Then nobody is there to feel either. People who know heroin describe the good part as shorter and the sleep as deeper.",
@@ -138,7 +138,7 @@ trips("fentanyl", {
         {
           at: { en: "What the friend does", pt: "O que o amigo faz" },
           en: "Whatever is fastest first, and then the next thing: naloxone, which lies on the table, an ambulance on speaker, rescue breaths. The first breath hardly goes in, the chest resists. Naloxone can loosen that, but nobody can rely on it. If there is no pulse, or they are not sure, they press the chest as well. After two minutes more naloxone, because with fentanyl one is often not enough. This time something gives way, like a stuck window, and the air goes in.",
-          pt: "Primeiro o que for mais rápido, depois o resto: naloxona, que está na mesa, uma ambulância no viva-voz, ventilações de resgate. A primeira quase não entra, o peito resiste. A naloxona pode aliviar isso, mas não dá para contar com ela. Sem pulso, ou na dúvida, ele faz também compressões no peito. Depois de dois minutos, mais naloxona, porque com o fentanil uma só muitas vezes não basta. Desta vez alguma coisa cede, como uma janela emperrada, e o ar entra."
+          pt: "Primeiro o que for mais rápido, depois o resto: naloxona, que está na mesa, uma ambulância no viva-voz, ventilações de resgate. A primeira quase não entra, o peito resiste. A naloxona pode aliviar isso, mas não dá para contar com ela. Sem pulso, ou na dúvida, ele faz também compressões no peito. Depois de dois minutos, mais naloxona, porque com o fentanil uma só muitas vezes não basta. Desta vez alguma coisa cede, como uma janela travada, e o ar entra."
         },
         {
           at: { en: "The hours after", pt: "As horas seguintes" },

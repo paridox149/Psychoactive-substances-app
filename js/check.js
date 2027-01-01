@@ -188,7 +188,7 @@ function checkData(everything) {
       ["COMBO_OVERRIDE_RAW", COMBO_OVERRIDE_RAW],
       ["COMBO_RULES", COMBO_RULES],
       ["REDOSE", REDOSE],
-      ["TERMS", TERMS],
+      ["TERMS", TERMS.filter(t => t.words.en)], // without the words of termPt(), which are Portuguese only
       ["COMBO_FLOOR", COMBO_FLOOR],
       ["PAIR_FLOOR_RAW", PAIR_FLOOR_RAW]
     ].forEach(t => texts(t[1], t[0]));

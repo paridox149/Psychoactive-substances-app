@@ -84,7 +84,7 @@ trips("thc", {
       parts: {
         eyes: {
           en: "The room is the same, but the gaze gets stuck. A fold in the curtain or the grain of the table top turns out to be interesting, and out of the marks in the wood comes a face, as with clouds. It does not move. It is an idea, and everybody else would see wood.",
-          pt: "A sala é a mesma, mas o olhar empaca. Uma dobra da cortina ou os veios do tampo da mesa se revelam interessantes, e das marcas da madeira sai um rosto, como nas nuvens. Ele não se mexe. É uma ideia, e qualquer outra pessoa veria madeira."
+          pt: "A sala é a mesma, mas o olhar trava. Uma dobra da cortina ou as linhas da madeira da mesa se revelam interessantes, e das marcas da madeira sai um rosto, como nas nuvens. Ele não se mexe. É uma ideia, e qualquer outra pessoa veria madeira."
         },
         colour: {
           en: "Fuller. The red of a jacket in the film looks freshly painted. The brightness of the screen is almost too much for the dry eyes.",

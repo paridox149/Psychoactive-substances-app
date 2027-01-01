@@ -63,7 +63,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Strongest part, 1 to 3 minutes in", pt: "Parte mais forte, de 1 a 3 minutos depois" },
           en: "Everything inside trembles, and the person holds on to the leg of the table. First there is fear, without an object. Then the tears come, and with them some room to breathe. It is not clear if this is sadness or relief. The friend says that it will soon be over. Only the word “soon” arrives.",
-          pt: "Tudo por dentro treme, e a pessoa se segura no pé da mesa. Primeiro há medo, sem objeto. Depois vêm as lágrimas e, com elas, algum espaço para respirar. Não fica claro se é tristeza ou alívio. O amigo diz que logo vai passar. Só chega a palavra “logo”."
+          pt: "Tudo por dentro treme, e a pessoa se segura no pé da mesa. Primeiro há medo, sem saber de quê. Depois vêm as lágrimas e, com elas, algum espaço para respirar. Não fica claro se é tristeza ou alívio. O amigo diz que logo vai passar. Só chega a palavra “logo”."
         },
         {
           at: { en: "Fading, 4 to 10 minutes in", pt: "Passando, de 4 a 10 minutos depois" },
@@ -103,7 +103,7 @@ trips("5meo_dmt", {
       parts: {
         body: {
           en: "It begins like a collapse from the inside. Something pulls at the chest, a wave of heat or pressure shoots upwards, and the border between skin and air goes missing: first in the hands, then in the face, then everywhere, like a lump of sugar in hot tea. After that, the person has no body. The friend sees one that has sunk back, with legs that writhe, deep gasping breaths, trembling, and hands that grip and let go. Shouting or moaning is common, and the person knows nothing about it.",
-          pt: "Começa como um desmoronamento por dentro. Algo puxa o peito, uma onda de calor ou de pressão sobe de repente, e some o limite entre a pele e o ar: primeiro nas mãos, depois no rosto, depois em tudo, como um torrão de açúcar no chá quente. A partir daí, a pessoa não tem corpo. O amigo vê um corpo que caiu para trás, com pernas que se contorcem, respirações fundas e ofegantes, tremor e mãos que agarram e soltam. Gritar ou gemer é comum, e a pessoa não fica sabendo de nada."
+          pt: "Começa como um desabamento por dentro. Algo puxa o peito, uma onda de calor ou de pressão sobe de repente, e some o limite entre a pele e o ar: primeiro nas mãos, depois no rosto, depois em tudo, como um cubinho de açúcar no chá quente. A partir daí, a pessoa não tem corpo. O amigo vê um corpo que caiu para trás, com pernas que se contorcem, respirações fundas e ofegantes, tremor e mãos que agarram e soltam. Gritar ou gemer é comum, e a pessoa não fica sabendo de nada."
         },
         colour: {
           en: "For a second or two the room crumbles at the edges, black and grainy like burning paper. Then, in many accounts, there is light. It is not a lamp and not a sun, and it does not shine on anything. Everything is white, evenly, in every direction, like standing in thick fog with the sun behind it, but without feet and without a place where one stands. In others it is black in the same way.",
@@ -257,7 +257,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Something very large took place, and it is missing. The bruise on the hand is the only proof. Two weeks later, just before falling asleep, the roar returns for a few seconds.",
-          pt: "Algo muito grande aconteceu, e falta na memória. O hematoma na mão é a única prova. Duas semanas depois, pouco antes de dormir, o estrondo volta por alguns segundos."
+          pt: "Algo muito grande aconteceu, e falta na memória. A mancha roxa na mão é a única prova. Duas semanas depois, pouco antes de dormir, o estrondo volta por alguns segundos."
         }
       ],
       bad: [

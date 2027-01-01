@@ -95,7 +95,7 @@ trips("kratom", {
         },
         body: {
           en: "Arms and legs are heavy, and yet they shake. Sweat runs down the back, hot and cold in turns. The ears feel blocked, as in a landing plane. The stomach empties itself, and then tries again with nothing left in it. Pain is hardly felt.",
-          pt: "Braços e pernas pesam, e mesmo assim tremem. O suor escorre pelas costas, ora quente, ora frio. Os ouvidos parecem tampados, como em um avião que pousa. O estômago se esvazia e depois tenta de novo, já sem nada dentro. A dor quase não é sentida."
+          pt: "Braços e pernas pesam, e mesmo assim tremem. O suor escorre pelas costas, às vezes quente, às vezes frio. Os ouvidos parecem tampados, como em um avião que pousa. O estômago se esvazia e depois tenta de novo, já sem nada dentro. A dor quase não é sentida."
         },
         mood: {
           en: "There is a dull, sleepy comfort in it for some people, in the minutes between two waves of nausea. For others there is none. They only want the picture to stand still. Speech is slow and trails off.",
@@ -120,7 +120,7 @@ trips("kratom", {
         {
           at: { en: "If it goes wrong", pt: "Se der errado" },
           en: "No answer comes any more, the breaths are far apart or snoring, or the body cramps and jerks. This is rare with the leaf alone and more likely with extracts, alcohol or sedatives. The friend calls an ambulance at once and says what was taken. During a seizure they clear the space around, hold nothing down and put nothing in the mouth. If the breathing is failing, they give naloxone if there is any in the house, and rescue breaths.",
-          pt: "A resposta não vem mais, as respirações ficam espaçadas ou com ronco, ou o corpo se contrai e se debate. É raro só com a folha e mais provável com extratos, álcool ou sedativos. O amigo chama uma ambulância na hora e diz o que foi tomado. Durante a convulsão, afasta os objetos em volta, não segura o corpo e não põe nada na boca. Se a respiração está falhando, ele aplica naloxona, se houver em casa, e faz ventilações de resgate."
+          pt: "A resposta não vem mais, as respirações ficam distantes uma da outra ou com ronco, ou o corpo se contrai e se debate. É raro só com a folha e mais provável com extratos, álcool ou sedativos. O amigo chama uma ambulância na hora e diz o que foi tomado. Durante a convulsão, afasta os objetos em volta, não segura o corpo e não põe nada na boca. Se a respiração está falhando, ele aplica naloxona, se houver em casa, e faz ventilações de resgate."
         },
         {
           at: { en: "4 to 8 hours in", pt: "De 4 a 8 horas depois" },
@@ -141,7 +141,7 @@ trips("kratom", {
     },
     {
       en: "Yellow eyes or skin, dark urine, strong itching or pain under the right ribs point to the liver, usually after weeks of regular use. That needs a doctor soon, and no more kratom.",
-      pt: "Olhos ou pele amarelados, urina escura, coceira forte ou dor embaixo das costelas do lado direito indicam o fígado, em geral depois de semanas de uso regular. É preciso ir ao médico logo e parar o kratom."
+      pt: "Olhos ou pele amarelados, urina escura, coceira forte ou dor embaixo das costelas do lado direito apontam para o fígado, em geral depois de semanas de uso regular. É preciso ir ao médico logo e parar o kratom."
     }
   ],
   sources: [

@@ -111,7 +111,7 @@ trips("ayahuasca", {
         },
         colour: {
           en: "With open eyes the light can have fringes. Around the lamp, and around the friend’s shoulders, there are then thin layers of colour, one around the other like the rings of a rainbow. In the dark, white and yellow flashes can seem to come from far away.",
-          pt: "De olhos abertos, a luz pode ganhar franjas. Em volta do abajur, e em volta dos ombros do amigo, há então camadas finas de cor, uma ao redor da outra como as faixas de um arco-íris. No escuro, clarões brancos e amarelos podem parecer vir de longe."
+          pt: "De olhos abertos, a luz pode ganhar bordas coloridas. Em volta do abajur, e em volta dos ombros do amigo, há então camadas finas de cor, uma ao redor da outra como as faixas de um arco-íris. No escuro, clarões brancos e amarelos podem parecer vir de longe."
         },
         move: {
           en: "The rug no longer lies flat. Its pattern flows slowly in one direction, like water under thin ice, and the threads braid into each other. The floor itself can seem to travel, like a conveyor belt. Anyone who stands up walks as on a ship and needs the wall. In Brazil the whole state is called mareação, from the word for being seasick.",
@@ -171,7 +171,7 @@ trips("ayahuasca", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Vivid dreams and a thin skin. Small things are touching, and noise is hard to bear.",
-          pt: "Sonhos vívidos e nervos à flor da pele. Coisas pequenas emocionam, e barulho é difícil de aguentar."
+          pt: "Sonhos que parecem muito reais e nervos à flor da pele. Coisas pequenas emocionam, e barulho é difícil de aguentar."
         }
       ],
       bad: [
@@ -201,7 +201,7 @@ trips("ayahuasca", {
       parts: {
         closed: {
           en: "At this dose the eyelids are no longer a border. The vision does not stop when the eyes are opened, it covers the apartment like a second world that is brighter than the first. There are enormous snakes, birds of prey, beings that seem holy, faces of people who have died. Each picture bursts out of the previous one.",
-          pt: "Nesta dose, as pálpebras não são mais uma fronteira. A visão não para quando os olhos se abrem, ela cobre o apartamento como um segundo mundo, mais claro do que o primeiro. Há cobras enormes, aves de rapina, seres que parecem sagrados, rostos de pessoas que já morreram. Cada imagem estoura de dentro da anterior."
+          pt: "Nesta dose, as pálpebras não são mais uma fronteira. A visão não para quando os olhos se abrem, ela cobre o apartamento como um segundo mundo, mais claro do que o primeiro. Há cobras enormes, aves caçadoras, seres que parecem sagrados, rostos de pessoas que já morreram. Cada imagem estoura de dentro da anterior."
         },
         move: {
           en: "The rug, the wall and the ceiling are one moving surface. It breathes, braids and boils. Where the friend was sitting there is a shape of coloured bands, and the friend’s voice comes out of it. There is no up or down that could be relied on, not even when lying flat.",
@@ -243,7 +243,7 @@ trips("ayahuasca", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Moved, slow, not yet made for the supermarket. It takes days to settle.",
-          pt: "Emoção, lentidão, ainda sem condições de enfrentar o supermercado. Leva dias para assentar."
+          pt: "Emoção, lentidão, ainda sem condições de enfrentar o supermercado. Leva dias para tudo voltar ao lugar."
         }
       ],
       mixed: [

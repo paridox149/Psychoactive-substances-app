@@ -9,5 +9,11 @@ A technical term in a text has a dotted line, and a tap opens a small card that 
 - What a reader opened is never stored.
 - A new text needs nothing: known terms are found by themselves. A new term is one entry in `data/terms.js`. Then
   `node tools/terms.mjs --where <id> [pt]` shows where it is found; a phrase in which the word means something else goes to `NOT_TERMS`.
+- Words that are not technical, only little known, stand at the end of `data/terms.js` with `termPt(heading, spellings, explanation)`. They belong
+  to the Portuguese texts alone: the English text says the same with a common word. About 500, collected on 2027-01-01 by reading every
+  Portuguese text as a reader with little schooling would; a word-frequency list alone had missed many. Drugs named in a text without being
+  explained (tramadol, GHB, DXM) are among them. The texts of the pages keep their wording, warnings above all: there a word is explained, not
+  replaced. In `data/trips/` an uncommon word is replaced where an everyday one means exactly the same.
+- The trip texts are long, so each of their three parts marks its terms anew (`part()` in `js/ui/trips.js`).
 - Inside a flex or grid parent, marked text must stand in a span of its own, or each piece becomes an item.
 - Terms have no `aria-expanded`: `tools/screens.mjs` clicks everything that has it closed.

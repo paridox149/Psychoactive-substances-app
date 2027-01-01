@@ -9,7 +9,7 @@ trips("ghb", {
       parts: {
         eyes: {
           en: "The room stays as it is. No patterns, no colours that were not there before. At most it sways very slightly when the person stands up, like a boat tied to a jetty.",
-          pt: "A sala continua igual. Nenhum padrão, nenhuma cor que não estivesse ali antes. No máximo, ela balança de leve quando a pessoa se levanta, como um barco amarrado no cais."
+          pt: "A sala continua igual. Nenhum padrão, nenhuma cor que não estivesse ali antes. No máximo, ela balança de leve quando a pessoa se levanta, como um barco amarrado no porto."
         },
         sound: {
           en: "The bass seems softer and rounder, and the person hears it with the chest as much as with the ears. A song that was only running in the background gets their attention.",
@@ -17,7 +17,7 @@ trips("ghb", {
         },
         body: {
           en: "A warmth spreads from the belly to the fingertips, and the joints feel oiled. The sleeve of a pullover is suddenly pleasant to stroke. Somebody watching would say that the person has been drinking, only that there is no smell of it. The mouth is dry, and a few feel dizzy or slightly sick.",
-          pt: "Um calor se espalha da barriga até as pontas dos dedos, e as articulações parecem lubrificadas. De repente é gostoso passar a mão na manga de um suéter. Quem olha diria que a pessoa bebeu, só que não há cheiro de bebida. A boca fica seca, e algumas pessoas sentem tontura ou um leve enjoo."
+          pt: "Um calor se espalha da barriga até as pontas dos dedos, e as articulações parecem cheias de óleo. De repente é gostoso passar a mão na manga de um suéter. Quem olha diria que a pessoa bebeu, só que não há cheiro de bebida. A boca fica seca, e algumas pessoas sentem tontura ou um leve enjoo."
         },
         mood: {
           en: "Open, chatty, a little too trusting. The sentence “I’ve never told anybody this” comes early. Worries are turned down, not off. Attention is turned down too, and people lose track of what they have said and what they have taken. That is how accidents begin.",
@@ -25,7 +25,7 @@ trips("ghb", {
         },
         time: {
           en: "It is short. Within two or three hours it has run out, often quite plainly, without an echo.",
-          pt: "É curto. Em duas ou três horas acaba, muitas vezes sem alarde, sem eco."
+          pt: "É curto. Em duas ou três horas acaba, muitas vezes sem chamar atenção, sem eco."
         }
       },
       story: [
@@ -50,7 +50,7 @@ trips("ghb", {
       parts: {
         eyes: {
           en: "The lids sink and are pulled up again, with raised eyebrows, like somebody nodding off in a lecture. The lamp blurs. Apart from that the room invents nothing. These heavy lids are not cosiness. They are often the last warning.",
-          pt: "As pálpebras caem e são puxadas de volta, com as sobrancelhas erguidas, como as de quem cochila em uma palestra. A luminária fica borrada. Fora isso, a sala não inventa nada. Essas pálpebras pesadas não são aconchego. Muitas vezes são o último aviso."
+          pt: "As pálpebras caem e são puxadas de volta, com as sobrancelhas levantadas, como as de quem cochila em uma palestra. A luminária fica borrada. Fora isso, a sala não inventa nada. Essas pálpebras pesadas não são aconchego. Muitas vezes são o último aviso."
         },
         sound: {
           en: "The music seems to come from inside. Words, however, slide past, and every question has to be asked twice.",
@@ -99,7 +99,7 @@ trips("ghb", {
         },
         body: {
           en: "Everything gives way at once, like a tent whose pole has been pulled out. The person is limp, then an arm or the face jerks, like a fish on land, so that it looks like a seizure. Vomit runs from the corner of the mouth, sometimes the trousers are wet. The skin is sweaty or cool. Pinching changes nothing. The breathing is slow and can stop.",
-          pt: "Tudo cede de uma vez, como uma barraca da qual se tirou a estaca do meio. A pessoa fica mole, depois um braço ou o rosto dá trancos, como um peixe fora da água, e parece uma convulsão. O vômito escorre pelo canto da boca, às vezes a calça está molhada. A pele está suada ou fria. Beliscar não muda nada. A respiração é lenta e pode parar."
+          pt: "Tudo cai de uma vez, como uma barraca da qual se tirou a estaca do meio. A pessoa fica mole, depois um braço ou o rosto dá trancos, como um peixe fora da água, e parece uma convulsão. O vômito escorre pelo canto da boca, às vezes a calça está molhada. A pele está suada ou fria. Beliscar não muda nada. A respiração é lenta e pode parar."
         },
         mood: {
           en: "The person feels nothing of this, no fear and no pain. All the fear in the room belongs to the friend.",

@@ -13,7 +13,7 @@ trips("ibogaine", {
         },
         body: {
           en: "The body feels slightly out of tune. On the way to the kitchen the floor seems softer than it is, and the hand looks for the door frame, as on the first steps after a long boat trip. Turning the head quickly brings a small wave of nausea. Lying still, the hum can also be felt as a fine vibration under the skin. What cannot be felt is the most important thing: even now the heart beats more slowly and recovers more slowly between two beats.",
-          pt: "O corpo parece um pouco descoordenado. No caminho para a cozinha, o chão parece mais macio do que é, e a mão procura o batente da porta, como nos primeiros passos depois de uma longa viagem de barco. Virar a cabeça depressa traz uma pequena onda de enjoo. Com o corpo parado, o zumbido também pode ser sentido como uma vibração fina debaixo da pele. O que não dá para sentir é o mais importante: o coração já bate mais devagar e demora mais para se recuperar entre uma batida e outra."
+          pt: "O corpo parece um pouco descoordenado. No caminho para a cozinha, o chão parece mais macio do que é, e a mão procura a moldura da porta, como nos primeiros passos depois de uma longa viagem de barco. Virar a cabeça depressa traz uma pequena onda de enjoo. Com o corpo parado, o zumbido também pode ser sentido como uma vibração fina debaixo da pele. O que não dá para sentir é o mais importante: o coração já bate mais devagar e demora mais para se recuperar entre uma batida e outra."
         },
         move: {
           en: "There is nothing that would be called a vision. The rug lies still, and the lamp is a lamp. What moves is the person’s own balance: when they stand up, the whole picture seems to tilt by a finger’s width and to swing back late, like a cabin on a ship.",
@@ -21,7 +21,7 @@ trips("ibogaine", {
         },
         mood: {
           en: "It pulls inwards. The person does not want to chat, and not because of a bad mood. Something from the past comes into their head, often something they regret, and it comes with more weight than usual. It can be looked at soberly, almost like a file on a desk.",
-          pt: "Puxa para dentro. A pessoa não quer conversar, e não é por mau humor. Vem à cabeça algo do passado, muitas vezes algo de que ela se arrepende, e com mais peso do que o normal. Dá para olhar aquilo com sobriedade, quase como uma pasta em cima da mesa."
+          pt: "Puxa para dentro. A pessoa não quer conversar, e não é por mau humor. Vem à cabeça algo do passado, muitas vezes algo de que ela se arrepende, e com mais peso do que o normal. Dá para olhar aquilo com calma, quase como uma pasta em cima da mesa."
         },
         time: {
           en: "It rises for three to four hours, stays for a long time, and is still a little there at breakfast. Sleep does not come, even though the person is tired and the eyes are closed.",
@@ -141,7 +141,7 @@ trips("ibogaine", {
         {
           at: { en: "The following days", pt: "Nos dias seguintes" },
           en: "Weak knees, hardly any sleep, and a letter to the brother. That the heart held out was nobody’s achievement, and it is not over yet: the danger lasts for days.",
-          pt: "Joelhos fracos, quase nenhum sono, e uma carta para o irmão. Que o coração tenha aguentado não foi mérito de ninguém, e ainda não acabou: o perigo dura dias."
+          pt: "Joelhos fracos, quase nenhum sono, e uma carta para o irmão. Que o coração tenha aguentado não foi graças a ninguém, e ainda não acabou: o perigo dura dias."
         }
       ],
       mixed: [
@@ -217,7 +217,7 @@ trips("ibogaine", {
         {
           at: { en: "3 to 8 hours in", pt: "De 3 a 8 horas depois" },
           en: "They no longer answer, or answer somebody else. The eyes are half open, and behind them a whole universe is running: stars, ancestors, their own funeral. It may even be magnificent. The friend sees none of that. The friend sees someone who cannot hold a glass, has to be turned on their side so that they do not choke, and whose pulse is below fifty. That alone would be reason to call an ambulance, but the friend believes that it is all part of it.",
-          pt: "Ela não responde mais, ou responde a outra pessoa. Os olhos estão entreabertos, e atrás deles passa um universo inteiro: estrelas, antepassados, o próprio enterro. Pode até ser grandioso. O amigo não vê nada disso. Vê alguém que não consegue segurar um copo, que precisa ser virado de lado para não se engasgar, e cujo pulso está abaixo de cinquenta. Só isso já seria motivo para chamar uma ambulância, mas o amigo acredita que tudo faz parte."
+          pt: "Ela não responde mais, ou responde a outra pessoa. Os olhos estão meio abertos, e atrás deles passa um universo inteiro: estrelas, antepassados, o próprio enterro. Pode até ser impressionante. O amigo não vê nada disso. Vê alguém que não consegue segurar um copo, que precisa ser virado de lado para não se engasgar, e cujo pulso está abaixo de cinquenta. Só isso já seria motivo para chamar uma ambulância, mas o amigo acredita que tudo faz parte."
         },
         {
           at: { en: "8 to 24 hours in", pt: "De 8 a 24 horas depois" },

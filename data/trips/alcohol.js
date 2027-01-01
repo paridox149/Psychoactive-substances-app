@@ -50,7 +50,7 @@ trips("alcohol", {
         },
         body: {
           en: "The tongue feels too thick for the mouth, and every “s” turns into “sh”. The face is hot. The feet come down beside the place they were meant for, and a shoulder catches the door frame. Later the mouth fills with water, the stomach lifts, and the person vomits.",
-          pt: "A língua parece grossa demais para a boca, e cada “s” vira um “x”. O rosto está quente. Os pés pisam ao lado de onde deveriam pisar, e o ombro bate no batente da porta. Mais tarde a boca se enche de água, o estômago sobe, e a pessoa vomita."
+          pt: "A língua parece grossa demais para a boca, e cada “s” vira um “x”. O rosto está quente. Os pés pisam ao lado de onde deveriam pisar, e o ombro bate na moldura da porta. Mais tarde a boca se enche de água, o estômago sobe, e a pessoa vomita."
         },
         mood: {
           en: "Every feeling is too big. Great love for the friend, then tears over an old message, then anger about one word, all within half an hour, and each of them feels completely right.",
@@ -80,7 +80,7 @@ trips("alcohol", {
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
           en: "The skull seems a size too small, and the mouth is like felt. Under the headache sits a worry without an address, about something that may have been said. Between the steps and the bed there is nothing, not even darkness. The friend tells them what happened there, and it sounds like a story about somebody else.",
-          pt: "O crânio parece um número menor do que deveria, e a boca está seca como feltro. Debaixo da dor de cabeça há uma preocupação sem endereço, com alguma coisa que talvez tenha sido dita. Entre os degraus e a cama não há nada, nem mesmo escuridão. O amigo conta o que aconteceu ali, e parece uma história sobre outra pessoa."
+          pt: "O crânio parece um número menor do que deveria, e a boca está seca como feltro. Debaixo da dor de cabeça há uma preocupação sem motivo claro, com alguma coisa que talvez tenha sido dita. Entre os degraus e a cama não há nada, nem mesmo escuridão. O amigo conta o que aconteceu ali, e parece uma história sobre outra pessoa."
         }
       ]
     },
@@ -92,7 +92,7 @@ trips("alcohol", {
         },
         sound: {
           en: "For the person, voices sink into a dull noise and are gone. For the friend it is the other way round: the music suddenly seems far too loud, because he is listening for breathing. The name, called loudly, gets a grunt. Later it gets nothing.",
-          pt: "Para a pessoa, as vozes afundam em um barulho surdo e somem. Para o amigo é o contrário: a música de repente parece alta demais, porque ele está tentando ouvir a respiração. O nome, chamado em voz alta, recebe um resmungo. Mais tarde, não recebe nada."
+          pt: "Para a pessoa, as vozes afundam em um barulho abafado e somem. Para o amigo é o contrário: a música de repente parece alta demais, porque ele está tentando ouvir a respiração. O nome, chamado em voz alta, recebe um resmungo. Mais tarde, não recebe nada."
         },
         body: {
           en: "First staggering, then the legs fold like those of a puppet, and nobody gets them to stand again. Vomit comes without warning, and the reflex that should keep it out of the windpipe is dulled. The skin turns pale and cold to the touch, the lips and fingertips bluish. The breaths come slowly and unevenly, with pauses long enough to count.",

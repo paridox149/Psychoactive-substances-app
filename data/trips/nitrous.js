@@ -59,7 +59,7 @@ trips("nitrous", {
         {
           at: { en: "Strongest part, 20 seconds to 1 minute in", pt: "Parte mais forte, de 20 segundos a 1 minuto depois" },
           en: "The sound folds up into waves, and that is funny for five seconds. Then the sofa tips slowly to one side without ever falling over. The person holds on to the blanket. The friend’s mouth moves, but the words come later, as in a badly dubbed film. Before they can decide whether they like it, it is over.",
-          pt: "O som se dobra em ondas, e isso é engraçado por cinco segundos. Depois o sofá vai tombando devagar para um lado sem nunca virar. A pessoa se agarra ao cobertor. A boca do amigo se mexe, mas as palavras chegam mais tarde, como em um filme mal dublado. Antes que ela decida se gosta daquilo, acabou."
+          pt: "O som se dobra em ondas, e isso é engraçado por cinco segundos. Depois o sofá vai caindo devagar para um lado sem nunca virar. A pessoa se agarra ao cobertor. A boca do amigo se mexe, mas as palavras chegam mais tarde, como em um filme mal dublado. Antes que ela decida se gosta daquilo, acabou."
         },
         {
           at: { en: "Coming back, 1 to 3 minutes in", pt: "A volta, de 1 a 3 minutos depois" },
@@ -87,7 +87,7 @@ trips("nitrous", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Queasy, and a dull headache for a while.",
-          pt: "Enjoo e, por um tempo, uma dor de cabeça surda."
+          pt: "Enjoo e, por um tempo, uma dor de cabeça fraca e constante."
         }
       ]
     },
@@ -107,11 +107,11 @@ trips("nitrous", {
         },
         body: {
           en: "The body is hardly there. Whoever stands can fall, because the legs give way without a warning. Hands can open by themselves and let go of what they hold.",
-          pt: "O corpo quase não existe. Quem está de pé pode cair, porque as pernas cedem sem aviso. As mãos podem se abrir sozinhas e soltar o que seguram."
+          pt: "O corpo quase não existe. Quem está de pé pode cair, porque as pernas falham sem aviso. As mãos podem se abrir sozinhas e soltar o que seguram."
         },
         time: {
           en: "A thought runs in a circle and comes back to its start again and again, each time with the feeling “of course, this is it”. For a few seconds everything makes sense: one sentence explains the world. Then the person returns, and the sentence is either gone or means nothing. The philosopher William James wrote such sentences down, and when he was sober they were only disjointed words.",
-          pt: "Um pensamento corre em círculos e volta ao começo muitas vezes, cada vez com a sensação de “claro, é isso”. Por alguns segundos tudo faz sentido: uma única frase explica o mundo. Então a pessoa volta, e a frase sumiu ou não quer dizer nada. O filósofo William James anotava essas frases e, quando voltava a ficar sóbrio, via que eram só palavras desconexas."
+          pt: "Um pensamento corre em círculos e volta ao começo muitas vezes, cada vez com a sensação de “claro, é isso”. Por alguns segundos tudo faz sentido: uma única frase explica o mundo. Então a pessoa volta, e a frase sumiu ou não quer dizer nada. O filósofo William James anotava essas frases e, quando voltava a ficar sóbrio, via que eram só palavras sem ligação."
         }
       },
       good: [
@@ -123,7 +123,7 @@ trips("nitrous", {
         {
           at: { en: "Strongest part, 20 seconds to 2 minutes in", pt: "Parte mais forte, de 20 segundos a 2 minutos depois" },
           en: "The song shrinks to a single beat, and the beat is all there is. The white wall breaks up into small lights. The person no longer knows that they are lying on a sofa, or that there are sofas. Then comes the sentence. It is enormous and very simple, and it has always been true. They lift their hand from the blanket to tell the friend. The mouth says: “It’s the same … on both sides.”",
-          pt: "A música encolhe até virar uma única batida, e a batida é tudo o que existe. A parede branca se desfaz em pequenas luzes. A pessoa já não sabe que está deitada em um sofá, nem que existem sofás. Então vem a frase. É enorme e muito simples, e sempre foi verdade. Ela ergue a mão do cobertor para contar ao amigo. A boca diz: “É a mesma coisa… dos dois lados.”"
+          pt: "A música encolhe até virar uma única batida, e a batida é tudo o que existe. A parede branca se desfaz em pequenas luzes. A pessoa já não sabe que está deitada em um sofá, nem que existem sofás. Então vem a frase. É enorme e muito simples, e sempre foi verdade. Ela levanta a mão do cobertor para contar ao amigo. A boca diz: “É a mesma coisa… dos dois lados.”"
         },
         {
           at: { en: "Coming back, 2 to 5 minutes in", pt: "A volta, de 2 a 5 minutos depois" },
@@ -185,7 +185,7 @@ trips("nitrous", {
         },
         body: {
           en: "The gas takes the place of the oxygen in the lungs. There is no feeling of suffocating that could warn the person: no gasping, no struggle, only the same pleasant floating. From outside one sees the hand fall open, the face turn pale and the lips turn blue. Gas straight from the metal is so cold that it freezes lips, throat and hands, and because everything is numb, this too is noticed only later.",
-          pt: "O gás ocupa o lugar do oxigênio nos pulmões. Não existe uma sensação de sufoco que avise a pessoa: ela não luta por ar, não se debate, só continua a mesma flutuação agradável. De fora, dá para ver a mão se abrir, o rosto empalidecer e os lábios ficarem azulados. O gás que sai direto do metal é tão frio que congela lábios, garganta e mãos, e como tudo está dormente, isso também só se percebe mais tarde."
+          pt: "O gás ocupa o lugar do oxigênio nos pulmões. Não existe uma sensação de sufoco que avise a pessoa: ela não luta por ar, não se debate, só continua a mesma flutuação agradável. De fora, dá para ver a mão se abrir, o rosto perder a cor e os lábios ficarem azulados. O gás que sai direto do metal é tão frio que congela lábios, garganta e mãos, e como tudo está dormente, isso também só se percebe mais tarde."
         },
         time: {
           en: "There is no good version of this dose, because the pleasant part and the dangerous part feel exactly the same.",
@@ -211,7 +211,7 @@ trips("nitrous", {
         {
           at: { en: "The next days and weeks", pt: "Dias e semanas seguintes" },
           en: "The corner of the mouth has a blister from the cold. If such evenings repeat themselves, something else comes: the feet feel as if they were wearing thick socks, the prickling does not go away, and in the dark the person walks like somebody on a boat. That is nerve damage, because the gas makes vitamin B12 useless. It needs a doctor straight away, or it can stay.",
-          pt: "O canto da boca tem uma bolha causada pelo frio. Se noites assim se repetem, vem outra coisa: os pés parecem estar com meias grossas, o formigamento não passa, e no escuro a pessoa anda como quem está em um barco. Isso é lesão dos nervos, porque o gás inutiliza a vitamina B12. É preciso ir ao médico imediatamente, ou pode ficar para sempre."
+          pt: "O canto da boca tem uma bolha causada pelo frio. Se noites assim se repetem, vem outra coisa: os pés parecem estar com meias grossas, o formigamento não passa, e no escuro a pessoa anda como quem está em um barco. Isso é lesão dos nervos, porque o gás estraga a vitamina B12. É preciso ir ao médico imediatamente, ou pode ficar para sempre."
         }
       ]
     }

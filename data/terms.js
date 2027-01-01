@@ -12,10 +12,21 @@ const TERMS = [];
 function term(id, name, words, en, pt) {
   TERMS.push({ id, name: { en: name[0], pt: name[1] }, words: { en: words[0], pt: words[1] }, txt: { en, pt } });
 }
+// A word of Portuguese that is not technical, only little known. It has no English side: the English text says it with a common word.
+function termPt(name, words, pt) {
+  const id =
+    "pt_" +
+    name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_");
+  term(id, ["", name], ["", words], "", pt);
+}
 // Phrases in which a word above means something else. They stay plain text.
 const NOT_TERMS = {
   en: "NE Brazil|sugar cravings",
-  pt: "tom agudo|dor aguda|ardência aguda|subida e descida|crises de pânico"
+  pt: "tom agudo|dor aguda|ardência aguda|subida e descida|crises de pânico|som agudo|é agudo e fino|tão agudo quanto|o delírio de estar|maratona que o corpo|adesivos no peito|dor de cabeça leve|extrato do banco|inativa a vitamina|o estômago fica inquieto|vozes na margem|ficam mais pálidas|são pálidas|fica pálido e não conta|cópias pálidas|o dia seguinte é pálido|são pálidos e inofensivos|o vale fica pálido|o som perfura a cabeça|outro rapé|alterações visuais|mudanças visuais|distúrbios visuais"
 };
 
 /* ===== How a substance acts ===== */
@@ -163,7 +174,7 @@ term(
   ["Pharmacokinetic", "Farmacocinético"],
   ["pharmacokinetic|pharmacokinetics", "farmacocinético|farmacocinéticos|farmacocinética"],
   "About what the body does with a drug: how it takes it up, spreads it, breaks it down and gets rid of it.",
-  "Sobre o que o corpo faz com a droga: como a absorve, distribui, decompõe e elimina."
+  "Sobre o que o corpo faz com a droga: como ela entra no sangue, se espalha, é transformada e sai."
 );
 term(
   "pharmacology",
@@ -198,7 +209,7 @@ term(
   ["Dose-response", "Dose-resposta"],
   ["dose-response curve|dose–response curve|dose-response|dose–response", "curva dose-resposta|dose-resposta|resposta precisa à dose"],
   "How the effect grows as the dose goes up. A steep curve means that a little more can do much more.",
-  "Como o efeito cresce quando a dose aumenta. Uma curva íngreme quer dizer que um pouco mais pode fazer muito mais."
+  "Como o efeito cresce quando a dose aumenta. Uma curva muito inclinada quer dizer que um pouco mais pode fazer muito mais."
 );
 term(
   "ceiling",
@@ -329,7 +340,7 @@ term(
     "anticolinérgico|anticolinérgica|anticolinérgicos|anticolinérgicas|antimuscarínico|antimuscarínica|antimuscarínicos"
   ],
   "Blocks the messenger acetylcholine. The result is a dry mouth, wide pupils, a fast heart and trouble urinating; in larger amounts, deep confusion and seeing things that are not there.",
-  "Bloqueia o mensageiro acetilcolina. O resultado é boca seca, pupilas grandes, coração acelerado e dificuldade para urinar; em quantidades maiores, confusão profunda e ver coisas que não existem."
+  "Bloqueia o mensageiro acetilcolina. O resultado é boca seca, a bolinha preta dos olhos muito aberta, coração acelerado e dificuldade para fazer xixi; em quantidades maiores, confusão profunda e ver coisas que não existem."
 );
 
 /* ===== Docking points ===== */
@@ -338,7 +349,7 @@ term(
   ["5-HT2A receptor", "Receptor 5-HT2A"],
   ["5-HT2A receptors|5-HT2A receptor|5-HT2A", "receptores 5-HT2A|receptor 5-HT2A|5-HT2A"],
   "A docking point of the messenger serotonin in the brain. LSD, psilocybin and similar drugs change perception mainly through it.",
-  "Ponto de encaixe do mensageiro serotonina no cérebro. É sobretudo por ele que o LSD, a psilocibina e drogas parecidas mudam a percepção."
+  "Ponto de encaixe do mensageiro serotonina no cérebro. É principalmente por ele que o LSD, a psilocibina e drogas parecidas mudam a percepção."
 );
 term(
   "ht1a",
@@ -352,7 +363,7 @@ term(
   ["5-HT3 receptor", "Receptor 5-HT3"],
   ["5-HT3 receptor|5-HT3", "receptor 5-HT3|5-HT3"],
   "A docking point of the messenger serotonin in the gut and brain that triggers nausea and vomiting.",
-  "Ponto de encaixe do mensageiro serotonina no intestino e no cérebro que desencadeia náusea e vômito."
+  "Ponto de encaixe do mensageiro serotonina no intestino e no cérebro que provoca enjoo e vômito."
 );
 term(
   "nmda",
@@ -373,7 +384,7 @@ term(
   ["GABA-B receptor", "Receptor GABA-B"],
   ["GABA-B receptor|GABA-B", "receptor GABA-B|GABA-B"],
   "Another docking point of GABA, the brain’s calming messenger. It brings sleepiness and loose muscles and, when pushed too far, unconsciousness.",
-  "Outro ponto de encaixe do GABA, o mensageiro calmante do cérebro. Traz sono e músculos soltos e, quando forçado demais, inconsciência."
+  "Outro ponto de encaixe do GABA, o mensageiro calmante do cérebro. Traz sono e músculos soltos e, quando forçado demais, desmaio."
 );
 term(
   "ghb_receptor",
@@ -394,14 +405,14 @@ term(
   ["Mu-opioid receptor (μ)", "Receptor mu-opioide (μ)"],
   ["mu-opioid receptor|mu-opioid|μ-opioid|μ-receptor", "receptor mu-opioide|mu-opioide|μ-opioide|receptor μ"],
   "The docking point through which morphine, heroin and similar drugs relieve pain and bring euphoria. The same point slows the breathing.",
-  "O ponto de encaixe pelo qual a morfina, a heroína e drogas parecidas aliviam a dor e trazem euforia. O mesmo ponto deixa a respiração lenta."
+  "O ponto de encaixe pelo qual a morfina, a heroína e drogas parecidas aliviam a dor e trazem bem-estar intenso. O mesmo ponto deixa a respiração lenta."
 );
 term(
   "kappa",
   ["Kappa-opioid receptor", "Receptor opioide kappa"],
   ["kappa-opioid receptor|kappa-opioid", "receptor opioide kappa|agonista opioide kappa|opioide kappa|kappa-opioide"],
   "Related to the docking point of morphine, but with other effects: it distorts perception and often feels unpleasant instead of bringing euphoria.",
-  "Parente do ponto de encaixe da morfina, mas com outros efeitos: distorce a percepção e costuma ser desagradável, em vez de trazer euforia."
+  "Parente do ponto de encaixe da morfina, mas com outros efeitos: muda o que a pessoa vê e sente e costuma ser desagradável, em vez de trazer bem-estar."
 );
 term(
   "h1",
@@ -458,7 +469,7 @@ term(
   ["CNS (central nervous system)", "SNC (sistema nervoso central)"],
   ["CNS", "SNC"],
   "The brain and the spinal cord.",
-  "O cérebro e a medula espinhal."
+  "O cérebro e o cabo de nervos dentro da coluna."
 );
 term(
   "depressant",
@@ -528,14 +539,14 @@ term(
   ["Inhalant", "Inalante"],
   ["inhalant|inhalants", "inalante|inalantes"],
   "A gas or vapour that is breathed in for its effect, such as solvents or glue.",
-  "Gás ou vapor respirado pelo efeito, como solventes ou cola."
+  "Gás ou vapor respirado pelo efeito, como o de cola ou tíner."
 );
 term(
   "opioid",
   ["Opioid", "Opioide"],
   ["opioid|opioids", "opioide|opioides"],
   "A drug that acts like morphine: it relieves pain, brings calm and euphoria, and can stop the breathing. Heroin, fentanyl, codeine and tramadol are opioids.",
-  "Droga que age como a morfina: alivia a dor, traz calma e euforia, e pode parar a respiração. Heroína, fentanil, codeína e tramadol são opioides."
+  "Droga que age como a morfina: alivia a dor, traz calma e bem-estar intenso, e pode parar a respiração. Heroína, fentanil, codeína e tramadol são opioides."
 );
 term(
   "nitazene",
@@ -549,7 +560,7 @@ term(
   ["Benzodiazepine", "Benzodiazepínico"],
   ["benzodiazepine|benzodiazepines|benzos", "benzodiazepínico|benzodiazepínicos|benzos"],
   "A group of calming medicines against anxiety, sleeplessness and seizures, such as diazepam (Valium), alprazolam (Xanax) and clonazepam (Klonopin).",
-  "Grupo de remédios calmantes contra ansiedade, falta de sono e convulsões, como diazepam (Valium), alprazolam (Frontal) e clonazepam (Rivotril)."
+  "Grupo de remédios calmantes contra ansiedade, falta de sono e ataques em que o corpo se sacode, como diazepam (Valium), alprazolam (Frontal) e clonazepam (Rivotril)."
 );
 term(
   "z_drug",
@@ -594,7 +605,7 @@ term(
   ["Antipsychotic", "Antipsicótico"],
   ["antipsychotic|antipsychotics", "antipsicótico|antipsicóticos"],
   "A medicine mainly for people who have lost touch with what is real, for example by hearing voices.",
-  "Remédio sobretudo para quem perdeu o contato com a realidade, por exemplo por ouvir vozes."
+  "Remédio principalmente para quem perdeu o contato com a realidade, por exemplo por ouvir vozes."
 );
 term(
   "anxiolytic",
@@ -650,7 +661,7 @@ term(
   ["Naloxone", "Naloxona"],
   ["naloxone", "naloxona"],
   "The antidote to an overdose of heroin, fentanyl and similar drugs, as a nose spray or an injection. Its effect can end before theirs, and the breathing can stop again. It does not act on other drugs.",
-  "O antídoto para overdose de heroína, fentanil e drogas parecidas, em spray nasal ou injeção. O efeito pode acabar antes do efeito delas, e a respiração pode parar de novo. Não age sobre outras drogas."
+  "O remédio que corta a overdose de heroína, fentanil e drogas parecidas, em spray nasal ou injeção. O efeito pode acabar antes do efeito delas, e a respiração pode parar de novo. Não age sobre outras drogas."
 );
 term(
   "levamisole",
@@ -706,7 +717,7 @@ term(
   ["Alkaloid", "Alcaloide"],
   ["alkaloid|alkaloids", "alcaloide|alcaloides"],
   "An active, usually bitter substance, made mostly by plants and fungi. Caffeine, nicotine, morphine and cocaine are examples.",
-  "Substância ativa, em geral amarga, produzida sobretudo por plantas e fungos. Cafeína, nicotina, morfina e cocaína são exemplos."
+  "Substância ativa, em geral amarga, produzida principalmente por plantas e fungos. Cafeína, nicotina, morfina e cocaína são exemplos."
 );
 term(
   "tropane",
@@ -723,7 +734,7 @@ term(
   ["Harmala", "Harmala"],
   ["harmala alkaloids|harmala MAOIs|harmala MAOI|harmala", "alcaloides de harmala|IMAOs de harmala|IMAO de harmala|harmala"],
   "Plant substances found in the ayahuasca vine and in Syrian rue. They stop the gut and liver from breaking down DMT. Many drugs, medicines and some foods become dangerous with them.",
-  "Substâncias do cipó da ayahuasca e da arruda-síria. Impedem o intestino e o fígado de decompor o DMT. Com elas, muitas drogas, remédios e alguns alimentos se tornam perigosos."
+  "Substâncias da planta trepadeira da ayahuasca e da arruda-síria. Impedem o intestino e o fígado de decompor o DMT. Com elas, muitas drogas, remédios e alguns alimentos se tornam perigosos."
 );
 term(
   "analogue",
@@ -770,7 +781,7 @@ term(
   ["Extended-release (ER, XR)", "Liberação prolongada (ER, XR)"],
   ["extended-release|slow-release|ER|XR", "liberação prolongada|liberação lenta|ER|XR"],
   "A tablet or capsule that lets its drug out slowly over many hours. Crushed or chewed, it lets everything out at once, which can kill.",
-  "Comprimido ou cápsula que solta a droga aos poucos, por muitas horas. Triturado ou mastigado, solta tudo de uma vez, o que pode matar."
+  "Comprimido ou cápsula que solta a droga aos poucos, por muitas horas. Esmagado ou mastigado, solta tudo de uma vez, o que pode matar."
 );
 term(
   "immediate_release",
@@ -784,7 +795,7 @@ term(
   ["Decarboxylated", "Descarboxilado"],
   ["decarboxylated", "descarboxilado"],
   "Changed by drying or heating. In the fly agaric this turns part of the ibotenic acid, which can harm nerve cells, into muscimol.",
-  "Modificado por secagem ou calor. No matador-de-moscas isso transforma parte do ácido ibotênico, que pode fazer mal às células nervosas, em muscimol."
+  "Modificado por secagem ou calor. No matador-de-moscas isso transforma parte de uma substância que faz mal às células nervosas em muscimol."
 );
 term(
   "cocaethylene",
@@ -806,7 +817,7 @@ term(
   ["Sublingual", "Sublingual"],
   ["sublingual", "sublingual"],
   "Held under the tongue until it is absorbed there.",
-  "Mantido embaixo da língua até ser absorvido ali."
+  "Mantido embaixo da língua até entrar no sangue por ali."
 );
 term(
   "quid",
@@ -835,7 +846,7 @@ term(
   ["Transdermal", "Transdérmico"],
   ["transdermal", "transdérmico|transdérmica"],
   "Taken in through the skin, for example from a patch.",
-  "Absorvido pela pele, por exemplo de um adesivo."
+  "Entra no corpo pela pele, por exemplo de um curativo com remédio."
 );
 
 /* ===== Use, tolerance and stopping ===== */
@@ -886,7 +897,7 @@ term(
   ["Discontinuation", "Descontinuação"],
   ["discontinuation|antidepressant-discontinuation", "descontinuação"],
   "Stopping a medicine. The body needs time to adapt and can react with dizziness, restlessness or low mood.",
-  "Parar de tomar um remédio. O corpo precisa de tempo para se adaptar e pode reagir com tontura, inquietação ou desânimo."
+  "Parar de tomar um remédio. O corpo precisa de tempo para se adaptar e pode reagir com agitação, desânimo ou a sensação de que tudo gira."
 );
 term(
   "rebound",
@@ -949,7 +960,7 @@ term(
   ["Toxicity", "Toxicidade"],
   ["acute toxicity|toxicity", "toxicidade aguda|toxicidade"],
   "How poisonous a substance is to the body. Acute toxicity is the danger of being poisoned by a single use.",
-  "Quão venenosa a substância é para o corpo. Toxicidade aguda é o perigo de intoxicação em um único uso."
+  "Quão venenosa a substância é para o corpo. Toxicidade aguda é o perigo de envenenamento em um único uso."
 );
 term(
   "safety_margin",
@@ -970,7 +981,7 @@ term(
   ["Body load", "Carga corporal"],
   ["body load|bodily load", "carga corporal"],
   "Physical discomfort that comes with the effect, such as heaviness, tension, trembling or nausea.",
-  "Desconforto físico que vem com o efeito, como peso, tensão, tremor ou náusea."
+  "Desconforto físico que vem com o efeito, como peso, tensão, tremor ou enjoo."
 );
 term(
   "ego_dissolution",
@@ -1024,7 +1035,7 @@ term(
   ["Aspiration", "Aspiração"],
   ["aspiration", "aspiração"],
   "Vomit, saliva or food gets into the airway and lungs instead of being swallowed or coughed up.",
-  "Vômito, saliva ou comida entra nas vias aéreas e nos pulmões, em vez de ser engolido ou expelido pela tosse."
+  "Vômito, saliva ou comida entra nos pulmões, em vez de ser engolido ou posto para fora pela tosse."
 );
 term(
   "gag_reflex",
@@ -1059,7 +1070,7 @@ term(
   ["ECG (electrocardiogram)", "ECG (eletrocardiograma)"],
   ["ECG|ECGs", "ECG"],
   "A painless recording of the heartbeat, taken with small pads on the skin.",
-  "Registro dos batimentos do coração, sem dor, feito com pequenos adesivos na pele."
+  "Registro dos batimentos do coração, sem dor, feito com pequenas etiquetas coladas na pele."
 );
 term(
   "mi",
@@ -1087,7 +1098,7 @@ term(
   ["Cardiovascular", "Cardiovascular"],
   ["cardiovascular", "cardiovascular|cardiovasculares"],
   "About the heart and the blood vessels.",
-  "Que diz respeito ao coração e aos vasos sanguíneos."
+  "Que diz respeito ao coração e às veias e artérias."
 );
 term(
   "cardiotoxic",
@@ -1108,7 +1119,7 @@ term(
   ["Vasoconstriction", "Vasoconstrição"],
   ["vasoconstriction|vasoconstrictor", "vasoconstrição|vasoconstritor"],
   "The blood vessels get narrower. Blood pressure rises, and hands and feet turn cold.",
-  "Os vasos sanguíneos se estreitam. A pressão sobe, e as mãos e os pés esfriam."
+  "As veias e artérias ficam mais finas. A pressão sobe, e as mãos e os pés esfriam."
 );
 term("hypertension", ["Hypertension", "Hipertensão"], ["hypertension", "hipertensão"], "High blood pressure.", "Pressão alta.");
 term(
@@ -1116,21 +1127,21 @@ term(
   ["Pulmonary hypertension", "Hipertensão pulmonar"],
   ["pulmonary hypertension", "hipertensão pulmonar"],
   "High pressure in the blood vessels of the lungs. It wears out the heart and causes breathlessness.",
-  "Pressão alta nos vasos sanguíneos dos pulmões. Desgasta o coração e causa falta de ar."
+  "Pressão alta do sangue dentro dos pulmões. Desgasta o coração e causa falta de ar."
 );
 term(
   "hypertensive_crisis",
   ["Hypertensive crisis", "Crise hipertensiva"],
   ["hypertensive crisis", "crise hipertensiva|crise de pressão"],
   "Blood pressure suddenly gets so high that it can injure the brain and heart. Signs are a violent headache, chest pain or blurred vision. It is an emergency.",
-  "A pressão sobe de repente a ponto de poder lesar o cérebro e o coração. Os sinais são dor de cabeça violenta, dor no peito ou visão embaçada. É uma emergência."
+  "A pressão sobe de repente a ponto de poder machucar o cérebro e o coração. Os sinais são dor de cabeça violenta, dor no peito ou visão borrada. É uma emergência."
 );
 term(
   "atherosclerosis",
   ["Atherosclerosis", "Aterosclerose"],
   ["atherosclerosis", "aterosclerose"],
   "Deposits of fat and calcium narrow the arteries. This leads to heart attacks and strokes.",
-  "Depósitos de gordura e cálcio estreitam as artérias. Isso leva a infarto e AVC."
+  "Depósitos de gordura e cálcio estreitam as artérias. Isso pode parar o sangue que vai para o coração ou para o cérebro."
 );
 term(
   "endocarditis",
@@ -1158,7 +1169,7 @@ term(
   ["Serotonin syndrome", "Síndrome serotoninérgica"],
   ["serotonin syndrome|serotonin-syndrome", "síndrome serotoninérgica"],
   "A dangerous overload of the messenger serotonin, mostly from mixing: agitation, sweating, trembling, twitching or stiff muscles, fever. It is an emergency.",
-  "Sobrecarga perigosa do mensageiro serotonina, quase sempre por mistura: agitação, suor, tremor, músculos com espasmos ou rígidos, febre. É uma emergência."
+  "Excesso perigoso do mensageiro serotonina, quase sempre por mistura: agitação, suor, tremor, músculos duros ou que se apertam sozinhos, febre. É uma emergência."
 );
 
 /* ===== Brain and nerves ===== */
@@ -1167,7 +1178,7 @@ term(
   ["Seizure threshold", "Limiar convulsivo"],
   ["seizure threshold", "limiar convulsivo"],
   "How much it takes to set off a seizure. When it is lowered, a seizure comes more easily, even in people who never had one.",
-  "O quanto é preciso para desencadear uma convulsão. Quando ele baixa, a convulsão vem mais fácil, mesmo em quem nunca teve."
+  "O quanto é preciso para começar um ataque em que o corpo se sacode sem controle. Quando ele baixa, o ataque vem mais fácil, mesmo em quem nunca teve."
 );
 term(
   "delirium",
@@ -1251,7 +1262,7 @@ term(
   ["Neuropathy", "Neuropatia"],
   ["neuropathy", "neuropatia"],
   "Damaged nerves: numbness, tingling, pain or weakness, mostly in the feet and hands.",
-  "Nervos danificados: dormência, formigamento, dor ou fraqueza, sobretudo nos pés e nas mãos."
+  "Nervos danificados: falta de sensibilidade, formigamento, dor ou fraqueza, principalmente nos pés e nas mãos."
 );
 term(
   "neuropathic_pain",
@@ -1265,7 +1276,7 @@ term(
   ["Ataxia", "Ataxia"],
   ["ataxia", "ataxia"],
   "Loss of control over movements: unsteady walking, clumsy hands, slurred speech.",
-  "Perda do controle dos movimentos: andar instável, mãos desajeitadas, fala arrastada."
+  "Perda do controle dos movimentos: andar sem firmeza, mãos sem jeito, fala arrastada."
 );
 term(
   "cerebellum",
@@ -1300,14 +1311,14 @@ term(
   ["Bruxism", "Bruxismo"],
   ["bruxism", "bruxismo"],
   "Clenching or grinding the teeth without meaning to.",
-  "Apertar ou ranger os dentes sem querer."
+  "Apertar ou esfregar os dentes uns nos outros sem querer."
 );
 term(
   "hyperalgesia",
   ["Hyperalgesia", "Hiperalgesia"],
   ["hyperalgesia", "hiperalgesia"],
   "Being more sensitive to pain than before, so that things hurt more. Long use of strong painkillers can cause it.",
-  "Ficar mais sensível à dor que antes, de modo que tudo dói mais. O uso prolongado de remédios fortes para dor pode causar isso."
+  "Ficar mais sensível à dor que antes, de modo que tudo dói mais. O uso por muito tempo de remédios fortes para dor pode causar isso."
 );
 term(
   "ptsd",
@@ -1388,7 +1399,7 @@ term(
   ["Pancreatitis", "Pancreatite"],
   ["pancreatitis", "pancreatite"],
   "An inflammation of the pancreas, the gland behind the stomach. It causes severe pain in the upper belly and can be fatal.",
-  "Inflamação do pâncreas, a glândula atrás do estômago. Causa dor forte na parte de cima da barriga e pode matar."
+  "Inflamação da glândula que fica atrás do estômago. Causa dor forte na parte de cima da barriga e pode matar."
 );
 term("nephropathy", ["Nephropathy", "Nefropatia"], ["nephropathy", "nefropatia"], "Disease of the kidneys.", "Doença dos rins.");
 term(
@@ -1445,7 +1456,7 @@ term(
   ["COPD (chronic obstructive pulmonary disease)", "DPOC (doença pulmonar obstrutiva crônica)"],
   ["COPD", "DPOC"],
   "A lasting lung disease, mostly from smoking: narrowed airways, cough and shortness of breath that does not go away.",
-  "Doença permanente dos pulmões, quase sempre por fumar: vias aéreas estreitadas, tosse e falta de ar que não passa."
+  "Doença permanente dos pulmões, quase sempre por fumar: o caminho do ar fica estreito, tosse e falta de ar que não passa."
 );
 term(
   "pneumonitis",
@@ -1466,7 +1477,7 @@ term(
   ["Mucosa", "Mucosa"],
   ["mucosal|mucosa", "mucosa|mucosas"],
   "The moist lining inside the nose, mouth and other parts of the body.",
-  "O revestimento úmido de dentro do nariz, da boca e de outras partes do corpo."
+  "A pele fina e úmida de dentro do nariz, da boca e de outras partes do corpo."
 );
 term(
   "necrosis",
@@ -1501,7 +1512,7 @@ term(
   ["Vitamin B12", "Vitamina B12"],
   ["vitamin B12|B12", "vitamina B12|B12"],
   "A vitamin that the nerves and the blood need. Nitrous oxide makes it useless, even when there is enough in the food.",
-  "Vitamina de que os nervos e o sangue precisam. O óxido nitroso a inutiliza, mesmo quando há bastante na comida."
+  "Vitamina de que os nervos e o sangue precisam. O gás do riso a estraga, mesmo quando há bastante na comida."
 );
 term(
   "thiamine",
@@ -1623,7 +1634,7 @@ term(
   ["Schedules I to V", "Listas I a V"],
   ["Schedule II–V|Schedule III|Schedule II|Schedule IV|Schedule V|Schedule I", "Lista II–V|Lista III|Lista II|Lista IV|Lista V|Lista I"],
   "Drug lists of United States law, from I (no accepted medical use) to V (the least strict). United Nations treaties have lists of their own. The number is about the law, not about how dangerous something is.",
-  "Listas de drogas da lei dos Estados Unidos, de I (sem uso médico aceito) a V (a menos rígida). Os tratados das Nações Unidas têm listas próprias. O número diz respeito à lei, não ao perigo da substância."
+  "Listas de drogas da lei dos Estados Unidos, de I (sem uso médico aceito) a V (a de regras mais leves). Os tratados das Nações Unidas têm listas próprias. O número diz respeito à lei, não ao perigo da substância."
 );
 term(
   "class_uk",
@@ -1644,5 +1655,773 @@ term(
   ["OTC (over the counter)", "Venda livre"],
   ["OTC|over-the-counter", "venda livre"],
   "Sold without a prescription. It does not mean harmless.",
-  "Vendido sem receita. Não quer dizer inofensivo."
+  "Vendido sem receita. Não quer dizer que não faz mal."
 );
+
+/* ===== Portuguese: words that are not technical but that many readers do not know, and technical ones that the English text says with a
+   common word. Collected on 2027-01-01 by reading every Portuguese text as a reader without much schooling would. Same rules as above. ===== */
+termPt("Abrangente", "abrangente|abrangentes", "Que pega muitas coisas ao mesmo tempo.");
+termPt("Abrupta", "de forma abrupta|abruptamente|abrupta|abrupto", "De uma vez só, sem ir diminuindo aos poucos.");
+termPt(
+  "Abalado",
+  "abalo|abalado|abalada|abalados|abaladas",
+  "Abalado é quem ficou muito mexido por dentro depois de um susto ou de algo forte. Abalo é esse estado."
+);
+termPt("Absorção", "absorção|absorver|absorve|absorvido|absorvida", "Entrada de uma substância no corpo até chegar ao sangue.");
+termPt("Abstrato", "abstratas|abstrata|abstratos|abstrato", "Que não mostra uma coisa reconhecível, só formas ou sensações.");
+termPt("Acentuado", "acentuada|acentuado|acentuadas|acentuados", "Forte, fácil de notar.");
+termPt("Acolhimento", "acolhimento", "Receber a pessoa com calma e carinho, sem julgar, para ela se sentir segura.");
+termPt("Acúmulo", "acúmulo", "O que vai se juntando aos poucos.");
+termPt("Adesivo", "adesivo|adesivos", "Aqui: um curativo colado na pele que solta o remédio aos poucos.");
+termPt("Afrouxamento", "afrouxamento|afrouxar", "Ficar mais solto, menos preso.");
+termPt("Agravado", "agravada|agravado|agravam|agrava", "Que ficou pior ou mais perigoso.");
+termPt("Alcatrão", "alcatrão", "Massa preta e grudenta, parecida com asfalto derretido. Aqui: um tipo de heroína com essa aparência.");
+termPt("Alternadamente", "alternadamente", "Uma coisa de cada vez, trocando de uma para a outra.");
+termPt("Alucinógeno", "alucinógeno|alucinógenos|alucinógena", "Que faz ver, ouvir ou sentir coisas que não existem ou que estão mudadas.");
+termPt("Amida do ácido d-lisérgico", "amida do ácido d-lisérgico", "Nome químico da ergina, também chamada de LSA. É parente do LSD.");
+termPt(
+  "Amplificado",
+  "amplificados|amplificadas|amplificado|amplificada|amplificação|amplificar|amplifica",
+  "Deixado mais forte. Amplificar é aumentar a força de alguma coisa."
+);
+termPt("Ampola", "ampola|ampolas", "Frasquinho de vidro fechado com líquido dentro, em geral para injeção.");
+termPt("Analogia", "por analogia", "Comparação com algo parecido. Aqui, ela é usada porque faltam estudos sobre o próprio caso.");
+termPt("Ancestrais", "ancestrais|ancestral|antepassados", "Parentes de muito tempo atrás: bisavós e os que vieram antes deles.");
+termPt("Apreensão", "apreensões|apreensão", "Quando a polícia recolhe drogas ou outros produtos proibidos.");
+termPt("Apreendido", "apreendidas|apreendidos|apreendida|apreendido", "Recolhido pela polícia.");
+termPt("Ardência", "ardência|ardor", "Sensação de queimação.");
+termPt("Aromatizante", "aromatizante|aromatizantes", "Produto que dá cheiro ou sabor a alguma coisa.");
+termPt("Arroxeado", "arroxeado|arroxeada|vermelho-arroxeado|cinza-arroxeado|marrom-arroxeado", "Puxando para o roxo.");
+termPt("Arvoreta", "arvoreta", "Árvore pequena.");
+termPt("Asfixiar", "asfixiar", "Ficar sem ar até o corpo não receber mais oxigênio.");
+termPt("Assentado", "assentado|assentada", "Aqui: de volta ao normal, com a cabeça no lugar.");
+termPt("Assimilar", "assimilá-la|assimilar", "Entender e aceitar aos poucos o que aconteceu.");
+termPt("Assombro", "assombro", "Espanto muito grande, misturado com admiração ou medo.");
+termPt("Atenuar", "atenuam|atenua|atenuar|atenuado", "Deixar mais fraco.");
+termPt("Atípico", "atípico|atípica|atípicos|atípicas", "Que não funciona do mesmo jeito que os outros do seu grupo.");
+termPt("Auge", "auge", "O ponto mais alto ou mais forte. Estar no auge é se sentir no melhor momento.");
+termPt("Avassalador", "avassalador|avassaladora|avassaladores|avassaladoras", "Forte demais, que toma conta da pessoa inteira.");
+termPt("Aos trancos", "aos trancos", "Aos pulos, parando e voltando, em vez de seguir sempre igual.");
+termPt("Baixo ventre", "baixo ventre", "A parte de baixo da barriga, abaixo do umbigo.");
+termPt("Barato", "um barato|o barato|nenhum barato", "Gíria para a sensação gostosa que uma droga dá. Também se diz onda ou brisa.");
+termPt("Basal", "basal", "O nível normal, de antes de usar.");
+termPt(
+  "Boa noite, Cinderela",
+  "boa noite cinderela",
+  "Golpe em que alguém põe droga ou remédio na bebida da vítima para ela apagar e ser roubada ou abusada. A droga usada também recebe esse nome."
+);
+termPt("Bobo da corte", "bobo da corte", "Palhaço que divertia os reis antigamente, com roupa colorida e guizos.");
+termPt("Bolete", "bolete|boletes", "Cogumelo que tem furinhos embaixo do chapéu, como uma esponja, em vez de lâminas.");
+termPt("Brando", "brando|branda", "Leve, fraco.");
+termPt("Bronquite", "bronquite", "Inflamação dos canais que levam o ar para dentro dos pulmões. Causa tosse com gosma.");
+termPt("Brusco", "bruscamente|brusco|brusca|bruscos|bruscas", "De repente e com força.");
+termPt("Bufo alvarius", "Bufo alvarius", "Nome científico de um sapo do deserto, no norte do México e no sul dos Estados Unidos.");
+termPt("Bwiti", "Bwiti", "Religião de povos do Gabão, na África, que usa uma raiz africana em suas cerimônias.");
+termPt("Cabecear", "cabeceia", "A cabeça vai caindo de sono e volta, várias vezes.");
+termPt("Cabeça leve", "cabeça leve", "Sensação de que a cabeça flutua ou de que a pessoa vai cair.");
+termPt("Cal virgem", "cal virgem", "Pó branco usado em obras. Queima a pele e os pulmões.");
+termPt("Calafrio", "calafrio|calafrios", "Arrepio de frio com tremor, que pode vir mesmo sem estar frio.");
+termPt(
+  "Caleidoscópio",
+  "caleidoscópio|caleidoscópios|caleidoscópica|caleidoscópico",
+  "Brinquedo em forma de tubo. Ao girar, pedacinhos coloridos e espelhos formam desenhos que mudam sem parar."
+);
+termPt("Cambalear", "cambaleia|cambalear|cambaleando", "Andar torto, quase caindo.");
+termPt("Canabidiol", "canabidiol|CBD", "Substância da maconha que não dá onda.");
+termPt(
+  "Canais elétricos do coração",
+  "canais elétricos do coração",
+  "Passagens muito pequenas nas células do coração. Elas controlam o ritmo das batidas."
+);
+termPt("Carga", "carga física", "Aqui: o esforço que a droga cobra do corpo.");
+termPt("Caricatura", "caricatura|caricaturas", "Desenho de uma pessoa com os traços exagerados.");
+termPt("Carbonizar", "carbonizando", "Queimar até ficar preto como carvão. Aqui, quem queima é o ácido, sem fogo.");
+termPt("Catatonia", "catatonia", "Estado em que a pessoa fica parada, sem falar nem reagir, mesmo de olhos abertos.");
+termPt("Catimbó", "Catimbó", "Religião do Nordeste do Brasil, de origem indígena, que usa a bebida da jurema.");
+termPt("Catinonas", "catinonas|catinona", "Família de drogas de laboratório que aceleram o corpo, conhecidas como “sais de banho”.");
+termPt("Cautela", "cautela", "Cuidado.");
+termPt("Célebre", "célebre", "Famoso.");
+termPt("Ceroso", "ceroso", "Parecido com cera de vela.");
+termPt("Changa", "changa", "Mistura de ervas secas com DMT, feita para fumar.");
+termPt("Chapéu-da-morte", "chapéu-da-morte", "Cogumelo muito venenoso. Destrói o fígado e pode matar.");
+termPt("Cintilar", "cintilar|cintila", "Brilhar tremendo, como uma estrela.");
+termPt("Clandestino", "clandestinos|clandestino|clandestina|clandestinas", "Feito escondido, sem nenhum controle.");
+termPt("Cloridrato", "cloridrato", "Forma de sal de uma substância. Muitos remédios são feitos assim.");
+termPt("Cloroetano", "cloroetano", "Líquido que vira gás muito depressa. É a base do lança-perfume tradicional.");
+termPt(
+  "Clorofórmio",
+  "clorofórmio",
+  "Líquido de cheiro doce que foi usado para fazer pacientes dormirem em cirurgias. É perigoso para o coração e o fígado."
+);
+termPt("Coerência", "coerência|coerente", "Falar coisas que fazem sentido e combinam entre si.");
+termPt("Colapso", "colapso|colapsos", "Quando a pessoa cai ou o corpo para de aguentar de repente.");
+termPt("Colunar", "colunares|colunar", "Em forma de coluna, alto e reto.");
+termPt("Composto", "composto|compostos", "Substância química.");
+termPt("Comprometimento", "comprometimento", "Aqui: prejuízo. A pessoa pensa, lembra, anda ou reage pior do que o normal.");
+termPt("Compulsivo", "compulsivo|compulsiva|compulsivos|compulsivas", "Que a pessoa repete sem conseguir parar.");
+termPt("Consecutivo", "consecutivas|consecutivos", "Uma logo depois da outra.");
+termPt("Consentir", "consentir|consentimento", "Concordar por vontade própria, sabendo o que está acontecendo.");
+termPt("Consistência", "consistência", "Aqui: se o efeito é sempre parecido ou muda de uma vez para outra.");
+termPt(
+  "Consistente",
+  "consistentes|inconsistente",
+  "Que se repete sempre do mesmo jeito. Inconsistente é o contrário: muda de uma vez para outra."
+);
+termPt("Contenção", "contenção", "Segurar a pessoa, no hospital, para que ela não se machuque nem machuque outras.");
+termPt("Contentamento", "contentamento", "Sensação de estar contente e satisfeito.");
+termPt("Contorcer", "contorcem|contorcer|contorce", "Torcer o corpo de um lado para o outro.");
+termPt(
+  "Contrair",
+  "contraem|contrai|contrair|contraídos|contração|contrações",
+  "Apertar ou encolher. Vale para músculos e também para veias e artérias."
+);
+termPt(
+  "Conversores rápidos",
+  "conversores rápidos",
+  "Pessoas cujo fígado transforma a codeína em morfina muito depressa. Nelas, mesmo uma dose normal pode ser demais."
+);
+termPt("Convulsão", "convulsão|convulsões", "Ataque em que a pessoa desmaia e o corpo fica duro ou se sacode sem controle.");
+termPt("Coriáceo", "coriáceos|coriáceo|coriácea|coriáceas", "Duro e dobrável como couro.");
+termPt("Coriza", "coriza", "Nariz escorrendo.");
+termPt("Cortada", "cortada com|cortado com", "Misturada com outro produto, para render mais.");
+termPt(
+  "Crack lung",
+  "crack lung",
+  "Nome em inglês para uma inflamação grave do pulmão que aparece depois de fumar crack. Causa dor no peito, febre e falta de ar."
+);
+termPt("Crescer de forma espontânea", "cresce espontânea", "Nascer e crescer sem ninguém plantar.");
+termPt("Cristalino", "cristalino|cristalina", "Feito de cristais, como sal ou açúcar.");
+termPt("Cumulativo", "cumulativo|cumulativa|cumulativos|cumulativas", "Que vai se somando a cada uso.");
+termPt("Cunha", "em forma de cunha", "Grosso de um lado e fino do outro, como uma fatia de bolo.");
+termPt(
+  "Curva de dose",
+  "curva de dose",
+  "Mostra quanto o efeito aumenta quando a dose aumenta. Se é muito inclinada, um pouco a mais já muda tudo."
+);
+termPt("Câncer nasal e oral", "câncer nasal e oral", "Câncer do nariz e da boca.");
+termPt("Decocção", "decocção", "Bebida feita fervendo a planta na água por bastante tempo.");
+termPt("Defensiva", "a defensiva", "A vontade de se fechar e se proteger dos outros.");
+termPt(
+  "Degeneração",
+  "degeneração|degeneram|degenerar",
+  "Estrago que vai aumentando com o tempo. Aqui, a droga vai destruindo uma parte do cérebro."
+);
+termPt(
+  "Degeneração combinada subaguda",
+  "degeneração combinada subaguda",
+  "Doença da medula, o cabo de nervos dentro da coluna. Tira a sensibilidade e a firmeza das pernas."
+);
+termPt("Degradação", "degradação", "Aqui: quando o corpo quebra uma substância em partes para eliminá-la.");
+termPt("Declínio", "declínio", "Piora que vai aumentando aos poucos.");
+termPt("Deficiência", "deficiência de|deficiência", "Falta de algo que o corpo precisa ter.");
+termPt("Demência", "demência", "Doença em que a pessoa perde a memória e a capacidade de pensar, como no Alzheimer.");
+termPt("Denso", "densa|denso|densos|densas", "Muito cheio ou apertado, com pouco espaço entre as partes.");
+termPt("Densidade óssea", "densidade óssea", "O quanto o osso é cheio e firme. Quando ela cai, o osso quebra com mais facilidade.");
+termPt("Depleção", "depleção", "Quando as reservas de algo no corpo acabam.");
+termPt("Deprimir", "deprime fortemente|deprime|deprimem", "Aqui: deixar mais fraco e mais lento.");
+termPt("Descarga emocional", "descarga emocional", "Quando sentimentos guardados saem todos de uma vez, como no choro.");
+termPt(
+  "Descriminalizado",
+  "descriminalizada|descriminalizado|descriminalizadas",
+  "Usar ou ter um pouco deixa de ser crime, mas a venda continua proibida."
+);
+termPt("Desencadear", "desencadear|desencadeia|desencadeiam", "Fazer começar.");
+termPt("Desinibido", "desinibidas|desinibida|desinibido|desinibição", "Sem vergonha nem freio: faz e fala o que normalmente seguraria.");
+termPt("Desintoxicação", "desintoxicação", "Período sem a droga, em geral com ajuda médica, para o corpo se livrar dela.");
+termPt("Desorientação", "desorientação|desorientado|desorientada", "Não saber direito onde está, que dia é ou o que está acontecendo.");
+termPt("Despercebido", "despercebido|despercebida|despercebidos|despercebidas", "Sem ninguém notar.");
+termPt("Desproporcional", "desproporcional", "Muito maior do que se esperaria.");
+termPt("Destilado", "destilados|destilado", "Bebida alcoólica forte, como cachaça, vodca ou uísque.");
+termPt("Detectável", "detectável|detectáveis", "Que um teste consegue achar.");
+termPt("Deterioração", "deterioração", "Piora grande do corpo ou da mente.");
+termPt("Devastador", "devastador|devastadora|devastadoramente", "Que destrói ou faz um estrago enorme.");
+termPt("Dextroanfetamina", "dextroanfetamina", "Um tipo de anfetamina, droga que acelera o corpo e prende a atenção.");
+termPt("Diazepam", "diazepam", "Calmante conhecido pela marca Valium.");
+termPt("Diclorometano", "diclorometano", "Líquido usado para tirar tinta e dissolver produtos. É tóxico.");
+termPt("Dietilamida do ácido lisérgico", "dietilamida do ácido lisérgico", "Nome químico completo do LSD.");
+termPt(
+  "Dilatado",
+  "dilatadas|dilatada|dilatado|dilatam|dilatação",
+  "Mais aberto ou mais largo. Nos olhos, é a bolinha preta do meio muito aberta."
+);
+termPt("Diluir", "dilua|dilui|diluir|diluído|diluída", "Misturar com água ou outro líquido para ficar mais fraco.");
+termPt(
+  "Discinesia tardia",
+  "discinesia tardia",
+  "Movimentos que a pessoa não controla, em geral na boca e na língua, causados por anos de certos remédios."
+);
+termPt("Discreto", "discretamente|discreta|discreto", "Pouco, difícil de notar.");
+termPt("Dispensado", "dispensada em clínica", "Entregue ao paciente na própria clínica.");
+termPt("Dispersão", "dispersão", "Falta de atenção, com a cabeça pulando de uma coisa para outra.");
+termPt("Dissociado", "dissociada|dissociado", "Que se sente separado do próprio corpo ou do que está em volta.");
+termPt("Distinguir", "distinguir|distingue|distinguem|distingui-los", "Perceber a diferença entre uma coisa e outra.");
+termPt("Distorção", "distorções|distorção|distorcida|distorcido|distorcidos|distorce", "Quando algo parece torto ou diferente do que é.");
+termPt("Distúrbio", "distúrbio|distúrbios", "Quando alguma coisa no corpo ou na mente não funciona direito.");
+termPt("Divindade", "divindades|divindade", "Um deus ou ser sagrado.");
+termPt("Dopar", "dopar|dopado|dopada", "Dar droga ou remédio a alguém para deixar a pessoa sem reação.");
+termPt("Dormência", "dormência|dormente|dormentes", "Perda da sensibilidade, como a boca depois da injeção do dentista.");
+termPt("Dose-dependente", "dose-dependente", "Que fica mais forte quando a dose é maior.");
+termPt("DXM", "DXM|dextrometorfano", "Dextrometorfano, um remédio para tosse. Em doses altas, é usado como droga.");
+termPt("Déficit", "déficit|déficits", "Falta ou perda de alguma capacidade, como a memória.");
+termPt("Déjà vu", "déjà vu", "Sensação de já ter vivido aquele mesmo momento antes.");
+termPt(
+  "Ego",
+  "dissolução completa do ego|do ego",
+  "O “eu”: a sensação de ser uma pessoa separada do resto. Na dissolução, essa sensação some por um tempo."
+);
+termPt("Embebido", "embebido|embebidos|embebida", "Molhado até o líquido entrar por completo.");
+termPt("Embotar", "embota|embotamento", "Deixar fraco ou apagado, como um sentimento, um sentido ou o efeito de outra droga.");
+termPt("Embriagado", "embriagada|embriagado|embriaguez", "Bêbado, ou com a mesma sensação de quem bebeu.");
+termPt("Embutidos", "embutidos", "Salame, linguiça, salsicha, presunto e parecidos.");
+termPt("Empatia", "empatia", "Capacidade de sentir o que a outra pessoa sente.");
+termPt("Encoberto", "encoberta pelo|encoberta|encobrem|encobre", "Escondido por outra coisa.");
+termPt("Enevoado", "enevoado|enevoada", "Confuso e lento, como quem olha através de neblina.");
+termPt("Engrenagem", "engrenagens|engrenagem", "Roda com dentes que se encaixa em outra e faz uma máquina girar.");
+termPt("Enrijecer", "enrijecer|enrijece", "Ficar duro.");
+termPt("Ensaio", "ensaio|ensaios", "Aqui: um estudo em que cientistas testam algo em pessoas.");
+termPt("Entorno", "entorno", "O que está em volta.");
+termPt("Envolvente", "envolvente|envolventes", "Que prende a atenção.");
+termPt(
+  "Epilepsia",
+  "epilepsia",
+  "Doença do cérebro que causa ataques repetidos. A pessoa pode desmaiar e o corpo se sacudir, ou só ficar parada, sem responder."
+);
+termPt(
+  "Equivalente diazepam",
+  "equivalente diazepam",
+  "Quantidade comparada com a do calmante diazepam, que serve de medida para os outros."
+);
+termPt("Errático", "errática|errático", "Que muda sem regra, impossível de prever.");
+termPt(
+  "Escala logarítmica",
+  "escala logarítmica",
+  "Régua em que cada passo multiplica o valor, em vez de só somar. Serve para mostrar juntos números muito pequenos e muito grandes."
+);
+termPt("Escalada", "escalada de dose|escalada", "Ir aumentando cada vez mais.");
+termPt("Escalina", "escalina|escalinas", "Família de drogas de laboratório parecidas com a mescalina.");
+termPt("Escasso", "escassos|escassa|escasso|escassas", "Muito pouco, difícil de achar.");
+termPt("Escamas", "em escamas|brilho e escamas", "Pedacinhos finos e chatos, como os da pele do peixe.");
+termPt("Espasmo", "espasmos|espasmo", "Quando um músculo aperta ou dá trancos de repente, sem a pessoa controlar.");
+termPt("Esôfago", "esôfago", "O tubo que leva a comida da garganta ao estômago.");
+termPt("Estabilizador de humor", "estabilizador de humor", "Remédio que evita altos e baixos muito fortes nos sentimentos.");
+termPt("Estimulação", "estimulação", "Quando o corpo e a mente ficam mais acelerados.");
+termPt("Estrogênio", "estrogênio", "Hormônio presente principalmente no corpo das mulheres.");
+termPt("Estudos de seguimento", "estudos de seguimento", "Estudos que acompanham as mesmas pessoas por muito tempo.");
+termPt("Etanol", "etanol", "O álcool que existe nas bebidas, como cerveja, vinho e cachaça.");
+termPt(
+  "Etnobotânico",
+  "etnobotânicos|etnobotânico",
+  "Ligado a plantas usadas por povos tradicionais. Lojas usam a palavra para vender plantas que dão onda."
+);
+termPt("Euforia", "euforia|eufórico|eufórica", "Alegria e bem-estar maiores do que o normal.");
+termPt(
+  "Evidência",
+  "evidência mista|evidência observacional|evidências|evidência",
+  "O que os estudos mostram. Mista: uns mostram uma coisa e outros não. Observacional: os cientistas só acompanharam as pessoas, sem fazer um teste."
+);
+termPt("Expelido", "expelido|expelida", "Posto para fora.");
+termPt("Extasiante", "extasiante", "Que dá uma felicidade enorme.");
+termPt(
+  "Extrato",
+  "extratos concentrados|extrato concentrado|extratos|extrato em água|extrato",
+  "Produto tirado de uma planta, em geral bem mais forte do que ela."
+);
+termPt("Êxtase", "êxtase", "Felicidade extrema, em que a pessoa esquece todo o resto.");
+termPt("Fadiga", "fadiga", "Cansaço forte.");
+termPt("Falência", "falência", "Quando um órgão para de funcionar.");
+termPt("Feltro", "feltro", "Pano grosso e peludo, como o que cobre a mesa de sinuca.");
+termPt("Fenciclidina", "fenciclidina", "Nome químico do PCP, uma droga que foi criada para fazer pacientes dormirem em cirurgias.");
+termPt(
+  "Fentanil",
+  "fentanila|fentanil",
+  "Remédio para dor muitas vezes mais forte que a morfina. Uma quantidade minúscula pode parar a respiração."
+);
+termPt(
+  "Fermentado",
+  "fermentados|fermentada|fermentado|fermentação",
+  "Que passou por uma mudança feita por bactérias ou fungos, como no pão, no queijo e na cerveja."
+);
+termPt("Fibroso", "fibroso|fibrosa|fibrosas|fibrosos", "Cheio de fiapos, como palha.");
+termPt("Flancos", "flancos|flanco", "Os lados do corpo, entre as costelas e o quadril.");
+termPt(
+  "Flashback",
+  "flashbacks|flashback",
+  "Quando uma lembrança ou sensação da viagem volta de repente, dias ou semanas depois, como se acontecesse de novo."
+);
+termPt("Geometria fluida", "geometria fluida", "Desenhos de formas que se repetem e se mexem sem parar, como líquido.");
+termPt("Forense", "análise forense|forense", "Exame feito em laboratório para a polícia ou a justiça.");
+termPt("Fração", "fração da|uma fração|fração", "Uma parte pequena.");
+termPt("Fresta", "frestas|fresta", "Abertura estreita.");
+termPt("Fricção", "fricção", "Esfregar com força.");
+termPt("Fungicida", "fungicidas|fungicida", "Veneno que mata mofo e outros fungos.");
+termPt("Gama-hidroxibutirato", "gama-hidroxibutirato", "Nome químico completo do GHB.");
+termPt(
+  "GBL",
+  "GBL",
+  "Produto químico industrial que vira GHB dentro do corpo. Bate mais rápido e mais forte que o próprio GHB, e pode matar."
+);
+termPt("GHB", "GHB", "Droga líquida que derruba, conhecida como “gota”. Entre a dose que relaxa e a que pode matar, a diferença é mínima.");
+termPt("Genuinamente", "genuinamente", "De verdade.");
+termPt("Geometria", "geometria", "Aqui: desenhos de linhas, círculos, triângulos e outras formas que se repetem.");
+termPt("Gesticular", "gesticula|gesticular", "Mexer as mãos enquanto fala.");
+termPt(
+  "Gengival",
+  "retração gengival|gengival",
+  "Da gengiva, a carne em volta dos dentes. Retração é quando ela encolhe e mostra a raiz do dente."
+);
+termPt("Gorgolejo", "gorgolejo|gorgolejar", "Barulho de líquido na garganta ao respirar, parecido com o de quem faz gargarejo.");
+termPt("Gradual", "gradualmente|gradual", "Aos poucos.");
+termPt("Grânulos", "grânulos", "Bolinhas ou grãos bem pequenos.");
+termPt("Habitual", "habitual", "O de sempre, o mais comum.");
+termPt("Haxixe", "haxixe", "A parte grudenta da maconha, apertada em um bloco. É mais forte que a planta.");
+termPt("Herbal", "herbal", "Em forma de erva, a planta seca.");
+termPt("Hiperêmese", "hiperêmese", "Vômitos fortes que não param.");
+termPt("Humor apagado", "humor apagado", "Desânimo, falta de alegria.");
+termPt("Iboga", "Tabernanthe iboga|iboga", "Arbusto da África. A casca da raiz é usada em cerimônias e contém ibogaína.");
+termPt("Ilícito", "ilicitamente|ilícita|ilícitas|ilícito|ilícitos", "Proibido por lei.");
+termPt("Imersão", "imersão", "Sensação de mergulhar por completo em alguma coisa.");
+termPt("Imperceptível", "imperceptível", "Tão fraco que não dá para notar.");
+termPt("Impregnado", "impregnadas|impregnado|impregnada", "Com a substância colocada por dentro, como um pano que absorveu um líquido.");
+termPt("Imprudente", "imprudentes|imprudente", "Que se arrisca sem pensar.");
+termPt("Impulsivo", "impulsivo|impulsiva", "Que age sem pensar antes.");
+termPt("Impureza", "impurezas", "Restos de outras substâncias misturados no produto.");
+termPt("Inalar", "inalação|inalações|inalada|inalado|inalar|inalou", "Puxar para dentro dos pulmões, respirando.");
+termPt("Inativo", "inativa|inativo", "Que não faz efeito.");
+termPt(
+  "Incapacitante",
+  "incapacitante|incapacitada",
+  "Incapacitante é o que deixa a pessoa sem conseguir fazer quase nada. Incapacitada é a pessoa que ficou assim."
+);
+termPt("Inconsciente", "inconsciente|inconsciência", "Desmaiado, sem acordar.");
+termPt("Incolor", "incolor", "Sem cor, transparente como água.");
+termPt("Indefeso", "indefeso|indefesa", "Sem poder se defender.");
+termPt("Indiferente", "indiferente|indiferença", "Sem ligar para nada.");
+termPt("Indistinguível", "indistinguíveis", "Tão parecido que não dá para ver a diferença.");
+termPt("Indutor do sono", "indutor do sono", "Remédio que faz dormir.");
+termPt(
+  "Indevidamente",
+  "indevidamente",
+  "De um jeito errado ou proibido, sem ser como remédio receitado. Aqui: para apagar pessoas sem elas saberem."
+);
+termPt("Induzido", "induzida por|induzido por|induzida", "Causado por alguma coisa, como uma droga.");
+termPt("Infarto", "infarto", "Quando o sangue para de chegar a uma parte do coração. É uma emergência.");
+termPt("Infertilidade", "infertilidade", "Dificuldade ou impossibilidade de ter filhos.");
+termPt("Inibir", "inibe|inibidor|inibidores", "Bloquear ou diminuir a ação de alguma coisa. Inibidor é o que faz isso.");
+termPt("Inibição", "inibições|inibição", "O freio interno que faz a pessoa se segurar. Na química do corpo, é o bloqueio de alguma ação.");
+termPt("Inofensivo", "inofensivo|inofensiva|inofensivos|inofensivas", "Que não faz mal.");
+termPt("Inquietação", "inquietação|inquieto|inquieta|inquietos|inquietas", "Agitação, não conseguir ficar parado ou tranquilo.");
+termPt(
+  "Insight",
+  "insights|insight",
+  "Entender algo importante de repente, em geral sobre si mesmo. “Sem insight” quer dizer sem perceber que está fora da realidade."
+);
+termPt("Insônia", "insônia", "Não conseguir dormir.");
+termPt(
+  "Instável",
+  "instável|instáveis",
+  "Que não fica firme e pode mudar de repente. No coração, quer dizer que as batidas podem sair do ritmo, o que é perigoso."
+);
+termPt("Insuficiência", "insuficiência", "Quando um órgão não consegue mais fazer o seu trabalho.");
+termPt(
+  "Interação",
+  "interações|interação",
+  "Quando um remédio, uma droga ou uma comida muda o efeito de outra substância no corpo. Pode ser perigoso."
+);
+termPt(
+  "Disfunção intestinal",
+  "disfunção intestinal",
+  "Problema no funcionamento do intestino. Aqui, ele fica quase parado, e a pessoa não consegue fazer cocô."
+);
+termPt(
+  "Intoxicação",
+  "intoxicações|intoxicação|intoxicada|intoxicado",
+  "Quando uma droga, um remédio ou um veneno faz mal ao corpo ou à mente."
+);
+termPt("Introspecção", "introspectivos|introspectivo|introspectiva|introspecção", "Olhar para dentro de si e pensar na própria vida.");
+termPt("Involuntário", "involuntários|involuntário|involuntária", "Que acontece sem a pessoa querer.");
+termPt("Irreversível", "irreversível|irreversíveis", "Que não tem volta.");
+termPt(
+  "Isento",
+  "isento|isenta",
+  "Livre de alguma coisa. “Não é isento de risco” quer dizer que tem risco. Na lei, isento é o que fica fora da proibição."
+);
+termPt("Janela de dose", "janela de dose", "A faixa entre a dose que já faz efeito e a que já é perigosa.");
+termPt("Juízo prejudicado", "juízo prejudicado", "Não conseguir avaliar direito o que é certo ou perigoso.");
+termPt("Kambô", "kambô", "Veneno de uma rã da Amazônia, aplicado em pequenas queimaduras feitas na pele. Provoca vômito forte.");
+termPt("K-hole", "K-hole", "“Buraco K”: estado em que a cetamina desliga a pessoa do corpo e da sala em volta.");
+termPt("Khoisan", "Khoisan", "Povos antigos do sul da África.");
+termPt("Lacrado", "lacrados|lacrado", "Fechado de fábrica, sem nunca ter sido aberto.");
+termPt(
+  "Lacrimejar",
+  "lacrimejar|lacrimejam|lacrimejando|lacrimejarem|lacrimejamento",
+  "Quando os olhos se enchem de lágrimas sem a pessoa estar chorando."
+);
+termPt("Lampejo", "lampejos|lampejo", "Lembranças ou luzes rápidas, que aparecem e somem.");
+termPt("Lapso de memória", "lapsos de memória|lapsos|lapso", "Buraco na memória: um pedaço do tempo de que a pessoa não se lembra.");
+termPt("Lasca", "lascas", "Pedaços finos que se soltaram de algo duro.");
+termPt("Lâmina do cogumelo", "lâminas brancas", "As dobras finas embaixo do chapéu do cogumelo.");
+termPt("Latejar", "latejante|latejando|lateja|latejar", "Doer em batidas, no ritmo do coração.");
+termPt("Laxante", "laxante|laxantes", "Remédio que solta o intestino.");
+termPt("Lenhoso", "lenhoso|lenhosa", "Duro como madeira.");
+termPt("Lesão", "lesões|lesão|lesa|lesados|lesado|lesar", "Machucado ou estrago em uma parte do corpo.");
+termPt("Letal", "letal|letais", "Que pode matar.");
+termPt("Lidocaína", "lidocaína", "Remédio que o dentista usa para tirar a dor. É misturado à cocaína para imitar o formigamento dela.");
+termPt(
+  "Liliputiano",
+  "liliputianas",
+  "De gente minúscula. O nome vem de Lilipute, o país de pessoas pequeninas do livro “As Viagens de Gulliver”."
+);
+termPt("Linha média da face", "linha média da face", "O meio do rosto: nariz, céu da boca e o que há entre eles.");
+termPt("Lítio", "carbonato de lítio|lítio", "Remédio para transtorno bipolar, que evita altos e baixos muito fortes.");
+termPt("Livro pop-up", "livro pop-up", "Livro infantil com figuras que se levantam quando a página é aberta.");
+termPt("Loló", "loló", "Droga caseira de cheirar, parecida com o lança-perfume, feita com produtos químicos misturados.");
+termPt("Losango", "losangos|losango", "Forma de quatro lados, como a parte amarela da bandeira do Brasil.");
+termPt("Lote", "lotes|lote", "Conjunto de produtos feitos de uma só vez. De um para outro, a força pode mudar.");
+termPt("Lúcido", "lúcida|lúcido|lúcidos|lúcidas|lucidez", "Com a cabeça clara, sabendo o que está acontecendo.");
+termPt(
+  "Macropsia e micropsia",
+  "macropsia e micropsia|macropsia|micropsia",
+  "Ver as coisas maiores (macropsia) ou menores (micropsia) do que são."
+);
+termPt("Mandíbula", "mandíbula", "O osso de baixo da boca, o queixo.");
+termPt("Manejar", "manejar", "Controlar, tratar.");
+termPt(
+  "Mania",
+  "paranoia ou mania",
+  "Paranoia é achar que os outros querem fazer mal a você. Mania é ficar agitado demais, quase sem dormir, e se achar capaz de tudo."
+);
+termPt("Maravilhamento", "maravilhamento", "Sensação de estar encantado, de achar tudo maravilhoso.");
+termPt("Marcha instável", "marcha instável", "Andar sem firmeza, balançando.");
+termPt("Mareação", "mareação", "Nome do efeito da ayahuasca nas cerimônias. Lembra o enjoo de quem está em um barco.");
+termPt(
+  "Margem de segurança",
+  "margem extremamente alta|margem mínima|alta margem|margem",
+  "Aqui: a distância entre a dose que faz efeito e a que pode matar. Quanto menor, maior o risco. Mesmo com margem alta, existe perigo."
+);
+termPt("Marionete", "marionetes|marionete", "Boneco movido por fios.");
+termPt("Mascar", "mascada|mascadas|mascado|mascar", "Mastigar por muito tempo sem engolir.");
+termPt("Mascarar", "mascarar|mascara", "Esconder os sinais de alguma coisa.");
+termPt("Matcha", "matcha", "Chá verde japonês em pó.");
+termPt("MDA", "MDA", "Droga parecida com o MDMA, que dura mais e é mais tóxica.");
+termPt("Medicamentoso", "medicamentosas|medicamentosa", "De remédios.");
+termPt("Medula espinhal", "medula espinhal", "O cabo de nervos dentro da coluna, que liga o cérebro ao corpo.");
+termPt("Membros", "membros", "Os braços e as pernas.");
+termPt("Mensurável", "mensuravelmente|mensuráveis|mensurável", "Que dá para medir.");
+termPt(
+  "Mesembrina",
+  "mesembrina|mesembrenona",
+  "Mesembrina e mesembrenona são substâncias da planta kanna. Elas causam boa parte do efeito."
+);
+termPt("Metabolizar", "metabolizado|metabolizada|metaboliza", "Transformar uma substância dentro do corpo para eliminá-la.");
+termPt("Metadona", "metadona", "Remédio forte para dor, também usado para tratar quem depende de heroína. Dura muito tempo no corpo.");
+termPt("Metais pesados", "metais pesados", "Metais tóxicos, como chumbo e mercúrio, que se juntam no corpo.");
+termPt("Metanol", "metanol", "Álcool venenoso que aparece em bebidas falsificadas. Pode cegar e matar.");
+termPt(
+  "Metilfenidato",
+  "metilfenidato",
+  "Remédio para um transtorno que causa falta de atenção e agitação. É vendido como Ritalina e Concerta."
+);
+termPt("Microdose", "microdoses|microdose", "Dose tão pequena que quase não se sente.");
+termPt(
+  "Micrograma",
+  "microgramas|doses microgrâmicas|microgrâmicas",
+  "Medida muito pequena: um grama tem um milhão de microgramas. Não dá para ver nem pesar em casa."
+);
+termPt("Milênio", "milênios", "Mil anos.");
+termPt("Mitraginina", "mitraginina", "A principal substância ativa da folha do kratom.");
+termPt("Mística", "mística|místicas|místico", "Ligada ao sagrado, como a sensação de estar com Deus ou de ser um com tudo.");
+termPt("Moderado", "moderada|moderado|moderadas|moderados", "Médio, nem fraco nem forte.");
+termPt("Modesto", "modesto|modesta|modestos|modestas", "Pequeno.");
+termPt("Muco", "muco", "Gosma do nariz ou do pulmão.");
+termPt("Murmúrio", "murmúrio|murmuradas|murmurada|murmura", "Fala muito baixa, difícil de entender.");
+termPt("Murcho", "murchos|murcho", "Seco e sem força, como uma flor velha.");
+termPt(
+  "Native American Church",
+  "membros da Native American Church|Native American Church",
+  "Igreja de povos indígenas da América do Norte que usa o cacto peiote em suas cerimônias."
+);
+termPt("Náusea", "náusea|náuseas", "Enjoo, vontade de vomitar.");
+termPt("Neoxamânico", "neoxamânica|neoxamânico", "De grupos atuais que copiam ou adaptam rituais indígenas de cura.");
+termPt("Neural", "dano neural|neural", "Dos nervos e do cérebro.");
+termPt("Neurônio", "neurônios|neurônio", "Célula do cérebro e dos nervos, que leva mensagens pelo corpo.");
+termPt("Nistagmo", "nistagmo", "Quando os olhos se mexem sozinhos, tremendo de um lado para o outro.");
+termPt("Nítido", "nitidamente|nítida|nítidas|nítido|nítidos|nitidez", "Claro, fácil de ver ou ouvir.");
+termPt("nM", "nM", "Nanomolar, uma medida de laboratório. Aqui, quanto menor o número, mais a substância gruda no seu alvo.");
+termPt("Noribogaína", "noribogaína", "Substância em que o corpo transforma a ibogaína. Fica ativa por mais tempo do que ela.");
+termPt(
+  "Não regulada",
+  "não regulada|não regulado|não regulamentado|não regulamentada",
+  "Sem regras próprias na lei, nem proibida nem controlada."
+);
+termPt("Névoa", "névoa mental|névoa", "Neblina. Névoa mental é ficar com o pensamento lento e confuso.");
+termPt("Níveis plasmáticos", "níveis plasmáticos", "Quanto da substância ainda há no sangue.");
+termPt("Óbito", "óbitos|óbito", "Morte.");
+termPt("Obstrução", "obstrução", "Entupimento.");
+termPt("Ofegante", "ofegantes|ofegante", "Respirando rápido e com esforço, como depois de correr.");
+termPt("Ofuscar", "ofusca|ofuscar", "Atrapalhar a visão por ser forte demais, como um farol na cara.");
+termPt("Olfato", "olfato", "A capacidade de sentir cheiros.");
+termPt("Oliva", "oliva", "Aqui: verde-escuro, da cor da azeitona.");
+termPt("Ondular", "ondulam|ondula|ondular|onduladas", "Mexer-se em ondas.");
+termPt("Onírico", "onírica|onírico", "Parecido com um sonho.");
+termPt("Opaco", "verde-opaco|opaco|opaca", "Sem brilho ou que não deixa ver através.");
+termPt("Ópio", "ópio", "Suco seco de uma flor. Dele vem a morfina.");
+termPt("Oral", "oral", "Pela boca: engolido, bebido ou mastigado.");
+termPt(
+  "Ordem de grandeza",
+  "uma ordem de grandeza|ordem de grandeza",
+  "Uma diferença de umas dez vezes: um produto pode ser dez vezes mais forte do que o outro."
+);
+termPt("Oscilar", "oscilam|oscila|oscilação|oscilações", "Ir e voltar, subir e descer sem parar.");
+termPt("Ouvido interno", "ouvido interno", "A parte de dentro do ouvido. Ela também cuida do equilíbrio.");
+termPt("Oxibato de sódio", "oxibato de sódio", "O GHB em forma de remédio, usado em uma doença rara do sono.");
+termPt("Oxidado", "oxidada|oxidado", "Que passou por uma reação química com oxigênio ou outro produto.");
+termPt("Padrão-ouro", "padrão-ouro", "O remédio de referência, com o qual os outros são comparados. Não quer dizer que não tenha risco.");
+termPt("Palato duro", "palato duro|palato", "A parte da frente do céu da boca, que é dura porque tem osso.");
+termPt(
+  "Palidez",
+  "palidez|pálida|pálidas|pálido|pálidos",
+  "Pele sem a cor normal, esbranquiçada ou acinzentada. Em pele negra, dá para ver melhor nos lábios, nas gengivas e na parte de dentro do olho, embaixo."
+);
+termPt("Palmo", "palmo", "O tamanho de uma mão aberta, uns vinte centímetros.");
+termPt("Pálpebra", "pálpebras|pálpebra", "A pele que fecha o olho.");
+termPt("Papelote", "papelotes|papelote", "Pacotinho de papel com droga dentro.");
+termPt("Papoula", "papoula", "Flor de onde se tira a matéria-prima da morfina e da heroína.");
+termPt("Parada respiratória", "parada respiratória", "Quando a pessoa para de respirar.");
+termPt("Paranoia", "paranoia", "Certeza falsa de estar sendo perseguido ou ameaçado.");
+termPt("Pareado", "pareados", "Aqui: escolhido por ser parecido em idade e modo de vida, para a comparação ser justa.");
+termPt("Parapeito", "parapeito", "A parte de baixo da janela, onde se apoia o braço.");
+termPt(
+  "Pasta base",
+  "pasta base|pasta de coca",
+  "Produto bruto tirado da folha de coca, antes de virar cocaína em pó. Tem restos de produtos químicos."
+);
+termPt("Pastilha", "pastilhas|pastilha", "Remédio que se dissolve na boca, como uma bala.");
+termPt("Pavio curto", "pavio curto", "Irritação fácil, por qualquer coisinha.");
+termPt("Penugem", "penugem", "Pelinhos finos e macios.");
+termPt("Perceptivo", "perceptivo|perceptiva", "Ligado ao que se vê, ouve ou sente.");
+termPt("Perceptível", "perceptível|perceptíveis", "Que dá para notar.");
+termPt("Perfuração", "perfurações|perfura|perfuração", "Furo.");
+termPt("Persistir", "persistir|persistente|persistentes|persiste|persistem", "Continuar por muito tempo.");
+termPt("Piche", "piche", "Massa preta e grudenta usada no asfalto.");
+termPt("PiHKAL", "PiHKAL", "Livro em que o químico Alexander Shulgin conta como fez e testou muitas drogas, várias delas criadas por ele.");
+termPt("Pinos", "pinos", "Tubinhos de plástico usados para vender droga.");
+termPt("Pintalgado", "pintalgado|pintalgada", "Cheio de pintinhas.");
+termPt("Placebo", "placebo", "Remédio falso, sem efeito, usado em estudos para comparar com o verdadeiro.");
+termPt("Planície", "planície", "Terreno grande e plano.");
+termPt("Platô", "platô", "Tempo em que o efeito fica forte e igual, sem subir nem descer.");
+termPt("Plausível", "plausivelmente", "É bem possível, mas ainda não foi provado.");
+termPt("Porcini", "porcini", "Cogumelo muito usado na comida italiana.");
+termPt("Poros", "poros", "Furinhos muito pequenos.");
+termPt(
+  "Posição de recuperação",
+  "posição de recuperação",
+  "Para quem está desacordado, mas respira: deitar a pessoa de lado, com a cabeça um pouco para trás e a boca virada para o chão. Assim o ar passa e o vômito sai."
+);
+termPt("Potencial de abuso", "potencial de abuso", "O risco de alguém começar a usar demais ou sem receita.");
+termPt("Potencializar", "potencia muito|potencia", "Deixar mais forte.");
+termPt("Prensado", "prensada|prensado|prensados", "Apertado com força até virar um bloco ou comprimido.");
+termPt("Prescrito", "prescrita|prescritas|prescrito|prescritos|prescrição", "Receitado por um médico.");
+termPt("Prisão de ventre", "prisão de ventre", "Intestino preso, dificuldade de fazer cocô.");
+termPt("Prejuízo", "ao prejuízo", "Aqui: dano.");
+termPt("Prolongado", "prolongado|prolongada|prolongados|prolongadas", "Que dura muito tempo.");
+termPt("Prometazina", "prometazina", "Remédio para alergia e enjoo que dá muito sono. É vendido também como Fenergan.");
+termPt("Propenso", "propensa|propenso", "Que tem mais chance de ter um problema. Aqui: que sangra com mais facilidade.");
+termPt("Protótipo", "protótipo", "Aqui: o modelo do grupo, com o qual os outros são comparados.");
+termPt("Pseudoefedrina", "pseudoefedrina", "Remédio para nariz entupido que acelera o coração.");
+termPt("Psiconauta", "psiconautas|psiconauta", "Pessoa que usa drogas para explorar a própria mente.");
+termPt("Psicotrópico", "psicotrópicos|psicotrópico", "Que age no cérebro.");
+termPt("Psilocina", "psilocina", "A substância em que o corpo transforma a psilocibina. É ela que faz efeito.");
+termPt("Psilocibina", "psilocibina", "A substância dos “cogumelos mágicos” que causa a viagem.");
+termPt("Pulmonar", "pulmonar|pulmonares", "Do pulmão.");
+termPt("Pulso", "o pulso|pulso", "O batimento do coração, que se sente com os dedos no pescoço ou no punho.");
+termPt("Puntiforme", "puntiformes|puntiforme", "Do tamanho de um ponto, muito pequeno.");
+termPt("Pupila", "pupilas|pupila", "A bolinha preta no meio do olho.");
+termPt("Purga", "purga", "Vômito e diarreia, vistos no ritual como uma limpeza do corpo.");
+termPt("Pâncreas", "pâncreas", "Órgão atrás do estômago que ajuda na digestão e controla o açúcar do sangue.");
+termPt(
+  "Queijo curado",
+  "queijo curado|alimentos curados",
+  "Queijo ou outra comida que ficou semanas ou meses descansando para secar e ganhar sabor, como parmesão, provolone e salame."
+);
+termPt("Quebradiço", "quebradiços|quebradiço|quebradiças", "Que quebra com facilidade.");
+termPt("Quietude", "quietude", "Calma e silêncio.");
+termPt("Ramificar", "ramificam|ramificada", "Dividir-se em vários caminhos, como os galhos de uma árvore.");
+termPt("Ranger", "ranger|rangem|rangendo|range", "Esfregar os dentes de cima nos de baixo com força.");
+termPt("Rapé", "rapé", "Pó de tabaco, puro ou com outras plantas, soprado ou puxado para dentro do nariz.");
+termPt(
+  "RCP",
+  "RCP",
+  "Massagem no coração de quem está desacordado e não respira normalmente: apertar o meio do peito com força e rápido, sem parar, até o socorro chegar."
+);
+termPt("Realce", "realce|realçado|realçada", "Quando algo fica mais forte e chama mais atenção.");
+termPt("Rebordosa", "rebordosa", "O mal-estar depois que o efeito da droga acaba, parecido com uma ressaca.");
+termPt("Receita retida", "receita retida", "A farmácia fica com a receita na hora da compra, para controle.");
+termPt("Recreativo", "recreativamente|recreativa|recreativas|recreativo|recreativos", "Por diversão, e não por motivo médico.");
+termPt("Redução de danos", "redução de danos", "Cuidados e informações para diminuir os riscos de quem usa drogas.");
+termPt("Reenvasado", "reenvasados|reenvasado", "Posto de novo em outra garrafa, como se fosse original.");
+termPt("Refluxo", "refluxo", "Quando o ácido do estômago volta e queima a garganta.");
+termPt("Refutado", "refutado|refutada", "Que se provou errado.");
+termPt("Regulado", "regulada|regulado|regulamentado|regulamentada", "Que tem regras próprias na lei.");
+termPt(
+  "Repartição de benefícios",
+  "repartição de benefícios",
+  "Regra que manda dividir o lucro com o povo que já conhecia e usava a planta."
+);
+termPt(
+  "Research chemical",
+  "research chemicals|research chemical",
+  "“Produto químico de pesquisa”: nome usado para vender drogas novas, que quase ninguém estudou em pessoas."
+);
+termPt("Residual", "residual", "Que sobra depois que o efeito principal acaba.");
+termPt("Resina", "resina", "Substância grudenta que sai de algumas plantas.");
+termPt("Resíduo", "resíduos|resíduo", "Resto de um produto que ficou no meio de outro.");
+termPt("Retardar", "retardam|retarda", "Deixar mais lento ou atrasar.");
+termPt("Reter", "reter", "Segurar, não deixar sair.");
+termPt("Reverter", "reversível|reverter|reverte|revertem", "Desfazer, fazer voltar ao normal.");
+termPt("Revestido", "revestidas|revestidos|revestida|revestido|revestimento", "Coberto com uma camada de outra coisa.");
+termPt("Rigidez", "rigidez|rígida|rígidas|rígido|rígidos", "Dureza: os músculos ficam duros e o corpo quase não se mexe nem dobra.");
+termPt("Ritual", "ritualmente", "Cerimônia religiosa. “Ritualmente” quer dizer em cerimônias.");
+termPt("Rush", "rush", "Onda muito forte que bate logo depois do uso e dura pouco.");
+termPt("Sachê", "sachês|sachê", "Saquinho pequeno. O de nicotina fica entre a gengiva e o lábio.");
+termPt("Salivação", "salivação|salivando", "Boca cheia de saliva, babando.");
+termPt("Salmonella", "Salmonella", "Bactéria que causa diarreia, febre e vômito.");
+termPt(
+  "Santo Daime, UDV, Barquinha",
+  "UDV, Barquinha|UDV|Barquinha",
+  "Religiões brasileiras que bebem ayahuasca nas cerimônias. UDV é a União do Vegetal."
+);
+termPt("Saturado", "saturadas|saturada", "De cor muito forte e viva.");
+termPt("Sais", "sais do corpo", "Minerais do corpo, como o sódio e o potássio. O coração precisa deles para bater no ritmo certo.");
+termPt("Secreção", "secreção", "Líquido que o corpo solta. Aqui, pela pele de um sapo ou de uma rã.");
+termPt("Sedado", "sedada|sedado|sedados|sedadas", "Com muito sono, lento e difícil de acordar por causa de uma droga ou de um remédio.");
+termPt("Sedimento", "sedimento", "Restinhos que ficam no fundo do líquido.");
+termPt("Seios da face", "seios da face", "Espaços com ar dentro dos ossos do rosto, em volta do nariz. É o que dói na sinusite.");
+termPt("Sequela", "sequelas|sequela", "Problema que fica depois que a doença ou o acidente passou.");
+termPt("Set e setting", "set e setting", "O estado da pessoa (set) e o lugar e a companhia (setting). Os dois mudam muito uma viagem.");
+termPt("Severo", "severa|severas|severo|severos", "Muito forte, grave.");
+termPt("Shulgin", "Shulgin", "Alexander Shulgin, químico americano que criou e testou em si mesmo muitas drogas.");
+termPt("Similaridade", "similaridade", "O quanto duas coisas são parecidas.");
+termPt("Simétrico", "simétrica|simétrico", "Igual dos dois lados.");
+termPt("Síndrome", "síndromes|síndrome", "Conjunto de sinais que aparecem juntos e mostram um problema.");
+termPt(
+  "Síndrome de Wernicke-Korsakoff",
+  "síndrome de Wernicke-Korsakoff",
+  "Doença grave do cérebro por falta de vitamina B1, quase sempre em quem bebe muito. Causa confusão e perda de memória que pode não ter volta."
+);
+termPt("Sintético", "sintética|sintéticas|sintético|sintéticos", "Feito em laboratório, não tirado da natureza.");
+termPt("Sobrecarga", "sobrecarga", "Esforço ou peso maior do que o corpo ou a mente aguenta bem.");
+termPt("Sobretudo", "sobretudo", "Principalmente.");
+termPt("Sóbrio", "sóbrio|sóbria|sóbrios|sobriedade", "Sem ter bebido nem usado droga nenhuma.");
+termPt("Sociável", "sociável|sociabilidade", "Com vontade de conversar e estar com outras pessoas.");
+termPt("Solavanco", "solavancos|solavanco", "Sacudida forte e repentina.");
+termPt("Solução oral", "solução oral", "Remédio líquido para beber.");
+termPt(
+  "Solvente",
+  "solventes orgânicos|solventes industriais|solventes|solvente",
+  "Líquido que dissolve outras coisas, como tíner, acetona ou gasolina. Respirar o vapor faz mal."
+);
+termPt("Sonambulismo", "sonambulismo", "Levantar, andar ou fazer coisas dormindo.");
+termPt("Sonolência", "sonolência|sonolento|sonolenta|sonolentos", "Muito sono, vontade forte de dormir.");
+termPt("Sonora", "deserto de Sonora", "Região seca entre o México e os Estados Unidos.");
+termPt("Sósia", "sósias|sósia", "Aqui: drogas que parecem a original e são vendidas no lugar dela.");
+termPt("Speed", "speed", "Nome de rua da anfetamina em pó.");
+termPt(
+  "Speedball",
+  "speedball",
+  "Mistura de cocaína com heroína, ou de drogas parecidas com elas. Uma esconde os sinais de perigo da outra, e isso pode matar."
+);
+termPt("Subanestésico", "subanestésicas|subanestésica", "Dose menor do que a usada para fazer alguém dormir em uma cirurgia.");
+termPt("Submissão química", "submissão química", "Crime de drogar alguém para abusar da pessoa ou roubá-la.");
+termPt("Dose ativa", "quantidade ativa|dose ativa", "Quantidade que já basta para a droga fazer efeito.");
+termPt("Suculenta", "suculenta", "Planta de folhas grossas que guardam água, como o cacto e a babosa.");
+termPt("Sulco", "sulco|sulcos", "Risco fundo no comprimido, que ajuda a partir ao meio.");
+termPt("Suprimir", "suprime|suprimem|supressor|supressão", "Cortar ou diminuir muito alguma coisa.");
+termPt("Surto de casos", "causaram surtos", "Muitos casos da mesma doença em pouco tempo.");
+termPt("Sustentado", "foco sustentado|sustentado|sustentados|sustentada", "Que continua firme por muito tempo.");
+termPt("Sutil", "sutis|sutil", "Tão leve que é difícil notar.");
+termPt("Súbito", "súbita|súbitas|súbito|súbitos", "Que acontece de repente.");
+termPt("Talo", "talos|talo", "O cabo do cogumelo ou da planta.");
+termPt("Taninos", "taninos|tanino", "Substâncias amargas de plantas, as que “amarram” a boca na banana verde.");
+termPt("Tátil", "tátil", "Do tato, do toque na pele.");
+termPt("Tecidual", "tecidual", "Dos tecidos do corpo, como músculo e pele.");
+termPt("Teor", "teor", "A quantidade de uma substância dentro de um produto.");
+termPt("Tepezcohuite", "tepezcohuite", "Nome mexicano da casca da jurema-preta.");
+termPt("Tepi", "tepi", "Tubo de osso ou bambu. Uma pessoa sopra de um lado e o pó entra no nariz da outra.");
+termPt("Ternura", "ternura", "Carinho.");
+termPt("Terroso", "terroso", "Com cheiro ou gosto de terra.");
+termPt("Testosterona", "testosterona", "Hormônio presente principalmente no corpo dos homens.");
+termPt("Tintura", "tinturas", "Aqui: líquido com a planta dissolvida, em geral em álcool.");
+termPt(
+  "Tolueno",
+  "tolueno",
+  "Líquido usado no tíner e em algumas colas. Respirar o vapor pode parar o coração e, com o tempo, estraga o cérebro."
+);
+termPt("Tomografia", "tomografias|tomografia", "Exame que mostra o corpo por dentro, em imagens.");
+termPt(
+  "Torsades de pointes",
+  "torsades de pointes",
+  "Nome francês de um tipo de batimento muito rápido e descontrolado do coração, que pode matar."
+);
+termPt("Tórax", "tórax", "O peito.");
+termPt("Toxicológico", "toxicológico|toxicológica", "De veneno: o mal que a própria substância faz ao corpo.");
+termPt(
+  "Tramadol",
+  "tramadol",
+  "Remédio forte para dor, da família da morfina, que também mexe com o humor. Pode parar a respiração e causar ataques em que o corpo se sacode, mesmo na dose receitada."
+);
+termPt("Transtorno do pânico", "transtorno do pânico", "Doença em que crises de medo muito forte voltam sem aviso.");
+termPt("Traqueia", "traqueia", "O tubo que leva o ar da garganta aos pulmões.");
+termPt("Trêmulo", "trêmulas|trêmula|trêmulo|trêmulos", "Tremendo.");
+termPt("Tricloroetileno", "tricloroetileno", "Líquido de limpar peças de metal. Faz mal ao coração, ao fígado e ao cérebro.");
+termPt("TripSit", "TripSit", "Site de voluntários que informa sobre drogas e misturas.");
+termPt("Triturado", "trituradas|triturado|triturados|triturar", "Esmagado até virar pedacinhos ou pó.");
+termPt(
+  "Trombeteira",
+  "trombeteira|zabumba|figueira-do-inferno",
+  "Nomes populares de plantas venenosas com flores em forma de corneta. Causam confusão mental grave."
+);
+termPt("Trouxinha", "trouxinhas", "Pacotinho de plástico amarrado, com droga dentro.");
+termPt("Trufa", "trufas", "Aqui: a parte do cogumelo que cresce embaixo da terra.");
+termPt("Tufo", "tufos", "Montinho de pelo ou de lã.");
+termPt("Turquesa", "turquesa", "Cor entre o azul e o verde.");
+termPt("Ulcerar", "ulcera", "Abrir feridas.");
+termPt(
+  "Vasos sanguíneos",
+  "vasos sanguíneos|estreitamento dos vasos|contrai vasos|vasos",
+  "Os canos por onde o sangue corre: artérias e veias. Quando eles se estreitam, passa menos sangue."
+);
+termPt("Veias colapsadas", "veias colapsadas", "Veias fechadas ou estragadas por muitas injeções.");
+termPt(
+  "Ventilação de resgate",
+  "ventilações de resgate|ventilação de resgate",
+  "Respiração boca a boca: soprar ar para dentro dos pulmões de quem não respira ou quase não respira."
+);
+termPt("Vertigem do balanço", "wobbles", "“Balanços”, em inglês: sensação de que o mundo balança.");
+termPt("Via de uso", "outras vias", "Jeitos de usar: engolir, fumar, cheirar ou injetar.");
+termPt("Vias aéreas", "vias aéreas", "O caminho do ar, do nariz e da boca até os pulmões.");
+termPt("Viscoso", "viscoso|viscosa", "Grosso e pegajoso, como mel.");
+termPt("Visão em túnel", "visão em túnel", "Enxergar só o que está bem à frente, com os lados escuros.");
+termPt("Visionário", "visionários|visionária|visionárias|visionário", "Com visões, como em um sonho acordado.");
+termPt("Visuais", "efeitos visuais|visuais", "As imagens, cores e movimentos que a droga faz ver.");
+termPt("Vitral", "vitrais|vitral", "Janela de vidros coloridos, como nas igrejas.");
+termPt("Vítreo", "vítreas|vítreos|vítreo", "Com aparência de vidro.");
+termPt("Vívido", "vívidas|vívidos|vívida|vívido", "Muito vivo e claro. Um sonho vívido parece real.");
+termPt("Volátil", "voláteis|volátil", "Que vira vapor com facilidade.");
+termPt("Válvulas do coração", "válvulas cardíacas", "Portinhas dentro do coração que fazem o sangue andar só para um lado.");
+termPt("Yopo", "yopo", "Pó de sementes de uma árvore sul-americana, soprado no nariz em rituais. Causa visões.");
+termPt("Yunnan", "Yunnan", "Região do sul da China.");
+termPt(
+  "Zumbido",
+  "zumbido|zumbidos|zumbem|zumbe",
+  "Som contínuo como o de uma abelha, às vezes só dentro do ouvido. Também pode ser um tremor fininho sentido no corpo."
+);
+termPt("À deriva", "à deriva", "Sem rumo, indo para qualquer lado.");
+termPt("À flor da pele", "à flor da pele", "Muito sensível: qualquer coisa emociona ou irrita.");
+termPt("À parte", "à parte", "Separado.");
+termPt("Ácido ibotênico", "ácido ibotênico", "Veneno de alguns cogumelos que ataca os nervos.");
+termPt("Âmbar", "âmbar", "Aqui: cor amarelo-escura, como a do mel.");
+termPt("Ânsia de vômito", "ânsias|ânsia de vômito|ânsia", "Quando o corpo faz força para vomitar, mesmo sem sair nada.");
+termPt("Área cinzenta", "área cinzenta", "Situação em que a lei não diz claramente se pode ou não.");
+termPt("Éter", "éter", "Líquido de cheiro forte, usado para dissolver outros produtos e, antigamente, para fazer pacientes dormirem.");
+termPt("Óxido nitroso", "óxido nitroso", "O gás do riso, usado por dentistas e em latas de chantilly.");
+termPt("Íngreme", "íngreme", "Muito inclinado. Aqui: um pouco a mais já aumenta muito o efeito.");

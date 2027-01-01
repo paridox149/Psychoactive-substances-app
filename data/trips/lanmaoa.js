@@ -66,7 +66,7 @@ trips("lanmaoa", {
         },
         body: {
           en: "It is a serious stomach poisoning at the same time. Vomiting comes in fits, the belly cramps, the knees are weak, and standing up makes everything turn. With every hour the body loses water. Dark urine, a dry tongue and black spots on standing up are the signs that it can no longer catch up by drinking and needs medical care.",
-          pt: "É ao mesmo tempo uma intoxicação séria do estômago. O vômito vem em acessos, a barriga se contrai, os joelhos ficam fracos, e se levantar faz tudo girar. A cada hora o corpo perde água. Urina escura, língua seca e a vista escurecendo ao se levantar são os sinais de que ele já não consegue repor só bebendo e precisa de atendimento médico."
+          pt: "É ao mesmo tempo uma intoxicação séria do estômago. O vômito vem em crises, a barriga se contrai, os joelhos ficam fracos, e se levantar faz tudo girar. A cada hora o corpo perde água. Urina escura, língua seca e a vista escurecendo ao se levantar são os sinais de que ele já não consegue repor só bebendo e precisa de atendimento médico."
         },
         mood: {
           en: "Many notice that something is badly wrong with them, and that does not help. They answer a question and lose the sentence halfway. They talk to the small people, scold them, laugh at them, and a minute later they are in tears because it will not stop. A man in Papua New Guinea, where a similar mushroom is known, said that they teased him and that he tried to chase them away.",
@@ -129,7 +129,7 @@ trips("lanmaoa", {
             pt: "Na primeira noite, em geral até 6 horas depois da refeição"
           },
           en: "There is no good version of this. This is a severe poisoning and not a deeper trip. The vomiting does not stop. Towards morning the person is pacing up and down between two fits, wet with sweat, and talks without a pause.",
-          pt: "Não existe versão boa disto. É uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre um acesso e outro, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
+          pt: "Não existe versão boa disto. É uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre uma crise e outra, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
         },
         {
           at: { en: "The next morning, about 12 hours after the meal", pt: "Na manhã seguinte, umas 12 horas depois da refeição" },

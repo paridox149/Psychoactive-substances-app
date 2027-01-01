@@ -46,7 +46,7 @@ trips("zolpidem", {
       parts: {
         move: {
           en: "This is only seen by those who fight the sleep. The wall behind the lamp leans forward slowly and goes back, like a curtain at an open window. The door frame bends in the middle.",
-          pt: "Só vê isto quem luta contra o sono. A parede atrás da luminária se inclina devagar para a frente e volta, como uma cortina em janela aberta. O batente da porta se curva no meio."
+          pt: "Só vê isto quem luta contra o sono. A parede atrás da luminária se inclina devagar para a frente e volta, como uma cortina em janela aberta. A moldura da porta se curva no meio."
         },
         pattern: {
           en: "The stripes on the cushion swim like water plants, and the checks on the friend’s shirt will not stay in their rows.",
@@ -83,7 +83,7 @@ trips("zolpidem", {
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
           en: "There is jam on the sleeve. On the phone there is an order for a garden hose, and the person has no garden. They laugh until the friend tells them about the knife. After a night like this the medicine is stopped, and a doctor is told.",
-          pt: "Há geleia na manga. No celular há um pedido de mangueira de jardim, e a pessoa não tem jardim. Ela ri até o amigo contar da faca. Depois de uma noite assim, o remédio é suspenso, e um médico precisa saber."
+          pt: "Há geleia na manga. No celular há um pedido de mangueira de jardim, e a pessoa não tem jardim. Ela ri até o amigo contar da faca. Depois de uma noite assim, o remédio deixa de ser tomado, e um médico precisa saber."
         }
       ]
     },
@@ -95,7 +95,7 @@ trips("zolpidem", {
         },
         move: {
           en: "The floor rises and falls like a landing stage. The doorway wanders to the left when the person walks towards it.",
-          pt: "O chão sobe e desce como um píer flutuante. O vão da porta foge para a esquerda quando a pessoa vai na direção dele."
+          pt: "O chão sobe e desce como uma ponte flutuante. A abertura da porta foge para a esquerda quando a pessoa vai na direção dela."
         },
         body: {
           en: "The feet walk, the hands turn on taps and stoves, and nobody is steering. The person staggers, hits the table and does not stop for it. From outside they look awake, only clumsy and slow.",

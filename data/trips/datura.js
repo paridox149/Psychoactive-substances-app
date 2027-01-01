@@ -66,14 +66,14 @@ trips("datura", {
         },
         time: {
           en: "Morning and evening are mixed up. It goes on for more than a day, and only scraps of it remain.",
-          pt: "Manhã e noite se confundem. Dura mais de um dia, e só restam retalhos."
+          pt: "Manhã e noite se confundem. Dura mais de um dia, e só restam pedaços."
         }
       },
       story: [
         {
           at: { en: "30 minutes to 4 hours in", pt: "De 30 minutos a 4 horas depois" },
           en: "The person holds the glass right up to their eyes, then far away. They bump into the door frame and apologise to it. The friend laughs. They do not.",
-          pt: "A pessoa segura o copo bem perto dos olhos, depois longe. Esbarra no batente da porta e pede desculpas a ele. O amigo ri. Ela não."
+          pt: "A pessoa segura o copo bem perto dos olhos, depois longe. Esbarra na moldura da porta e pede desculpas à porta. O amigo ri. Ela não."
         },
         {
           at: { en: "4 to 8 hours in", pt: "De 4 a 8 horas depois" },

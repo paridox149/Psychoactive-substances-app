@@ -25,7 +25,7 @@ trips("cb2", {
         },
         time: {
           en: "Bright, awake and sociable. Talking is easy, people seem nicer than usual, and the head remains clear. Somebody who comes into the room would see a person in a good mood and nothing more.",
-          pt: "Luminoso, desperto e sociável. Conversar é fácil, as pessoas parecem mais simpáticas do que de costume, e a cabeça continua clara. Quem entrasse na sala veria alguém de bom humor e mais nada."
+          pt: "Alegre, acordado e com vontade de estar com gente. Conversar é fácil, as pessoas parecem mais simpáticas do que de costume, e a cabeça continua clara. Quem entrasse na sala veria alguém de bom humor e mais nada."
         }
       },
       good: [
@@ -42,7 +42,7 @@ trips("cb2", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "After about five hours it is over, without a bump. The person takes the bus home, because even a light dose is no state for driving or cycling.",
-          pt: "Depois de umas cinco horas, acaba, sem solavanco. A pessoa volta de ônibus, porque nem com uma dose baixa dá para dirigir ou pedalar com segurança."
+          pt: "Depois de umas cinco horas, acaba, sem tranco. A pessoa volta de ônibus, porque nem com uma dose baixa dá para dirigir ou pedalar com segurança."
         }
       ],
       mixed: [
@@ -71,7 +71,7 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "The buzz is not a purring cat, it is a badly earthed plug. The label in the sweater scratches, the lamp is too bright, and the friend laughs too close to the ear. Everything is turned up by one notch, and that one notch is enough to make the person irritable. The jaw aches. There is nothing beautiful to see that would make up for it. Dimmer light and less noise help.",
-          pt: "O zumbido não é um gato que ronrona, é uma tomada mal aterrada. A etiqueta da blusa arranha, o abajur está claro demais, e o amigo ri perto demais do ouvido. Tudo está um ponto mais alto, e esse ponto basta para deixar a pessoa irritada. A mandíbula dói. Não há nada bonito para ver que compense. Menos luz e menos barulho ajudam."
+          pt: "O zumbido não é um gato que ronrona, é uma tomada com defeito. A etiqueta da blusa arranha, o abajur está claro demais, e o amigo ri perto demais do ouvido. Tudo está um ponto mais alto, e esse ponto basta para deixar a pessoa irritada. A mandíbula dói. Não há nada bonito para ver que compense. Menos luz e menos barulho ajudam."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -159,7 +159,7 @@ trips("cb2", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "It climbs steeply. The stomach cramps, the jaw locks, and the heart pounds.",
-          pt: "A subida é brusca. O estômago se contrai, a mandíbula trava, e o coração bate forte."
+          pt: "O efeito sobe de repente. O estômago se contrai, a mandíbula trava, e o coração bate forte."
         },
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
@@ -190,7 +190,7 @@ trips("cb2", {
         },
         pattern: {
           en: "The ornaments cover everything. The room is somewhere behind them, as behind a bead curtain that somebody keeps shaking.",
-          pt: "Os desenhos cobrem tudo. A sala está em algum lugar atrás deles, como atrás de uma cortina de contas que alguém não para de sacudir."
+          pt: "Os desenhos cobrem tudo. A sala está em algum lugar atrás deles, como atrás de uma cortina de bolinhas que alguém não para de sacudir."
         },
         closed: {
           en: "It is no rest. Behind the eyelids it flashes and turns at the same speed, only without a room around it.",
@@ -198,7 +198,7 @@ trips("cb2", {
         },
         sound: {
           en: "Voices are shrill and come from too many directions. Questions are hard to understand, because the tone arrives and the words do not.",
-          pt: "As vozes são estridentes e vêm de direções demais. As perguntas são difíceis de entender, porque o tom chega e as palavras não."
+          pt: "As vozes são muito finas e altas e vêm de direções demais. As perguntas são difíceis de entender, porque o tom chega e as palavras não."
         },
         body: {
           en: "The buzz has become a roar. The heart pounds, sweat runs, the jaw grinds, and many people are sick. Touch, which was the best part of the smaller doses, can be unbearable. The body gets warmer and warmer and cannot sit still, which makes it warmer again. This is where the danger lies: hot skin together with confusion, or a collapse, is an emergency.",
@@ -206,7 +206,7 @@ trips("cb2", {
         },
         time: {
           en: "The mood tips from playful to anxious, often within minutes. There is too much of everything at once, and thoughts do not get through. The person loses track of the conversation and then of the place. What is treacherous about it is how small the step is: between a cheerful evening and this lies only a little more powder. The strongest part is over after three to four hours, which helps little while it is going on.",
-          pt: "O humor vira de brincalhão para ansioso, muitas vezes em poucos minutos. É tudo demais ao mesmo tempo, e os pensamentos não conseguem passar. A pessoa perde o fio da conversa e depois a noção do lugar. O traiçoeiro é que o passo é bem pequeno: entre uma noite alegre e isto há só um pouco mais de pó. A parte mais forte acaba depois de três a quatro horas, o que pouco ajuda enquanto está acontecendo."
+          pt: "O humor vira de brincalhão para ansioso, muitas vezes em poucos minutos. É tudo demais ao mesmo tempo, e os pensamentos não conseguem passar. A pessoa perde o fio da conversa e depois a noção do lugar. O que engana é que o passo é bem pequeno: entre uma noite alegre e isto há só um pouco mais de pó. A parte mais forte acaba depois de três a quatro horas, o que pouco ajuda enquanto está acontecendo."
         }
       },
       good: [
@@ -240,7 +240,7 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "It flips like a coin. Heads: a shower of golden flowers, laughter, love for the whole world. Tails: the same flowers, but they come closer, and there is no air between them. The friend’s face is now large, now tiny. The person clings to the leg of the table, because it is hard and cool and stays a table leg for the longest time. They vomit, feel better, laugh, and are afraid again. To the question of what their name is they give the right answer, after a long search.",
-          pt: "Aquilo vira como uma moeda. Cara: uma chuva de flores douradas, risos, amor pelo mundo inteiro. Coroa: as mesmas flores, mas elas chegam mais perto, e não há ar entre elas. O rosto do amigo ora é enorme, ora minúsculo. A pessoa se agarra ao pé da mesa, porque é duro e fresco e é o que fica mais tempo sendo um pé de mesa. Ela vomita, melhora, ri e sente medo de novo. Quando perguntam o nome dela, dá a resposta certa, depois de procurar muito."
+          pt: "Aquilo vira como uma moeda. Cara: uma chuva de flores douradas, risos, amor pelo mundo inteiro. Coroa: as mesmas flores, mas elas chegam mais perto, e não há ar entre elas. O rosto do amigo uma hora é enorme, outra hora minúsculo. A pessoa se agarra ao pé da mesa, porque é duro e fresco e é o que fica mais tempo sendo um pé de mesa. Ela vomita, melhora, ri e sente medo de novo. Quando perguntam o nome dela, dá a resposta certa, depois de procurar muito."
         },
         {
           at: { en: "Coming down, 3 to 7 hours in", pt: "Descida, de 3 a 7 horas depois" },

@@ -17,11 +17,11 @@ trips("pcp", {
         },
         body: {
           en: "Numbness is the heart of it. It is not the tingling numbness of a leg that has fallen asleep but an absence: a pinch is felt as pressure, without the pain. Hands and feet are far away. Walking looks stiff and clumsy, as if the person were wearing diving boots, while from inside it feels strong and sure. Speech is slurred. From outside one can often see the eyes jerk from side to side without a pause. Pulse and blood pressure rise.",
-          pt: "A dormência é o centro de tudo. Não é o formigamento de uma perna dormente, e sim uma ausência: um beliscão é sentido como pressão, sem a dor. Mãos e pés estão longe. O andar fica duro e desajeitado, como se a pessoa usasse botas de mergulhador, enquanto por dentro parece forte e seguro. A fala sai enrolada. De fora, muitas vezes dá para ver os olhos se mexerem aos solavancos de um lado para o outro, sem parar. O pulso e a pressão sobem."
+          pt: "A dormência é o centro de tudo. Não é o formigamento de uma perna dormente, e sim uma ausência: um beliscão é sentido como pressão, sem a dor. Mãos e pés estão longe. O andar fica duro e desajeitado, como se a pessoa usasse botas de mergulhador, enquanto por dentro parece forte e seguro. A fala sai enrolada. De fora, muitas vezes dá para ver os olhos se mexerem aos pulos de um lado para o outro, sem parar. O pulso e a pressão sobem."
         },
         mood: {
           en: "A small lift, as after strong coffee, and above it a thick calm. Everything concerns somebody else. Together with the missing pain this gives the feeling that nothing can happen to the person, and that feeling is wrong.",
-          pt: "Um pequeno impulso, como depois de um café forte, e por cima dele uma calma espessa. Tudo diz respeito a outra pessoa. Junto com a falta de dor, isso dá à pessoa a sensação de que nada pode acontecer com ela, e essa sensação está errada."
+          pt: "Um pequeno impulso, como depois de um café forte, e por cima dele uma calma pesada. Tudo parece ser com outra pessoa. Junto com a falta de dor, isso dá à pessoa a sensação de que nada pode acontecer com ela, e essa sensação está errada."
         },
         time: {
           en: "Thoughts come singly, with gaps in between, and do not always belong together. An hour can feel like ten minutes, and the other way round.",
@@ -37,7 +37,7 @@ trips("pcp", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The sofa has lost its hardness, and so has the day. The person watches their hand lift the glass. It works like the claw of a crane in an arcade game, slowly and a little beside the target, and water runs over the chin without being noticed. The friend laughs, and the person laughs half a second later, in a flat voice. They feel light, tall and in a very good mood. They would like to go out and walk for miles. The friend says no, because the person has just walked into the door frame and did not say “ouch”.",
-          pt: "O sofá perdeu a dureza, e o dia também. A pessoa observa a própria mão levantar o copo. Ela funciona como a garra daquelas máquinas de pegar bichinhos, devagar e um pouco ao lado do alvo, e a água escorre pelo queixo sem ser percebida. O amigo ri, e a pessoa ri meio segundo depois, com uma voz sem tom. Ela se sente leve, alta e de ótimo humor. Gostaria de sair e andar por quilômetros. O amigo diz que não, porque ela acabou de bater no batente da porta e não disse “ai”."
+          pt: "O sofá perdeu a dureza, e o dia também. A pessoa observa a própria mão levantar o copo. Ela funciona como a garra daquelas máquinas de pegar bichinhos, devagar e um pouco ao lado do alvo, e a água escorre pelo queixo sem ser percebida. O amigo ri, e a pessoa ri meio segundo depois, com uma voz sem tom. Ela se sente leve, alta e de ótimo humor. Gostaria de sair e andar por quilômetros. O amigo diz que não, porque ela acabou de bater na moldura da porta e não disse “ai”."
         },
         {
           at: { en: "Coming down, 4 to 7 hours in", pt: "Descida, de 4 a 7 horas depois" },
@@ -189,7 +189,7 @@ trips("pcp", {
         },
         body: {
           en: "Seen from outside there are three pictures, and one can turn into the next. The person is rigid like a board. Or they rage, with a strength that hurts themselves most of all. Or they lie there with open eyes and cannot be reached. In all of them heat can build up, until the skin is hot and the overworked muscles begin to break down. What leaks out of them can block the kidneys: the urine turns dark brown. Seizures can follow, and the breathing can become slow.",
-          pt: "Visto de fora, há três quadros, e um pode virar o outro. A pessoa fica rígida como uma tábua. Ou se enfurece, com uma força que fere sobretudo ela mesma. Ou fica deitada de olhos abertos, e nada chega até ela. Em todos eles o calor pode se acumular, até a pele ficar quente e os músculos, exigidos demais, começarem a se desfazer. O que sai deles pode entupir os rins: a urina fica marrom-escura. Podem vir convulsões, e a respiração pode ficar lenta."
+          pt: "Visto de fora, há três quadros, e um pode virar o outro. A pessoa fica rígida como uma tábua. Ou tem um ataque de raiva, com uma força que fere sobretudo ela mesma. Ou fica deitada de olhos abertos, e nada chega até ela. Em todos eles o calor pode se acumular, até a pele ficar quente e os músculos, exigidos demais, começarem a se desfazer. O que sai deles pode entupir os rins: a urina fica marrom-escura. Podem vir convulsões, e a respiração pode ficar lenta."
         },
         time: {
           en: "There is no good version of this dose. It is a severe psychosis or a coma, and the confusion can last for days.",
@@ -200,7 +200,7 @@ trips("pcp", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The person gets up from the sofa to fetch water, slurs half a sentence and stops in the middle of the room. The eyes jerk. The face is empty. The friend says their name and gets no answer.",
-          pt: "A pessoa se levanta do sofá para buscar água, enrola meia frase e para no meio da sala. Os olhos se mexem aos solavancos. O rosto está vazio. O amigo diz o nome dela e não recebe resposta."
+          pt: "A pessoa se levanta do sofá para buscar água, enrola meia frase e para no meio da sala. Os olhos se mexem aos pulos. O rosto está vazio. O amigo diz o nome dela e não recebe resposta."
         },
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
@@ -240,7 +240,7 @@ trips("pcp", {
       url: "https://doi.org/10.1016/s0196-0644(81)80047-9",
       desc: {
         en: "What an emergency department saw: jerking eyes in just over half, agitation and violence each in about a third, and nearly half awake and oriented",
-        pt: "O que um pronto-socorro viu: olhos que se mexem aos solavancos em pouco mais da metade, agitação e violência em cerca de um terço cada, e quase metade acordada e orientada"
+        pt: "O que um pronto-socorro viu: olhos que se mexem aos pulos em pouco mais da metade, agitação e violência em cerca de um terço cada, e quase metade acordada e orientada"
       }
     },
     {
@@ -277,7 +277,7 @@ trips("pcp", {
       url: "https://erowid.org/chemicals/pcp/pcp_effects.shtml",
       desc: {
         en: "A list of effects with times, not a study: numbness, jerking eyes, disconnected thoughts, the feeling of being invulnerable",
-        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos solavancos, pensamentos desconexos, a sensação de que nada pode atingir a pessoa"
+        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos pulos, pensamentos desconexos, a sensação de que nada pode atingir a pessoa"
       }
     }
   ]

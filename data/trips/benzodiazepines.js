@@ -95,7 +95,7 @@ trips("benzodiazepines", {
         },
         time: {
           en: "Hours are cut out, clean, without a frayed edge. The person had their eyes open during some of them, and they spoke. What they did they will learn from others, from the bank account or from the bruises.",
-          pt: "Horas inteiras são recortadas, sem deixar nem a beirada. Em algumas delas a pessoa estava de olhos abertos e falava. O que fez, ela vai saber pelos outros, pelo extrato do banco ou pelos hematomas."
+          pt: "Horas inteiras são recortadas, sem deixar nem a beirada. Em algumas delas a pessoa estava de olhos abertos e falava. O que fez, ela vai saber pelos outros, pelo extrato do banco ou pelas manchas roxas."
         }
       },
       story: [

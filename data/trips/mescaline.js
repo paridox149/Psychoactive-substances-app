@@ -89,15 +89,15 @@ trips("mescaline", {
         },
         pattern: {
           en: "Patterns gather where there is already some texture, in the weave of the rug or the grain of the table, and hardly ever on empty air. Fine lines and ornaments collect there, like frost flowers on a window.",
-          pt: "Os padrões se juntam onde já existe alguma textura, na trama do tapete ou nos veios da mesa, e quase nunca no vazio. Ali se acumulam linhas finas e enfeites, como flores de gelo em uma janela."
+          pt: "Os padrões se juntam onde já existe alguma textura, nos fios do tapete ou nas linhas da madeira da mesa, e quase nunca no vazio. Ali se acumulam linhas finas e enfeites, como flores de gelo em uma janela."
         },
         size: {
           en: "Distances become unimportant rather than wrong. The corners of the room may not look square. What lies at the edge of sight can seem too big and far too colourful, almost like a monster, until the eyes turn to it and it is a cushion. Faces can look like caricatures of themselves, with one feature drawn too strongly.",
-          pt: "As distâncias não ficam propriamente erradas, elas perdem a importância. Os cantos da sala podem não parecer retos. O que está no canto do olho pode parecer grande demais e colorido demais, quase um monstro, até que o olhar se vira e é uma almofada. Os rostos podem parecer caricaturas de si mesmos, com um traço forte demais."
+          pt: "As distâncias não ficam exatamente erradas, elas perdem a importância. Os cantos da sala podem não parecer retos. O que está no canto do olho pode parecer grande demais e colorido demais, quase um monstro, até que o olhar se vira e é uma almofada. Os rostos podem parecer caricaturas de si mesmos, com um traço forte demais."
         },
         closed: {
           en: "It starts with a vague play of light and shade. Later there are pictures, sharp and splendid: a wide field of golden jewels with red and green stones, which is a different field a moment later. One early account tells of a grey stone that grew into a tall, richly carved tower. Its edges were covered with large coloured gems, and the colour dripped from them like slow rain. Often they look like nothing familiar. It is like visiting a treasury that keeps rebuilding itself.",
-          pt: "Começa com um jogo vago de luz e sombra. Mais tarde vêm imagens, nítidas e luxuosas: um campo imenso de joias douradas com pedras vermelhas e verdes, que um momento depois já é outro campo. Um relato antigo fala de uma pedra cinza que cresceu até virar uma torre alta e toda esculpida. As arestas estavam cobertas de grandes pedras coloridas, e a cor pingava delas como uma chuva lenta. Muitas vezes não se parecem com nada conhecido. É como visitar uma sala de tesouros que não para de se reconstruir."
+          pt: "Começa com um jogo de luz e sombra sem forma clara. Mais tarde vêm imagens, nítidas e luxuosas: um campo imenso de joias douradas com pedras vermelhas e verdes, que um momento depois já é outro campo. Um relato antigo fala de uma pedra cinza que cresceu até virar uma torre alta e toda esculpida. As quinas estavam cobertas de grandes pedras coloridas, e a cor pingava delas como uma chuva lenta. Muitas vezes não se parecem com nada conhecido. É como visitar uma sala de tesouros que não para de se reconstruir."
         },
         sound: {
           en: "Sounds seem larger and nearer. With the eyes closed, music can take part in what is seen: a run of notes on a piano becomes waves and lines of pure colour.",
@@ -143,7 +143,7 @@ trips("mescaline", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "For an hour everything glows, and it is splendid. Then it is still splendid, and the person would like a break. Looking away does not help, because the wall shimmers as well and the cushion at the edge of sight looks like a crouching animal. The thighs tremble. The friend laughs, and the face is a caricature, no longer a kind one. The person says that it looks odd, the friend stops laughing, and the face settles. A little later a fold in the blanket is a mountain range at sunset, and the unease is gone. It comes back twice more.",
-          pt: "Por uma hora tudo brilha, e é magnífico. Depois continua magnífico, e a pessoa gostaria de uma pausa. Desviar o olhar não ajuda, porque a parede também brilha e treme, e a almofada no canto do olho parece um animal agachado. As coxas tremem. O amigo ri, e o rosto é uma caricatura que já não é gentil. A pessoa diz que aquilo está estranho, o amigo para de rir, e o rosto se acalma. Pouco depois, uma dobra do cobertor é uma serra ao pôr do sol, e o desconforto sumiu. Ele ainda volta mais duas vezes."
+          pt: "Por uma hora tudo brilha, e é magnífico. Depois continua magnífico, e a pessoa gostaria de uma pausa. Desviar o olhar não ajuda, porque a parede também brilha e treme, e a almofada no canto do olho parece um animal agachado. As coxas tremem. O amigo ri, e o rosto é uma caricatura que já não é gentil. A pessoa diz que aquilo está estranho, o amigo para de rir, e o rosto se acalma. Pouco depois, uma dobra do cobertor é uma fileira de montanhas ao pôr do sol, e o desconforto sumiu. Ele ainda volta mais duas vezes."
         },
         {
           at: { en: "Coming down, 6 to 10 hours in", pt: "Descida, de 6 a 10 horas depois" },
@@ -175,7 +175,7 @@ trips("mescaline", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "A late, thin sleep, and a day without strength.",
-          pt: "Um sono tardio e leve, e um dia sem forças."
+          pt: "Um sono leve, que demora a chegar, e um dia sem forças."
         }
       ]
     },
@@ -187,15 +187,15 @@ trips("mescaline", {
         },
         colour: {
           en: "Glaring and heavy. Everything seems to burn with its own light, as if the room were a shop full of coloured glass with the sun behind it. At this strength it is no longer a choice whether to look.",
-          pt: "Gritantes e pesadas. Tudo parece arder com luz própria, como se a sala fosse uma loja de vidros coloridos com o sol por trás. Com essa força, olhar já não é uma escolha."
+          pt: "Fortes demais e pesadas. Tudo parece arder com luz própria, como se a sala fosse uma loja de vidros coloridos com o sol por trás. Com essa força, olhar já não é uma escolha."
         },
         pattern: {
           en: "A dense, coloured lattice lies over everything, wall, floor and faces alike, like a stained-glass window through which the room can only be guessed.",
-          pt: "Uma grade densa e colorida cobre tudo, parede, chão e rostos, como um vitral através do qual só dá para adivinhar a sala."
+          pt: "Uma grade bem fechada e colorida cobre tudo, parede, chão e rostos, como um vitral através do qual só dá para adivinhar a sala."
         },
         size: {
           en: "The room has no reliable measure any more. The friend may sit at the other end of a hall, and the person’s own feet may lie far away. Limbs can look scaly or oddly coloured when they are not looked at directly.",
-          pt: "A sala já não tem medida confiável. O amigo pode estar sentado no outro extremo de um salão, e os próprios pés podem estar muito longe. Braços e pernas podem parecer escamosos ou de uma cor estranha quando não se olha direto para eles."
+          pt: "A sala já não tem medida confiável. O amigo pode estar sentado no outro extremo de um salão, e os próprios pés podem estar muito longe. Braços e pernas podem parecer cheios de escamas ou de uma cor estranha quando não se olha direto para eles."
         },
         closed: {
           en: "No quieter than with the eyes open. Halls, towers, carpets of jewels and lacework made of light build themselves up in full sharpness, one behind the other. Opening the eyes does not switch them off. It only changes the background.",

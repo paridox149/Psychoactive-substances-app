@@ -13,7 +13,7 @@ trips("oxycodone", {
         },
         nose: {
           en: "A dry mouth, and now and then an itch at the side of the nose that is rubbed away like a fly.",
-          pt: "Boca seca e, de vez em quando, uma coceira no canto do nariz, espantada como uma mosca."
+          pt: "Boca seca e, de vez em quando, uma coceira no canto do nariz, mandada embora como uma mosca."
         },
         body: {
           en: "Warmth settles between the shoulder blades within half an hour, as if the back were leaning against a sunny wall. A toothache or a sore back withdraws. Muscles that have been tense since the morning notice it and let go. In others it is mainly the stomach that answers, with slight nausea, and in studies this happened to women more often than to men.",
@@ -54,7 +54,7 @@ trips("oxycodone", {
         },
         body: {
           en: "The warmth is everywhere now, thick and even, as if the blanket were on the inside. The legs belong to the chair. Face, neck and chest itch, and the fingers wander over them while the person talks. Standing up brings dizziness and a wave of sickness, sometimes straight to the sink. The breaths are smaller.",
-          pt: "O calor agora está em toda parte, espesso e uniforme, como se o cobertor estivesse por dentro. As pernas pertencem à poltrona. Rosto, pescoço e peito coçam, e os dedos passeiam por eles enquanto a pessoa fala. Ficar em pé traz tontura e uma onda de enjoo, às vezes direto para a pia. A respiração fica mais curta."
+          pt: "O calor agora está em toda parte, pesado e igual em todo lugar, como se o cobertor estivesse por dentro. As pernas pertencem à poltrona. Rosto, pescoço e peito coçam, e os dedos passeiam por eles enquanto a pessoa fala. Ficar em pé traz tontura e uma onda de enjoo, às vezes direto para a pia. A respiração fica mais curta."
         },
         mood: {
           en: "Problems have become small and far away, seen through the wrong end of a telescope. The person likes everyone, themselves included, and says so. This feeling is what people go back for. It wears off with use faster than the effect on the breathing does, and so the distance to an accident gets shorter without anyone feeling it.",

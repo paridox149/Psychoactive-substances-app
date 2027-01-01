@@ -13,7 +13,7 @@ trips("jurema", {
         },
         body: {
           en: "Nausea often comes before anything else, as a dull pressure under the ribs. After half an hour to an hour, warmth is added, and a slight heaviness, as if somebody had laid a second blanket over the first. The hands can be cold at the same time and tremble a little. If the person vomits, it is a matter of minutes, and the warmth is still there afterwards.",
-          pt: "O enjoo costuma vir antes de tudo, como uma pressão surda debaixo das costelas. Depois de meia hora a uma hora soma-se um calor, e um leve peso, como se alguém tivesse posto um segundo cobertor por cima do primeiro. As mãos podem estar frias ao mesmo tempo e tremer um pouco. Se a pessoa vomita, é coisa de minutos, e o calor continua ali depois."
+          pt: "O enjoo costuma vir antes de tudo, como uma pressão fraca e constante debaixo das costelas. Depois de meia hora a uma hora aparece também um calor, e um leve peso, como se alguém tivesse posto um segundo cobertor por cima do primeiro. As mãos podem estar frias ao mesmo tempo e tremer um pouco. Se a pessoa vomita, é coisa de minutos, e o calor continua ali depois."
         },
         colour: {
           en: "The colours in the room become a little deeper, like a wall that is still wet from painting. The red in the rug is redder, the lamplight more golden. Most notice it only when they compare.",
@@ -25,7 +25,7 @@ trips("jurema", {
         },
         mood: {
           en: "Thoughts turn inwards without being asked. A person who wanted to chat becomes quiet and looks at the wall. Old memories come close, not as pictures but as moods: how it smelled at school, how it was to wait for somebody. Tears come easily, and so does a smile.",
-          pt: "Os pensamentos se voltam para dentro sem pedir licença. Quem queria conversar fica quieto e olha para a parede. Lembranças antigas chegam perto, não como imagens, e sim como climas: o cheiro da escola, como era esperar por alguém. As lágrimas vêm fácil, e o sorriso também."
+          pt: "Os pensamentos se voltam para dentro sem pedir licença. Quem queria conversar fica quieto e olha para a parede. Lembranças antigas chegam perto, não como imagens, e sim como sensações: o cheiro da escola, como era esperar por alguém. As lágrimas vêm fácil, e o sorriso também."
         }
       },
       good: [
@@ -227,7 +227,7 @@ trips("jurema", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Slow, moved and not quite arrived. It takes days to find out what belongs in daily life and what does not.",
-          pt: "Lentidão, emoção, ainda sem ter chegado de todo. Leva dias para descobrir o que cabe na vida comum e o que não cabe."
+          pt: "Lentidão, emoção, ainda sem ter chegado por completo. Leva dias para descobrir o que cabe na vida comum e o que não cabe."
         }
       ],
       mixed: [
@@ -266,7 +266,7 @@ trips("jurema", {
         {
           at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "White light, a cuff on the arm that tightens, a number that somebody reads out. The corridor still has roots.",
-          pt: "Luz branca, uma braçadeira que aperta o braço, um número que alguém lê em voz alta. O corredor ainda tem raízes."
+          pt: "Luz branca, uma faixa que aperta o braço, um número que alguém lê em voz alta. O corredor ainda tem raízes."
         },
         {
           at: { en: "The next weeks", pt: "Nas semanas seguintes" },

@@ -63,11 +63,19 @@ function Trip({ sub, dose, trip, lang, u }) {
 function TripText({ d, dose, trip, lang, u }) {
   const [from, setFrom] = useState(false),
     x = d.doses[dose],
-    steps = x.story || x[trip.way];
+    steps = x.story || x[trip.way],
+    // These texts are long, so each of their parts marks its terms anew.
+    part = () => {
+      const seen = new Set();
+      return y => marked(y[lang], lang, seen);
+    },
+    look = part(),
+    tell = part(),
+    note = part();
   return h(
     React.Fragment,
     null,
-    h("div", null, h("h4", { className: "h3" }, u.tripScene), h("p", { className: "read" }, d.scene[lang])),
+    h("div", null, h("h4", { className: "h3" }, u.tripScene), h("p", { className: "read" }, look(d.scene))),
     h(
       "div",
       null,
@@ -76,7 +84,7 @@ function TripText({ d, dose, trip, lang, u }) {
         "dl",
         { className: "trip-l" },
         TRIP_PARTS.filter(k => x.parts[k]).map(k =>
-          h("div", { key: k }, h("dt", { className: "se-t" }, u["trip_" + k]), h("dd", { className: "read" }, x.parts[k][lang]))
+          h("div", { key: k }, h("dt", { className: "se-t" }, u["trip_" + k]), h("dd", { className: "read" }, look(x.parts[k])))
         )
       )
     ),
@@ -96,7 +104,7 @@ function TripText({ d, dose, trip, lang, u }) {
         "dl",
         { className: "trip-l" },
         steps.map((s, i) =>
-          h("div", { key: trip.way + i }, h("dt", { className: "se-t" }, s.at[lang]), h("dd", { className: "read" }, s[lang]))
+          h("div", { key: trip.way + i }, h("dt", { className: "se-t" }, s.at[lang]), h("dd", { className: "read" }, tell(s)))
         )
       )
     ),
@@ -107,7 +115,7 @@ function TripText({ d, dose, trip, lang, u }) {
       h(
         "ul",
         { className: "trip-n" },
-        d.notes.map((n, i) => h("li", { key: i, className: "read" }, n[lang]))
+        d.notes.map((n, i) => h("li", { key: i, className: "read" }, note(n)))
       )
     ),
     h(

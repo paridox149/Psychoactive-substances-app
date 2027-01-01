@@ -62,7 +62,7 @@ trips("muscimol", {
         },
         body: {
           en: "Sweat runs down the back, although it is cool. Small jerks go through the calves, the shoulder, the eyelid, like a fish on a line. The stomach turns over, and many vomit. Then sleep pours into the limbs like lead, goes away, comes back.",
-          pt: "O suor escorre pelas costas, embora o ar esteja fresco. Pequenos trancos passam pela panturrilha, pelo ombro, pela pálpebra, como um peixe no anzol. O estômago revira, e muita gente vomita. Depois o sono entra nos braços e nas pernas como chumbo, vai embora, volta."
+          pt: "O suor escorre pelas costas, embora o ar esteja fresco. Pequenos trancos passam pela batata da perna, pelo ombro, pela pálpebra, como um peixe no anzol. O estômago revira, e muita gente vomita. Depois o sono entra nos braços e nas pernas como chumbo, vai embora, volta."
         },
         time: {
           en: "It goes round in circles. The person puts the glass down, picks it up, puts it down, and each time is the first.",
@@ -119,12 +119,12 @@ trips("muscimol", {
         {
           at: { en: "2 to 4 hours in", pt: "De 2 a 4 horas depois" },
           en: "They beat on the table with both hands and shout that the horses must be let out. The friend pushes chair, glass and knives aside, does not hold them down and does not contradict. Suddenly it is quiet. They lie beside the table, and neither his voice nor a hard pinch gets an answer. A leg begins to jerk, then the whole body. He calls an ambulance, pushes a cushion under the head, puts nothing in the mouth and turns them on their side as soon as the jerking stops. He does not try to make them vomit. He has the rest of the mushroom ready in a bag for the doctors.",
-          pt: "Ela bate na mesa com as duas mãos e grita que é preciso soltar os cavalos. O amigo afasta a cadeira, o copo e as facas, não a segura à força e não a contradiz. De repente, silêncio. Ela está deitada ao lado da mesa, e nem a voz dele nem um beliscão forte têm resposta. Uma perna começa a dar trancos, depois o corpo inteiro. Ele chama uma ambulância, põe uma almofada debaixo da cabeça, não coloca nada na boca e vira a pessoa de lado assim que os trancos param. Não tenta provocar vômito. Deixa o resto do cogumelo em um saco para os médicos."
+          pt: "Ela bate na mesa com as duas mãos e grita que é preciso soltar os cavalos. O amigo afasta a cadeira, o copo e as facas, não a segura à força e não discute com ela. De repente, silêncio. Ela está deitada ao lado da mesa, e nem a voz dele nem um beliscão forte têm resposta. Uma perna começa a dar trancos, depois o corpo inteiro. Ele chama uma ambulância, põe uma almofada debaixo da cabeça, não coloca nada na boca e vira a pessoa de lado assim que os trancos param. Não tenta provocar vômito. Deixa o resto do cogumelo em um saco para os médicos."
         },
         {
           at: { en: "Hospital, the next day", pt: "Hospital, no dia seguinte" },
           en: "The person sits up, clear, and asks for breakfast. They still know something about horses. They do not know where the bruises on their hands come from.",
-          pt: "A pessoa se senta, lúcida, e pede o café da manhã. Ainda sabe alguma coisa sobre cavalos. Não sabe de onde vêm os hematomas nas mãos."
+          pt: "A pessoa se senta, lúcida, e pede o café da manhã. Ainda sabe alguma coisa sobre cavalos. Não sabe de onde vêm as manchas roxas nas mãos."
         }
       ]
     }

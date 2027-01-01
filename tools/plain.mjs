@@ -105,7 +105,7 @@ const phones = (async () => {
         out.many = document.querySelectorAll(".term-card").length;
         out.inside = [...document.querySelectorAll("button .term, a .term, .sheet .term")].length;
         out.twice = [...document.querySelectorAll("#main .sec")].flatMap(s => {
-          const ids = [...s.querySelectorAll(":scope .term")].filter(x => !x.closest(".verdict")).map(x => x.dataset.term);
+          const ids = [...s.querySelectorAll(":scope .term")].filter(x => !x.closest(".verdict, .trip")).map(x => x.dataset.term);
           return ids.filter((x, i) => ids.indexOf(x) !== i).map(x => s.id + ": " + x);
         });
         return out;

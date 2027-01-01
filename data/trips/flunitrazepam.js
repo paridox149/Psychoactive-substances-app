@@ -46,7 +46,7 @@ trips("flunitrazepam", {
       parts: {
         eyes: {
           en: "They are open and do not arrive anywhere. The friend waves a hand in front of them, and the gaze follows much too late. The person themselves sees the room as if through a pane of milky glass.",
-          pt: "Estão abertos e não chegam a lugar nenhum. O amigo passa a mão na frente deles, e o olhar acompanha tarde demais. A própria pessoa vê a sala como por um vidro fosco."
+          pt: "Estão abertos e não chegam a lugar nenhum. O amigo passa a mão na frente deles, e o olhar acompanha tarde demais. A própria pessoa vê a sala como por um vidro embaçado."
         },
         body: {
           en: "Arms and legs belong to somebody else. The steps are those of a person crossing the deck of a ship at night, and the words slide into each other. Anyone who did not know better would say: far too drunk. This mistake is made often, and it costs time.",
@@ -111,7 +111,7 @@ trips("flunitrazepam", {
         {
           at: { en: "45 minutes to 2 hours in", pt: "De 45 minutos a 2 horas depois" },
           en: "He shouts the name and squeezes the shoulder hard. Nothing. He calls an ambulance, turns the person on their side, pulls the chin up a little so that air can pass and vomit can run out, and spreads a blanket over them. Then he puts his hand in front of their mouth and counts breaths, because there is nothing else to hear. He tells the paramedics everything he knows and everything he does not know. Whether somebody took this on purpose or was given it makes no difference now.",
-          pt: "Ele grita o nome e aperta o ombro com força. Nada. Chama uma ambulância, vira a pessoa de lado, ergue um pouco o queixo para que o ar passe e o vômito possa escorrer, e estende um cobertor sobre ela. Depois põe a mão na frente da boca dela e conta as respirações, porque não há mais nada para ouvir. Ele conta aos socorristas tudo o que sabe e tudo o que não sabe. Se a pessoa tomou por vontade própria ou se alguém deu a ela, agora não faz diferença."
+          pt: "Ele grita o nome e aperta o ombro com força. Nada. Chama uma ambulância, vira a pessoa de lado, levanta um pouco o queixo para que o ar passe e o vômito possa escorrer, e estende um cobertor sobre ela. Depois põe a mão na frente da boca dela e conta as respirações, porque não há mais nada para ouvir. Ele conta aos socorristas tudo o que sabe e tudo o que não sabe. Se a pessoa tomou por vontade própria ou se alguém deu a ela, agora não faz diferença."
         },
         {
           at: { en: "Hospital, the next day", pt: "Hospital, no dia seguinte" },
