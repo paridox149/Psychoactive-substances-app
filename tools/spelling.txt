@@ -1,6 +1,7 @@
 # Right words that the dictionaries of tools/spelling.mjs lack, in both languages, one per line. Look a word up before adding it.
 Davy
 Humphry
+Paraíba
 adderall
 aergic
 alikes
@@ -51,6 +52,7 @@ cubensis
 daime
 deliriantes
 dentinger
+desrosqueada
 dextromethorphan
 dimethoxyphenethylamine
 dimethyltryptamine
@@ -289,6 +291,7 @@ tropânico
 tropânicos
 tryptamine
 tryptamines
+tuim
 tusi
 tylenol
 tyramine
