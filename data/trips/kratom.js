@@ -54,7 +54,7 @@ trips("kratom", {
         },
         body: {
           en: "The coffee side fades and the muscles let go one after another, first the shoulders, then the back, then the hands. Pain grows dull. The warmth is heavier now, like a cat asleep on the lap, and can change into a cool sweat and back again. Some people itch. The stomach is the weak point: queasy when sitting, worse when walking.",
-          pt: "O lado de café vai sumindo e os músculos se soltam um depois do outro, primeiro os ombros, depois as costas, depois as mãos. A dor fica amortecida. O calor agora é mais pesado, como um gato dormindo no colo, e pode virar suor frio e voltar. Algumas pessoas sentem coceira. O ponto fraco é o estômago: enjoado com a pessoa sentada, pior quando ela anda."
+          pt: "O efeito de café vai sumindo e os músculos se soltam um depois do outro, primeiro os ombros, depois as costas, depois as mãos. A dor fica amortecida. O calor agora é mais pesado, como um gato dormindo no colo, e pode virar suor frio e voltar. Algumas pessoas sentem coceira. O ponto fraco é o estômago: enjoado com a pessoa sentada, pior quando ela anda."
         },
         mood: {
           en: "Content without a reason. Nothing needs to be fixed tonight. The person is friendly and speaks more slowly, and a laugh arrives a little late but is meant warmly. For some people the nausea covers all of this, and the evening is simply unpleasant.",
@@ -74,7 +74,7 @@ trips("kratom", {
         {
           at: { en: "Strongest part, 1 to 2 hours in", pt: "Parte mais forte, de 1 a 2 horas depois" },
           en: "The person has slid down in the armchair until the head rests on the back of it. The sore knee from this morning is not worth mentioning. The friend laughs at something on television. The person smiles with the eyes half closed and asks what it was, and a little later asks again. They get up for the toilet, and in the hall the stomach lifts. Cold sweat stands on the forehead. Leaning against the wall for a minute helps. The friend walks them back and puts the plate out of sight, because the smell of it is too much.",
-          pt: "A pessoa escorregou na poltrona até a cabeça ficar apoiada no encosto. O joelho que doía de manhã nem merece comentário. O amigo ri de alguma coisa na televisão. A pessoa sorri com os olhos meio fechados e pergunta o que foi, e um pouco depois pergunta de novo. Ela se levanta para ir ao banheiro, e no corredor o estômago sobe. Um suor frio aparece na testa. Encostar na parede por um minuto ajuda. O amigo a acompanha de volta e tira o prato da frente, porque o cheiro é demais."
+          pt: "A pessoa escorregou na poltrona até a cabeça ficar apoiada no encosto. O joelho que doía de manhã nem merece comentário. O amigo ri de alguma coisa na televisão. A pessoa sorri com os olhos meio fechados e pergunta o que foi, e um pouco depois pergunta de novo. Ela se levanta para ir ao banheiro, e no corredor o estômago sobe. Um suor frio aparece na testa. Encostar na parede por um minuto ajuda. O amigo a acompanha de volta e tira o prato da frente, porque o cheiro é forte demais."
         },
         {
           at: { en: "3 to 6 hours in", pt: "De 3 a 6 horas depois" },
@@ -91,7 +91,7 @@ trips("kratom", {
         },
         closed: {
           en: "Closing the eyes stops the trembling, but then the armchair begins to turn slowly, as in bed after far too much alcohol.",
-          pt: "Fechar os olhos para o tremor, mas aí a poltrona começa a girar devagar, como a cama depois de álcool demais."
+          pt: "Fechar os olhos faz o tremor parar, mas aí a poltrona começa a girar devagar, como a cama depois de álcool demais."
         },
         body: {
           en: "Arms and legs are heavy, and yet they shake. Sweat runs down the back, hot and cold in turns. The ears feel blocked, as in a landing plane. The stomach empties itself, and then tries again with nothing left in it. Pain is hardly felt.",

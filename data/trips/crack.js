@@ -21,7 +21,7 @@ trips("crack", {
         },
         mood: {
           en: "It does not rise, it hits, like a door thrown open by the wind. In a study it was strongest after about a minute and a half. Then it is pulled away again, and what stays behind is less than there was before.",
-          pt: "Não vai subindo, bate de uma vez, como uma porta escancarada pelo vento. Em um estudo, foi mais forte depois de mais ou menos um minuto e meio. Depois é arrancado de novo, e o que fica é menos do que havia antes."
+          pt: "Não vai subindo, bate de uma vez, como uma porta escancarada pelo vento. Em um estudo, foi mais forte depois de mais ou menos um minuto e meio. Depois é arrancado, e o que fica é menos do que havia antes."
         },
         time: {
           en: "Inside the rush there is no room for a thought. Afterwards there is only one, and it is there before the minute hand has moved far: again.",
@@ -124,7 +124,7 @@ trips("crack", {
         {
           at: { en: "First seconds", pt: "Primeiros segundos" },
           en: "It is too much at once. The rush tears upwards, and the heart beats so fast that the single beats can no longer be told apart.",
-          pt: "É demais de uma vez. A onda rasga para cima, e o coração bate tão rápido que já não dá para distinguir uma batida da outra."
+          pt: "É demais de uma vez. A onda sobe rasgando, e o coração bate tão rápido que já não dá para distinguir uma batida da outra."
         },
         {
           at: { en: "The next hours", pt: "As horas seguintes" },
@@ -139,7 +139,7 @@ trips("crack", {
         {
           at: { en: "If it does not", pt: "Se não correr" },
           en: "A weight presses on the chest, or the body drops to the floor, or an arm and half of the face go limp. The friend calls an ambulance straight away, and if the person is not breathing normally, starts chest compressions. Raging with burning hot skin is also an emergency: call, and cool the body with water until help comes. Blood in the cough, fever or shortness of breath belongs in a hospital.",
-          pt: "Um peso aperta o peito, ou o corpo cai no chão, ou um braço e metade do rosto ficam moles. O amigo chama uma ambulância na mesma hora e, se a pessoa não respira normalmente, começa as compressões no peito. Fúria com a pele ardendo também é emergência: é preciso ligar e resfriar o corpo com água até a ajuda chegar. Sangue na tosse, febre ou falta de ar são caso de hospital."
+          pt: "Um peso aperta o peito, ou o corpo cai no chão, ou um braço e metade do rosto ficam moles. O amigo chama uma ambulância na mesma hora e, se a pessoa não respira normalmente, começa as compressões no peito. Fúria com a pele muito quente também é emergência: é preciso ligar e resfriar o corpo com água até a ajuda chegar. Sangue na tosse, febre ou falta de ar são caso de hospital."
         }
       ]
     }
@@ -151,11 +151,11 @@ trips("crack", {
     },
     {
       en: "The second round is not like the first. In a study with two rounds a quarter of an hour apart, the blood held more cocaine after the second, but the high did not grow along with it.",
-      pt: "A segunda rodada não é como a primeira. Em um estudo com duas rodadas separadas por um quarto de hora, havia mais cocaína no sangue depois da segunda, mas o efeito não cresceu na mesma medida."
+      pt: "A segunda rodada não é como a primeira. Em um estudo com duas rodadas separadas por quinze minutos, havia mais cocaína no sangue depois da segunda, mas o efeito não cresceu na mesma medida."
     },
     {
       en: "Because it lasts only minutes, it is repeated again and again. Dependence can form within weeks.",
-      pt: "Como dura só alguns minutos, é repetido uma vez atrás da outra. A dependência pode se formar em semanas."
+      pt: "Como o efeito dura só alguns minutos, o uso se repete uma vez atrás da outra. A dependência pode se formar em semanas."
     },
     {
       en: "Chest pain with fever, black or bloody phlegm and breathlessness can be an injured lung. This needs a hospital, even if the drug has long worn off.",

@@ -17,11 +17,11 @@ trips("pcp", {
         },
         body: {
           en: "Numbness is the heart of it. It is not the tingling numbness of a leg that has fallen asleep but an absence: a pinch is felt as pressure, without the pain. Hands and feet are far away. Walking looks stiff and clumsy, as if the person were wearing diving boots, while from inside it feels strong and sure. Speech is slurred. From outside one can often see the eyes jerk from side to side without a pause. Pulse and blood pressure rise.",
-          pt: "A dormência é o centro de tudo. Não é o formigamento de uma perna dormente, e sim uma ausência: um beliscão é sentido como pressão, sem a dor. Mãos e pés estão longe. O andar fica duro e desajeitado, como se a pessoa usasse botas de mergulhador, enquanto por dentro parece forte e seguro. A fala sai enrolada. De fora, muitas vezes dá para ver os olhos darem trancos de um lado para o outro, sem parar. O pulso e a pressão sobem."
+          pt: "A dormência é o centro de tudo. Não é o formigamento de uma perna dormente, e sim uma ausência: um beliscão é sentido como pressão, sem a dor. Mãos e pés estão longe. O andar fica duro e desajeitado, como se a pessoa usasse botas de mergulhador, enquanto por dentro parece forte e seguro. A fala sai enrolada. De fora, muitas vezes dá para ver os olhos se mexerem aos solavancos de um lado para o outro, sem parar. O pulso e a pressão sobem."
         },
         mood: {
           en: "A small lift, as after strong coffee, and above it a thick calm. Everything concerns somebody else. Together with the missing pain this gives the feeling that nothing can happen to the person, and that feeling is wrong.",
-          pt: "Um pequeno impulso, como depois de um café forte, e por cima dele uma calma espessa. Tudo diz respeito a outra pessoa. Junto com a falta de dor, isso dá a sensação de que nada pode acontecer com ela, e essa sensação está errada."
+          pt: "Um pequeno impulso, como depois de um café forte, e por cima dele uma calma espessa. Tudo diz respeito a outra pessoa. Junto com a falta de dor, isso dá à pessoa a sensação de que nada pode acontecer com ela, e essa sensação está errada."
         },
         time: {
           en: "Thoughts come singly, with gaps in between, and do not always belong together. An hour can feel like ten minutes, and the other way round.",
@@ -200,12 +200,12 @@ trips("pcp", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The person gets up from the sofa to fetch water, slurs half a sentence and stops in the middle of the room. The eyes jerk. The face is empty. The friend says their name and gets no answer.",
-          pt: "A pessoa se levanta do sofá para buscar água, enrola meia frase e para no meio da sala. Os olhos dão trancos. O rosto está vazio. O amigo diz o nome dela e não recebe resposta."
+          pt: "A pessoa se levanta do sofá para buscar água, enrola meia frase e para no meio da sala. Os olhos se mexem aos solavancos. O rosto está vazio. O amigo diz o nome dela e não recebe resposta."
         },
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "From here on, only the friend can tell it. The person suddenly tears the blanket, screams and runs into the kitchen door, falls, gets up and runs into it again. They are drenched, and the skin glows with heat. The friend keeps at a distance and calls an ambulance. Then it is quiet. The person lies on the floor, stiff, with open eyes. One arm begins to twitch, then the whole body. The friend pushes the table away so that the head does not hit it. When it is over, the friend turns them onto their side and listens for the breath. It comes, slow but regular. The friend stays on the phone with the emergency service until the crew is there, in case it stops.",
-          pt: "Daqui em diante, só o amigo pode contar. De repente a pessoa rasga o cobertor, grita e corre contra a porta da cozinha, cai, se levanta e corre contra ela de novo. Está encharcada, e a pele arde de calor. O amigo mantém distância e chama uma ambulância. Então fica quieto. A pessoa está no chão, rígida, de olhos abertos. Um braço começa a ter espasmos, depois o corpo inteiro. O amigo afasta a mesa para a cabeça não bater. Quando acaba, vira a pessoa de lado e escuta a respiração. Ela vem, lenta, mas regular. O amigo fica ao telefone com o serviço de emergência até a equipe chegar, caso ela pare."
+          pt: "Daqui em diante, só o amigo pode contar. De repente a pessoa rasga o cobertor, grita e se joga contra a porta da cozinha, cai, se levanta e se joga contra ela de novo. Está encharcada, e a pele arde de calor. O amigo mantém distância e chama uma ambulância. Então vem o silêncio. A pessoa está no chão, rígida, de olhos abertos. Um braço começa a ter espasmos, depois o corpo inteiro. O amigo afasta a mesa para a cabeça não bater. Quando acaba, vira a pessoa de lado e escuta a respiração. Ela vem, lenta, mas regular. O amigo fica ao telefone com o serviço de emergência até a equipe chegar, caso a respiração pare."
         },
         {
           at: { en: "The next hours", pt: "As horas seguintes" },
@@ -240,7 +240,7 @@ trips("pcp", {
       url: "https://doi.org/10.1016/s0196-0644(81)80047-9",
       desc: {
         en: "What an emergency department saw: jerking eyes in just over half, agitation and violence each in about a third, and nearly half awake and oriented",
-        pt: "O que um pronto-socorro viu: olhos que dão trancos em pouco mais da metade, agitação e violência em cerca de um terço cada, e quase metade acordada e orientada"
+        pt: "O que um pronto-socorro viu: olhos que se mexem aos solavancos em pouco mais da metade, agitação e violência em cerca de um terço cada, e quase metade acordada e orientada"
       }
     },
     {
@@ -248,7 +248,7 @@ trips("pcp", {
       url: "https://doi.org/10.1016/s0196-0644(81)80118-7",
       desc: {
         en: "The four severe courses: confusion, psychosis, rigid staring and coma; injuries in 16 of 100, and muscle breakdown with kidney failure",
-        pt: "Os quatro cursos graves: confusão, psicose, rigidez com olhar fixo e coma; ferimentos em 16 de cada 100, e destruição muscular com falência dos rins"
+        pt: "Os quatro quadros graves: confusão, psicose, rigidez com olhar fixo e coma; ferimentos em 16 de cada 100, e destruição muscular com falência dos rins"
       }
     },
     {
@@ -264,7 +264,7 @@ trips("pcp", {
       url: "https://doi.org/10.1097/00002826-199408000-00008",
       desc: {
         en: "Twenty-two people remember PCP: ideas of physical power, altered sensations, leaving the body, religious figures",
-        pt: "Vinte e duas pessoas contam do que se lembram do PCP: ideias de força física, sensações alteradas, sair do corpo, figuras religiosas"
+        pt: "Vinte e duas pessoas contam o que lembram do PCP: ideias de força física, sensações alteradas, sair do corpo, figuras religiosas"
       }
     },
     {
@@ -277,7 +277,7 @@ trips("pcp", {
       url: "https://erowid.org/chemicals/pcp/pcp_effects.shtml",
       desc: {
         en: "A list of effects with times, not a study: numbness, jerking eyes, disconnected thoughts, the feeling of being invulnerable",
-        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que dão trancos, pensamentos desconexos, a sensação de ser invulnerável"
+        pt: "Uma lista de efeitos com tempos, não um estudo: dormência, olhos que se mexem aos solavancos, pensamentos desconexos, a sensação de ser invulnerável"
       }
     }
   ]

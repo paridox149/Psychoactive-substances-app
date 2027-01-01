@@ -92,7 +92,7 @@ trips("sanpedro", {
         },
         pattern: {
           en: "Where a surface is rough, geometry grows out of it: stars, diamonds and rows of points in the weave of the rug and in the bark outside. They look as if they had always been there.",
-          pt: "Onde uma superfície é áspera, nasce geometria dela: estrelas, losangos e fileiras de pontos na trama do tapete e na casca da árvore. Parece que sempre estiveram ali."
+          pt: "Onde uma superfície é áspera, brotam dela formas geométricas: estrelas, losangos e fileiras de pontos na trama do tapete e na casca da árvore. Parece que sempre estiveram ali."
         },
         closed: {
           en: "Richer than with the eyes open. At first there is only a play of light and dark. Then come fields of gold with red and green stones, flowers that grow out of the stones, butterfly wings that shimmer. They move slowly and are very sharp. In between, something personal can appear: a house from childhood, or the face of somebody who matters.",
@@ -115,12 +115,12 @@ trips("sanpedro", {
         {
           at: { en: "First two to three hours", pt: "Primeiras duas a três horas" },
           en: "The person sits over a bowl and sweats, and the cramps come in waves. Then they vomit, hard, twice. They wipe their mouth, look up, and the tree outside is so green that they start to laugh.",
-          pt: "A pessoa fica curvada sobre uma bacia e sua, e as cólicas vêm em ondas. Então vomita com força, duas vezes. Limpa a boca, levanta os olhos, e a árvore lá fora está tão verde que começa a rir."
+          pt: "A pessoa fica curvada sobre uma bacia, suando, e as cólicas vêm em ondas. Então vomita com força, duas vezes. Limpa a boca, levanta os olhos, e a árvore lá fora está tão verde que começa a rir."
         },
         {
           at: { en: "Strongest part, 3 to 7 hours in", pt: "Parte mais forte, de 3 a 7 horas depois" },
           en: "A warmth spreads from the belly that seems to belong to everything, to the wood, the light, the friend. The rug rises and sinks like a field in the wind. The friend says something and laughs, and the person feels how fond they are of that laugh, and says so. With closed eyes they walk through their grandparents’ garden, every leaf edged in gold, and tears run down. They wonder why they have been angry for so long, and for the moment it is simple. A sip of water is followed all the way down. In all that time the legs are restless and the hands shake.",
-          pt: "Da barriga se espalha um calor que parece pertencer a tudo, à madeira, à luz, ao amigo. O tapete sobe e desce como um campo ao vento. O amigo diz alguma coisa e ri, e a pessoa sente o quanto gosta dessa risada, e diz isso. De olhos fechados, ela anda pelo jardim dos avós, cada folha com uma borda de ouro, e as lágrimas correm. Ela se pergunta por que ficou com raiva por tanto tempo, e por um momento tudo é simples. Um gole de água é acompanhado até o fim. Durante todo esse tempo as pernas estão inquietas e as mãos tremem."
+          pt: "Da barriga se espalha um calor que parece pertencer a tudo, à madeira, à luz, ao amigo. O tapete sobe e desce como um campo ao vento. O amigo diz alguma coisa e ri, e a pessoa sente o quanto gosta dessa risada, e diz isso. De olhos fechados, ela anda pelo jardim dos avós, cada folha com uma borda de ouro, e as lágrimas correm. Ela se pergunta por que ficou com raiva por tanto tempo, e por um momento tudo é simples. A pessoa sente um gole de água descer até o fim. Durante todo esse tempo as pernas estão inquietas e as mãos tremem."
         },
         {
           at: { en: "Coming down, 7 to 12 hours in", pt: "Descida, de 7 a 12 horas depois" },
@@ -142,7 +142,7 @@ trips("sanpedro", {
         {
           at: { en: "Strongest part, 3 to 7 hours in", pt: "Parte mais forte, de 3 a 7 horas depois" },
           en: "The leaves outside breathe, and for a while there is nothing but peace. Then, behind closed eyes, the father’s face appears and stays, and with it a conversation that never took place. The person sobs for a quarter of an hour. The friend sits next to them and does not say much. Afterwards it is lighter and also tender, like skin under a plaster. The belly grumbles, the back hurts, and sitting is as wrong as lying. Gold and green go on weaving in the rug.",
-          pt: "As folhas lá fora respiram, e por um tempo só há paz. Então, por trás dos olhos fechados, aparece o rosto do pai e fica, e com ele uma conversa que nunca aconteceu. A pessoa soluça por quinze minutos. O amigo se senta ao lado e não fala muito. Depois disso fica mais leve e também sensível, como a pele embaixo de um curativo. A barriga ronca, as costas doem, e ficar sentada é tão ruim quanto ficar deitada. O dourado e o verde continuam se tecendo no tapete."
+          pt: "As folhas lá fora respiram, e por um tempo só há paz. Então, por trás dos olhos fechados, aparece o rosto do pai e fica, e com ele uma conversa que nunca aconteceu. A pessoa soluça por quinze minutos. O amigo se senta ao lado e não fala muito. Depois disso fica mais leve e também sensível, como a pele embaixo de um curativo. A barriga ronca, as costas doem, e ficar sentada é tão ruim quanto ficar deitada. O dourado e o verde continuam se entrelaçando no tapete."
         },
         {
           at: { en: "Coming down, 7 to 12 hours in", pt: "Descida, de 7 a 12 horas depois" },
@@ -206,7 +206,7 @@ trips("sanpedro", {
         },
         time: {
           en: "Badly stretched. The strongest part lasts for hours and feels like a plateau without an edge. Thoughts are large and slow. It can be unclear whether something is a memory, a vision or the room.",
-          pt: "Muito esticado. A parte mais forte dura horas e parece um platô sem borda. Os pensamentos são grandes e lentos. Pode ficar confuso se algo é lembrança, visão ou a sala."
+          pt: "Muito esticado. A parte mais forte dura horas e parece um platô sem borda. Os pensamentos são grandes e lentos. Pode ser difícil saber se algo é lembrança, visão ou a própria sala."
         }
       },
       good: [

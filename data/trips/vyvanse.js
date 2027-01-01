@@ -13,7 +13,7 @@ trips("vyvanse", {
         },
         nose: {
           en: "A slightly dry mouth, noticed some time in the morning. Lunch smells good and still does not call. Without a look at the clock it is easily forgotten.",
-          pt: "A boca um pouco seca, o que se percebe em algum momento da manhã. O almoço cheira bem e mesmo assim não chama. Sem olhar para o relógio, é fácil esquecer dele."
+          pt: "A boca um pouco seca, o que se percebe em algum momento da manhã. O almoço cheira bem e mesmo assim não chama. Sem olhar para o relógio, é fácil esquecer de almoçar."
         },
         body: {
           en: "Pulse and blood pressure go up a little, mostly without being felt. There is no jolt and no trembling. The body simply sits more calmly on the chair. In someone with ADHD, the leg that always bounces may be still.",
@@ -42,7 +42,7 @@ trips("vyvanse", {
         {
           at: { en: "Late afternoon", pt: "Fim da tarde" },
           en: "It thins out so gradually that the end cannot be named either. Small noises are noticed again. The list on the desk is shorter than it was in the morning.",
-          pt: "O efeito vai rareando tão aos poucos que também não dá para dizer quando termina. Os barulhos pequenos voltam a ser notados. A lista na mesa está mais curta do que de manhã."
+          pt: "O efeito vai diminuindo tão aos poucos que também não dá para dizer quando termina. Os barulhos pequenos voltam a ser notados. A lista na mesa está mais curta do que de manhã."
         },
         {
           at: { en: "In the evening", pt: "À noite" },
@@ -113,7 +113,7 @@ trips("vyvanse", {
         },
         mood: {
           en: "At the peak it is a real high. In a study, a high amount felt just as strong and just as pleasant as ordinary amphetamine. Then the driven part takes over. An unfinished list is unbearable, and a finished one brings nothing, so there has to be another. Underneath lies a fear without a reason.",
-          pt: "No auge é uma euforia de verdade. Em um estudo, uma quantidade alta foi sentida como tão forte e tão agradável quanto a anfetamina comum. Depois, a parte compulsiva toma conta. Uma lista inacabada é insuportável, e uma lista pronta não traz nada, então é preciso ter outra. Por baixo há um medo sem motivo."
+          pt: "No auge é uma euforia de verdade. Em um estudo, uma quantidade alta pareceu tão forte e tão agradável quanto a anfetamina comum. Depois, a parte compulsiva toma conta. Uma lista inacabada é insuportável, e uma lista pronta não traz nada, então é preciso ter outra. Por baixo há um medo sem motivo."
         },
         time: {
           en: "The thoughts run at high speed in a narrow groove. Nothing makes it end sooner. The body turns the substance into amphetamine bit by bit, and neither food nor rest stops that.",
@@ -176,7 +176,7 @@ trips("vyvanse", {
       url: "https://doi.org/10.1177/0269881109103113",
       desc: {
         en: "36 people who had misused stimulants: liked less than amphetamine at the same strength, but not at the highest amount",
-        pt: "36 pessoas que já tinham abusado de estimulantes: agradou menos do que a anfetamina na mesma força, mas não na quantidade mais alta"
+        pt: "36 pessoas que já tinham abusado de estimulantes: agradou menos do que a anfetamina em dose equivalente, mas não na quantidade mais alta"
       }
     },
     {

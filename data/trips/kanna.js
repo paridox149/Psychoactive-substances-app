@@ -67,7 +67,7 @@ trips("kanna", {
         {
           at: { en: "Strongest part, 30 to 60 minutes in", pt: "Parte mais forte, de 30 a 60 minutos depois" },
           en: "Bad means disappointing at this dose, and not frightening. The mood stays where it was. The head aches, the mouth is like paper, and the person cannot decide whether the slight restlessness comes from the kanna or from waiting for it. The friend turns the music down. It would be different with an antidepressant or another drug that raises serotonin in the body: then fever, shaking, stiff muscles and confusion can come, and that means calling an ambulance, however little was taken.",
-          pt: "Ruim, nesta dose, quer dizer decepcionante, não assustador. O humor fica onde estava. A cabeça dói, a boca parece papel, e a pessoa não sabe se a leve inquietação vem da kanna ou de esperar por ela. O amigo abaixa a música. Seria diferente com um antidepressivo ou outra droga que aumenta a serotonina no corpo: aí podem vir febre, tremores, músculos rígidos e confusão, e isso significa chamar uma ambulância, por menor que tenha sido a dose."
+          pt: "Ruim, nesta dose, quer dizer decepcionante, não assustador. O humor fica onde estava. A cabeça dói, a boca parece papel, e a pessoa não sabe se a leve inquietação vem da kanna ou de esperar por ela. O amigo abaixa a música. Seria diferente com um antidepressivo ou outra droga que aumenta a serotonina no corpo: aí podem vir febre, tremores, músculos rígidos e confusão, e isso exige uma ambulância, por menor que tenha sido a dose."
         },
         { at: { en: "Later, from about 2 hours in", pt: "Mais tarde, a partir de umas 2 horas" }, en: "Only tired.", pt: "Só cansaço." }
       ]
@@ -121,7 +121,7 @@ trips("kanna", {
         {
           at: { en: "Strongest part, 30 to 60 minutes in", pt: "Parte mais forte, de 30 a 60 minutos depois" },
           en: "Half an hour of good mood, and then the eyelids come down in the middle of it. The person wanted to talk, and now every answer is work. They are content, but behind a curtain. When they get up for more water, a little nausea rises with them, and it goes when they sit down again. The friend has just become really cheerful. “I’m listening,” says the person with closed eyes, and that is almost true.",
-          pt: "Meia hora de bom humor, e então as pálpebras caem bem no meio da conversa. A pessoa queria conversar, e agora cada resposta dá trabalho. Está satisfeita, mas atrás de uma cortina. Quando se levanta para pegar mais água, um leve enjoo se levanta junto e vai embora quando ela se senta de novo. O amigo acabou de ficar realmente animado. “Estou ouvindo”, diz a pessoa de olhos fechados, e é quase verdade."
+          pt: "Meia hora de bom humor, e então as pálpebras caem bem no meio da conversa. A pessoa queria conversar, e agora cada resposta dá trabalho. Está satisfeita, mas atrás de uma cortina. Quando se levanta para pegar mais água, um leve enjoo se levanta junto e vai embora quando ela se senta de novo. O amigo só agora se animou de verdade. “Estou ouvindo”, diz a pessoa de olhos fechados, e é quase verdade."
         },
         {
           at: { en: "Later, from about 2 hours in", pt: "Mais tarde, a partir de umas 2 horas" },
@@ -167,7 +167,7 @@ trips("kanna", {
         },
         time: {
           en: "Foggy, as when woken from a deep afternoon nap. The person knows where they are and who is with them, but a question with two parts is one part too many.",
-          pt: "Nebuloso, como ao ser acordado de um cochilo pesado à tarde. A pessoa sabe onde está e quem está com ela, mas uma pergunta com duas partes tem uma parte a mais."
+          pt: "Nebuloso, como ao ser acordado de um cochilo pesado à tarde. A pessoa sabe onde está e quem está com ela, mas em uma pergunta com duas partes, uma já é demais."
         }
       },
       good: [
@@ -191,7 +191,7 @@ trips("kanna", {
         {
           at: { en: "First half hour", pt: "Primeira meia hora" },
           en: "Cheerful for ten minutes, then the floor of the stomach drops a little.",
-          pt: "Alegria por dez minutos, depois o fundo do estômago cai um pouco."
+          pt: "Alegria por dez minutos, depois o estômago afunda um pouco."
         },
         {
           at: { en: "Strongest part, 30 to 60 minutes in", pt: "Parte mais forte, de 30 a 60 minutos depois" },
@@ -230,7 +230,7 @@ trips("kanna", {
     },
     {
       en: "Anyone taking an antidepressant, tramadol or another drug that raises serotonin risks serotonin syndrome, even at a low dose. Fever, shaking, stiff muscles and confusion mean calling an ambulance.",
-      pt: "Quem toma um antidepressivo, tramadol ou outra droga que aumenta a serotonina corre risco de síndrome serotoninérgica, mesmo com uma dose baixa. Febre, tremores, músculos rígidos e confusão significam chamar uma ambulância."
+      pt: "Quem toma um antidepressivo, tramadol ou outra droga que aumenta a serotonina corre risco de síndrome serotoninérgica, mesmo com uma dose baixa. Febre, tremores, músculos rígidos e confusão exigem uma ambulância."
     }
   ],
   sources: [

@@ -21,7 +21,7 @@ trips("methamphetamine", {
         },
         mood: {
           en: "Cheerful, quick, sure of oneself. The striking part is not how high it goes but how little anything costs: standing, dancing, carrying chairs, talking to someone new. All of it goes by itself.",
-          pt: "Bom humor, rapidez, segurança. O que chama a atenção não é a altura da euforia, e sim como nada custa esforço: ficar em pé, dançar, carregar cadeiras, puxar conversa. Tudo vai sozinho."
+          pt: "Bom humor, rapidez, segurança. O que chama a atenção não é a altura da euforia, e sim como nada custa esforço: ficar em pé, dançar, carregar cadeiras, puxar conversa. Tudo flui sozinho."
         },
         time: {
           en: "The head is clear and busy. Tiredness is not overcome, it is switched off, and it does not come back on at two, at four or at six. From outside the person seems to function well, only wired.",
@@ -88,7 +88,7 @@ trips("methamphetamine", {
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
           en: "At eight the guests are long gone, and the person has not sat down once. Somebody opens the curtain, and the daylight hurts. The clock is still not running.",
-          pt: "Às oito, os convidados já foram há muito tempo, e a pessoa não se sentou nem uma vez. Alguém abre a cortina, e a luz do dia incomoda. O relógio continua sem funcionar."
+          pt: "Às oito, os convidados já foram embora há muito tempo, e a pessoa não se sentou nem uma vez. Alguém abre a cortina, e a luz do dia incomoda. O relógio continua sem funcionar."
         },
         {
           at: { en: "The days after", pt: "Nos dias seguintes" },
@@ -109,7 +109,7 @@ trips("methamphetamine", {
         },
         body: {
           en: "The heart hammers, the breath is short, the skin is hot and wet. The teeth are clamped together. Later something seems to crawl under the skin of the arms, like ants. The person scratches and digs for it, and what they find is the wound they have just made.",
-          pt: "O coração bate com violência, a respiração é curta, a pele está quente e molhada. Os dentes estão cerrados. Mais tarde, algo parece andar sob a pele dos braços, como formigas. A pessoa coça e cava atrás disso, e o que encontra é a ferida que acabou de fazer."
+          pt: "O coração bate com violência, a respiração é curta, a pele está quente e molhada. Os dentes estão cerrados. Mais tarde, algo parece andar sob a pele dos braços, como formigas. A pessoa coça e cutuca à procura disso, e o que encontra é a ferida que acabou de fazer."
         },
         mood: {
           en: "The high is huge and cannot be turned off. A hardness forms around it: first irritation, then suspicion, and in the end the certainty of being hunted. To the person that is not a fear but a fact.",

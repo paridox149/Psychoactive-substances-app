@@ -17,7 +17,7 @@ trips("nicotine", {
         },
         mood: {
           en: "Regular users feel something click into place. The itch of the last hour is gone, and that feels like calm. Mostly it is the calm of a shoe that has stopped pinching, and it was the last dose that made the shoe tight. Someone without the habit feels little of this calm, and more often a slight dizziness.",
-          pt: "Quem usa sempre sente algo se encaixar. A coceira da última hora sumiu, e isso parece calma. Em grande parte, é a calma de um sapato que parou de apertar, e foi a dose anterior que deixou o sapato apertado. Quem não tem o hábito sente pouco dessa calma e, mais vezes, uma leve tontura."
+          pt: "Quem tem o hábito sente algo se encaixar. A coceira da última hora sumiu, e isso parece calma. Em grande parte, é a calma de um sapato que parou de apertar, e foi a dose anterior que deixou o sapato apertado. Quem não tem o hábito sente pouco dessa calma e, mais vezes, uma leve tontura."
         },
         time: {
           en: "For a few minutes the thoughts stand in line. Then the line dissolves again.",
@@ -50,7 +50,7 @@ trips("nicotine", {
         },
         body: {
           en: "The blood seems to leave the head and come back in one surge. The legs feel hollow, the lips tingle, and the heart beats noticeably faster. For a person without the habit this is where it turns: the hands become clammy and a slow, rolling nausea starts low in the stomach, like in the back seat of a car on a winding road. Someone who uses nicotine every day feels hardly any of this, except perhaps with the first of the day.",
-          pt: "O sangue parece sair da cabeça e voltar de uma vez. As pernas parecem ocas, os lábios formigam, e o coração bate nitidamente mais rápido. Para quem não tem o hábito, é aqui que a coisa vira: as mãos ficam úmidas, e um enjoo lento e ondulante começa no fundo do estômago, como no banco de trás de um carro em uma estrada cheia de curvas. Quem usa nicotina todo dia quase não sente nada disso, a não ser, talvez, com a primeira do dia."
+          pt: "O sangue parece sair da cabeça e voltar de uma vez. As pernas parecem ocas, os lábios formigam, e o coração bate nitidamente mais rápido. Para quem não tem o hábito, é aqui que a coisa vira: as mãos ficam úmidas, e um enjoo lento e ondulante começa no fundo do estômago, como no banco de trás de um carro em uma estrada cheia de curvas. Quem usa nicotina todo dia quase não sente nada disso, a não ser, talvez, com a primeira dose do dia."
         },
         mood: {
           en: "A short lift, wide awake and pleased, with a smile that has no reason. It lasts for a few breaths. Beginners are more often tense than happy, and many ask themselves what people like about it.",
@@ -70,7 +70,7 @@ trips("nicotine", {
         {
           at: { en: "Strongest part, 3 to 10 minutes in", pt: "Parte mais forte, de 3 a 10 minutos depois" },
           en: "For a moment it is like the top of a swing, light and a bit silly, and the friend’s joke is better than it is. The next moment the swing comes down. The forehead is damp, and the sandwich on the desk smells much too strong. The person sits down, drinks a sip of water and looks at the clock on the wall, because it is the only thing that holds still. If they had the habit, the swing would have been lower, and the nausea would hardly have come.",
-          pt: "Por um instante é como o ponto mais alto de um balanço, leve e meio bobo, e a piada do amigo é melhor do que é. No instante seguinte, o balanço desce. A testa está úmida, e o sanduíche na mesa tem um cheiro forte demais. A pessoa se senta, bebe um gole de água e olha para o relógio na parede, porque é a única coisa que fica parada. Se tivesse o hábito, o balanço teria sido mais baixo, e o enjoo quase não teria vindo."
+          pt: "Por um instante é como o ponto mais alto de um balanço, leve e meio bobo, e a piada do amigo parece melhor do que é. No instante seguinte, o balanço desce. A testa está úmida, e o sanduíche na mesa tem um cheiro forte demais. A pessoa se senta, bebe um gole de água e olha para o relógio na parede, porque é a única coisa que fica parada. Se a pessoa tivesse o hábito, o balanço teria sido mais baixo, e o enjoo quase não teria vindo."
         },
         {
           at: { en: "After half an hour", pt: "Depois de meia hora" },
@@ -91,7 +91,7 @@ trips("nicotine", {
         },
         mood: {
           en: "Nothing pleasant is left, for regular users either once they have gone well past what they are used to. The only wish is to lie still and be left in peace.",
-          pt: "Não sobra nada de agradável, nem para quem usa sempre, quando passa muito do que está acostumado. O único desejo é ficar deitado, quieto, em paz."
+          pt: "Não sobra nada de agradável, nem para quem tem o hábito, quando passa muito do que costuma usar. O único desejo é ficar deitado, quieto, em paz."
         },
         time: {
           en: "Thinking is clear but narrow, and it goes round one question: when will it stop?",
@@ -107,7 +107,7 @@ trips("nicotine", {
         {
           at: { en: "Strongest part, up to half an hour in", pt: "Parte mais forte, até meia hora depois" },
           en: "They make it to the toilet and vomit, kneel there with their forehead against the cool wall and sweat through their shirt. The friend stands at the door and is no longer laughing. “You’re green,” they say, and open the window. Getting up does not work at once, because the knees are like rubber. The smell of lunch from the desk is enough for the next wave. The friend watches whether it gets better or worse. Worse would mean vomiting without end, drooling, twitching muscles, confusion, a seizure or slow breathing, and then they would call an ambulance. That happens mostly when somebody has swallowed nicotine liquid.",
-          pt: "A pessoa consegue chegar ao banheiro e vomita, fica ajoelhada com a testa na parede fria e sua a camisa inteira. O amigo está na porta e já não ri. “Que cara verde”, diz, e abre a janela. Levantar não dá certo de primeira, porque os joelhos são de borracha. O cheiro do almoço na mesa basta para a próxima onda. O amigo observa se melhora ou piora. Piorar seria vomitar sem parar, babar, ter espasmos nos músculos, confusão, uma convulsão ou a respiração lenta, e aí ele chamaria uma ambulância. Isso acontece principalmente quando alguém engole líquido com nicotina."
+          pt: "A pessoa consegue chegar ao banheiro e vomita, fica ajoelhada com a testa na parede fria e encharca a camisa de suor. O amigo está na porta e já não ri. “Que cara verde”, diz, e abre a janela. Levantar não dá certo de primeira, porque os joelhos são de borracha. O cheiro do almoço na mesa basta para a próxima onda. O amigo observa se melhora ou piora. Piorar seria vomitar sem parar, babar, ter espasmos nos músculos, confusão, uma convulsão ou a respiração lenta, e aí ele chamaria uma ambulância. Isso acontece principalmente quando alguém engole líquido com nicotina."
         },
         {
           at: { en: "After one to two hours", pt: "Depois de uma a duas horas" },

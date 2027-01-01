@@ -9,7 +9,7 @@ trips("jurema", {
       parts: {
         nose: {
           en: "The bark is full of tannins, the same kind of substance that makes black tea rough when it has been left to stand too long. The mouth contracts as if after biting into an unripe banana: the tongue feels furry, the gums tight, and water does not rinse it away. The stomach gets the same treatment a little later.",
-          pt: "A casca é cheia de taninos, o mesmo tipo de substância que deixa o chá-preto áspero quando fica tempo demais na xícara. A boca se fecha como depois de morder um caju ou uma banana verde: a língua parece peluda, a gengiva repuxa, e a água não tira a sensação. Pouco depois, o estômago recebe o mesmo tratamento."
+          pt: "A casca é cheia de taninos, o mesmo tipo de substância que deixa o chá-preto áspero quando fica tempo demais na xícara. A boca amarra como depois de morder um caju ou uma banana verde: a língua parece peluda, a gengiva repuxa, e a água não tira a sensação. Pouco depois, o estômago recebe o mesmo tratamento."
         },
         body: {
           en: "Nausea often comes before anything else, as a dull pressure under the ribs. After half an hour to an hour, warmth is added, and a slight heaviness, as if somebody had laid a second blanket over the first. The hands can be cold at the same time and tremble a little. If the person vomits, it is a matter of minutes, and the warmth is still there afterwards.",
@@ -81,7 +81,7 @@ trips("jurema", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The retching goes on for an hour. Between the cramps, the person shivers on the bathroom floor, and the thoughts go round in a circle: why did I do this, what if it gets stronger. It does not get much stronger, but the fear of it is enough. Old guilt turns up and sits down next to them. The friend wraps a towel around their shoulders.",
-          pt: "As ânsias duram uma hora. Entre as cólicas, a pessoa treme no chão do banheiro, e os pensamentos andam em círculo: por que fiz isso, e se ficar mais forte? Não fica muito mais forte, mas o medo disso já basta. Uma culpa antiga aparece e se senta ao lado. O amigo põe uma toalha sobre os ombros dela."
+          pt: "As ânsias duram uma hora. Entre as cólicas, a pessoa treme no chão do banheiro, e os pensamentos andam em círculos: por que fiz isso, e se ficar mais forte? Não fica muito mais forte, mas o medo disso já basta. Uma culpa antiga aparece e se senta ao lado. O amigo põe uma toalha sobre os ombros dela."
         },
         {
           at: { en: "Fading, 3 to 5 hours in", pt: "Passando, de 3 a 5 horas depois" },
@@ -111,11 +111,11 @@ trips("jurema", {
         },
         mood: {
           en: "Something gives way in the chest, and what was held back comes out: sobbing, sometimes laughter, sometimes both. Fear can appear without warning in the middle of something beautiful, as when a cloud moves in front of the sun, and it can leave in the same way. In the rituals of the Northeast of Brazil, people meet spirits and ancestors here. In an apartment, too, it may feel as if somebody had entered the room, and the head turns to the door.",
-          pt: "Algo cede no peito, e o que estava preso sai: soluços, às vezes riso, às vezes os dois. O medo pode aparecer sem aviso no meio de algo bonito, como quando uma nuvem passa na frente do sol, e pode ir embora do mesmo jeito. Nos rituais do Nordeste do Brasil, é aqui que as pessoas encontram espíritos e ancestrais. Também em um apartamento pode parecer que alguém entrou na sala, e a cabeça se vira para a porta."
+          pt: "Algo cede no peito, e o que estava preso sai: soluços, às vezes riso, às vezes os dois. O medo pode aparecer sem aviso no meio de algo bonito, como quando uma nuvem passa na frente do sol, e pode ir embora do mesmo jeito. Nos rituais do Nordeste do Brasil, é aqui que as pessoas encontram espíritos e ancestrais. Em um apartamento também pode parecer que alguém entrou na sala, e a cabeça se vira para a porta."
         },
         time: {
           en: "The self becomes thinner. “I” is still there, but it is one voice among several, and not the loudest. The person can forget for minutes that they are in an apartment, and then remembers it with a start. The high waves come between one and a half and three hours, the last small ones after about five.",
-          pt: "O eu fica mais fino. O “eu” ainda está ali, mas é uma voz entre várias, e não a mais alta. A pessoa pode esquecer por minutos que está em um apartamento, e então se lembra com um susto. As ondas altas vêm entre uma hora e meia e três horas, as últimas pequenas depois de umas cinco."
+          pt: "O eu fica mais tênue. O “eu” ainda está ali, mas é uma voz entre várias, e não a mais alta. A pessoa pode esquecer por minutos que está em um apartamento, e então se lembra com um susto. As ondas altas vêm entre uma hora e meia e três horas, as últimas pequenas depois de umas cinco."
         }
       },
       good: [
@@ -171,7 +171,7 @@ trips("jurema", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The faces behind the eyelids look back, and they are not pleased. With the eyes open they are still there, flat, in the pattern of the rug. Each time the person thinks it is getting better, the next wave lifts them up again. They cry, apologize to somebody who is not there, and ask the friend every few minutes if they have gone mad. The friend switches on more light, sits down on the worst part of the rug, and answers every time as if it were the first.",
-          pt: "Os rostos atrás das pálpebras olham de volta, e não estão contentes. De olhos abertos continuam ali, achatados, no desenho do tapete. Toda vez que a pessoa acha que está melhorando, a próxima onda a levanta de novo. Ela chora, pede desculpas a alguém que não está ali e pergunta ao amigo de poucos em poucos minutos se ficou louca. O amigo acende mais luz, se senta na pior parte do tapete e responde todas as vezes como se fosse a primeira."
+          pt: "Os rostos atrás das pálpebras olham de volta, e não estão contentes. De olhos abertos continuam ali, achatados, no desenho do tapete. Toda vez que a pessoa acha que está melhorando, a próxima onda a levanta de novo. Ela chora, pede desculpas a alguém que não está ali e pergunta ao amigo a cada poucos minutos se ficou louca. O amigo acende mais luz, se senta na pior parte do tapete e responde todas as vezes como se fosse a primeira."
         },
         {
           at: { en: "Fading, 3 to 5 hours in", pt: "Passando, de 3 a 5 horas depois" },
@@ -181,7 +181,7 @@ trips("jurema", {
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
           en: "Tired, sad and easily startled. If it stays like that, it should be told to a doctor or a mental health professional.",
-          pt: "Cansaço, tristeza e sustos por qualquer coisa. Se continuar assim, é caso para contar a um médico ou um profissional de saúde mental."
+          pt: "Cansaço, tristeza e sustos por qualquer coisa. Se continuar assim, é caso de contar a um médico ou a um profissional de saúde mental."
         }
       ]
     },
@@ -189,7 +189,7 @@ trips("jurema", {
       parts: {
         closed: {
           en: "There is no “behind the eyelids” any more. For long stretches the apartment does not exist, and what is there instead is not a picture but surroundings: with a ground, a sky and a temperature, crowded, and lit from within. It keeps transforming. A wall is a body is a river. In the short gaps the lamp appears, small and far away, like the light at the end of a mine.",
-          pt: "Não existe mais “atrás das pálpebras”. Por longos períodos o apartamento deixa de existir, e o que há no lugar não é uma imagem, e sim um ambiente: com chão, céu e temperatura, cheio de gente, e aceso por dentro. Não para de se transformar. Uma parede é um corpo é um rio. Nas pausas curtas aparece o abajur, pequeno e distante, como a luz no fim de uma mina."
+          pt: "Não existe mais “atrás das pálpebras”. Por longos períodos o apartamento deixa de existir, e o que há no lugar não é uma imagem, e sim um ambiente: com chão, céu e temperatura, cheio de gente, e aceso por dentro. Não para de se transformar. Uma parede é um corpo, que é um rio. Nas pausas curtas aparece o abajur, pequeno e distante, como a luz no fim de uma mina."
         },
         sound: {
           en: "The person’s own voice sounds as if it belonged to somebody in the next room. The friend’s words arrive as a melody without content. What helps to find the way is not what is said, but that somebody is speaking at all.",
@@ -197,11 +197,11 @@ trips("jurema", {
         },
         body: {
           en: "The person lies on their side and can neither stand nor ask for anything. The retching comes back again and again, hard and dry in the end, because the bark irritates the stomach on top of everything. The skin is cold and wet, the pulse high, and the limbs twitch or tremble. The person may not notice that they have soiled themselves, or that an arm has gone to sleep under them.",
-          pt: "A pessoa fica deitada de lado e não consegue nem ficar em pé nem pedir nada. As ânsias voltam de novo e de novo, no fim secas e fortes, porque a casca ainda por cima irrita o estômago. A pele está fria e molhada, o pulso alto, e braços e pernas dão trancos ou tremem. A pessoa pode não notar que se sujou, ou que um braço ficou dormente debaixo dela."
+          pt: "A pessoa fica deitada de lado e não consegue nem ficar em pé nem pedir nada. As ânsias voltam uma vez atrás da outra, no fim secas e fortes, porque a casca ainda por cima irrita o estômago. A pele está fria e molhada, o pulso alto, e braços e pernas dão trancos ou tremem. A pessoa pode não notar que se sujou, ou que um braço ficou dormente debaixo dela."
         },
         mood: {
           en: "Holy or unbearable, and there is hardly anything in between. Some feel that they are being received by something very old that knows them. Others feel that the same old thing is swallowing them. Who has which cannot be predicted, and both can happen in one night.",
-          pt: "Sagrado ou insuportável, e quase não há nada no meio. Alguns sentem que são recebidos por algo muito antigo que os conhece. Outros sentem que essa mesma coisa antiga os engole. Não dá para prever quem terá qual das duas, e ambas podem acontecer na mesma noite."
+          pt: "Sagrado ou insuportável, e quase não há nada no meio. Alguns sentem que são recebidos por algo muito antigo que os conhece. Outros sentem que essa mesma coisa antiga os engole. Não dá para prever qual das duas cada pessoa terá, e ambas podem acontecer na mesma noite."
         },
         time: {
           en: "The self dissolves, for minutes or for hours. Nobody is there who could say what is real. Afterwards the night consists of islands: a few scenes of enormous clarity, and between them nothing. The highest waves are over after about four hours, and after six the person is back.",
@@ -217,7 +217,7 @@ trips("jurema", {
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "A night with a sky of moving signs, and on the ground a fire with many people around it, who make room. The person sits down among them and stops being somebody in particular. There is an old woman who looks at them as one looks at a newborn child. All guilt is known, and none of it counts. In the apartment a soaked and shivering body lies on its side, mumbles and weeps, and could not save itself from anything. The friend keeps the mouth clean and the blanket dry, hour after hour.",
-          pt: "Uma noite com um céu de sinais em movimento, e no chão uma fogueira com muita gente em volta, que abre espaço. A pessoa se senta no meio deles e deixa de ser alguém em especial. Há uma velha que olha para ela como se olha para um recém-nascido. Toda culpa é conhecida, e nenhuma conta. No apartamento, um corpo encharcado e trêmulo está deitado de lado, murmura e chora, e não conseguiria se salvar de nada. O amigo mantém a boca limpa e o cobertor seco, hora após hora."
+          pt: "Uma noite com um céu de sinais em movimento, e no chão uma fogueira com muita gente em volta, que abre espaço. A pessoa se senta no meio do grupo e deixa de ser alguém em especial. Há uma velha que olha para ela como se olha para um recém-nascido. Toda culpa é conhecida, e nenhuma importa. No apartamento, um corpo encharcado e trêmulo está deitado de lado, murmura e chora, e não conseguiria se salvar de nada. O amigo mantém a boca limpa e o cobertor seco, hora após hora."
         },
         {
           at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
@@ -239,12 +239,12 @@ trips("jurema", {
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "They are buried, and it is dark and peaceful. They are dug up again, and it is bright and horrible. Roots grow through the chest. Somebody who died long ago holds their hand, and then it is the friend’s hand, and then it is a root again. They want to say that they need help and hear a growl. The friend understands it anyway and turns them onto the other side.",
-          pt: "A pessoa é enterrada, e é escuro e tranquilo. É desenterrada, e é claro e horrível. Raízes crescem pelo peito. Alguém que morreu há muito tempo segura a mão dela, e depois é a mão do amigo, e depois é uma raiz de novo. Ela quer dizer que precisa de ajuda e ouve um rosnado. O amigo entende mesmo assim e a vira para o outro lado."
+          pt: "A pessoa é enterrada, e tudo fica escuro e tranquilo. É desenterrada, e tudo fica claro e horrível. Raízes crescem pelo peito. Alguém que morreu há muito tempo segura a mão dela, e depois é a mão do amigo, e depois é uma raiz de novo. Ela quer dizer que precisa de ajuda e ouve um rosnado. O amigo entende mesmo assim e a vira para o outro lado."
         },
         {
           at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "For an hour the room comes and goes. When it stays, the person checks it with their hand.",
-          pt: "Por uma hora a sala vai e volta. Quando ela fica, a pessoa a confere com a mão."
+          pt: "Por uma hora a sala vai e volta. Quando a sala fica, a pessoa confere com a mão."
         },
         {
           at: { en: "The next days", pt: "Nos dias seguintes" },
@@ -283,7 +283,7 @@ trips("jurema", {
     },
     {
       en: "When an MAOI plant is part of it, antidepressants, tramadol, DXM, MDMA and stimulants can be deadly. Fever, stiff muscles or jerking that does not stop: call an ambulance. A sudden pounding headache, for example after aged or fermented food, is an emergency as well.",
-      pt: "Quando uma planta com IMAO faz parte da bebida, antidepressivos, tramadol, DXM, MDMA e estimulantes podem matar. Febre, músculos rígidos ou trancos que não param: chame uma ambulância. Uma dor de cabeça repentina e latejante, por exemplo depois de alimentos curados ou fermentados, também é uma emergência."
+      pt: "Quando uma planta com IMAO faz parte da bebida, antidepressivos, tramadol, DXM, MDMA e estimulantes podem matar. Febre, músculos rígidos ou espasmos que não param: chame uma ambulância. Uma dor de cabeça repentina e latejante, por exemplo depois de alimentos curados ou fermentados, também é uma emergência."
     },
     {
       en: "In the Northeast of Brazil jurema is a sacred drink, with songs, a place and people who know it. That frame shapes what is met there. The apartment is used here only for comparison.",

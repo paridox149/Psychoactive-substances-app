@@ -32,7 +32,7 @@ trips("heroin", {
         {
           at: { en: "Seconds to 10 minutes in", pt: "De segundos a 10 minutos depois" },
           en: "The warm wave arrives. The shoulders drop as if someone had cut a string. The glass of water is set down very slowly.",
-          pt: "A onda quente chega. Os ombros caem como se alguém tivesse cortado um barbante. O copo de água é largado bem devagar."
+          pt: "A onda quente chega. Os ombros caem como se alguém tivesse cortado um barbante. O copo de água volta para a mesa bem devagar."
         },
         {
           at: { en: "Strongest part, 15 to 60 minutes in", pt: "Parte mais forte, de 15 a 60 minutos depois" },
@@ -77,7 +77,7 @@ trips("heroin", {
         {
           at: { en: "First minutes", pt: "Primeiros minutos" },
           en: "The head goes back, the mouth opens, and the breath comes out long. This is the high point, and it is already on its way down.",
-          pt: "A cabeça vai para trás, a boca se abre, e o ar sai comprido. Este é o ponto mais alto, e ele já está descendo."
+          pt: "A cabeça vai para trás, a boca se abre, e o ar sai em um suspiro longo. Este é o ponto mais alto, e ele já está descendo."
         },
         {
           at: { en: "15 minutes to 2 hours in", pt: "De 15 minutos a 2 horas depois" },

@@ -65,7 +65,7 @@ trips("alcohol", {
         {
           at: { en: "10 to 30 minutes in", pt: "De 10 a 30 minutos depois" },
           en: "Warm face, quick tongue, a laugh that can be heard in the stairwell. The person thinks this is how drunk they are, but the alcohol is still on its way into the blood.",
-          pt: "Rosto quente, língua solta, uma risada que se ouve até na escada do prédio. A pessoa acha que a bebedeira é essa, mas o álcool ainda está entrando no sangue."
+          pt: "Rosto quente, língua solta, uma risada que se ouve até na escada do prédio. A pessoa acha que a bebedeira é só isso, mas o álcool ainda está entrando no sangue."
         },
         {
           at: { en: "30 to 90 minutes in", pt: "De 30 a 90 minutos depois" },
@@ -96,7 +96,7 @@ trips("alcohol", {
         },
         body: {
           en: "First staggering, then the legs fold like those of a puppet, and nobody gets them to stand again. Vomit comes without warning, and the reflex that should keep it out of the windpipe is dulled. The skin turns pale and cold to the touch, the lips and fingertips bluish. The breaths come slowly and unevenly, with pauses long enough to count.",
-          pt: "Primeiro ela cambaleia, depois as pernas se dobram como as de uma marionete, e ninguém consegue colocar a pessoa de pé de novo. O vômito vem sem aviso, e o reflexo que deveria manter a traqueia livre está enfraquecido. A pele fica pálida e fria ao toque, os lábios e as pontas dos dedos, azulados. A respiração vem devagar e irregular, com pausas tão longas que dá para contar."
+          pt: "Primeiro ela cambaleia, depois as pernas se dobram como as de uma marionete, e ninguém consegue colocar a pessoa de pé de novo. O vômito vem sem aviso, e o reflexo que deveria manter a traqueia livre está enfraquecido. A pele fica pálida e fria ao toque, os lábios e as pontas dos dedos, azulados. A respiração vem lenta e irregular, com pausas tão longas que dá para contar."
         },
         mood: {
           en: "There is none any more. Just now there was shouting and crying, and now there is nobody in there who could be cheerful or sad.",
@@ -137,7 +137,7 @@ trips("alcohol", {
     },
     {
       en: "Feeling fit to drive says nothing: reactions and judgement fail long before confidence does. Together with tranquillisers, sleeping pills, GHB or opioids, drinking can stop the breathing of someone who would have survived either one alone.",
-      pt: "Sentir que dá para dirigir não quer dizer nada: reflexos e julgamento falham bem antes da confiança. Junto com calmantes, remédios para dormir, GHB ou opioides, a bebida pode parar a respiração de quem teria sobrevivido a cada um sozinho."
+      pt: "Sentir que dá para dirigir não quer dizer nada: reflexos e julgamento falham bem antes da confiança. Junto com calmantes, remédios para dormir, GHB ou opioides, a bebida pode parar a respiração de quem teria sobrevivido a cada um deles em separado."
     },
     {
       en: "Someone who drinks heavily every day should not stop from one day to the next without medical care. Shaking, sweating, seizures or confusion can begin 6 to 72 hours later and can kill. For a seizure or confusion, call an ambulance.",

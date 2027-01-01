@@ -21,7 +21,7 @@ trips("lean", {
         },
         mood: {
           en: "Dull rather than happy. Nothing annoys, nothing delights. The words come out a size too wide.",
-          pt: "Mais apagado do que feliz. Nada irrita, nada encanta. As palavras saem um número maior."
+          pt: "Mais apagado do que feliz. Nada irrita, nada encanta. As palavras saem como roupa um número maior."
         },
         time: {
           en: "Everything arrives with a small delay, as in a phone call to another continent. The evening is slow, and so is the next morning.",
@@ -62,7 +62,7 @@ trips("lean", {
         },
         mood: {
           en: "Far away and unbothered. People speak to the person as if through a closed window. It is calm, but there is not much of anyone inside the calm.",
-          pt: "Longe e indiferente. Falam com a pessoa como através de uma janela fechada. Há calma, mas dentro da calma não há muita gente."
+          pt: "Distante e indiferente. Falam com a pessoa como através de uma janela fechada. Há calma, mas dentro da calma não há muita gente."
         },
         time: {
           en: "Half a sentence, a nap, the other half. Later whole pieces of the evening are missing.",
@@ -78,12 +78,12 @@ trips("lean", {
         {
           at: { en: "Strongest part, 2 to 3 hours in", pt: "Parte mais forte, de 2 a 3 horas depois" },
           en: "The person leans against the side of the armchair, then beyond it. The cup hangs crooked in the hand, and the friend takes it away. They laugh once about how slowly the person says the word “lamp”, then stop laughing and watch the chest. It moves, slowly. The name, said loudly, brings a hum and a raised eyebrow. Walking to the toilet takes two people.",
-          pt: "A pessoa se encosta na lateral da poltrona, depois passa dela. O copo pende torto na mão, e o amigo o tira. Ele ri uma vez da lentidão com que a pessoa diz a palavra “luz”, depois para de rir e olha para o peito. Ele se mexe, devagar. O nome, dito bem alto, traz um resmungo e uma sobrancelha levantada. Ir ao banheiro exige duas pessoas."
+          pt: "A pessoa se encosta na lateral da poltrona, depois passa dela. O copo pende torto na mão, e o amigo o tira. Ele ri uma vez da lentidão com que a pessoa diz a palavra “luz”, depois para de rir e olha para o peito dela, que se mexe, devagar. O nome, dito bem alto, traz um resmungo e uma sobrancelha levantada. Ir ao banheiro exige duas pessoas."
         },
         {
           at: { en: "The long tail", pt: "A longa cauda" },
           en: "After midnight the opioid leaves, and the sleepiness stays into the next day. The friend stays in the same room and checks the breathing again and again. Blue lips or no hum any more: they would call an ambulance and not wait for morning.",
-          pt: "Depois da meia-noite o opioide vai embora, e a sonolência entra pelo dia seguinte. O amigo fica no mesmo cômodo e confere a respiração de novo e de novo. Lábios azulados ou nenhum resmungo: ele chamaria uma ambulância, sem esperar a manhã."
+          pt: "Depois da meia-noite o opioide vai embora, e a sonolência entra pelo dia seguinte. O amigo fica no mesmo cômodo e confere a respiração o tempo todo. Lábios azulados ou nenhum resmungo: ele chamaria uma ambulância, sem esperar a manhã."
         }
       ]
     },
@@ -95,7 +95,7 @@ trips("lean", {
         },
         sound: {
           en: "Snoring with a rattle in it. The television goes on talking, and nobody in the armchair hears either of them.",
-          pt: "Um ronco com um chiado dentro. A televisão continua falando, e quem está na poltrona não ouve nem uma coisa nem outra."
+          pt: "Um ronco com um gorgolejo no meio. A televisão continua falando, e quem está na poltrona não ouve nem uma coisa nem outra."
         },
         body: {
           en: "Two brakes are on at the same time. The codeine slows the breathing, and the promethazine keeps the person too deeply asleep to notice and turn over. The body hangs sideways over the arm of the chair like a coat. The skin is cool, the lips are turning grey or blue, and there may be vomit that the throat does not clear. The pulse can become very slow or stumble, and a seizure can follow.",
@@ -107,7 +107,7 @@ trips("lean", {
         },
         time: {
           en: "It ends without an edge. Two, three hours can pass like this, and in the other room people say: “Let them sleep.”",
-          pt: "Acaba sem borda. Duas, três horas podem passar assim, e no outro cômodo alguém diz: “Deixa dormir.”"
+          pt: "Acaba sem um limite claro. Duas, três horas podem passar assim, e no outro cômodo alguém diz: “Deixa dormir.”"
         }
       },
       story: [
@@ -124,7 +124,7 @@ trips("lean", {
         {
           at: { en: "What the friend does", pt: "O que o amigo faz" },
           en: "They call an ambulance. They give naloxone and see the breathing get deeper, but the eyes stay shut: it lifts only one of the two brakes, and not the promethazine. So they do not conclude that it has failed, and they do not stop watching. While the breathing is regular, the person lies on the side, mouth down. If it stops again, more naloxone and rescue breaths.",
-          pt: "Ele chama uma ambulância. Aplica naloxona e vê a respiração ficar mais funda, mas os olhos continuam fechados: ela solta só um dos dois freios, e não a prometazina. Por isso ele não conclui que falhou, e não para de vigiar. Enquanto a respiração está regular, a pessoa fica de lado, com a boca para baixo. Se ela parar de novo, mais naloxona e ventilações de resgate."
+          pt: "Ele chama uma ambulância. Aplica naloxona e vê a respiração ficar mais funda, mas os olhos continuam fechados: a naloxona solta só um dos dois freios, e não o da prometazina. Por isso ele não conclui que falhou, e não para de vigiar. Enquanto a respiração está regular, a pessoa fica de lado, com a boca para baixo. Se a respiração parar de novo, mais naloxona e ventilações de resgate."
         },
         {
           at: { en: "Next day", pt: "Dia seguinte" },
@@ -137,7 +137,7 @@ trips("lean", {
   notes: [
     {
       en: "Snoring, slow breaths, blue or grey lips, fainting, a seizure, or someone who cannot be woken: call an ambulance, give naloxone, lay the person on the side as long as they breathe normally. Naloxone does not work on the promethazine, so they may stay asleep although it has helped.",
-      pt: "Ronco, respiração lenta, lábios azulados ou cinza, desmaio, convulsão, ou alguém que não acorda: chame uma ambulância, aplique naloxona e deite a pessoa de lado enquanto ela respirar normalmente. A naloxona não age sobre a prometazina, por isso a pessoa pode continuar dormindo mesmo que tenha ajudado."
+      pt: "Ronco, respiração lenta, lábios azulados ou cinza, desmaio, convulsão, ou alguém que não acorda: chame uma ambulância, aplique naloxona e deite a pessoa de lado enquanto ela respirar normalmente. A naloxona não age sobre a prometazina, por isso a pessoa pode continuar dormindo mesmo que o remédio tenha ajudado."
     },
     {
       en: "Nobody knows what is in a cup somebody else has mixed. Three cups analysed in a laboratory held different medicines, one of them traces of cocaine. In 2026 the health authority in Montreal warned of fake cough syrup with a nitazene, an extremely strong opioid, and a benzodiazepine.",

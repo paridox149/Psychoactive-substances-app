@@ -37,7 +37,7 @@ trips("oxycodone", {
         {
           at: { en: "Strongest part, 1 to 2 hours in", pt: "Parte mais forte, de 1 a 2 horas depois" },
           en: "The friend laughs about an old story, and the person tells the second half of it, longer and warmer than usual. They eat a little. They offer to phone an aunt they have been avoiding. Later the pauses grow, and the blanket is pulled up to the chin. If the tablet was a slow-release one and had been broken or chewed, this evening would be a different one: twelve hours of medicine at once. Then the friend would call an ambulance as soon as the person could hardly be kept awake.",
-          pt: "O amigo ri de uma história antiga, e a pessoa conta a segunda metade, mais comprida e mais calorosa do que de costume. Ela come um pouco. Oferece-se para ligar para uma tia que vinha evitando. Mais tarde as pausas crescem, e o cobertor sobe até o queixo. Se o comprimido fosse de liberação lenta e tivesse sido quebrado ou mastigado, a noite seria outra: doze horas de remédio de uma vez só. Nesse caso, o amigo chamaria uma ambulância assim que fosse difícil manter a pessoa acordada."
+          pt: "O amigo ri de uma história antiga, e a pessoa conta a segunda metade, mais comprida e mais calorosa do que de costume. Ela come um pouco e se oferece para ligar para uma tia que vinha evitando. Mais tarde as pausas crescem, e o cobertor sobe até o queixo. Se o comprimido fosse de liberação lenta e tivesse sido quebrado ou mastigado, a noite seria outra: doze horas de remédio de uma vez só. Nesse caso, o amigo chamaria uma ambulância assim que fosse difícil manter a pessoa acordada."
         },
         {
           at: { en: "3 to 6 hours in", pt: "De 3 a 6 horas depois" },
@@ -54,7 +54,7 @@ trips("oxycodone", {
         },
         body: {
           en: "The warmth is everywhere now, thick and even, as if the blanket were on the inside. The legs belong to the chair. Face, neck and chest itch, and the fingers wander over them while the person talks. Standing up brings dizziness and a wave of sickness, sometimes straight to the sink. The breaths are smaller.",
-          pt: "O calor agora está em toda parte, espesso e uniforme, como se o cobertor estivesse por dentro. As pernas pertencem à poltrona. Rosto, pescoço e peito coçam, e os dedos passeiam por eles enquanto a pessoa fala. Ficar em pé traz tontura e uma onda de enjoo, às vezes direto para a pia. As respirações ficam menores."
+          pt: "O calor agora está em toda parte, espesso e uniforme, como se o cobertor estivesse por dentro. As pernas pertencem à poltrona. Rosto, pescoço e peito coçam, e os dedos passeiam por eles enquanto a pessoa fala. Ficar em pé traz tontura e uma onda de enjoo, às vezes direto para a pia. A respiração fica mais curta."
         },
         mood: {
           en: "Problems have become small and far away, seen through the wrong end of a telescope. The person likes everyone, themselves included, and says so. This feeling is what people go back for. It wears off with use faster than the effect on the breathing does, and so the distance to an accident gets shorter without anyone feeling it.",
@@ -62,24 +62,24 @@ trips("oxycodone", {
         },
         time: {
           en: "The thread is lost and found again. Sentences stop, the head dips, the sentence continues somewhere else. An episode of the series ends, although it has only just begun.",
-          pt: "O fio se perde e é achado de novo. As frases param, a cabeça baixa, e a frase continua em outro ponto. Um episódio da série termina, embora tenha acabado de começar."
+          pt: "A pessoa perde o fio e o encontra de novo. As frases param, a cabeça baixa, e a frase continua em outro ponto. Um episódio da série termina, embora tenha acabado de começar."
         }
       },
       story: [
         {
           at: { en: "First half hour", pt: "Primeira meia hora" },
           en: "It climbs quickly, from the neck to the scalp, and the person lets out a long breath through the nose.",
-          pt: "Sobe rápido, da nuca ao couro cabeludo, e a pessoa solta o ar comprido pelo nariz."
+          pt: "Sobe rápido, da nuca ao couro cabeludo, e a pessoa solta o ar bem devagar pelo nariz."
         },
         {
           at: { en: "Strongest part, 1 to 2 hours in", pt: "Parte mais forte, de 1 a 2 horas depois" },
           en: "“I’ve sorted it all out,” says the person about a quarrel that is not sorted out at all. The friend laughs, half in earnest. The hand with the fork stops in the air. The eyes are closed. The friend says: “You’re asleep.” “I’m not,” comes the answer at once, and the fork sinks back to the plate with the food still on it. The water is drunk in one go, because the tongue is dry. The friend takes the car keys from the table.",
-          pt: "“Já resolvi tudo”, diz a pessoa sobre uma briga que não está nada resolvida. O amigo ri, meio a sério. A mão com o garfo para no ar. Os olhos estão fechados. O amigo diz: “Você dormiu.” “Dormi nada”, vem a resposta na hora, e o garfo volta ao prato com a comida ainda nele. A água é bebida de uma vez, porque a língua está seca. O amigo tira as chaves do carro da mesa."
+          pt: "“Já resolvi tudo”, diz a pessoa sobre uma briga que não está nada resolvida. O amigo ri, meio a sério. A mão com o garfo para no ar. Os olhos estão fechados. O amigo diz: “Você dormiu.” “Dormi nada”, vem a resposta na hora, e o garfo volta ao prato com a comida ainda nele. A pessoa bebe a água de uma vez, porque a língua está seca. O amigo tira as chaves do carro da mesa."
         },
         {
           at: { en: "3 to 6 hours in", pt: "De 3 a 6 horas depois" },
           en: "It slopes down into plain tiredness. The friend does not go home but stays in the same room and listens to the breathing. Snoring that is new, or a shake of the shoulder that is not answered, would mean calling an ambulance, not letting the person sleep.",
-          pt: "Desce aos poucos até virar um cansaço comum. O amigo não vai para casa, fica no mesmo cômodo e escuta a respiração. Um ronco que não existia antes, ou um sacudir de ombros sem resposta, seria motivo para chamar uma ambulância, não para deixar a pessoa dormir."
+          pt: "Desce aos poucos até virar um cansaço comum. O amigo não vai para casa, fica no mesmo cômodo e escuta a respiração. Um ronco que não existia antes, ou uma sacudida no ombro sem resposta, seria motivo para chamar uma ambulância, não para deixar a pessoa dormir."
         },
         {
           at: { en: "After weeks of this", pt: "Depois de semanas assim" },
@@ -142,11 +142,11 @@ trips("oxycodone", {
     },
     {
       en: "Together with alcohol, sleeping pills or benzodiazepines, and after any break, much less is enough to stop the breathing.",
-      pt: "Junto com álcool, remédios para dormir ou benzodiazepínicos, e depois de qualquer pausa, muito menos já basta para parar a respiração."
+      pt: "Junto com álcool, remédios para dormir ou benzodiazepínicos, e depois de qualquer pausa, uma quantidade bem menor já basta para parar a respiração."
     },
     {
       en: "Tablets that do not come from a pharmacy can be fakes, pressed to look the same and containing fentanyl, sometimes with sedatives for animals. Naloxone does not reverse these, but it is given all the same. Nobody can see or taste the difference.",
-      pt: "Comprimidos que não vêm da farmácia podem ser falsos, prensados para parecer iguais e com fentanil dentro, às vezes com sedativos de uso animal. A naloxona não reverte esses, mas é aplicada do mesmo jeito. Ninguém vê nem sente a diferença pelo gosto."
+      pt: "Comprimidos que não vêm da farmácia podem ser falsos, prensados para parecer iguais e com fentanil dentro, às vezes com sedativos de uso animal. A naloxona não reverte esses sedativos, mas é aplicada mesmo assim. Ninguém vê nem sente a diferença pelo gosto."
     }
   ],
   sources: [

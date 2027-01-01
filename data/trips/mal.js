@@ -9,7 +9,7 @@ trips("mal", {
       parts: {
         move: {
           en: "Very little. Looked at for a while, the rug seems to shift its weight from one side to the other, and then it lies still. It is the person who moves, not the room.",
-          pt: "Muito pouco. Olhado por um tempo, o tapete parece passar o peso de um lado para o outro, e depois fica parado. Quem se mexe é a pessoa, não a sala."
+          pt: "Muito pouco. Quando se olha por um tempo, o tapete parece passar o peso de um lado para o outro, e depois fica parado. Quem se mexe é a pessoa, não a sala."
         },
         colour: {
           en: "Brighter and harder. The red of the rug looks freshly printed, and the edge of the table stands out as if it had been traced with a fine pen.",
@@ -37,7 +37,7 @@ trips("mal", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "After the rough start it becomes cheerful. The person walks up and down with the glass in hand and talks. The colours of the rug are so crisp that it looks new. A woollen cushion is stroked for a long time because it feels good. The friend laughs, and the person laughs too, a little louder than necessary. Under it all there is an engine that does not stop.",
-          pt: "Depois do começo difícil, fica alegre. A pessoa anda de um lado para o outro com o copo na mão e fala. As cores do tapete são tão nítidas que ele parece novo. Uma almofada de lã é acariciada por muito tempo, porque é gostosa. O amigo ri, e a pessoa ri também, um pouco mais alto do que o necessário. Por baixo de tudo há um motor que não para."
+          pt: "Depois do começo difícil, fica alegre. A pessoa anda de um lado para o outro com o copo na mão e fala. As cores do tapete são tão nítidas que ele parece novo. A pessoa acaricia uma almofada de lã por muito tempo, porque é gostoso. O amigo ri, e a pessoa ri também, um pouco mais alto do que o necessário. Por baixo de tudo há um motor que não para."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -84,7 +84,7 @@ trips("mal", {
       parts: {
         move: {
           en: "Surfaces flow. The lines of the rug run into each other like warm wax, stretch and pull back. What is special is the depth: one part of the pattern comes forward while the one next to it sinks away, and then they change places, again and again, as in a picture that looks like stairs going up and then like stairs going down. It can happen even on an empty wall.",
-          pt: "As superfícies fluem. As linhas do tapete escorrem umas para dentro das outras como cera morna, se esticam e voltam. O que há de especial é a profundidade: uma parte da estampa vem para a frente enquanto a do lado afunda, e depois trocam de lugar, de novo e de novo, como em um desenho que parece uma escada subindo e depois uma escada descendo. Pode acontecer até em uma parede vazia."
+          pt: "As superfícies fluem. As linhas do tapete escorrem umas para dentro das outras como cera morna, se esticam e voltam. O que há de especial é a profundidade: uma parte da estampa vem para a frente enquanto a do lado afunda, e depois trocam de lugar, uma vez atrás da outra, como em um desenho que parece uma escada subindo e depois uma escada descendo. Pode acontecer até em uma parede vazia."
         },
         colour: {
           en: "Neon. The comparison comes from the first people who described the drug. The red of the rug looks like a lit tube at night, and next to it are a green and a pink that are nowhere in the rug. Everything has an electric brightness, more like a sign in a shop window than like a sunset.",
@@ -100,11 +100,11 @@ trips("mal", {
         },
         body: {
           en: "Driven. Nearly every muscle is tight, mostly in the legs, the jaw and the back, and cramps are possible. The person can hardly lie still and feels better walking, then worse again. Nausea is strong during the rise, and vomiting is common. The heart beats fast for many hours. Some have to go to the toilet all the time. Others feel the urge, stand there, and nothing comes. If that lasts for hours and the lower belly hurts, a doctor is needed.",
-          pt: "Acelerado. Quase todos os músculos estão tensos, principalmente nas pernas, na mandíbula e nas costas, e cãibras são possíveis. A pessoa mal consegue ficar deitada quieta e se sente melhor andando, depois pior de novo. O enjoo é forte durante a subida, e é comum vomitar. O coração bate rápido por muitas horas. Alguns precisam ir ao banheiro o tempo todo. Outros sentem vontade, ficam ali, e não sai nada. Se isso durar horas e a parte de baixo da barriga doer, é preciso um médico."
+          pt: "Acelerado. Quase todos os músculos estão tensos, principalmente nas pernas, na mandíbula e nas costas, e cãibras são possíveis. A pessoa mal consegue ficar deitada quieta e se sente melhor andando, depois pior de novo. O enjoo é forte durante a subida, e é comum vomitar. O coração bate rápido por muitas horas. Alguns precisam ir ao banheiro o tempo todo. Outros sentem vontade, ficam ali, e não sai nada. Se isso durar horas e a parte de baixo da barriga doer, é preciso procurar um médico."
         },
         time: {
           en: "The head is fairly clear behind all this, similar to mescaline, but it does not get any rest. Thoughts start in rows. Towards the later hours old memories can come up with surprising ease, a schoolyard or the smell of a stairwell. Time is measured by the body: the day seems endless because it cannot sit down.",
-          pt: "A cabeça fica razoavelmente clara por trás de tudo isso, parecido com a mescalina, mas não tem descanso. Os pensamentos começam em fila. Nas horas finais, lembranças antigas podem surgir com uma facilidade surpreendente, um pátio de escola ou o cheiro de uma escada. O tempo é medido pelo corpo: o dia parece sem fim porque ele não consegue se sentar."
+          pt: "A cabeça fica razoavelmente clara por trás de tudo isso, como acontece com a mescalina, mas não tem descanso. Os pensamentos começam em fila. Nas horas finais, lembranças antigas podem surgir com uma facilidade surpreendente, um pátio de escola ou o cheiro de uma escada. O tempo é medido pelo corpo: o dia parece sem fim porque ele não consegue se sentar."
         }
       },
       good: [
@@ -116,7 +116,7 @@ trips("mal", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "What a show. The rug is a fairground at night: neon stars slide over it, sink into the depth and come back in another colour. The person stands over it, rocks from one foot to the other and laughs. The friend laughs as well, and the sound makes the whole wall jump forward a little. Walking helps, lying down does not. With closed eyes it goes on, even brighter. The glass of water is cold in a hot hand and is emptied in one go. The calves cramp for a moment, and the heart is fast the whole time.",
-          pt: "Que espetáculo. O tapete é um parque de diversões à noite: estrelas de neon deslizam por ele, afundam e voltam em outra cor. A pessoa está de pé, balança de um pé para o outro e ri. O amigo ri também, e o som faz a parede inteira pular um pouco para a frente. Andar ajuda, deitar não. De olhos fechados continua, ainda mais forte. O copo de água está frio na mão quente e é esvaziado de uma vez. As panturrilhas têm uma cãibra por um momento, e o coração bate rápido o tempo todo."
+          pt: "Que espetáculo. O tapete é um parque de diversões à noite: estrelas de neon deslizam por ele, afundam e voltam em outra cor. A pessoa está de pé, balança de um pé para o outro e ri. O amigo ri também, e o som faz a parede inteira pular um pouco para a frente. Andar ajuda, deitar não. De olhos fechados continua, ainda mais forte. O copo de água está frio na mão quente, e a pessoa bebe tudo de uma vez. Dá cãibra nas panturrilhas por um momento, e o coração bate rápido o tempo todo."
         },
         {
           at: { en: "Coming down, 6 to 10 hours in", pt: "Descida, de 6 a 10 horas depois" },
@@ -138,7 +138,7 @@ trips("mal", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "The pictures are magnificent, and the body ruins them. Just when a figure has opened in the rug, the thigh cramps. It is like watching the best film of the year on a seat full of nails. Every quarter of an hour the mood turns: excited, annoyed, excited, close to tears. The friend walks a few rounds through the apartment with them, and that is the best part.",
-          pt: "As imagens são magníficas, e o corpo estraga tudo. Bem quando uma figura se abriu no tapete, a coxa tem cãibra. É como ver o melhor filme do ano em uma cadeira cheia de pregos. A cada quinze minutos o humor vira: animado, irritado, animado, quase chorando. O amigo dá algumas voltas pelo apartamento com ela, e essa é a melhor parte."
+          pt: "As imagens são magníficas, e o corpo estraga tudo. Bem quando uma figura se abre no tapete, dá cãibra na coxa. É como ver o melhor filme do ano em uma cadeira cheia de pregos. A cada quinze minutos o humor vira: animado, irritado, animado, quase chorando. O amigo dá algumas voltas pelo apartamento com ela, e essa é a melhor parte."
         },
         {
           at: { en: "Coming down, 6 to 10 hours in", pt: "Descida, de 6 a 10 horas depois" },
@@ -198,7 +198,7 @@ trips("mal", {
         },
         time: {
           en: "“I am losing immediate contact,” wrote one of the first testers. The person may not know where they are, may not hear the friend, or may hear them and be unable to answer. Racing fear is common. Time exists only as “still not over”.",
-          pt: "“Estou perdendo o contato imediato”, escreveu um dos primeiros que testaram. A pessoa pode não saber onde está, pode não ouvir o amigo, ou ouvir e não conseguir responder. É comum um medo que dispara. O tempo só existe como “ainda não acabou”."
+          pt: "“Estou perdendo o contato imediato”, escreveu um dos primeiros a testar. A pessoa pode não saber onde está, pode não ouvir o amigo, ou ouvir e não conseguir responder. É comum um medo que dispara. O tempo só existe como “ainda não acabou”."
         }
       },
       good: [
@@ -210,7 +210,7 @@ trips("mal", {
         {
           at: { en: "Strongest part, 2 to 7 hours in", pt: "Parte mais forte, de 2 a 7 horas depois" },
           en: "For a while it is overwhelming in a good sense: cathedrals of neon fold themselves together and open again, deep as a mine, and the person shouts with joy, or believes they do. The friend’s laugh arrives in pieces. There is no way to tell them about it, because the words are gone. Underneath, the body fights. It rolls from one side to the other, the calves cramp, the shirt is soaked. The glass is knocked over. The person could not find the bathroom alone, and the friend stays within reach for all these hours.",
-          pt: "Por um tempo é avassalador no bom sentido: catedrais de neon se dobram e se abrem de novo, fundas como uma mina, e a pessoa grita de alegria, ou acha que grita. A risada do amigo chega em pedaços. Não há como contar nada a ele, porque as palavras sumiram. Por baixo, o corpo luta. Rola de um lado para o outro, as panturrilhas têm cãibra, a camisa está encharcada. O copo é derrubado. A pessoa não acharia o banheiro sozinha, e o amigo fica ao alcance da mão durante todas essas horas."
+          pt: "Por um tempo é avassalador no bom sentido: catedrais de neon se dobram e se abrem de novo, fundas como uma mina, e a pessoa grita de alegria, ou acha que grita. A risada do amigo chega em pedaços. Não há como contar nada a ele, porque as palavras sumiram. Por baixo, o corpo luta. Rola de um lado para o outro, dá cãibra nas panturrilhas, a camisa está encharcada. O copo é derrubado. A pessoa não acharia o banheiro sozinha, e o amigo fica ao alcance da mão durante todas essas horas."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },
@@ -220,19 +220,19 @@ trips("mal", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "A night and a day without real sleep. Some of the first testers said they would not do it again, and nobody is able to look after themselves at this strength.",
-          pt: "Uma noite e um dia sem sono de verdade. Alguns dos primeiros que testaram disseram que não repetiriam, e com essa força ninguém consegue cuidar de si."
+          pt: "Uma noite e um dia sem sono de verdade. Alguns dos primeiros a testar disseram que não repetiriam, e com essa força ninguém consegue cuidar de si."
         }
       ],
       mixed: [
         {
           at: { en: "First two hours", pt: "Primeiras duas horas" },
           en: "The person still wants to say that it is too much, and the sentence does not get finished.",
-          pt: "A pessoa ainda quer dizer que é demais, e a frase não chega ao fim."
+          pt: "A pessoa ainda quer dizer que é forte demais, e a frase não chega ao fim."
         },
         {
           at: { en: "Strongest part, 2 to 7 hours in", pt: "Parte mais forte, de 2 a 7 horas depois" },
           en: "Splendour and torture take turns without a break. A neon city grows up out of the rug, so real that they want to walk into it. Then the back cramps, and the city is a mouth. They crawl across the floor because crawling is better than lying. For a stretch they are four years old, in a garden, and it is completely quiet. Then it is loud again. The friend speaks their name, and sometimes there is an answer.",
-          pt: "Esplendor e tortura se alternam sem pausa. Uma cidade de neon cresce do tapete, tão real que a pessoa quer entrar nela. Então as costas têm cãibra, e a cidade é uma boca. Ela engatinha pelo chão porque engatinhar é melhor do que ficar deitada. Por um trecho tem quatro anos de idade, em um jardim, e tudo está em silêncio. Depois fica barulhento de novo. O amigo diz o nome dela, e às vezes vem uma resposta."
+          pt: "Esplendor e tortura se alternam sem pausa. Uma cidade de neon cresce do tapete, tão real que a pessoa quer entrar nela. Então dá cãibra nas costas, e a cidade é uma boca. Ela engatinha pelo chão porque engatinhar é melhor do que ficar deitada. Por um tempo, tem quatro anos de idade, em um jardim, e tudo está em silêncio. Depois fica barulhento de novo. O amigo diz o nome dela, e às vezes vem uma resposta."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },
@@ -249,12 +249,12 @@ trips("mal", {
         {
           at: { en: "First two hours", pt: "Primeiras duas horas" },
           en: "It overtakes the person. They are still looking for the bucket when the room is gone.",
-          pt: "Aquilo ultrapassa a pessoa. Ela ainda está procurando o balde quando a sala some."
+          pt: "Aquilo atropela a pessoa. Ela ainda está procurando o balde quando a sala some."
         },
         {
           at: { en: "Strongest part, 2 to 7 hours in", pt: "Parte mais forte, de 2 a 7 horas depois" },
           en: "Nothing is there but flashing colour and a heart that hammers. The person does not know that they took something or that there is a friend. What they know is that they must get out. They run into the wall, fall, get up, grab the curtain. The friend pushes the table and the glass aside and blocks the door, talks calmly and gets no reaction. The arms and legs are stiff and jerk. Then the person sinks down, stares past the friend and does not answer to their name or to a hand on the shoulder. Somebody who stops responding needs an ambulance. The friend calls it at once, lays them on their side and stays there.",
-          pt: "Não há nada além de cores piscando e de um coração que martela. A pessoa não sabe que tomou alguma coisa nem que há um amigo ali. O que sabe é que precisa sair. Bate na parede, cai, se levanta, agarra a cortina. O amigo afasta a mesa e o copo e bloqueia a porta, fala com calma e não tem reação. Os braços e as pernas estão duros e dão trancos. Então a pessoa desaba, olha através do amigo e não responde nem ao nome nem a uma mão no ombro. Quem para de responder precisa de uma ambulância. O amigo chama na hora, deita a pessoa de lado e fica ali."
+          pt: "Não há nada além de cores piscando e de um coração que martela. A pessoa não sabe que tomou alguma coisa nem que há um amigo ali. O que sabe é que precisa sair. Bate na parede, cai, se levanta, agarra a cortina. O amigo afasta a mesa e o copo e bloqueia a porta, fala com calma, mas a pessoa não reage. Os braços e as pernas estão duros e dão trancos. Então a pessoa desaba, olha através do amigo e não responde nem ao nome nem a uma mão no ombro. Quem para de responder precisa de uma ambulância. O amigo chama na hora, deita a pessoa de lado e fica ali."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },

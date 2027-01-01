@@ -35,7 +35,7 @@ trips("lanmaoa", {
             pt: "Na primeira noite, em geral até 6 horas depois da refeição"
           },
           en: "There is no good version of this, because there is no amount that has an effect and is not a poisoning. It begins with a stomach ache. The person vomits, washes their face and says that the dinner must have been off. The friend laughs and fetches water.",
-          pt: "Disto não existe versão boa, porque não há quantidade que faça efeito e não seja uma intoxicação. Começa com dor de barriga. A pessoa vomita, lava o rosto e diz que o jantar devia estar estragado. O amigo ri e busca água."
+          pt: "Não existe versão boa disto, porque não há quantidade que faça efeito e não seja uma intoxicação. Começa com dor de barriga. A pessoa vomita, lava o rosto e diz que o jantar devia estar estragado. O amigo ri e busca água."
         },
         {
           at: { en: "The next evening, about 24 hours after the meal", pt: "Na noite seguinte, umas 24 horas depois da refeição" },
@@ -50,7 +50,7 @@ trips("lanmaoa", {
         {
           at: { en: "The days after, usually one to five", pt: "Nos dias seguintes, em geral de um a cinco" },
           en: "In the corridor of the clinic there are fewer and fewer of them, and at some point the last one goes round a corner. What remains is a weak body and a story that hardly anybody believes, except in Yunnan, in the south of China, where a single hospital treats hundreds of people for it every year.",
-          pt: "No corredor da clínica há cada vez menos delas, e em algum momento a última dobra uma esquina. O que fica é um corpo fraco e uma história em que quase ninguém acredita, a não ser em Yunnan, no sul da China, onde um único hospital atende centenas de pessoas por isso todos os anos."
+          pt: "No corredor da clínica há cada vez menos delas, e em algum momento a última some na curva do corredor. O que fica é um corpo fraco e uma história em que quase ninguém acredita, a não ser em Yunnan, no sul da China, onde um único hospital atende centenas de pessoas por isso todos os anos."
         }
       ]
     },
@@ -84,7 +84,7 @@ trips("lanmaoa", {
             pt: "Na primeira noite, em geral até 6 horas depois da refeição"
           },
           en: "There is no good version of this. The person spends half the night on their knees in front of the toilet. Both think of bad food, and nobody thinks of the mushrooms.",
-          pt: "Disto não existe versão boa. A pessoa passa metade da madrugada de joelhos diante do vaso sanitário. Os dois pensam em comida estragada, e ninguém pensa nos cogumelos."
+          pt: "Não existe versão boa disto. A pessoa passa metade da madrugada de joelhos diante do vaso sanitário. Os dois pensam em comida estragada, e ninguém pensa nos cogumelos."
         },
         {
           at: { en: "The next evening, about 24 hours after the meal", pt: "Na noite seguinte, umas 24 horas depois da refeição" },
@@ -129,12 +129,12 @@ trips("lanmaoa", {
             pt: "Na primeira noite, em geral até 6 horas depois da refeição"
           },
           en: "There is no good version of this. This is a severe poisoning and not a deeper trip. The vomiting does not stop. Towards morning the person is pacing up and down between two fits, wet with sweat, and talks without a pause.",
-          pt: "Disto não existe versão boa. Isto é uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre um acesso e outro, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
+          pt: "Não existe versão boa disto. É uma intoxicação grave, e não uma viagem mais profunda. O vômito não para. Perto do amanhecer, entre um acesso e outro, a pessoa já anda de um lado para o outro, molhada de suor, e fala sem pausa."
         },
         {
           at: { en: "The next morning, about 12 hours after the meal", pt: "Na manhã seguinte, umas 12 horas depois da refeição" },
           en: "They are everywhere, and the person fights. They sweep the glass from the table, stamp on the rug, tear the shirt open because they are underneath it. They want to go out on the balcony, because more are coming in from there. The friend blocks the way and calls an ambulance. Nobody can look after such a person at home.",
-          pt: "Elas estão por toda parte, e a pessoa luta. Varre o copo da mesa, pisoteia o tapete, rasga a camisa porque há algumas por baixo. Quer ir para a sacada, porque de lá vêm mais. O amigo bloqueia o caminho e chama uma ambulância. Ninguém consegue cuidar de uma pessoa assim em casa."
+          pt: "Elas estão por toda parte, e a pessoa luta. Derruba o copo da mesa com o braço, pisoteia o tapete, rasga a camisa porque há algumas por baixo. Quer ir para a sacada, porque de lá vêm mais. O amigo bloqueia o caminho e chama uma ambulância. Ninguém consegue cuidar de uma pessoa assim em casa."
         },
         {
           at: { en: "In the hospital, the second night", pt: "No hospital, na segunda noite" },

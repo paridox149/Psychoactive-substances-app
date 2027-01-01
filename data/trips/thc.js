@@ -32,7 +32,7 @@ trips("thc", {
         {
           at: { en: "First hour and a half", pt: "Primeira hora e meia" },
           en: "For a long time nothing happens, and the person says so. With something eaten it can take well over an hour. Then they notice that they have been smiling for a while.",
-          pt: "Por muito tempo não acontece nada, e a pessoa diz isso. Com algo comido, pode levar bem mais de uma hora. Então ela percebe que já está sorrindo faz algum tempo."
+          pt: "Por muito tempo não acontece nada, e a pessoa diz isso. Quando a maconha é comida, pode levar bem mais de uma hora. Então ela percebe que já está sorrindo faz algum tempo."
         },
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
@@ -108,7 +108,7 @@ trips("thc", {
         },
         time: {
           en: "Time stretches like chewing gum. The person is sure the film has been running for two hours, and it has been twenty minutes. The thread breaks in the middle of a sentence: they start, see the friend’s expectant face and no longer know what it was about. In between come thoughts that seem enormous and that nobody can repeat the next day.",
-          pt: "O tempo estica como chiclete. A pessoa tem certeza de que o filme já passa há duas horas, e foram vinte minutos. O fio se rompe no meio da frase: ela começa, vê o rosto do amigo à espera e já não sabe do que se tratava. Entre uma coisa e outra vêm pensamentos que parecem enormes e que ninguém consegue repetir no dia seguinte."
+          pt: "O tempo estica como chiclete. A pessoa tem certeza de que o filme já está passando há duas horas, e foram vinte minutos. O fio se rompe no meio da frase: ela começa, vê o rosto do amigo à espera e já não sabe do que se tratava. Entre uma coisa e outra vêm pensamentos que parecem enormes e que ninguém consegue repetir no dia seguinte."
         }
       },
       good: [
@@ -183,11 +183,11 @@ trips("thc", {
         },
         mood: {
           en: "For most people it is too much. Laughter is far away. What is left is fear or a dull numbness, and the fear has a very clear message: this time something is really wrong.",
-          pt: "Para a maioria é demais. O riso está longe. O que sobra é medo ou um torpor surdo, e o medo tem um recado muito claro: desta vez tem alguma coisa errada de verdade."
+          pt: "Para a maioria é forte demais. O riso está longe. O que sobra é medo ou um torpor surdo, e o medo tem um recado muito claro: desta vez tem alguma coisa errada de verdade."
         },
         time: {
           en: "A minute has no end. The same three thoughts go in a circle, and each time they come round they seem new. The person asks what time it is, hears the answer and has lost it before the friend has closed their mouth. That it will stop again is something they know and cannot believe.",
-          pt: "Um minuto não tem fim. Os mesmos três pensamentos andam em círculo, e a cada volta parecem novos. A pessoa pergunta que horas são, ouve a resposta e já a perdeu antes que o amigo feche a boca. Que isso vai acabar é algo que ela sabe, mas em que não consegue acreditar."
+          pt: "Um minuto não tem fim. Os mesmos três pensamentos andam em círculos, e a cada volta parecem novos. A pessoa pergunta que horas são, ouve a resposta e já a perdeu antes que o amigo feche a boca. Ela sabe que isso vai acabar, mas não consegue acreditar."
         }
       },
       good: [
@@ -250,7 +250,7 @@ trips("thc", {
     },
     {
       en: "Because eaten cannabis starts so late, many people believe it is not working. What they take on top then arrives together with the first part, and a low evening becomes a high one.",
-      pt: "Como a maconha comida demora tanto para começar, muita gente acha que não está fazendo efeito. O que se toma a mais chega então junto com a primeira parte, e uma noite leve vira uma forte."
+      pt: "Como a maconha comida demora tanto para começar, muita gente acha que não está fazendo efeito. Então o que se come a mais chega junto com a primeira parte, e uma noite leve vira uma forte."
     },
     {
       en: "Driving is unsafe at every dose, even when the head feels clear.",

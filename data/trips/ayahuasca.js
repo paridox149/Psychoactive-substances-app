@@ -21,7 +21,7 @@ trips("ayahuasca", {
         },
         move: {
           en: "With open eyes little happens. The lines of the rug may seem to drift a finger’s width when they are looked at for a long time, and stop when the person blinks.",
-          pt: "De olhos abertos acontece pouco. As linhas do tapete podem parecer se deslocar um dedo quando são olhadas por muito tempo, e param quando a pessoa pisca."
+          pt: "De olhos abertos acontece pouco. As linhas do tapete podem parecer se deslocar um dedo quando a pessoa olha muito tempo para elas, e param quando ela pisca."
         },
         mood: {
           en: "Feelings lie close to the surface. A song, a smell or one friendly sentence is enough, and the eyes fill up. It is less like being drunk and more like the evening after a funeral or a wedding, when everything gets under the skin.",
@@ -58,7 +58,7 @@ trips("ayahuasca", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "Cold hands, a trembling jaw, a stomach that talks. The person gets up, sits down, gets up again.",
-          pt: "Mãos frias, queixo tremendo, um estômago que conversa. A pessoa se levanta, se senta, se levanta de novo."
+          pt: "Mãos frias, queixo tremendo, estômago roncando. A pessoa se levanta, se senta, se levanta de novo."
         },
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
@@ -183,7 +183,7 @@ trips("ayahuasca", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The vomiting brings no relief. Behind the eyelids, small circles turn inside a larger one that is about to burst. With open eyes it is no better, because everything in the room flows towards the person, as if it were being pushed down their throat. Then the certainty arrives: I am going mad, and it will stay like this. They see everything they ever did wrong, over and over. The friend does not argue. Only the name, the day, the hand, and that it will pass.",
-          pt: "O vômito não traz alívio. Atrás das pálpebras, pequenos círculos giram dentro de um maior que está prestes a estourar. De olhos abertos não melhora, porque tudo na sala corre na direção da pessoa, como se fosse empurrado pela garganta dela. Então vem a certeza: estou enlouquecendo, e vai ficar assim. Ela vê tudo o que já fez de errado, de novo e de novo. O amigo não discute. Só o nome, o dia, a mão, e que vai passar."
+          pt: "O vômito não traz alívio. Atrás das pálpebras, pequenos círculos giram dentro de um maior que está prestes a estourar. De olhos abertos não melhora, porque tudo na sala corre na direção da pessoa, como se fosse empurrado pela garganta dela. Então vem a certeza: estou enlouquecendo, e vai ficar assim. Ela vê tudo o que já fez de errado, uma vez atrás da outra. O amigo não discute. Só diz o nome dela, o dia e que vai passar, e segura a mão."
         },
         {
           at: { en: "Fading, 3 to 5 hours in", pt: "Passando, de 3 a 5 horas depois" },
@@ -213,7 +213,7 @@ trips("ayahuasca", {
         },
         body: {
           en: "The legs do not carry. The body lies there, soaked, shivering and heavy, and it retches again and again, often without the person noticing that it is their own body. Arms shake. Diarrhoea can come so suddenly that the toilet is too far away. Whoever tries to get to the toilet alone falls.",
-          pt: "As pernas não sustentam. O corpo fica ali, encharcado, trêmulo e pesado, e tem ânsias de novo e de novo, muitas vezes sem a pessoa perceber que é o próprio corpo. Os braços tremem. A diarreia pode vir tão de repente que o banheiro fica longe demais. Quem tenta ir ao banheiro sem ajuda cai."
+          pt: "As pernas não sustentam. O corpo fica ali, encharcado, trêmulo e pesado, e tem ânsias uma vez atrás da outra, muitas vezes sem a pessoa perceber que é o próprio corpo. Os braços tremem. A diarreia pode vir tão de repente que o banheiro fica longe demais. Quem tenta ir ao banheiro sem ajuda cai."
         },
         mood: {
           en: "Terror and ecstasy take turns, and sometimes they cannot be told apart. Many are sure that they are dying, and some agree to it, which changes everything at once. Others fight against it until the wave lets them go.",
@@ -233,7 +233,7 @@ trips("ayahuasca", {
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "The person believes that they are dying, and after a long fight they stop fighting. What follows is described as the largest thing that can happen: a light that is made of affection, and the certainty of belonging to everything. In the apartment somebody lies on their side on a wet towel, weeping, and cannot say their name. The friend wipes the face, changes the bucket, checks the breathing, and does not go to sleep. Without that person in the room, this would be dangerous.",
-          pt: "A pessoa acredita que está morrendo e, depois de uma longa luta, para de lutar. O que vem em seguida é descrito como a maior coisa que pode acontecer: uma luz feita de afeto, e a certeza de pertencer a tudo. No apartamento, alguém está deitado de lado em uma toalha molhada, chorando, sem conseguir dizer o próprio nome. O amigo limpa o rosto, troca o balde, confere a respiração e não dorme. Sem essa pessoa na sala, seria perigoso."
+          pt: "A pessoa acredita que está morrendo e, depois de uma longa luta, para de lutar. O que vem em seguida é descrito como a maior coisa que pode acontecer: uma luz feita de afeto, e a certeza de pertencer a tudo. No apartamento, alguém está deitado de lado em uma toalha molhada, chorando, sem conseguir dizer o próprio nome. O amigo limpa o rosto, troca o balde, confere a respiração e não dorme. Sem o amigo na sala, seria perigoso."
         },
         {
           at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
@@ -299,7 +299,7 @@ trips("ayahuasca", {
     },
     {
       en: "The worst danger is not in the visions. The vine blocks an enzyme, and with many antidepressants, tramadol, DXM, MDMA or stimulants this can be fatal. Fever, stiff or jerking muscles, or extreme restlessness: call an ambulance. Aged cheese, cured meat and some other foods can push the blood pressure up: a sudden pounding headache also needs emergency care.",
-      pt: "O pior perigo não está nas visões. O cipó bloqueia uma enzima, e com muitos antidepressivos, tramadol, DXM, MDMA ou estimulantes isso pode matar. Febre, músculos rígidos ou com trancos, ou agitação extrema: chame uma ambulância. Queijo curado, embutidos e alguns outros alimentos podem fazer a pressão subir: uma dor de cabeça repentina e latejante também precisa de atendimento de emergência."
+      pt: "O pior perigo não está nas visões. O cipó bloqueia uma enzima, e com muitos antidepressivos, tramadol, DXM, MDMA ou estimulantes isso pode matar. Febre, músculos rígidos ou com espasmos, ou agitação extrema: chame uma ambulância. Queijo curado, embutidos e alguns outros alimentos podem fazer a pressão subir: uma dor de cabeça repentina e latejante também precisa de atendimento de emergência."
     },
     {
       en: "In ceremonies there are songs, a guide and other people who vomit and cry, and that shapes what is seen. The apartment here was chosen only so that the effects can be compared with those of other substances.",

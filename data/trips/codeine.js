@@ -9,7 +9,7 @@ trips("codeine", {
       parts: {
         eyes: {
           en: "No change in what is seen: no movement, no other colours. At most the screen gets a little boring and the lids a little heavier.",
-          pt: "Nada muda no que se vê: nenhum movimento, nenhuma cor diferente. No máximo a tela fica um pouco chata e as pálpebras um pouco mais pesadas."
+          pt: "Nada muda no que se vê: nenhum movimento, nenhuma cor diferente. No máximo a tela fica um pouco sem graça e as pálpebras um pouco mais pesadas."
         },
         nose: {
           en: "The tickle in the throat that made the person cough falls silent. The throat feels dry.",
@@ -25,7 +25,7 @@ trips("codeine", {
         },
         time: {
           en: "Normal, only a shade slower. A page is read, a message answered, then the person yawns. By bedtime it is over.",
-          pt: "Normal, só um pouquinho mais lento. Uma página é lida, uma mensagem respondida, e então vem um bocejo. Na hora de dormir, já passou."
+          pt: "Normal, só um pouquinho mais lento. A pessoa lê uma página, responde uma mensagem, e então vem um bocejo. Na hora de dormir, já passou."
         }
       },
       story: [
@@ -42,7 +42,7 @@ trips("codeine", {
         {
           at: { en: "If the liver works too fast", pt: "Se o fígado trabalha rápido demais" },
           en: "In a few people the same packet makes a different evening. Their liver turns codeine into morphine at high speed. The words get slurred, the head sinks, the breaths become few. Nobody expects this from a cough medicine, so it is easily taken for tiredness. If the person can hardly be woken, the friend calls an ambulance, just as with a strong opioid.",
-          pt: "Em poucas pessoas, a mesma caixa dá outra noite. O fígado delas transforma codeína em morfina em alta velocidade. As palavras se enrolam, a cabeça afunda, as respirações ficam poucas. Ninguém espera isso de um remédio para tosse, então é fácil confundir com cansaço. Se é difícil acordar a pessoa, o amigo chama uma ambulância, como faria com um opioide forte."
+          pt: "Em poucas pessoas, a mesma caixa dá outra noite. O fígado delas transforma codeína em morfina em alta velocidade. As palavras se enrolam, a cabeça afunda, a respiração fica espaçada. Ninguém espera isso de um remédio para tosse, então é fácil confundir com cansaço. Se é difícil acordar a pessoa, o amigo chama uma ambulância, como faria com um opioide forte."
         },
         {
           at: { en: "4 to 6 hours in", pt: "De 4 a 6 horas depois" },
@@ -84,7 +84,7 @@ trips("codeine", {
         {
           at: { en: "4 to 6 hours in", pt: "De 4 a 6 horas depois" },
           en: "The warmth goes, the itch goes last. If the breaths had become slow or nobody had been able to wake the person, the friend would have called an ambulance long ago. What can stay without being felt is the other half of a combined tablet: paracetamol. Too much of it destroys the liver, and on the first day there is often no sign at all. If the friend reads that name on the packet, both of them go to hospital the same night, although the person feels well.",
-          pt: "O calor vai embora, a coceira sai por último. Se a respiração tivesse ficado lenta ou ninguém conseguisse acordar a pessoa, o amigo já teria chamado uma ambulância. O que pode ficar sem ser sentido é a outra metade do comprimido combinado: o paracetamol. Em excesso ele destrói o fígado, e no primeiro dia muitas vezes não há sinal nenhum. Se o amigo lê esse nome na caixa, os dois vão ao hospital na mesma noite, embora a pessoa se sinta bem."
+          pt: "O calor vai embora, a coceira sai por último. Se a respiração tivesse ficado lenta ou ninguém conseguisse acordar a pessoa, o amigo já teria chamado uma ambulância. O que pode passar despercebido é a outra metade do comprimido combinado: o paracetamol. Em excesso ele destrói o fígado, e no primeiro dia muitas vezes não há sinal nenhum. Se o amigo lê esse nome na caixa, os dois vão ao hospital na mesma noite, embora a pessoa se sinta bem."
         },
         {
           at: { en: "After weeks", pt: "Depois de semanas" },
@@ -101,11 +101,11 @@ trips("codeine", {
         },
         body: {
           en: "Here two things pull at once. Everything is warm and heavy and wants to sleep, and the skin and the stomach do not let it. The itch crawls over the whole body, with red streaks where the nails have been. Nausea comes up again and again, up to vomiting that leaves only bitter water. The hands miss the bowl.",
-          pt: "Aqui duas coisas puxam ao mesmo tempo. Tudo está quente e pesado e quer dormir, e a pele e o estômago não deixam. A coceira rasteja pelo corpo inteiro, com riscos vermelhos onde as unhas passaram. O enjoo sobe de novo e de novo, até um vômito em que só sai água amarga. As mãos erram a bacia."
+          pt: "Aqui duas coisas puxam ao mesmo tempo. Tudo está quente e pesado e quer dormir, e a pele e o estômago não deixam. A coceira rasteja pelo corpo inteiro, com riscos vermelhos onde as unhas passaram. O enjoo volta sem parar, até um vômito em que só sai água amarga. As mãos erram a bacia."
         },
         mood: {
           en: "In the gaps between being sick there is a dull, thick comfort. Whatever was pleasant with less is buried under the itch and the nausea, like a song under building noise. Speech runs together, and answers get shorter until they are only sounds.",
-          pt: "Nos intervalos entre um vômito e outro há um conforto espesso, sem brilho. O que era agradável com menos fica soterrado pela coceira e pelo enjoo, como uma música debaixo do barulho de uma obra. A fala se mistura, e as respostas encurtam até virar só sons."
+          pt: "Nos intervalos entre um vômito e outro há um conforto espesso, sem brilho. O que era agradável com menos fica soterrado pela coceira e pelo enjoo, como uma música debaixo do barulho de uma obra. A fala se embola, e as respostas encurtam até virar só sons."
         },
         time: {
           en: "Scenes without transitions: armchair, sink, armchair, floor. How much morphine the liver is still making cannot be felt. It can go on rising while the person already sleeps.",
@@ -130,12 +130,12 @@ trips("codeine", {
         {
           at: { en: "The quiet after that", pt: "O silêncio depois" },
           en: "Suddenly the scratching stops. That sounds like good news and is not. The hand lies open, the breath comes late and shallow, the lips are grey. The friend shouts, shakes the shoulders, gets nothing. They call an ambulance, give naloxone, repeat it after two or three minutes and breathe for the person until the breathing comes back by itself. Then the recovery position, because there is still something in the stomach. They stay close, because the naloxone wears off before the codeine does. They hand the packet to the crew, so that the paracetamol is not overlooked.",
-          pt: "De repente, a coceira para. Parece boa notícia, e não é. A mão fica aberta, o ar vem atrasado e curto, os lábios estão cinza. O amigo grita, sacode os ombros, e nada. Ele chama uma ambulância, aplica naloxona, repete depois de dois ou três minutos e sopra o ar pela pessoa até ela voltar a respirar sozinha. Depois a posição de recuperação, porque ainda há algo no estômago. Fica por perto, porque o efeito da naloxona acaba antes do da codeína. Entrega a caixa à equipe, para que o paracetamol não passe despercebido."
+          pt: "De repente, a coceira para. Parece boa notícia, e não é. A mão fica aberta, o ar vem atrasado e curto, os lábios estão cinza. O amigo grita, sacode os ombros, e nada. Ele chama uma ambulância, aplica naloxona, repete depois de dois ou três minutos e sopra ar nos pulmões da pessoa até ela voltar a respirar sozinha. Depois a posição de recuperação, porque ainda há algo no estômago. Fica por perto, porque o efeito da naloxona acaba antes do da codeína. Entrega a caixa à equipe, para que o paracetamol não passe despercebido."
         },
         {
           at: { en: "Next day", pt: "Dia seguinte" },
           en: "Scratched arms, a sore throat, a hard belly, and blood taken for the liver. “But it was only codeine.”",
-          pt: "Braços arranhados, garganta dolorida, barriga presa e exame de sangue para o fígado. “Mas era só codeína.”"
+          pt: "Braços arranhados, garganta dolorida, intestino preso e exame de sangue para o fígado. “Mas era só codeína.”"
         }
       ]
     }
@@ -160,7 +160,7 @@ trips("codeine", {
       url: "https://doi.org/10.1016/s0304-3959(98)00021-9",
       desc: {
         en: "Nine people who turn codeine into morphine and nine who hardly do: only the first had pain relief, but both had the side effects",
-        pt: "Nove pessoas que transformam codeína em morfina e nove que quase não transformam: só as primeiras tiveram alívio, mas ambas tiveram os efeitos colaterais"
+        pt: "Nove pessoas que transformam codeína em morfina e nove que quase não transformam: só as primeiras tiveram alívio, mas os dois grupos tiveram os efeitos colaterais"
       }
     },
     {
@@ -184,7 +184,7 @@ trips("codeine", {
       url: "https://doi.org/10.1007/s00228-003-0561-y",
       desc: {
         en: "Drivers with codeine but no morphine in the blood: many were visibly impaired, more so with more codeine",
-        pt: "Motoristas com codeína mas sem morfina no sangue: muitos estavam visivelmente alterados, mais ainda com mais codeína"
+        pt: "Motoristas com codeína no sangue, mas sem morfina: muitos estavam visivelmente alterados, mais ainda com mais codeína"
       }
     },
     {

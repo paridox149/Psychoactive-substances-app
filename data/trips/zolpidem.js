@@ -28,7 +28,7 @@ trips("zolpidem", {
         {
           at: { en: "15 to 30 minutes in", pt: "De 15 a 30 minutos depois" },
           en: "The friend has made up the sofa as a bed and turned the music off. The person announces that it is not working and wants to explain why. The explanation stops after four words.",
-          pt: "O amigo arrumou o sofá como cama e desligou a música. A pessoa anuncia que não está funcionando e quer explicar por quê. A explicação para depois de quatro palavras."
+          pt: "O amigo arrumou o sofá como cama e desligou a música. A pessoa anuncia que não está funcionando e quer explicar por quê. A explicação acaba depois de quatro palavras."
         },
         {
           at: { en: "1 to 6 hours in", pt: "De 1 a 6 horas depois" },
@@ -38,7 +38,7 @@ trips("zolpidem", {
         {
           at: { en: "The next morning", pt: "Na manhã seguinte" },
           en: "The person has slept and is surprised about how quickly. They remember nothing of four o’clock. They feel awake enough to drive, and the friend asks them to wait: the reactions often sleep longer than the person does.",
-          pt: "A pessoa dormiu e se espanta com a rapidez. Das quatro da manhã não lembra nada. Ela se sente acordada o bastante para dirigir, e o amigo pede que espere: os reflexos muitas vezes dormem mais do que a pessoa."
+          pt: "A pessoa dormiu e se espanta com a rapidez. Do que houve às quatro da manhã, não se lembra de nada. Ela se sente acordada o bastante para dirigir, e o amigo pede que espere: os reflexos muitas vezes dormem mais do que a pessoa."
         }
       ]
     },
@@ -46,7 +46,7 @@ trips("zolpidem", {
       parts: {
         move: {
           en: "This is only seen by those who fight the sleep. The wall behind the lamp leans forward slowly and goes back, like a curtain at an open window. The door frame bends in the middle.",
-          pt: "Isto só vê quem luta contra o sono. A parede atrás da luminária se inclina devagar para a frente e volta, como uma cortina em janela aberta. O batente da porta se curva no meio."
+          pt: "Só vê isto quem luta contra o sono. A parede atrás da luminária se inclina devagar para a frente e volta, como uma cortina em janela aberta. O batente da porta se curva no meio."
         },
         pattern: {
           en: "The stripes on the cushion swim like water plants, and the checks on the friend’s shirt will not stay in their rows.",

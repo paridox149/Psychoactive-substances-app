@@ -37,7 +37,7 @@ trips("morphine", {
         {
           at: { en: "Strongest part, 1 to 2 hours in", pt: "Parte mais forte, de 1 a 2 horas depois" },
           en: "“Does it still hurt?” asks the friend. “Yes, but it doesn’t bother me.” The person listens to a story with closed eyes and smiles in the right places. They scratch the nose for the fifth time. A nurse looks at the breathing and writes something down. The soup stays on the tray. Getting up is done slowly and with an arm to hold, since the blood pressure drops and the corridor tilts.",
-          pt: "“Ainda dói?”, pergunta o amigo. “Dói, mas não incomoda.” A pessoa ouve uma história de olhos fechados e sorri nas horas certas. Coça o nariz pela quinta vez. Uma enfermeira observa a respiração e anota alguma coisa. A sopa fica na bandeja. Levantar é devagar e com um braço para segurar, porque a pressão cai e o corredor se inclina."
+          pt: "“Ainda dói?”, pergunta o amigo. “Dói, mas não incomoda.” A pessoa ouve uma história de olhos fechados e sorri nas horas certas. Coça o nariz pela quinta vez. Uma enfermeira observa a respiração e anota alguma coisa. A sopa fica na bandeja. Levantar, só devagar e com um braço para se apoiar, porque a pressão cai e o corredor se inclina."
         },
         {
           at: { en: "3 to 5 hours in", pt: "De 3 a 5 horas depois" },
@@ -62,7 +62,7 @@ trips("morphine", {
         },
         mood: {
           en: "Calm like a lake without wind. De Quincey, who took opium, of which morphine is the main active part, wrote of serenity and balance. Later chapters of the same book are about stomach pain, terrible dreams and the struggle to get free. The unpaid bill is on the table, and it does not concern anyone.",
-          pt: "Calma como um lago sem vento. De Quincey, que tomava ópio, cuja principal substância ativa é a morfina, escreveu sobre serenidade e equilíbrio. Capítulos posteriores do mesmo livro falam de dor no estômago, sonhos terríveis e da luta para se livrar. A conta atrasada está na mesa, e não diz respeito a ninguém."
+          pt: "Calma como um lago sem vento. De Quincey, que tomava ópio, cuja principal substância ativa é a morfina, escreveu sobre serenidade e equilíbrio. Capítulos posteriores do mesmo livro falam de dor no estômago, de sonhos terríveis e da luta para se livrar da droga. A conta atrasada está na mesa, e não diz respeito a ninguém."
         },
         time: {
           en: "A question needs several seconds to arrive, and the answer needs as many to come out. The person would say that half an hour has passed. It was two.",
@@ -124,7 +124,7 @@ trips("morphine", {
         {
           at: { en: "What the friend does", pt: "O que o amigo faz" },
           en: "They call an ambulance and say “morphine, hardly breathing”. They give naloxone, because there is some in the house, and again after two to three minutes if the breathing has not come back. They lay the person on the floor with the head tilted back, and breathe for them until the chest moves by itself again. Then they turn them onto the side, one knee bent, the mouth pointing down. They do not wait for it to pass, and there is no coffee and no cold shower.",
-          pt: "Ele chama uma ambulância e diz “morfina, quase não respira”. Aplica naloxona, porque há em casa, e de novo depois de dois a três minutos se a respiração não voltou. Deita a pessoa no chão com a cabeça inclinada para trás e sopra o ar por ela até o peito voltar a se mexer sozinho. Depois a vira de lado, com um joelho dobrado e a boca para baixo. Não espera passar, não faz café nem põe a pessoa embaixo do chuveiro frio."
+          pt: "Ele chama uma ambulância e diz “morfina, quase não respira”. Aplica naloxona, porque há em casa, e de novo depois de dois a três minutos se a respiração não voltou. Deita a pessoa no chão com a cabeça inclinada para trás e faz respiração boca a boca até o peito voltar a se mexer sozinho. Depois a vira de lado, com um joelho dobrado e a boca para baixo. Não espera passar, não faz café nem põe a pessoa embaixo do chuveiro frio."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -149,7 +149,7 @@ trips("morphine", {
     },
     {
       en: "Itching is usually not an allergy. And anyone who takes it every day on prescription gets used to it physically, without having done anything wrong. Stopping is done slowly and with the doctor, never from one day to the next.",
-      pt: "A coceira em geral não é alergia. E quem toma todo dia com receita se acostuma fisicamente, sem ter feito nada de errado. Parar é devagar e com o médico, nunca de um dia para o outro."
+      pt: "A coceira em geral não é alergia. E quem toma todo dia com receita se acostuma fisicamente, sem ter feito nada de errado. Parar, só devagar e com o médico, nunca de um dia para o outro."
     }
   ],
   sources: [
@@ -158,7 +158,7 @@ trips("morphine", {
       url: "https://pubmed.ncbi.nlm.nih.gov/8301543/",
       desc: {
         en: "Twelve healthy volunteers: flushing, dry mouth, tingling, high first and sleepy later; liking differed widely",
-        pt: "Doze voluntários saudáveis: rubor, boca seca, formigamento, primeiro barato e depois sono; gostar ou não variou muito"
+        pt: "Doze voluntários saudáveis: rubor, boca seca, formigamento, barato no início e sono depois; gostar ou não variou muito"
       }
     },
     {

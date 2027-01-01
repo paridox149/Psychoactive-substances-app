@@ -36,7 +36,7 @@ trips("salvinorin", {
         {
           at: { en: "First half minute", pt: "Primeiro meio minuto" },
           en: "There is no waiting. Before the friend has sat down properly, a tingling runs up the legs and the wall begins to lean.",
-          pt: "Não há espera. Antes de o amigo se sentar direito, um formigamento sobe pelas pernas e a parede começa a se inclinar."
+          pt: "Não há espera. Antes mesmo de o amigo terminar de se sentar, um formigamento sobe pelas pernas e a parede começa a se inclinar."
         },
         {
           at: { en: "Strongest part, 1 to 4 minutes in", pt: "Parte mais forte, de 1 a 4 minutos depois" },
@@ -103,7 +103,7 @@ trips("salvinorin", {
       parts: {
         move: {
           en: "There is hardly a room left in which something could move. It is the room itself that goes. It can close like a pop-up book, one page over the next, with the friend, the table and the person between the pages. Or a huge fold appears at the feet and travels slowly up to the head, and behind it the apartment is gone.",
-          pt: "Quase não sobra uma sala em que alguma coisa pudesse se mexer. É a própria sala que vai embora. Ela pode se fechar como um livro de dobraduras, uma página sobre a outra, com o amigo, a mesa e a pessoa entre as páginas. Ou uma dobra enorme aparece nos pés e sobe devagar até a cabeça, e atrás dela o apartamento já não existe."
+          pt: "Quase não sobra uma sala em que alguma coisa pudesse se mexer. É a própria sala que vai embora. Ela pode se fechar como um livro pop-up, uma página sobre a outra, com o amigo, a mesa e a pessoa entre as páginas. Ou uma dobra enorme aparece nos pés e sobe devagar até a cabeça, e atrás dela o apartamento já não existe."
         },
         pattern: {
           en: "When there are pictures, they are flat and bright like a comic or a cartoon for children. The blanket and the people in the room can become the pattern of a thick woollen carpet. The person does not look at this pattern. They are one of the stitches in it.",
@@ -144,7 +144,7 @@ trips("salvinorin", {
         {
           at: { en: "Coming back, 4 to 15 minutes in", pt: "Volta, de 4 a 15 minutos depois" },
           en: "First there is a ceiling, then the fact that it is called a ceiling. Then a face that belongs to somebody, then the friend. For a quarter of an hour the sentences come out in the wrong order.",
-          pt: "Primeiro há um teto, depois o fato de que aquilo se chama teto. Depois um rosto que é de alguém, depois o amigo. Por um quarto de hora, as frases saem na ordem errada."
+          pt: "Primeiro há um teto, depois o fato de que aquilo se chama teto. Depois um rosto que é de alguém, depois o amigo. Por quinze minutos, as frases saem na ordem errada."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -265,7 +265,7 @@ trips("salvinorin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Exhausted, as if after a journey of many years. Most of the details are lost, the feeling of having been needed is not.",
-          pt: "Exaustão, como depois de uma viagem de muitos anos. A maioria dos detalhes se perde, a sensação de ter sido necessária não."
+          pt: "Exaustão, como depois de uma viagem de muitos anos. A maioria dos detalhes se perde, a sensação de ter sido necessária, não."
         }
       ],
       bad: [
@@ -277,7 +277,7 @@ trips("salvinorin", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "They have always been here, in something narrow that closes, opens and closes, and it will never be different. What they feel is pure terror without a thought in it. In the apartment the person screams, throws off the blanket and is on their feet. They walk into the table and do not feel it. They head for the light, and the light is the window. The friend stands in front of it, pushes the furniture aside, talks calmly and lets nobody through. Holding on tightly would only make it worse, so the friend does that only at the window.",
-          pt: "Ela sempre esteve ali, em algo estreito que se fecha, se abre e se fecha, e nunca vai ser diferente. O que ela sente é puro terror, sem um pensamento dentro. No apartamento, a pessoa grita, joga o cobertor longe e está de pé. Bate na mesa e não sente. Vai na direção da luz, e a luz é a janela. O amigo fica na frente dela, afasta os móveis, fala com calma e não deixa passar. Segurar com força só pioraria tudo, então o amigo só faz isso junto à janela."
+          pt: "Ela sempre esteve ali, em algo estreito que se fecha, se abre e se fecha, e nunca vai ser diferente. O que ela sente é puro terror, sem um pensamento dentro. No apartamento, a pessoa grita, joga o cobertor longe e já está de pé. Bate na mesa e não sente. Vai na direção da luz, e a luz é a janela. O amigo fica na frente dela, afasta os móveis, fala com calma e não deixa passar. Segurar com força só pioraria tudo, então o amigo só faz isso junto à janela."
         },
         {
           at: { en: "Coming back, 5 to 20 minutes in", pt: "Volta, de 5 a 20 minutos depois" },
@@ -287,7 +287,7 @@ trips("salvinorin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "For hours the room seems thin, as if it could fold again. Much of it is missing from memory, which is frightening in its own way.",
-          pt: "Por horas a sala parece frágil, como se pudesse se dobrar de novo. Muita coisa falta na memória, o que assusta à sua maneira."
+          pt: "Por horas a sala parece frágil, como se pudesse se dobrar de novo. Muita coisa falta na memória, o que também assusta, de outro jeito."
         }
       ]
     }

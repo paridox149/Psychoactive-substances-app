@@ -21,7 +21,7 @@ trips("caffeine", {
         },
         time: {
           en: "Thoughts are the same ones, only without the fog in between. A page that had to be read three times now needs one reading.",
-          pt: "Os pensamentos são os mesmos, só que sem a névoa no meio. Uma página que precisava ser lida três vezes agora precisa de uma leitura."
+          pt: "Os pensamentos são os mesmos, só que sem a névoa no meio. Uma página que precisava ser lida três vezes agora só precisa de uma leitura."
         }
       },
       story: [
@@ -38,7 +38,7 @@ trips("caffeine", {
         {
           at: { en: "Afterwards, from about 3 hours in", pt: "Depois, a partir de umas 3 horas" },
           en: "Around noon it thins out unnoticed. Lunch tastes as it always does. Whoever does without it the next morning, after years of daily coffee, gets to know it by the headache.",
-          pt: "Perto do meio-dia, some sem que ninguém note. O almoço tem o gosto de sempre. Quem fica sem ele na manhã seguinte, depois de anos de café diário, percebe pela dor de cabeça."
+          pt: "Perto do meio-dia, o efeito some sem que ninguém note. O almoço tem o gosto de sempre. Quem toma café todo dia há anos e fica sem na manhã seguinte percebe pela dor de cabeça."
         }
       ]
     },
@@ -50,7 +50,7 @@ trips("caffeine", {
         },
         body: {
           en: "The heart can be felt if one listens for it, light and a bit quicker. One knee bounces under the desk. In sensitive people the fingers already tremble slightly when they hold a pen still, and the trips to the toilet add up.",
-          pt: "Dá para sentir o coração quando se presta atenção, leve e um pouco mais rápido. Um joelho balança embaixo da mesa. Em pessoas sensíveis, os dedos já tremem um pouco ao segurar uma caneta parada, e as idas ao banheiro se acumulam."
+          pt: "Dá para sentir o coração quando se presta atenção, leve e um pouco mais rápido. Um joelho balança embaixo da mesa. Em pessoas sensíveis, os dedos já tremem um pouco ao segurar uma caneta parada, e as idas ao banheiro ficam mais frequentes."
         },
         mood: {
           en: "A feeling of being ready. Boring work is suddenly bearable, and talking is fun. With the same amount, other people only get tense, like a string that has been tuned a little too high.",
@@ -65,12 +65,12 @@ trips("caffeine", {
         {
           at: { en: "First half hour", pt: "Primeira meia hora" },
           en: "The plate from lunch is still on the desk, and with it the heaviness after eating. After a quarter of an hour the person sits up straighter without having decided to.",
-          pt: "O prato do almoço ainda está na mesa, e com ele o peso de depois da comida. Depois de um quarto de hora, a pessoa se senta mais ereta sem ter decidido isso."
+          pt: "O prato do almoço ainda está na mesa, e com ele o peso de depois da comida. Depois de uns quinze minutos, a pessoa se senta mais ereta sem ter decidido isso."
         },
         {
           at: { en: "Strongest part, about 1 hour in", pt: "Parte mais forte, cerca de 1 hora depois" },
           en: "Now it runs. The list that was put off all week gets shorter line by line, the keys clatter, and the foot beats time to them. The friend tells a story, and the person finishes the punchline for them, rather loudly. Both laugh. When they look at the clock, an hour has gone by and it felt like twenty minutes. In between comes a short spell of tension, as before an exam, although there is no exam.",
-          pt: "Agora anda. A lista adiada a semana toda encurta linha por linha, as teclas batucam, e o pé marca o ritmo. O amigo conta uma história, e a pessoa completa o final por ele, meio alto demais. Os dois riem. Quando olha para o relógio, passou uma hora, e pareceram vinte minutos. No meio disso vem uma tensão breve, como antes de uma prova, embora não haja prova."
+          pt: "Agora o trabalho anda. A lista adiada a semana toda encurta linha por linha, as teclas batucam, e o pé marca o ritmo. O amigo conta uma história, e a pessoa completa o final por ele, meio alto demais. Os dois riem. Quando olha para o relógio, passou uma hora, e pareceram vinte minutos. No meio disso vem uma tensão breve, como antes de uma prova, embora não haja prova."
         },
         {
           at: { en: "The night", pt: "A noite" },
@@ -83,11 +83,11 @@ trips("caffeine", {
       parts: {
         eyes: {
           en: "The view is restless, because the head is. The eyes jump between three open windows on the screen and read none of them to the end. Visions do not belong to it.",
-          pt: "O olhar está inquieto, porque a cabeça está. Os olhos pulam entre três janelas abertas na tela e não leem nenhuma até o fim. Visões não fazem parte."
+          pt: "O olhar está inquieto, porque a cabeça está. Os olhos pulam entre três janelas abertas na tela e não leem nenhuma até o fim. Visões não fazem parte do efeito."
         },
         body: {
           en: "The heart pounds so hard that the shirt seems to move, and now and then a beat is missing, followed by one that is too strong. It feels like a step that is not there on the stairs. The hands shake, and the water in the glass shows it. The stomach burns, cramps and sends the person to the toilet. The head feels too tight.",
-          pt: "O coração bate tão forte que a camisa parece se mexer, e de vez em quando falta uma batida, seguida de uma forte demais. É como um degrau que não está lá na escada. As mãos tremem, e a água no copo mostra isso. O estômago queima, tem cólicas e manda a pessoa para o banheiro. A cabeça parece apertada demais."
+          pt: "O coração bate tão forte que a camisa parece se mexer, e de vez em quando falta uma batida, seguida de uma forte demais. É como pisar em um degrau que não existe. As mãos tremem, e a água no copo mostra isso. O estômago queima, tem cólicas e manda a pessoa para o banheiro. A cabeça parece apertada demais."
         },
         mood: {
           en: "Energy with nowhere to go. It is the alarm of someone who has missed a train, for hours, with no train. In people who tend towards it, this can grow into a real panic attack: no air, a racing heart, the certainty that something terrible is about to happen.",
@@ -124,7 +124,7 @@ trips("caffeine", {
     },
     {
       en: "Serious poisoning comes almost only from powder, tablets or several strong products together, and with those it can kill.",
-      pt: "Intoxicações graves vêm quase só de pó, comprimidos ou vários produtos fortes juntos, e com eles podem matar."
+      pt: "Intoxicações graves vêm quase só de pó, comprimidos ou vários produtos fortes juntos, e nesses casos podem matar."
     }
   ],
   sources: [

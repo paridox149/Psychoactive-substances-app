@@ -42,7 +42,7 @@ trips("methadone", {
         {
           at: { en: "When others would go home", pt: "Na hora em que outros iriam para casa" },
           en: "Now the person is sleepier than before, not less. In people without tolerance even this amount can turn into heavy sedation in the course of the night, so the friend stays. Each time they pass the armchair they say something and wait for an answer. Loud snoring, slow breaths, no reply: then the friend calls an ambulance, whatever the time, and gives naloxone.",
-          pt: "Agora a pessoa está com mais sono do que antes, não com menos. Em quem não tem tolerância, mesmo essa quantidade pode virar uma sedação pesada no decorrer da noite, por isso o amigo fica. Cada vez que passa pela poltrona, diz alguma coisa e espera a resposta. Ronco alto, respiração lenta, nenhuma resposta: aí o amigo chama uma ambulância, seja que hora for, e aplica naloxona."
+          pt: "Agora a pessoa está com mais sono do que antes, não com menos. Em quem não tem tolerância, mesmo essa quantidade pode virar uma sedação pesada no decorrer da noite, por isso o amigo fica. Cada vez que passa pela poltrona, diz alguma coisa e espera a resposta. Ronco alto, respiração lenta, nenhuma resposta: aí o amigo chama uma ambulância, seja a hora que for, e aplica naloxona."
         },
         {
           at: { en: "Next day", pt: "Dia seguinte" },
@@ -117,7 +117,7 @@ trips("methadone", {
         },
         time: {
           en: "The danger does not lie at the peak but behind it. In one study of deaths after swallowed methadone, an average of five hours passed until the end, and the breathing can go on failing long after that. In people who are not used to it, far less is enough.",
-          pt: "O perigo não está no pico, mas depois dele. Em um estudo sobre mortes por metadona engolida, passaram em média cinco horas até o fim, e a respiração ainda pode falhar muito depois disso. Em quem não está acostumado, muito menos já basta."
+          pt: "O perigo não está no pico, mas depois dele. Em um estudo sobre mortes por metadona engolida, passaram em média cinco horas até o fim, e a respiração ainda pode falhar muito depois disso. Em quem não está acostumado, uma quantidade bem menor já basta."
         }
       },
       story: [
@@ -134,7 +134,7 @@ trips("methadone", {
         {
           at: { en: "What the friend does", pt: "O que o amigo faz" },
           en: "They call an ambulance, give naloxone and blow air into the lungs, again and again, until the chest starts by itself. The person opens their eyes and wants to go back to sleep. This is the second trap. Naloxone lasts an hour or so, methadone a whole day, and the one leaves before the other. So on the side, eyes on the chest, a second naloxone ready.",
-          pt: "Ele chama uma ambulância, aplica naloxona e sopra ar nos pulmões, várias vezes, até o peito recomeçar sozinho. A pessoa abre os olhos e quer voltar a dormir. Essa é a segunda armadilha. A naloxona dura mais ou menos uma hora, a metadona, um dia inteiro, e uma vai embora antes da outra. Então, de lado, olhos no peito, uma segunda naloxona à mão."
+          pt: "Ele chama uma ambulância, aplica naloxona e sopra ar nos pulmões, várias vezes, até o peito recomeçar sozinho. A pessoa abre os olhos e quer voltar a dormir. Essa é a segunda armadilha. A naloxona dura mais ou menos uma hora; a metadona, um dia inteiro. Uma vai embora antes da outra. Então, de lado, olhos no peito, uma segunda dose de naloxona à mão."
         },
         {
           at: { en: "In the hospital", pt: "No hospital" },

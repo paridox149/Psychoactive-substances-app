@@ -21,7 +21,7 @@ trips("dmt", {
         },
         closed: {
           en: "There is more to see here. A wheel or a flower made of coloured pieces opens from the middle outwards, and while it opens, the next one is already sitting inside it. It is like looking into a kaleidoscope that somebody else is turning much too fast. At this dose it mostly stays a picture in front of the person. It does not become a place.",
-          pt: "Aqui há mais para ver. Uma roda ou uma flor feita de pedaços coloridos se abre do meio para fora, e enquanto ela se abre, a próxima já está dentro dela. É como olhar em um caleidoscópio que outra pessoa gira rápido demais. Nesta dose, na maioria das vezes, continua sendo uma imagem diante da pessoa. Não vira um lugar."
+          pt: "Aqui há mais para ver. Uma roda ou uma flor feita de pedaços coloridos se abre do meio para fora, e enquanto ela se abre, a próxima já está dentro dela. É como olhar por um caleidoscópio que outra pessoa gira rápido demais. Nesta dose, na maioria das vezes, continua sendo uma imagem diante da pessoa. Não vira um lugar."
         },
         sound: {
           en: "Often the first thing is a tone. It is high and thin like an old television set, or it hums and crackles like a power line. It gets louder together with the effect, and it is not clear if it comes from the head or from the room. When the effect fades, the tone is gone as well.",
@@ -33,7 +33,7 @@ trips("dmt", {
         },
         time: {
           en: "Between “nothing yet” and “everything at once” there are two or three breaths, and no moment to change one’s mind. The person usually still knows where this is and what was taken, but thinking lags behind what is being seen. The minutes feel much longer than they are. After about ten of them, most of it is gone.",
-          pt: "Entre “ainda nada” e “tudo de uma vez” há duas ou três respirações, e nenhum momento para mudar de ideia. A pessoa em geral ainda sabe onde está e o que usou, mas o pensamento fica para trás do que se vê. Os minutos parecem bem mais longos do que são. Depois de uns dez, quase tudo já passou."
+          pt: "Entre “ainda nada” e “tudo de uma vez” há duas ou três respirações, e nenhum momento para mudar de ideia. A pessoa em geral ainda sabe onde está e o que usou, mas o pensamento não acompanha o que se vê. Os minutos parecem bem mais longos do que são. Depois de uns dez, quase tudo já passou."
         }
       },
       good: [
@@ -45,7 +45,7 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "The wall is covered with a turning lattice of bright lines. It is so exact and so lively that the person laughs out loud. With the eyes closed, one coloured wheel opens inside the other. The body hums and weighs nothing. The friend laughs too, and the laugh fits. The glass of water on the table glitters as if it had been polished. Nobody reaches for it, because the hands have been forgotten.",
-          pt: "A parede está coberta por uma treliça de linhas brilhantes que gira. É tão exata e tão viva que a pessoa ri alto. De olhos fechados, uma roda colorida se abre dentro da outra. O corpo zumbe e não pesa nada. O amigo ri também, e a risada combina. O copo de água na mesa brilha como se tivesse sido polido. Ninguém o pega, porque as mãos foram esquecidas."
+          pt: "A parede está coberta por uma treliça de linhas brilhantes que gira. É tão exata e tão viva que a pessoa ri alto. De olhos fechados, uma roda colorida se abre dentro da outra. O corpo zumbe e não pesa nada. O amigo ri também, e a risada combina com tudo. O copo de água na mesa brilha como se tivesse sido polido. Ninguém o pega, porque as mãos foram esquecidas."
         },
         {
           at: { en: "Fading, 5 to 12 minutes in", pt: "Passando, de 5 a 12 minutos depois" },
@@ -67,12 +67,12 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "For a minute there is only one thought: this is going too fast. Then it stops getting stronger, and it becomes possible to look. The wall is beautiful and unsettling at once, like a machine that runs by itself. The friend asks if everything is all right. The question is understood. The answer takes three attempts.",
-          pt: "Por um minuto só existe um pensamento: isto está indo rápido demais. Depois para de ficar mais forte, e dá para olhar. A parede é bonita e inquietante ao mesmo tempo, como uma máquina que funciona sozinha. O amigo pergunta se está tudo bem. A pergunta é entendida. A resposta sai na terceira tentativa."
+          pt: "Por um minuto só existe um pensamento: isto está indo rápido demais. Depois para de ficar mais forte, e dá para olhar. A parede é bonita e inquietante ao mesmo tempo, como uma máquina que funciona sozinha. O amigo pergunta se está tudo bem. A pessoa entende a pergunta. A resposta sai na terceira tentativa."
         },
         {
           at: { en: "Fading, 5 to 12 minutes in", pt: "Passando, de 5 a 12 minutos depois" },
           en: "It lets go as quickly as it came. There is relief, and a little regret that it is already over.",
-          pt: "Solta tão rápido quanto chegou. Há alívio e uma pontinha de pena por já ter acabado."
+          pt: "Vai embora tão rápido quanto chegou. Há alívio e uma pontinha de pena por já ter acabado."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -135,7 +135,7 @@ trips("dmt", {
         },
         time: {
           en: "Within a minute it is often forgotten that anything was taken. Some have a strong feeling that they know this place and have been here already. There are no words for what happens, because speaking and remembering are switched off as well. Afterwards, pieces are missing, mostly from the strongest one or two minutes, and the rest slips away like a dream after waking up.",
-          pt: "Em um minuto muitas vezes já se esqueceu que algo foi usado. Alguns têm a sensação forte de conhecer esse lugar e de já ter estado ali. Não há palavras para o que acontece, porque a fala e a memória também estão desligadas. Depois faltam pedaços, na maioria das vezes do minuto ou dois mais fortes, e o resto escapa como um sonho ao acordar."
+          pt: "Em um minuto, muitas vezes a pessoa já esqueceu que usou alguma coisa. Alguns têm a sensação forte de conhecer esse lugar e de já ter estado ali. Não há palavras para o que acontece, porque a fala e a memória também estão desligadas. Depois faltam pedaços, na maioria das vezes do minuto ou dois mais fortes, e o resto escapa como um sonho ao acordar."
         }
       },
       good: [
@@ -196,7 +196,7 @@ trips("dmt", {
         {
           at: { en: "Coming back, 5 to 15 minutes in", pt: "Volta, de 5 a 15 minutos depois" },
           en: "Crying, clinging to an arm, asking again and again: is this real now? It takes a while before the answer helps.",
-          pt: "Choro, as mãos agarradas a um braço, a mesma pergunta de novo e de novo: agora é real? Demora até a resposta ajudar."
+          pt: "Choro, as mãos agarradas a um braço, a mesma pergunta sem parar: agora é real? Demora até a resposta ajudar."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -289,7 +289,7 @@ trips("dmt", {
         {
           at: { en: "Strongest part, 1 to 8 minutes in", pt: "Parte mais forte, de 1 a 8 minutos depois" },
           en: "Terror without a person who has it. Everything that exists is being torn to pieces, again and again, and it has always been so and will never end. On the rug somebody screams, hits the table with an arm and vomits while lying on their back. This is the danger of this dose: vomit in the airway, a burn, a fall, while the person feels none of it. The friend rolls them onto their side at once and clears the mouth. If breathing stops, if the breath gargles and does not clear, or if the person is still not responding when the effect should be over, the friend calls an ambulance.",
-          pt: "Terror sem uma pessoa que o sinta. Tudo o que existe está sendo despedaçado, de novo e de novo, e sempre foi assim e nunca vai acabar. No tapete alguém grita, bate com o braço na mesa e vomita deitado de costas. Esse é o perigo desta dose: vômito nas vias aéreas, uma queimadura, uma queda, enquanto a pessoa não sente nada disso. O amigo a vira de lado na hora e limpa a boca. Se a respiração parar, se ela vier com um gorgolejo que não passa, ou se a pessoa continuar sem responder quando o efeito já deveria ter acabado, o amigo chama uma ambulância."
+          pt: "Terror sem uma pessoa que o sinta. Tudo o que existe está sendo despedaçado, uma vez atrás da outra, e sempre foi assim e nunca vai acabar. No tapete alguém grita, bate com o braço na mesa e vomita deitado de costas. Esse é o perigo desta dose: vômito nas vias aéreas, uma queimadura, uma queda, enquanto a pessoa não sente nada disso. O amigo a vira de lado na hora e limpa a boca. Se a respiração parar, se ela vier com um gorgolejo que não passa, ou se a pessoa continuar sem responder quando o efeito já deveria ter acabado, o amigo chama uma ambulância."
         },
         {
           at: { en: "Coming back, 8 to 20 minutes in", pt: "Volta, de 8 a 20 minutos depois" },

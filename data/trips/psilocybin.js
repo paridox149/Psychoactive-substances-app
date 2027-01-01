@@ -9,11 +9,11 @@ trips("psilocybin", {
       parts: {
         move: {
           en: "The room stays the room. Movement is faint and sits mostly at the edge of sight: a straight line in the rug wiggles while the eyes are on something else. Looked at for a while, the pattern can begin to sway. The outlines drift a little to one side and back, as if seen through the warm air above a road in summer. One glance away and back, and it lies still again. It is easy to wonder whether it moved at all.",
-          pt: "A sala continua sendo a sala. O movimento é fraco e aparece mais no canto do olho: uma linha reta do tapete ondula enquanto o olhar está em outra coisa. Olhada por um tempo, a estampa pode começar a balançar. Os contornos escorregam um pouco para o lado e voltam, como se fossem vistos através do ar quente sobre o asfalto no verão. Basta desviar o olhar e voltar, e tudo está parado de novo. É fácil duvidar se aquilo se mexeu mesmo."
+          pt: "A sala continua sendo a sala. O movimento é fraco e aparece mais no canto do olho: uma linha reta do tapete ondula enquanto o olhar está em outra coisa. Quando se olha por um tempo, a estampa pode começar a balançar. Os contornos escorregam um pouco para o lado e voltam, como se fossem vistos através do ar quente sobre o asfalto no verão. Basta desviar o olhar e voltar, e tudo está parado de novo. É fácil duvidar se aquilo se mexeu mesmo."
         },
         colour: {
           en: "Fuller, like a photo with the colour turned up a little. The red of the rug is a deeper red, and the light of the lamp looks warmer. Edges are crisp, and small things stand out: single threads of the rug, the grain of the wooden table.",
-          pt: "Mais cheias, como uma foto com a cor um pouco aumentada. O vermelho do tapete é um vermelho mais profundo, e a luz do abajur parece mais quente. Os contornos ficam nítidos, e coisas pequenas se destacam: cada fio do tapete, os veios da mesa de madeira."
+          pt: "Mais intensas, como uma foto com a cor um pouco reforçada. O vermelho do tapete é um vermelho mais profundo, e a luz do abajur parece mais quente. Os contornos ficam nítidos, e coisas pequenas se destacam: cada fio do tapete, os veios da mesa de madeira."
         },
         closed: {
           en: "Mostly dark, but livelier than usual. Dim dots, lines or a weak grid can form and fade before they become a picture. Daydreams are more vivid, a little like the moments before falling asleep. It can also simply stay dark.",
@@ -36,12 +36,12 @@ trips("psilocybin", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The first sign is a yawn, then a slightly uneasy stomach. After about three quarters of an hour the light of the lamp looks warmer. The person is not sure whether it has started.",
-          pt: "O primeiro sinal é um bocejo, depois um leve incômodo no estômago. Depois de uns três quartos de hora, a luz do abajur parece mais quente. A pessoa não tem certeza se já começou."
+          pt: "O primeiro sinal é um bocejo, depois um leve incômodo no estômago. Depois de uns 45 minutos, a luz do abajur parece mais quente. A pessoa não tem certeza se já começou."
         },
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The mood has lifted, and nobody could say when. The rug is pleasant to look at: the red is a deeper red, and now and then a line twitches at the edge of sight. The friend laughs, the laugh is good to hear, and answering is easy. A song comes on that was last heard years ago. The eyes fill for a moment, and that is pleasant too. The glass of water is cool and smooth and gets turned in the hand for a while before the first sip.",
-          pt: "O humor subiu, e ninguém saberia dizer quando. É agradável olhar para o tapete: o vermelho é um vermelho mais profundo, e de vez em quando uma linha se mexe no canto do olho. O amigo ri, a risada é boa de ouvir, e responder é fácil. Toca uma música que não era ouvida há anos. Os olhos se enchem por um momento, e isso também é agradável. O copo de água é frio e liso e gira um pouco na mão antes do primeiro gole."
+          pt: "O humor subiu, e ninguém saberia dizer quando. É agradável olhar para o tapete: o vermelho é um vermelho mais profundo, e de vez em quando uma linha se mexe no canto do olho. O amigo ri, a risada é boa de ouvir, e responder é fácil. Toca uma música que a pessoa não ouvia há anos. Os olhos se enchem por um momento, e isso também é agradável. O copo de água é frio e liso e gira um pouco na mão antes do primeiro gole."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -63,7 +63,7 @@ trips("psilocybin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Good moments and heavy thoughts take turns until it fades, five or six hours after the start. Dreamy and a bit sleepy describes it best. Whether it was nice is hard to say.",
-          pt: "Bons momentos e pensamentos pesados se revezam até passar, cinco ou seis horas depois do início. Sonhador e com um pouco de sono é o que descreve melhor. Se foi bom, é difícil dizer."
+          pt: "Bons momentos e pensamentos pesados se revezam até passar, cinco ou seis horas depois do início. Sonhadora e com um pouco de sono: é o que melhor descreve a pessoa. É difícil dizer se foi bom."
         }
       ],
       bad: [
@@ -75,7 +75,7 @@ trips("psilocybin", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "Nothing beautiful happens. A line in the rug twitches at the edge of sight, and each time the eyes jump there to check, it lies still. That is irritating, not pretty. Every feeling is turned up, and today the feeling is worry: about the stomach, about it getting stronger, about what the friend just laughed at. Music is too much and gets turned off. This is unease and low mood, not terror, and it can still be put into words.",
-          pt: "Nada de bonito acontece. Uma linha do tapete se mexe no canto do olho, e cada vez que o olhar pula para conferir, ela está parada. Isso irrita, não encanta. Todo sentimento está amplificado, e hoje o sentimento é preocupação: com o estômago, com a possibilidade de ficar mais forte, com o motivo da risada do amigo. A música é demais e é desligada. É desconforto e desânimo, não terror, e ainda dá para pôr em palavras."
+          pt: "Nada de bonito acontece. Uma linha do tapete se mexe no canto do olho, e cada vez que o olhar pula para conferir, ela está parada. Isso irrita, não encanta. Todo sentimento está amplificado, e hoje o sentimento é preocupação: com o estômago, com a possibilidade de ficar mais forte, com o motivo da risada do amigo. A música incomoda e é desligada. É desconforto e desânimo, não terror, e ainda dá para pôr em palavras."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -92,7 +92,7 @@ trips("psilocybin", {
         },
         colour: {
           en: "Strong and bright, as if lit from inside. Colours do not stay what they are: the red of the rug slides to orange, then to violet and back, and there is no moment at which it changes. Now and then there is a small flash of light with no lamp behind it.",
-          pt: "Fortes e brilhantes, como se tivessem luz por dentro. As cores não ficam como são: o vermelho do tapete desliza para o laranja, depois para o violeta e volta, e não há um momento em que ele muda. De vez em quando surge um pequeno clarão sem lâmpada nenhuma por trás."
+          pt: "Fortes e brilhantes, como se tivessem luz por dentro. As cores não ficam como são: o vermelho do tapete desliza para o laranja, depois para o violeta e volta, e não dá para perceber em que momento ele muda. De vez em quando surge um pequeno clarão sem lâmpada nenhuma por trás."
         },
         pattern: {
           en: "On empty surfaces something appears that is not there. A fine net lies over the white wall, like honeycombs or a lattice, pale at first and later in colour. It moves along when the eyes move. The pattern of the rug can copy itself: one figure becomes four, mirrored as in a kaleidoscope, most clearly at the edge of sight.",
@@ -123,7 +123,7 @@ trips("psilocybin", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "For half an hour nothing happens. Then a shiver runs down the back, the stomach lurches as in a lift, and the yawns begin. The light of the lamp turns softer and more golden. A blanket goes over the legs, and the person notices that the rug has begun to move.",
-          pt: "Por meia hora, nada acontece. Então um calafrio desce pelas costas, o estômago dá um pulo como em um elevador e começam os bocejos. A luz do abajur fica mais suave e dourada. Um cobertor vai para cima das pernas, e a pessoa percebe que o tapete começou a se mexer."
+          pt: "Por meia hora, nada acontece. Então um calafrio desce pelas costas, o estômago dá um pulo como em um elevador e começam os bocejos. A luz do abajur fica mais suave e dourada. A pessoa puxa um cobertor sobre as pernas e percebe que o tapete começou a se mexer."
         },
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
@@ -150,7 +150,7 @@ trips("psilocybin", {
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "Then the rug begins to flow, and for half an hour everything else is forgotten. One colour runs into the next, and a net of fine lines lies on the wall like frost on a window. The friend laughs, and the laugh is warm. The next laugh lands oddly, and a long pause goes into wondering what it meant. The glass of water has been picked up before, surely, in exactly this way, with exactly this laugh. “What time is it?” The friend answers. A little later the question comes again, and the person has no memory of having asked. “It is the mushrooms. It will pass.” That helps until the next wave. Laughter, fear and tears follow each other.",
-          pt: "Então o tapete começa a fluir, e por meia hora todo o resto é esquecido. Uma cor escorre para dentro da outra, e uma rede de linhas finas cobre a parede como geada na janela. O amigo ri, e a risada é calorosa. A risada seguinte soa estranha, e uma longa pausa vai em tentar entender o que ela quis dizer. O copo de água já foi pego antes, com certeza, exatamente desse jeito, com exatamente essa risada. “Que horas são?” O amigo responde. Pouco depois a pergunta volta, e a pessoa não lembra de ter perguntado. “São os cogumelos. Vai passar.” Isso ajuda até a próxima onda. Riso, medo e choro vêm um atrás do outro."
+          pt: "Então o tapete começa a fluir, e por meia hora todo o resto é esquecido. Uma cor escorre para dentro da outra, e uma rede de linhas finas cobre a parede como geada na janela. O amigo ri, e a risada é calorosa. A risada seguinte soa estranha, e a pessoa fica um bom tempo tentando entender o que aquilo quis dizer. A pessoa já pegou o copo de água antes, com certeza, exatamente desse jeito, com exatamente essa risada. “Que horas são?” O amigo responde. Pouco depois a pergunta volta, e a pessoa não se lembra de ter perguntado. “São os cogumelos. Vai passar.” Isso ajuda até a próxima onda. Riso, medo e choro vêm um atrás do outro."
         },
         {
           at: { en: "Coming down, 4 to 6 hours in", pt: "Descida, de 4 a 6 horas depois" },
@@ -167,7 +167,7 @@ trips("psilocybin", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "It comes up faster than expected. The heart pounds, the hands shake, and the stomach turns. The person tries to keep it down by thinking clearly, and the thoughts slip away one after the other.",
-          pt: "Sobe mais rápido do que o esperado. O coração dispara, as mãos tremem e o estômago revira. A pessoa tenta segurar pensando com clareza, e os pensamentos escapam um depois do outro."
+          pt: "Sobe mais rápido do que o esperado. O coração dispara, as mãos tremem e o estômago revira. A pessoa tenta conter o efeito pensando com clareza, e os pensamentos escapam um depois do outro."
         },
         {
           at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
@@ -198,7 +198,7 @@ trips("psilocybin", {
         },
         size: {
           en: "The room may seem to have no walls any more, or no end. Faces can become unrecognisable or turn into somebody else’s.",
-          pt: "A sala pode parecer não ter mais paredes, ou não ter fim. Rostos podem ficar irreconhecíveis ou virar o de outra pessoa."
+          pt: "A sala pode parecer não ter mais paredes, ou não ter fim. Um rosto pode ficar irreconhecível ou virar o de outra pessoa."
         },
         closed: {
           en: "There is no longer a picture in front of the person. The person is inside it. Patterns open from the centre and rush past, as in a flight through a tunnel. They build halls, arcades, gardens and whole landscapes in strong colours. Scenes from the past can play as if they were happening now. At the strongest point even this can dissolve into bright light, or into something people have no words for.",
@@ -206,7 +206,7 @@ trips("psilocybin", {
         },
         sound: {
           en: "Music does not come from the speaker any more. It is the place itself, and when it changes, everything changes with it. Voices arrive, but often not what they say. A short noise can turn the whole scene into another one.",
-          pt: "A música já não vem da caixa de som. Ela é o próprio lugar, e quando muda, tudo muda com ela. As vozes chegam, mas muitas vezes não o que dizem. Um ruído curto pode transformar a cena inteira em outra."
+          pt: "A música já não vem da caixa de som. Ela é o próprio lugar, e quando muda, tudo muda com ela. As vozes chegam, mas muitas vezes não se entende o que dizem. Um ruído curto pode transformar a cena inteira em outra."
         },
         body: {
           en: "Vomiting is more likely than at lower doses, mostly in the rise. The body can feel as heavy as lead, or as if it were gone. Some feel that they rise, fall or fly out through the walls. The heart beats hard, and trembling can run through the whole body. From outside much less is visible: somebody lies there, moves now and then, cries, laughs or whispers.",
@@ -214,19 +214,19 @@ trips("psilocybin", {
         },
         time: {
           en: "Time stops meaning anything. “I could have been there a minute or a million years,” said a volunteer in a study. The word “I” loses its meaning as well. Someone in this state may not know that they took a drug, who is in the room, or that they are a person at all. Some feel this as peace, others as dying, and some as both within the same hour.",
-          pt: "O tempo deixa de significar qualquer coisa. “Eu poderia ter ficado ali um minuto ou um milhão de anos”, disse um voluntário de um estudo. A palavra “eu” também perde o sentido. Alguém nesse estado pode não saber que tomou uma droga, quem está na sala, nem que é uma pessoa. Alguns sentem isso como paz, outros como morrer, e alguns como as duas coisas na mesma hora."
+          pt: "O tempo deixa de significar qualquer coisa. “Eu poderia ter ficado ali um minuto ou um milhão de anos”, disse um voluntário de um estudo. A palavra “eu” também perde o sentido. Alguém nesse estado pode não saber que tomou uma droga, quem está na sala, nem que é uma pessoa. Alguns sentem isso como paz, outros como morrer, e alguns como as duas coisas dentro da mesma hora."
         }
       },
       good: [
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The rise is steep. There is nausea, often vomiting, and a trembling that runs through the whole body. Before the hour is over, the rug has lost its edges.",
-          pt: "A subida é íngreme. Há enjoo, muitas vezes vômito, e um tremor que percorre o corpo todo. Antes de a hora acabar, o tapete perdeu as bordas."
+          pt: "A subida é íngreme. Há enjoo, muitas vezes vômito, e um tremor que percorre o corpo todo. Antes de completar uma hora, o tapete já perdeu as bordas."
         },
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "Rug, wall and lamp have run into one moving sheet of colour. Behind it a space opens, with arches and halls that build themselves out of patterns and glide past. The friend’s laugh becomes a ripple that goes through all of it. Then the one who was watching is gone too. For a moment it feels exactly like dying, and then that is all right: there is colour, music and a very large calm. An old memory plays as if it were happening now. The glass of water stands next to a hand, and neither of them belongs to anyone. From outside, someone lies under a blanket, cries, smiles and hardly answers. This person could not find the door or notice a danger, so the friend stays the whole time.",
-          pt: "Tapete, parede e abajur escorreram em um único lençol de cor em movimento. Atrás dele se abre um espaço, com arcos e salões que se constroem a partir dos padrões e passam deslizando. A risada do amigo vira uma ondulação que atravessa tudo. Então quem estava olhando também some. Por um momento, parece exatamente morrer, e depois está tudo bem: há cor, música e uma calma muito grande. Uma lembrança antiga se passa como se fosse agora. O copo de água está ao lado de uma mão, e nenhum dos dois é de ninguém. De fora, alguém está deitado sob um cobertor, chora, sorri e quase não responde. Essa pessoa não acharia a porta nem perceberia um perigo, por isso o amigo fica o tempo todo."
+          pt: "Tapete, parede e abajur se fundiram em um só manto de cor em movimento. Atrás dele se abre um espaço, com arcos e salões que se constroem a partir dos padrões e passam deslizando. A risada do amigo vira uma ondulação que atravessa tudo. Então quem estava olhando também some. Por um momento, a sensação é exatamente a de morrer, e depois está tudo bem: há cor, música e uma calma muito grande. Uma lembrança antiga se passa como se fosse agora. O copo de água está ao lado de uma mão, e nenhum dos dois é de ninguém. De fora, alguém está deitado sob um cobertor, chora, sorri e quase não responde. Essa pessoa não acharia a porta nem perceberia um perigo, por isso o amigo fica o tempo todo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -236,7 +236,7 @@ trips("psilocybin", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Tiredness, often a headache, and a search for words that do not quite fit. Even the good version of this dose is one in which nobody can look after themselves.",
-          pt: "Cansaço, muitas vezes dor de cabeça, e uma busca por palavras que nunca encaixam bem. Mesmo a versão boa desta dose é uma em que ninguém consegue cuidar de si."
+          pt: "Cansaço, muitas vezes dor de cabeça, e uma busca por palavras que nunca encaixam bem. Mesmo na versão boa desta dose, ninguém consegue cuidar de si."
         }
       ],
       mixed: [
@@ -265,12 +265,12 @@ trips("psilocybin", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "It goes so fast that there is no moment left to say that it is too much. The heart hammers and the body shakes. The rug and the floor come apart in moving pieces.",
-          pt: "É tão rápido que não sobra um momento para dizer que é demais. O coração martela e o corpo treme. O tapete e o chão se desfazem em pedaços que se movem."
+          pt: "É tão rápido que não sobra um momento para dizer que é forte demais. O coração martela e o corpo treme. O tapete e o chão se desfazem em pedaços que se movem."
         },
         {
           at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "The patterns leave no gap any more. They rush in from all sides, with the eyes open or closed. The friend speaks, but the voice is only noise, and the face above it is nobody the person knows. That mushrooms were eaten is forgotten. What remains is terror, the certainty of dying and the need to get out. The glass falls. The person is up, bumps into the table and heads for the door, the stairs, the street. This is the main danger of this dose: a fall, traffic or water, far more often than the mushroom itself. The friend keeps them away from the stairs, turns down the light, speaks slowly and does not argue about what is being seen. Not recognising anyone, trying to run and not calming down are emergency signs, so the friend calls an ambulance.",
-          pt: "Os padrões já não deixam espaço nenhum. Avançam de todos os lados, com os olhos abertos ou fechados. O amigo fala, mas a voz é só ruído, e o rosto acima dela não é de ninguém conhecido. Que cogumelos foram comidos, a pessoa esqueceu. O que resta é terror, a certeza de morrer e a necessidade de sair. O copo cai. A pessoa está de pé, esbarra na mesa e vai para a porta, a escada, a rua. Este é o principal perigo desta dose: uma queda, o trânsito ou a água, muito mais do que o próprio cogumelo. O amigo a mantém longe da escada, diminui a luz, fala devagar e não discute sobre o que ela está vendo. Não reconhecer ninguém, tentar correr e não se acalmar são sinais de emergência, então o amigo chama uma ambulância."
+          pt: "Os padrões já não deixam espaço nenhum. Avançam de todos os lados, com os olhos abertos ou fechados. O amigo fala, mas a voz é só ruído, e o rosto de quem fala não é de ninguém conhecido. A pessoa esqueceu que comeu cogumelos. O que resta é terror, a certeza de morrer e a necessidade de sair. O copo cai. A pessoa está de pé, esbarra na mesa e vai para a porta, a escada, a rua. Este é o principal perigo desta dose: uma queda, o trânsito ou a água, muito mais do que o próprio cogumelo. O amigo a mantém longe da escada, diminui a luz, fala devagar e não discute sobre o que ela está vendo. Não reconhecer ninguém, tentar correr e não se acalmar são sinais de emergência, então o amigo chama uma ambulância."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
@@ -288,7 +288,7 @@ trips("psilocybin", {
   notes: [
     {
       en: "Nobody can choose the version. Fear and danger are more likely at higher doses and in tense surroundings. Support and a calm place lower the danger, but they do not rule out a bad trip.",
-      pt: "Ninguém pode escolher a versão. Medo e perigo são mais prováveis em doses altas e em ambientes tensos. Apoio e um lugar calmo reduzem o perigo, mas não excluem uma bad trip."
+      pt: "Ninguém pode escolher a versão. Medo e perigo são mais prováveis em doses altas e em ambientes tensos. Apoio e um lugar calmo reduzem o perigo, mas não excluem uma viagem ruim."
     },
     {
       en: "The weight says little. Mushroom products can differ in strength by more than ten times, so an amount called low can act like a medium one.",
@@ -345,7 +345,7 @@ trips("psilocybin", {
       url: "https://doi.org/10.3389/fpsyt.2023.1088896",
       desc: {
         en: "How the effects grow, collected to rebuild them in virtual reality: outlines sway first, then textures flow",
-        pt: "Como os efeitos crescem, reunido para recriá-los em realidade virtual: primeiro os contornos balançam, depois as texturas fluem"
+        pt: "Como os efeitos crescem, em um levantamento feito para recriá-los em realidade virtual: primeiro os contornos balançam, depois as texturas fluem"
       }
     },
     {
@@ -369,7 +369,7 @@ trips("psilocybin", {
       url: "https://doi.org/10.1177/0269881116678781",
       desc: {
         en: "What bad trips with mushrooms consist of: fear, grief, shaking, pressure in the chest, feeling of dying, suspicion",
-        pt: "Do que são feitas as bad trips com cogumelos: medo, luto, tremor, pressão no peito, sensação de morrer, desconfiança"
+        pt: "Do que são feitas as viagens ruins com cogumelos: medo, luto, tremor, pressão no peito, sensação de morrer, desconfiança"
       }
     },
     {

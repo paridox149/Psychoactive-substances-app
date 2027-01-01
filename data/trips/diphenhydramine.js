@@ -103,7 +103,7 @@ trips("diphenhydramine", {
         },
         mood: {
           en: "Fear and busyness, and no suspicion at all. They do not know that they have taken anything. Anyone who tells them is talking nonsense.",
-          pt: "Medo, agitação e nenhuma suspeita. Ela não sabe que tomou alguma coisa. Quem diz isso está falando bobagem."
+          pt: "Medo, agitação e nenhuma suspeita. Ela não sabe que tomou alguma coisa. Para ela, quem diz isso está falando bobagem."
         },
         time: {
           en: "The thread breaks every few seconds. Users often tell of one moment: the person is holding a cigarette, looks down, and the hand is empty. Later nearly all of it is gone.",
@@ -114,7 +114,7 @@ trips("diphenhydramine", {
         {
           at: { en: "30 to 60 minutes in", pt: "De 30 a 60 minutos depois" },
           en: "The legs do not stop, and the tongue rattles in the mouth. The person wipes the wall with their palm, again and again. The friend asks what is there. “Well, them”, they say.",
-          pt: "As pernas não param, e a língua parece de madeira. A pessoa passa a palma da mão na parede, de novo e de novo. O amigo pergunta o que há ali. “Elas, ué”, ela diz."
+          pt: "As pernas não param, e a língua parece de madeira. A pessoa passa a palma da mão na parede, sem parar. O amigo pergunta o que há ali. “Elas, ué”, ela diz."
         },
         {
           at: { en: "2 to 4 hours in", pt: "De 2 a 4 horas depois" },
@@ -169,7 +169,7 @@ trips("diphenhydramine", {
       url: "https://pubmed.ncbi.nlm.nih.gov/1501118/",
       desc: {
         en: "Fourteen volunteers with drug experience: sleepy, the most side effects of three medicines, and less liking than for a tranquilliser.",
-        pt: "Catorze voluntários com experiência com drogas: sonolência, mais efeitos colaterais do que com os outros dois remédios e menos agrado do que com um calmante."
+        pt: "Catorze voluntários com experiência com drogas: sonolência, mais efeitos colaterais do que com os outros dois remédios, e agradou menos do que um calmante."
       }
     },
     {
@@ -214,7 +214,7 @@ trips("diphenhydramine", {
       url: "https://melmagazine.com/en-us/story/the-delirious-cult-of-recreational-benadryl-users",
       desc: {
         en: "Interviews, not a study: spiders that can be felt, shadow people, “hellish” nights.",
-        pt: "Entrevistas, não é um estudo: aranhas que se sentem na pele, pessoas de sombra, noites “infernais”."
+        pt: "Entrevistas, não um estudo: aranhas que se sentem na pele, pessoas de sombra, noites “infernais”."
       }
     },
     {

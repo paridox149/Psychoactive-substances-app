@@ -70,7 +70,7 @@ trips("flunitrazepam", {
         {
           at: { en: "45 minutes to 2 hours in", pt: "De 45 minutos a 2 horas depois" },
           en: "The person gets up and walks in socks to the front door. At the three steps they simply put a foot into the air. The friend catches them and leads them back to the sofa, and they let themselves be led without asking where to. That frightens him more than the fall would have. He cancels everything else, closes the door, lets nobody in and stays. He speaks to them every few minutes. If he could no longer wake them, he would call an ambulance and turn them on their side.",
-          pt: "A pessoa se levanta e vai de meias até a porta de entrada. Nos três degraus, ela simplesmente põe o pé no ar. O amigo segura a pessoa e a leva de volta ao sofá, e ela se deixa levar sem perguntar para onde. Isso assusta mais do que a queda teria assustado. Ele desmarca todo o resto, fecha a porta, não deixa ninguém entrar e fica. Fala com ela de poucos em poucos minutos. Se não conseguisse mais acordá-la, chamaria uma ambulância e a viraria de lado."
+          pt: "A pessoa se levanta e vai de meias até a porta de entrada. Nos três degraus, ela simplesmente põe o pé no ar. O amigo segura a pessoa e a leva de volta ao sofá, e ela se deixa levar sem perguntar para onde. Isso assusta mais do que a queda teria assustado. Ele desmarca todo o resto, fecha a porta, não deixa ninguém entrar e fica. Fala com ela a cada poucos minutos. Se não conseguisse mais acordá-la, chamaria uma ambulância e a viraria de lado."
         },
         {
           at: { en: "The next day", pt: "No dia seguinte" },

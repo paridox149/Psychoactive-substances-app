@@ -25,7 +25,7 @@ trips("oxi", {
         },
         time: {
           en: "The whole thing fits between two glances at the clock. In the second one, about ten minutes later, the evening has only one topic left.",
-          pt: "Tudo cabe entre duas olhadas no relógio. Na segunda, uns dez minutos depois, a noite só tem mais um assunto."
+          pt: "Tudo cabe entre duas olhadas no relógio. Na segunda, uns dez minutos depois, a noite só tem um assunto."
         }
       },
       story: [
@@ -88,7 +88,7 @@ trips("oxi", {
         {
           at: { en: "The next hours", pt: "As horas seguintes" },
           en: "In this story it goes on until morning. At one the person is missing from the party, at two from the kitchen: they sit on the edge of the bathtub with the door locked. At three somebody knocks and gets shouted at. At four the person asks who has gone through their jacket. Nobody has. The water on the counter is untouched and has gone warm.",
-          pt: "Nesta história, isso continua até de manhã. À uma, a pessoa sumiu da festa; às duas, da cozinha: está sentada na beirada da banheira com a porta trancada. Às três, alguém bate e leva um berro. Às quatro, ela pergunta quem mexeu na sua jaqueta. Ninguém mexeu. A água na bancada continua intocada e já esquentou."
+          pt: "Nesta história, isso continua até de manhã. À uma, a pessoa sumiu da festa; às duas, da cozinha: está sentada na beirada da banheira com a porta trancada. Às três, alguém bate e leva um berro. Às quatro, ela pergunta quem mexeu na jaqueta dela. Ninguém mexeu. A água na bancada continua intocada e já esquentou."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },

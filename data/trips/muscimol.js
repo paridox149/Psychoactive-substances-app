@@ -62,7 +62,7 @@ trips("muscimol", {
         },
         body: {
           en: "Sweat runs down the back, although it is cool. Small jerks go through the calves, the shoulder, the eyelid, like a fish on a line. The stomach turns over, and many vomit. Then sleep pours into the limbs like lead, goes away, comes back.",
-          pt: "O suor escorre pelas costas, embora esteja fresco. Pequenos trancos passam pela panturrilha, pelo ombro, pela pálpebra, como um peixe no anzol. O estômago revira, e muita gente vomita. Depois o sono entra nos braços e nas pernas como chumbo, vai embora, volta."
+          pt: "O suor escorre pelas costas, embora o ar esteja fresco. Pequenos trancos passam pela panturrilha, pelo ombro, pela pálpebra, como um peixe no anzol. O estômago revira, e muita gente vomita. Depois o sono entra nos braços e nas pernas como chumbo, vai embora, volta."
         },
         time: {
           en: "It goes round in circles. The person puts the glass down, picks it up, puts it down, and each time is the first.",
@@ -99,7 +99,7 @@ trips("muscimol", {
         },
         body: {
           en: "Arms and legs strike out, hit the table, and it is not noticed. Muscles jump under the skin. Vomit, sweat, saliva. Then, often from one minute to the next, the whole body goes slack, and standing is out of the question. The sleep that follows cannot be broken by shaking. Seizures and coma have been described.",
-          pt: "Braços e pernas se debatem, batem na mesa, e ela não percebe. Músculos saltam debaixo da pele. Vômito, suor, saliva. Depois, muitas vezes de um minuto para o outro, o corpo inteiro amolece, e ficar de pé é impossível. O sono que vem a seguir não se quebra com sacudidas. Já foram descritos convulsões e coma."
+          pt: "Braços e pernas se debatem, batem na mesa, e ela não percebe. Músculos saltam debaixo da pele. Vômito, suor, saliva. Depois, muitas vezes de um minuto para o outro, o corpo inteiro amolece, e ficar de pé é impossível. Nem sacudidas interrompem o sono que vem a seguir. Já foram descritos convulsões e coma."
         },
         mood: {
           en: "Mostly terror or rage, sometimes a grand feeling that makes no sense to anybody outside. People have believed that they had died or could fly. The sickness outweighs whatever might have been pleasant.",

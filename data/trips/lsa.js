@@ -17,7 +17,7 @@ trips("lsa", {
         },
         body: {
           en: "Heavy. The stomach feels queasy and bloated in the first hour or two, as if something too big had been eaten. Then the eyelids get heavy, the arms too, and lying down is the best idea. Fingers and toes are cool and tingle a little, because less warm blood reaches them.",
-          pt: "Pesado. Na primeira ou nas duas primeiras horas, o estômago fica enjoado e estufado, como depois de comer uma coisa grande demais. Depois pesam as pálpebras, os braços também, e deitar é a melhor ideia. Os dedos das mãos e dos pés ficam frios e formigam um pouco, porque chega menos sangue quente até eles."
+          pt: "Pesado. Na primeira ou nas duas primeiras horas, o estômago fica enjoado e estufado, como depois de uma refeição grande demais. Depois pesam as pálpebras, os braços também, e deitar é a melhor ideia. Os dedos das mãos e dos pés ficam frios e formigam um pouco, porque chega menos sangue quente até eles."
         },
         time: {
           en: "Slow and sleepy. Thoughts drift and do not want to be finished. The mood is a little lighter. Anyone who asks gets a sensible answer, only late.",
@@ -67,7 +67,7 @@ trips("lsa", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "No dreams, only a heavy, sick tiredness, as with the flu. Everything seems empty and of no importance. The feet are ice cold, and the belly is hard. The friend’s good mood is hard to bear.",
-          pt: "Nada de sonhos, só um cansaço pesado e doente, como em uma gripe. Tudo parece vazio e sem importância. Os pés estão gelados, e a barriga está dura. O bom humor do amigo é difícil de aguentar."
+          pt: "Nada de sonhos, só um cansaço pesado, de doente, como em uma gripe. Tudo parece vazio e sem importância. Os pés estão gelados, e a barriga está dura. O bom humor do amigo é difícil de aguentar."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -96,11 +96,11 @@ trips("lsa", {
         },
         body: {
           en: "This is the loudest part. Nausea is strong, and many people vomit with force. Arms and legs are as heavy as wet sandbags, and getting up from the rug costs real will. Hands and feet are cold, pale and tingling. The legs ache and do not want to lie still, although the rest of the body wants to sleep. Cold sweat and shivering come in between.",
-          pt: "Esta é a parte mais forte. O enjoo é intenso, e muita gente vomita com força. Braços e pernas pesam como sacos de areia molhada, e levantar do tapete exige muita vontade. As mãos e os pés estão frios, pálidos e formigando. As pernas doem e não querem ficar paradas, embora o resto do corpo queira dormir. No meio disso vêm suor frio e tremores."
+          pt: "Esta é a parte mais forte. O enjoo é intenso, e muita gente vomita com força. Braços e pernas pesam como sacos de areia molhada, e levantar do tapete exige muita força de vontade. As mãos e os pés estão frios, pálidos e formigando. As pernas doem e não querem ficar paradas, embora o resto do corpo queira dormir. No meio disso vêm suor frio e tremores."
         },
         time: {
           en: "Half awake. The person can lose track of whether it is ten or two o’clock and whether the last sentence was said or dreamed. Feelings are strong and a little blurred. They can be tender, and they can be empty: the chemist who found LSA in the seeds tried a sister substance from the same seeds and described tiredness, emptiness and a sense that the world outside was unreal and without meaning.",
-          pt: "Meio acordado. A pessoa pode perder a noção de se são dez ou duas horas e de se a última frase foi dita ou sonhada. Os sentimentos são fortes e um pouco borrados. Podem ser ternos, e podem ser vazios: o químico que encontrou o LSA nas sementes experimentou uma substância irmã, das mesmas sementes, e descreveu cansaço, vazio e a sensação de que o mundo lá fora era irreal e sem sentido."
+          pt: "Meio acordado. A pessoa pode já não saber se são dez ou duas horas nem se a última frase foi dita ou sonhada. Os sentimentos são fortes e um pouco borrados. Podem ser ternos, e podem ser vazios: o químico que encontrou o LSA nas sementes experimentou uma substância irmã, das mesmas sementes, e descreveu cansaço, vazio e a sensação de que o mundo lá fora era irreal e sem sentido."
         }
       },
       good: [
@@ -198,7 +198,7 @@ trips("lsa", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "Like an anchor the person sinks, and below it is quiet. They walk through a house with very many rooms, and in each one sits somebody they once knew. Nobody speaks, and that is good. From above comes a laugh, as if from the surface of a lake. Whether this lasts for ten minutes or for three hours, they could not say. The friend has turned the person on their side, sees a grey face, feels ice-cold hands and checks every few minutes whether they can be woken, because someone who vomits while half asleep can choke. “Calm” is what the person will call it later, and they could not have got up from the floor.",
-          pt: "A pessoa afunda como uma âncora, e lá embaixo há silêncio. Ela caminha por uma casa com muitos quartos, e em cada um está sentado alguém que conheceu um dia. Ninguém fala, e isso é bom. De cima vem uma risada, como da superfície de um lago. Se isso dura dez minutos ou três horas, ela não saberia dizer. O amigo virou a pessoa de lado, vê um rosto cinzento, sente mãos geladas e confere a cada poucos minutos se ela pode ser acordada, porque quem vomita meio dormindo pode se sufocar. “Calmo” é como ela vai chamar aquilo depois, e não teria conseguido se levantar do chão."
+          pt: "A pessoa afunda como uma âncora, e lá embaixo há silêncio. Ela caminha por uma casa com muitos quartos, e em cada um está sentado alguém que conheceu um dia. Ninguém fala, e isso é bom. De cima vem uma risada, como da superfície de um lago. Se isso dura dez minutos ou três horas, ela não saberia dizer. O amigo virou a pessoa de lado, vê um rosto cinzento, sente mãos geladas e confere a cada poucos minutos se dá para acordá-la, porque quem vomita meio dormindo pode se sufocar. “Calmo” é como ela vai chamar aquilo depois, e não teria conseguido se levantar do chão."
         },
         {
           at: { en: "Coming down, 5 to 10 hours in", pt: "Descida, de 5 a 10 horas depois" },
@@ -268,7 +268,7 @@ trips("lsa", {
     },
     {
       en: "Call an ambulance for a person who cannot be woken, a seizure, chest pain, fainting or an injury. In pregnancy the seeds are dangerous at every dose, because they can make the womb contract.",
-      pt: "Chame uma ambulância se a pessoa não puder ser acordada ou em caso de convulsão, dor no peito, desmaio ou ferimento. Na gravidez, as sementes são perigosas em qualquer dose, porque podem fazer o útero se contrair."
+      pt: "Chame uma ambulância se não der para acordar a pessoa ou em caso de convulsão, dor no peito, desmaio ou ferimento. Na gravidez, as sementes são perigosas em qualquer dose, porque podem fazer o útero se contrair."
     }
   ],
   sources: [

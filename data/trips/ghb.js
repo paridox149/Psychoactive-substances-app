@@ -25,7 +25,7 @@ trips("ghb", {
         },
         time: {
           en: "It is short. Within two or three hours it has run out, often quite plainly, without an echo.",
-          pt: "É curto. Em duas ou três horas acabou, muitas vezes sem alarde, sem eco."
+          pt: "É curto. Em duas ou três horas acaba, muitas vezes sem alarde, sem eco."
         }
       },
       story: [
@@ -37,7 +37,7 @@ trips("ghb", {
         {
           at: { en: "45 to 90 minutes in", pt: "De 45 a 90 minutos depois" },
           en: "The friend makes a dry remark, and the person laughs so much that they have to hold on to him. They dance, loosely, with a small stumble at the turn. When they reach for the glass, they only find it at the second attempt. It all looks harmless. The friend knows how little is missing from here to unconsciousness, so he stays awake and close by, and there is no alcohol in the apartment tonight.",
-          pt: "O amigo solta um comentário seco, e a pessoa ri tanto que precisa se apoiar nele. Ela dança, solta, com um tropeço pequeno na volta. Quando vai pegar o copo, só acerta na segunda tentativa. Tudo parece inofensivo. O amigo sabe como falta pouco daqui até a inconsciência, então fica acordado e por perto, e hoje não há álcool no apartamento."
+          pt: "O amigo solta um comentário seco, e a pessoa ri tanto que precisa se apoiar nele. Ela dança, solta, com um pequeno tropeço ao girar. Quando vai pegar o copo, só acerta na segunda tentativa. Tudo parece inofensivo. O amigo sabe que falta pouco daqui até a inconsciência, então fica acordado e por perto, e hoje não há álcool no apartamento."
         },
         {
           at: { en: "1.5 to 3 hours in", pt: "De 1h30 a 3 horas depois" },

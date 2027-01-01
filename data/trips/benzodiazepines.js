@@ -21,7 +21,7 @@ trips("benzodiazepines", {
         },
         time: {
           en: "Thoughts come half a beat later, like a call with a bad connection. The person hardly notices. That is the catch: reactions are slower than they feel, for the rest of the evening and often into the next day.",
-          pt: "Os pensamentos chegam com meio tempo de atraso, como em uma ligação ruim. A pessoa quase não nota. Esse é o problema: as reações estão mais lentas do que parecem, pelo resto da noite e muitas vezes ainda no dia seguinte."
+          pt: "Os pensamentos chegam com um leve atraso, como em uma ligação ruim. A pessoa quase não nota. Esse é o problema: as reações estão mais lentas do que parecem, pelo resto da noite e muitas vezes ainda no dia seguinte."
         }
       },
       story: [
@@ -33,7 +33,7 @@ trips("benzodiazepines", {
         {
           at: { en: "1 to 2 hours in", pt: "De 1 a 2 horas depois" },
           en: "The friend asks about the exam, the very subject that could not be mentioned in the afternoon. The person answers calmly, in short sentences, and reaches for the water. The friend makes a joke. The laugh comes, friendly and a little late. When he throws over the lighter for the candle, it drops past the hand. The person wants to drive home later and sees no reason why not. The friend does.",
-          pt: "O amigo pergunta sobre a prova, justamente o assunto que à tarde não dava nem para mencionar. A pessoa responde com calma, em frases curtas, e pega o copo de água. O amigo faz uma piada. A risada vem, simpática e um pouco atrasada. Quando ele joga o isqueiro para acender a vela, o isqueiro passa direto pela mão. A pessoa quer dirigir para casa mais tarde e não vê motivo para não ir. O amigo vê."
+          pt: "O amigo pergunta sobre a prova, justamente o assunto que à tarde não dava nem para mencionar. A pessoa responde com calma, em frases curtas, e pega o copo de água. O amigo faz uma piada. A risada vem, simpática e um pouco atrasada. Quando ele joga o isqueiro para a pessoa acender a vela, o isqueiro passa direto pela mão dela. A pessoa quer dirigir para casa mais tarde e não vê motivo para não ir. O amigo vê."
         },
         {
           at: { en: "Later and the next day", pt: "Mais tarde e no dia seguinte" },
@@ -50,7 +50,7 @@ trips("benzodiazepines", {
         },
         body: {
           en: "The tongue has to be pushed through the words, and the ends of the sentences blur. Standing up is like getting out of a long hot bath: knees of rubber, a hand on the wall. The person walks into the table and looks at it in surprise.",
-          pt: "É preciso empurrar a língua através das palavras, e o fim das frases sai borrado. Ficar de pé é como sair de um banho quente e demorado: joelhos de borracha, a mão na parede. A pessoa esbarra na mesa e olha para ela com espanto."
+          pt: "A língua se arrasta pelas palavras, e o fim das frases sai borrado. Ficar de pé é como sair de um banho quente e demorado: joelhos de borracha, a mão na parede. A pessoa esbarra na mesa e olha para ela com espanto."
         },
         mood: {
           en: "Everything weighs the same. Good news and bad news both weigh about as much as a leaflet in the letterbox. The brake is loose as well: things are said that would otherwise stay inside, without heat and without blushing. For some people it goes the other way, and they become irritable and restless, over nothing.",
@@ -95,7 +95,7 @@ trips("benzodiazepines", {
         },
         time: {
           en: "Hours are cut out, clean, without a frayed edge. The person had their eyes open during some of them, and they spoke. What they did they will learn from others, from the bank account or from the bruises.",
-          pt: "Horas inteiras são recortadas, sem nem deixar rebarba. Em algumas delas a pessoa estava de olhos abertos e falava. O que fez ela vai saber pelos outros, pelo extrato do banco ou pelos hematomas."
+          pt: "Horas inteiras são recortadas, sem nem deixar rebarba. Em algumas delas a pessoa estava de olhos abertos e falava. O que fez, ela vai saber pelos outros, pelo extrato do banco ou pelos hematomas."
         }
       },
       story: [
@@ -120,7 +120,7 @@ trips("benzodiazepines", {
   notes: [
     {
       en: "Call an ambulance when the person cannot be woken, snores or rattles in a way they never do, breathes slowly or has blue lips. On their side, somebody beside them. If an opioid may be involved and naloxone is at hand, give it: it works against the opioid, not against the tranquilliser, so help is still needed.",
-      pt: "Chame uma ambulância quando a pessoa não acorda, ronca ou chia de um jeito que nunca faz, respira devagar ou está com os lábios azulados. De lado, com alguém junto. Se pode haver um opioide envolvido e há naloxona à mão, use: ela age contra o opioide, não contra o calmante, então a ajuda continua necessária."
+      pt: "Chame uma ambulância se a pessoa não acordar, roncar ou chiar de um jeito que nunca faz, respirar devagar ou estiver com os lábios azulados. De lado, com alguém junto. Se pode haver um opioide envolvido e há naloxona à mão, use: ela age contra o opioide, não contra o calmante, então a ajuda continua necessária."
     },
     {
       en: "The deadly part is the mixture. Alone these medicines rarely kill, and people take that for safety. With alcohol, with an opioid or with other sedatives, breathing can stop while everyone believes the person is asleep.",
@@ -189,7 +189,7 @@ trips("benzodiazepines", {
       url: "https://www.vice.com/en/article/what-you-said-about-your-xanax-use",
       desc: {
         en: "Readers tell of blurred evenings and of messages and purchases they do not remember. First-hand accounts, not a study.",
-        pt: "Leitores contam de noites borradas e de mensagens e compras de que não se lembram. Relatos pessoais, não é um estudo."
+        pt: "Leitores falam de noites borradas e de mensagens e compras de que não se lembram. Relatos pessoais, não é um estudo."
       }
     }
   ]

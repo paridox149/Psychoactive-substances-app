@@ -13,11 +13,11 @@ trips("clonazepam", {
         },
         body: {
           en: "It is slow to arrive, like the hum of a fridge that is only noticed once it stops. Within about an hour the chest has more space, the stomach unclenches, and the hands lie open on the thighs. There is little sleepiness in it, more an ease in falling asleep when the time comes.",
-          pt: "Chega devagar, como o barulho da geladeira que só se nota quando para. Em mais ou menos uma hora, o peito tem mais espaço, o nó no estômago se desfaz, e as mãos descansam abertas sobre as coxas. Há pouco sono nisso, é mais uma facilidade para dormir quando chegar a hora."
+          pt: "Chega devagar, como o barulho da geladeira que só se nota quando para. Em mais ou menos uma hora, o peito tem mais espaço, o nó no estômago se desfaz, e as mãos descansam abertas sobre as coxas. Não dá muito sono, só fica mais fácil dormir quando chega a hora."
         },
         mood: {
           en: "The thoughts that had been running in a circle slow down to a walk, and then one of them sits down. Nothing takes their place, no joy, no idea, only quiet. It is a borrowed quiet. For some people the anxiety comes back a day or more later, larger than it left.",
-          pt: "Os pensamentos que corriam em círculo passam a andar, e então um deles se senta. Nada ocupa o lugar deles, nem alegria, nem ideia, só silêncio. É um silêncio emprestado. Para algumas pessoas, a ansiedade volta um dia ou mais depois, maior do que quando saiu."
+          pt: "Os pensamentos que corriam em círculos passam a andar, e então um deles se senta. Nada ocupa o lugar deles, nem alegria, nem ideia, só silêncio. É um silêncio emprestado. Para algumas pessoas, a ansiedade volta um dia ou mais depois, maior do que quando saiu."
         },
         time: {
           en: "This is the long one of the family. The evening passes, the night passes, and in the morning a remainder is still there: a slight dullness, as if the day had been printed with too little ink. Anyone driving to work with it is driving slower in the head than in the car.",
@@ -107,7 +107,7 @@ trips("clonazepam", {
         {
           at: { en: "1 to 4 hours in", pt: "De 1 a 4 horas depois" },
           en: "They want to go for a drive, now, at once. At the second of the three steps the knee gives way, and the friend catches them under the arms. Back on the sofa they fall asleep in the middle of an insult. He does not go to bed. Every few minutes he says the name and touches the shoulder, and every time there is a murmur. If there were none, or if the lips turned blue, he would turn the person on their side and call an ambulance, without first looking for the reason.",
-          pt: "Ela quer sair de carro, agora, na mesma hora. No segundo dos três degraus, o joelho cede, e o amigo segura a pessoa por baixo dos braços. De volta ao sofá, ela adormece no meio de um xingamento. Ele não vai dormir. De poucos em poucos minutos, diz o nome dela e toca no ombro, e toda vez vem um murmúrio. Se não viesse, ou se os lábios ficassem azulados, ele viraria a pessoa de lado e chamaria uma ambulância, sem antes procurar o motivo."
+          pt: "Ela quer sair de carro, agora, na mesma hora. No segundo dos três degraus, o joelho cede, e o amigo segura a pessoa por baixo dos braços. De volta ao sofá, ela adormece no meio de um xingamento. Ele não vai dormir. A cada poucos minutos, diz o nome dela e toca no ombro, e toda vez vem um murmúrio. Se não viesse, ou se os lábios ficassem azulados, ele viraria a pessoa de lado e chamaria uma ambulância, sem antes procurar o motivo."
         },
         {
           at: { en: "The next day", pt: "No dia seguinte" },
@@ -120,7 +120,7 @@ trips("clonazepam", {
   notes: [
     {
       en: "Call an ambulance when the person cannot be woken, when the breathing becomes slow or shallow, or when lips or fingertips turn blue. Lay them on their side and stay. Say if alcohol or an opioid was involved. If an opioid may be in it, naloxone helps against that part.",
-      pt: "Chame uma ambulância quando a pessoa não acorda, quando a respiração fica lenta ou curta, ou quando os lábios ou as pontas dos dedos ficam azulados. Deite a pessoa de lado e fique junto. Diga se havia álcool ou um opioide. Se pode haver um opioide, a naloxona ajuda contra essa parte."
+      pt: "Chame uma ambulância se a pessoa não acordar, se a respiração ficar lenta ou curta, ou se os lábios ou as pontas dos dedos ficarem azulados. Deite a pessoa de lado e fique junto. Diga se havia álcool ou um opioide. Se pode haver um opioide, a naloxona ajuda contra essa parte."
     },
     {
       en: "Clonazepam together with alcohol or opioids kills people who knew each of them well on its own. The medicine is long in the body, so the beer on the following day still counts as “together”.",

@@ -129,7 +129,7 @@ trips("datura", {
         {
           at: { en: "Intensive care, the first days", pt: "Na UTI, os primeiros dias" },
           en: "Soft straps, a tube for the bladder, cooling, machines. The person picks at the blanket and talks to the ceiling. The friend sits beside the bed and is taken for a stranger.",
-          pt: "Faixas macias, uma sonda para a bexiga, resfriamento, máquinas. A pessoa belisca o cobertor e fala com o teto. O amigo fica ao lado da cama e ela acha que ele é um estranho."
+          pt: "Faixas macias, uma sonda para a bexiga, resfriamento, máquinas. A pessoa belisca o cobertor e fala com o teto. O amigo fica ao lado da cama, e ela acha que ele é um estranho."
         },
         {
           at: { en: "Days after that", pt: "Dias mais tarde" },
@@ -211,7 +211,7 @@ trips("datura", {
       url: "https://doi.org/10.1080/15287390600631284",
       desc: {
         en: "188 cases from poison centres in Texas, most of them taken on purpose.",
-        pt: "188 casos de centros de intoxicações do Texas, a maioria tomada de propósito."
+        pt: "188 casos de centros de intoxicações do Texas, a maioria por uso intencional."
       }
     },
     {

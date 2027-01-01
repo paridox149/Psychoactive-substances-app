@@ -21,7 +21,7 @@ trips("cocaine", {
         },
         mood: {
           en: "A lift, like the minutes after good news: awake, light, pleased with oneself. Words come easily, a little faster and louder than usual, and talking to strangers takes no courage.",
-          pt: "Um ânimo, como os minutos depois de uma boa notícia: desperto, leve, satisfeito consigo mesmo. As palavras saem com facilidade, um pouco mais rápidas e mais altas do que o normal, e falar com estranhos não exige coragem."
+          pt: "Um ânimo, como nos minutos depois de uma boa notícia: desperto, leve, satisfeito consigo mesmo. As palavras saem com facilidade, um pouco mais rápidas e mais altas do que o normal, e falar com estranhos não exige coragem."
         },
         time: {
           en: "Half an hour passes quickly. The head seems clear, and that is the deceptive part: judgement has changed, and from the inside this cannot be noticed. As it fades, the wish for more turns up by itself.",
@@ -67,7 +67,7 @@ trips("cocaine", {
         },
         mood: {
           en: "Everything about oneself seems right. Every idea is a plan, and every sentence sounds good. The voice is fast and loud, and others hardly get to finish. The feeling is strong but plain: volunteers in a study called it pleasant, without any special sensation of its own. After half an hour or so it turns. The same music is suddenly too loud, the same people are tiresome, and restlessness takes the place of confidence.",
-          pt: "Tudo em si mesmo parece certo. Toda ideia é um plano, e toda frase soa bem. A voz é rápida e alta, e os outros mal conseguem terminar. A sensação é forte, mas simples: voluntários de um estudo a chamaram de agradável, sem nenhuma sensação própria especial. Depois de mais ou menos meia hora, ela vira. A mesma música de repente está alta demais, as mesmas pessoas cansam, e a inquietação toma o lugar da confiança."
+          pt: "A pessoa acha que tudo nela está certo. Toda ideia é um plano, e toda frase soa bem. A voz é rápida e alta, e os outros mal conseguem terminar. A sensação é forte, mas simples: voluntários de um estudo a chamaram de agradável, sem nenhuma sensação característica. Depois de mais ou menos meia hora, ela vira. A mesma música de repente está alta demais, as mesmas pessoas cansam, e a inquietação toma o lugar da confiança."
         },
         time: {
           en: "An hour is gone before anyone has noticed it. Thoughts are quick and jump ahead. Later they shrink to a single question: is there any left?",
@@ -83,7 +83,7 @@ trips("cocaine", {
         {
           at: { en: "10 to 30 minutes in", pt: "De 10 a 30 minutos depois" },
           en: "This is the best version of the person, or so it feels. They explain a business idea to three people at once. The friend begins a story and is interrupted twice. The glass of water is picked up, put down and picked up again. Nobody in the kitchen seems to matter quite as much as the person speaking.",
-          pt: "É a melhor versão da pessoa, ou assim parece. Ela explica uma ideia de negócio para três pessoas ao mesmo tempo. O amigo começa uma história e é interrompido duas vezes. O copo de água é pego, largado e pego de novo. Ninguém na cozinha parece importar tanto quanto quem está falando."
+          pt: "É a melhor versão da pessoa, ou assim parece. Ela explica uma ideia de negócio para três pessoas ao mesmo tempo. O amigo começa uma história e é interrompido duas vezes. A pessoa pega o copo de água, larga e pega de novo. Ninguém na cozinha parece importar tanto quanto quem está falando."
         },
         {
           at: { en: "After about 40 minutes", pt: "Depois de uns 40 minutos" },
@@ -122,7 +122,7 @@ trips("cocaine", {
         },
         time: {
           en: "Thoughts race in a circle: who is talking about me, who is at the door. Checking helps for a few seconds, then it has to be done again. To the person this seems like a discovery, not like an effect of the drug.",
-          pt: "Os pensamentos correm em círculo: quem está falando de mim, quem está na porta. Conferir ajuda por alguns segundos, depois é preciso conferir de novo. Para a pessoa, isso parece uma descoberta, não um efeito da droga."
+          pt: "Os pensamentos correm em círculos: quem está falando de mim, quem está na porta. Conferir ajuda por alguns segundos, depois é preciso conferir de novo. Para a pessoa, isso parece uma descoberta, não um efeito da droga."
         }
       },
       story: [
@@ -134,7 +134,7 @@ trips("cocaine", {
         {
           at: { en: "10 to 40 minutes in", pt: "De 10 a 40 minutos depois" },
           en: "The friend laughs, and now it must be about this person, just like the whispering in the next room. The person lifts the curtain, looks down at the street, drops it and lifts it again. Someone holds out the glass of water and gets shouted at.",
-          pt: "O amigo ri, e agora só pode ser dessa pessoa, assim como os cochichos na sala. A pessoa levanta a cortina, olha para a rua, solta e levanta de novo. Alguém oferece o copo de água e leva um grito."
+          pt: "O amigo ri, e agora só pode estar rindo da pessoa, e os cochichos na sala só podem ser sobre ela. A pessoa levanta a cortina, olha para a rua, solta e levanta de novo. Alguém oferece o copo de água e leva um grito."
         },
         {
           at: { en: "If it goes well", pt: "Se correr bem" },
@@ -144,7 +144,7 @@ trips("cocaine", {
         {
           at: { en: "If it does not", pt: "Se não correr" },
           en: "A pressure settles on the chest. Or one side of the face drops and the words come out slurred. Or the body falls and shakes. That is a heart attack, a stroke or a seizure, and it also happens to young and healthy people. The friend calls an ambulance and says that it was cocaine. Very hot skin with confusion or rage is an emergency too: the friend calls, takes off the outer clothes and cools the person with cold, wet cloths until help arrives.",
-          pt: "Uma pressão se instala no peito. Ou um lado do rosto cai e as palavras saem enroladas. Ou o corpo cai e treme. É um infarto, um AVC ou uma convulsão, e acontece também com pessoas jovens e saudáveis. O amigo chama uma ambulância e diz que foi cocaína. Pele muito quente com confusão ou fúria também é emergência: o amigo liga, tira as roupas de fora e resfria a pessoa com panos frios e molhados até a ajuda chegar."
+          pt: "Uma pressão se instala no peito. Ou um lado do rosto cai e as palavras saem enroladas. Ou o corpo cai e treme. É um infarto, um AVC ou uma convulsão, e acontece também com pessoas jovens e saudáveis. O amigo chama uma ambulância e diz que foi cocaína. Pele muito quente com confusão ou fúria também é emergência: o amigo liga, tira o excesso de roupa e resfria a pessoa com panos frios e molhados até a ajuda chegar."
         }
       ]
     }
@@ -173,7 +173,7 @@ trips("cocaine", {
       url: "https://doi.org/10.2190/5x0n-twkj-ggy6-t10n",
       desc: {
         en: "Four volunteers: the high is pleasant but has no special sensation of its own, and is stronger on the way up",
-        pt: "Quatro voluntários: o efeito é agradável, mas sem sensação própria especial, e mais forte na subida"
+        pt: "Quatro voluntários: o efeito é agradável, mas sem sensação característica, e mais forte na subida"
       }
     },
     {
@@ -181,7 +181,7 @@ trips("cocaine", {
       url: "https://doi.org/10.1016/s0024-3205(00)00731-1",
       desc: {
         en: "How fast the high comes: strongest about a quarter of an hour after snorting",
-        pt: "Rapidez do efeito: mais forte cerca de um quarto de hora depois de cheirar"
+        pt: "Rapidez do efeito: mais forte cerca de quinze minutos depois de cheirar"
       }
     },
     {
@@ -189,7 +189,7 @@ trips("cocaine", {
       url: "https://doi.org/10.1126/science.841307",
       desc: {
         en: "Nineteen users: a small amount raised the blood pressure without a clear effect on how they felt",
-        pt: "Dezenove usuários: uma quantidade pequena subiu a pressão sem efeito claro no que sentiram"
+        pt: "Dezenove usuários: uma quantidade pequena fez a pressão subir sem efeito claro no que sentiram"
       }
     },
     {
@@ -210,7 +210,7 @@ trips("cocaine", {
       url: "https://doi.org/10.1176/ajp.148.4.495",
       desc: {
         en: "Suspicion during use: about two in three of fifty dependent men",
-        pt: "Desconfiança durante o uso: cerca de dois em cada três de cinquenta homens dependentes"
+        pt: "Desconfiança durante o uso: cerca de dois em cada três, em um grupo de cinquenta homens dependentes"
       }
     },
     {

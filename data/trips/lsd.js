@@ -25,7 +25,7 @@ trips("lsd", {
         },
         body: {
           en: "Awake and a little wired, like after a strong coffee on a holiday. The jaw is slightly tight, and the tongue keeps feeling along the teeth. The pupils are large for most of the day. There is no tiredness, and there will be none for a long time.",
-          pt: "Acordado e um pouco elétrico, como depois de um café forte em um feriado. A mandíbula fica um pouco tensa, e a língua passa o tempo todo pelos dentes. As pupilas ficam grandes por quase o dia inteiro. Não há cansaço, e não haverá por muito tempo."
+          pt: "Acordado e um pouco elétrico, como depois de um café forte em um feriado. A mandíbula fica um pouco tensa, e a língua passa o tempo todo pelos dentes. As pupilas ficam grandes durante quase o dia inteiro. Não há cansaço, e não haverá por muito tempo."
         },
         time: {
           en: "This is where most of it happens. Thoughts are quicker and link up more easily: a word leads to a memory, the memory to an idea, and the idea is funny. Moods get louder, good ones and bad ones alike. Conversation works, and the person knows where they are.",
@@ -53,12 +53,12 @@ trips("lsd", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "Restlessness, a tight jaw and the question whether this is it already.",
-          pt: "Inquietação, a mandíbula tensa e a dúvida se já é isso."
+          pt: "Inquietação, a mandíbula tensa e a dúvida: será que já é isso?"
         },
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "For a while it is light and funny. Then the friend says in passing that the person looks tired, and that one word gets stuck. What did they mean by that? The thought forks, and each branch forks again. A good quarter of an hour goes by before the person dares to ask. The friend shakes their head and laughs. It was nothing. The mood goes up again at once, a bit too fast, as in a lift.",
-          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se bifurca, e cada ramo se bifurca de novo. Passa um bom quarto de hora até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
+          pt: "Por um tempo é leve e engraçado. Então o amigo diz de passagem que a pessoa parece cansada, e essa única palavra fica presa. O que ele quis dizer com isso? O pensamento se bifurca, e cada ramo se bifurca de novo. Passam uns bons quinze minutos até a pessoa ter coragem de perguntar. O amigo balança a cabeça e ri. Não era nada. O humor sobe de novo na hora, um pouco rápido demais, como em um elevador."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -80,7 +80,7 @@ trips("lsd", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "In the evening it lets go. What looked certain at three is hard to explain at ten.",
-          pt: "À noite aquilo solta. O que parecia certo às três é difícil de explicar às dez."
+          pt: "À noite aquilo afrouxa. O que parecia certo às três é difícil de explicar às dez."
         }
       ]
     },
@@ -116,7 +116,7 @@ trips("lsd", {
         },
         time: {
           en: "Thoughts branch like lightning. Everything is connected to everything, and every detail may be a sign. That can feel like finally understanding something, and ten minutes later like being caught in a spiral. Sentences start and lose their end. Every feeling is turned up. Time is unreliable, mostly much too slow. The sense of self gets soft at the edges. The whole thing lasts ten to twelve hours, longer than most people expect.",
-          pt: "Os pensamentos se ramificam como um raio. Tudo está ligado a tudo, e cada detalhe pode ser um sinal. Isso pode parecer que finalmente se entendeu alguma coisa e, dez minutos depois, que se está preso em uma espiral. As frases começam e perdem o fim. Todo sentimento está amplificado. O tempo não é confiável, em geral lento demais. A sensação de ser “eu” fica mole nas bordas. Tudo isso dura de dez a doze horas, mais do que a maioria espera."
+          pt: "Os pensamentos se ramificam como um raio. Tudo está ligado a tudo, e cada detalhe pode ser um sinal. Isso pode dar a impressão de que finalmente se entendeu alguma coisa e, dez minutos depois, de que se está preso em uma espiral. As frases começam e perdem o fim. Todo sentimento está amplificado. O tempo não é confiável, em geral passa devagar demais. A sensação de ser “eu” fica mole nas bordas. Tudo isso dura de dez a doze horas, mais do que a maioria espera."
         }
       },
       good: [
@@ -128,7 +128,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "The friend pours water, and the jet is a chain of glass beads, each of them standing still. “Do that again,” the person says, and both laugh until they have to lie down. The rug turns its wheels. A guitar on the record sends golden threads through the room, and with closed eyes they become a fountain. An idea comes that explains everything, how the rug, the song and their grandmother belong together. The person writes it down. Now and then a wave is too high, and the heart beats faster. They hold on to the friend’s sleeve, and it goes down again.",
-          pt: "O amigo serve água, e o jato é uma corrente de contas de vidro, cada uma parada no ar. “Faz de novo”, diz a pessoa, e os dois riem até precisar deitar. O tapete gira suas engrenagens. Uma guitarra no disco manda fios dourados pela sala, e de olhos fechados eles viram uma fonte. Vem uma ideia que explica tudo, como o tapete, a música e a avó fazem parte da mesma coisa. A pessoa anota. De vez em quando uma onda sobe demais, e o coração bate mais rápido. Ela segura a manga do amigo, e a onda baixa de novo."
+          pt: "O amigo serve água, e o jato é uma corrente de contas de vidro, cada uma parada no ar. “Faz de novo”, diz a pessoa, e os dois riem até precisar deitar. O tapete gira suas engrenagens. Uma guitarra no disco manda fios dourados pela sala, e de olhos fechados eles viram uma fonte. Vem uma ideia que explica tudo: como o tapete, a música e a avó fazem parte da mesma coisa. A pessoa anota. De vez em quando uma onda sobe demais, e o coração bate mais rápido. Ela segura a manga do amigo, e a onda baixa de novo."
         },
         {
           at: { en: "Coming down, 6 to 11 hours in", pt: "Descida, de 6 a 11 horas depois" },
@@ -150,7 +150,7 @@ trips("lsd", {
         {
           at: { en: "Strongest part, 2 to 5 hours in", pt: "Parte mais forte, de 2 a 5 horas depois" },
           en: "At first it is a feast: waves in the rug, music in colours, a laugh that leaves sparks. Then the phone rings, and the sound stands in the room like a red post. Who was it? Something must have happened. The thought goes round and comes back bigger each time. The armchair looks over. The person wants to explain what is wrong and loses the sentence three times. The friend puts on another record, and two songs later the person is lying on the rug and cries, because the piano is so kind. In this way it goes back and forth all afternoon.",
-          pt: "No começo é uma festa: ondas no tapete, música em cores, uma risada que solta faíscas. Então o telefone toca, e o som fica de pé na sala como um poste vermelho. Quem era? Deve ter acontecido alguma coisa. O pensamento dá a volta e retorna maior a cada vez. A poltrona olha para lá. A pessoa quer explicar o que há de errado e perde a frase três vezes. O amigo põe outro disco, e duas músicas depois a pessoa está deitada no tapete e chora, porque o piano é tão bondoso. E assim vai e volta a tarde inteira."
+          pt: "No começo é uma festa: ondas no tapete, música em cores, uma risada que solta faíscas. Então o telefone toca, e o som fica de pé na sala como um poste vermelho. Quem era? Deve ter acontecido alguma coisa. O pensamento dá a volta e retorna maior a cada vez. A poltrona fica olhando. A pessoa quer explicar o que há de errado e perde a frase três vezes. O amigo põe outro disco, e duas músicas depois a pessoa está deitada no tapete e chora, porque o piano é tão bondoso. E assim vai e volta a tarde inteira."
         },
         {
           at: { en: "Coming down, 6 to 11 hours in", pt: "Descida, de 6 a 11 horas depois" },
@@ -194,7 +194,7 @@ trips("lsd", {
         },
         colour: {
           en: "Glaring and in flux, with flashes that belong to no lamp.",
-          pt: "Berrantes e em fluxo, com clarões que não vêm de lâmpada nenhuma."
+          pt: "Berrantes e sempre mudando, com clarões que não vêm de lâmpada nenhuma."
         },
         pattern: {
           en: "The geometry is everywhere and has depth. It folds out of the wall into the room, and the person is in the middle of it.",
@@ -292,7 +292,7 @@ trips("lsd", {
   notes: [
     {
       en: "Nobody can choose the version. In a study with four strengths, the good feelings no longer grew at the highest one, while fear and the loss of self did.",
-      pt: "Ninguém pode escolher a versão. Em um estudo com quatro forças, as sensações boas não cresceram mais na mais alta, e o medo e a perda do eu cresceram."
+      pt: "Ninguém pode escolher a versão. Em um estudo com quatro doses, as sensações boas não aumentaram mais na mais alta, mas o medo e a perda do eu aumentaram."
     },
     {
       en: "Nobody can see or taste how much is on a paper. What was bought as the medium dose can be the high one, and not every paper contains LSD.",
@@ -309,7 +309,7 @@ trips("lsd", {
       url: "https://doi.org/10.1038/s41386-020-00883-6",
       desc: {
         en: "Sixteen volunteers, four strengths: duration, good feelings, anxiety, loss of the self",
-        pt: "Dezesseis voluntários, quatro forças: duração, sensações boas, ansiedade, perda do eu"
+        pt: "Dezesseis voluntários, quatro doses: duração, sensações boas, ansiedade, perda do eu"
       }
     },
     {

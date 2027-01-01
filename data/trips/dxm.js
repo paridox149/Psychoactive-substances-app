@@ -21,7 +21,7 @@ trips("dxm", {
         },
         body: {
           en: "Warm and light, as if the shoes had springs. People start to move in large, flowing movements, swinging the arms further than usual. Balance is slightly off. Three things are less pleasant: a jittery unrest while it builds up, a queasy stomach, and skin that itches here and there without any rash or bite.",
-          pt: "Quente e leve, como se os sapatos tivessem molas. As pessoas passam a se mexer com movimentos largos e fluidos, balançando os braços mais do que de costume. O equilíbrio fica um pouco fora do lugar. Três coisas são menos agradáveis: uma inquietação enquanto sobe, o estômago embrulhado e uma pele que coça aqui e ali sem irritação nem picada."
+          pt: "Quente e leve, como se os sapatos tivessem molas. As pessoas passam a se mexer com movimentos largos e fluidos, balançando os braços mais do que de costume. O equilíbrio fica um pouco fora do lugar. Três coisas são menos agradáveis: uma inquietação enquanto o efeito sobe, o estômago embrulhado e a pele, que coça aqui e ali sem irritação nem picada."
         },
         time: {
           en: "Like being mildly drunk, but more awake. The mood is looser. Words or syllables get repeated by accident, and the person loses track of time easily. Reactions are slower than they feel.",
@@ -32,7 +32,7 @@ trips("dxm", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "First comes a strange alertness, as if somebody had called the person’s name. Then a fidgety quarter of an hour, and then the knees get soft.",
-          pt: "Primeiro vem um estado de alerta esquisito, como se alguém tivesse chamado o nome da pessoa. Depois um quarto de hora de inquietação, e então os joelhos amolecem."
+          pt: "Primeiro vem um estado de alerta esquisito, como se alguém tivesse chamado o nome da pessoa. Depois, quinze minutos de inquietação, e então os joelhos amolecem."
         },
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
@@ -81,12 +81,12 @@ trips("dxm", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "There is no lightness, only a dull head on a body that itches. The back, the scalp, the ankles: as soon as one place is scratched, the next one starts. The music is turned off because its bass presses on the stomach. The person vomits, feels better for ten minutes and then does not. It is not frightening. It is like having the flu and being drunk at the same time.",
-          pt: "Não há leveza, só uma cabeça pesada em um corpo que coça. As costas, o couro cabeludo, os tornozelos: assim que um lugar é coçado, começa o próximo. A música é desligada, porque o grave aperta o estômago. A pessoa vomita, melhora por dez minutos e piora de novo. Não assusta. É como ter gripe e estar bêbado ao mesmo tempo."
+          pt: "Não há leveza, só uma cabeça pesada em um corpo que coça. As costas, o couro cabeludo, os tornozelos: mal a pessoa coça um lugar, já começa a coçar outro. A música é desligada, porque o grave aperta o estômago. A pessoa vomita, melhora por dez minutos e piora de novo. Não assusta. É como ter gripe e estar bêbado ao mesmo tempo."
         },
         {
           at: { en: "Coming down, 5 to 8 hours in", pt: "Descida, de 5 a 8 horas depois" },
           en: "It takes until late in the night before sleep is possible.",
-          pt: "Demora até tarde da noite para dar para dormir."
+          pt: "Só tarde da noite dá para dormir."
         },
         { at: { en: "Afterwards", pt: "Depois" }, en: "Washed out, with a headache.", pt: "Esgotamento e dor de cabeça." }
       ]
@@ -103,7 +103,7 @@ trips("dxm", {
         },
         closed: {
           en: "With the eyes closed, pictures begin, from simple shapes to whole scenes. A memory can come back so clearly that the person seems to be in it, not looking at it. It is more like a dream in which one is still half awake than like a pattern on a screen.",
-          pt: "De olhos fechados, começam imagens, de formas simples a cenas inteiras. Uma lembrança pode voltar tão clara que a pessoa parece estar dentro dela, não olhando para ela. É mais como um sonho em que ainda se está meio acordado do que como um padrão em uma tela."
+          pt: "De olhos fechados, surgem imagens, de formas simples a cenas inteiras. Uma lembrança pode voltar tão clara que a pessoa parece estar dentro dela, não olhando para ela. É mais como um sonho em que ainda se está meio acordado do que como um padrão em uma tela."
         },
         sound: {
           en: "What holds for the eyes holds for the ears. Sounds come chopped and with an echo, and a whole sentence can arrive at once, like a stack of words that fell over. Music, on the other hand, can become overwhelming: it seems to come from inside the chest and to mean something important.",
@@ -222,7 +222,7 @@ trips("dxm", {
         {
           at: { en: "Coming down, 6 to 14 hours in", pt: "Descida, de 6 a 14 horas depois" },
           en: "The hand is the first thing to come back, and it gets looked at like a find on a beach. Walking is still robot work at breakfast.",
-          pt: "A mão é a primeira coisa a voltar, e é olhada como um achado na praia. No café da manhã, andar ainda é coisa de robô."
+          pt: "A mão é a primeira coisa a voltar, e a pessoa olha para ela como para um achado na praia. No café da manhã, andar ainda é coisa de robô."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -239,7 +239,7 @@ trips("dxm", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "They float through a long building, and in each room a part of their life is going on without them. At first that is beautiful. In the tenth room it is lonely. They would like to go back and have forgotten to what. Panic rises, runs its course and sinks, like a tide. On the sofa the person sits up again and again with a jerk, says half a word and falls back. The friend answers every time, although it is not clear whether anybody hears it.",
-          pt: "Ela flutua por um prédio comprido, e em cada cômodo uma parte da vida dela acontece sem ela. No começo é bonito. No décimo cômodo é solitário. Ela gostaria de voltar e esqueceu para o quê. O pânico sobe, chega ao alto e desce, como uma maré. No sofá, a pessoa se senta com um tranco várias vezes, diz meia palavra e cai de volta. O amigo responde todas as vezes, embora não esteja claro se alguém ouve."
+          pt: "Ela flutua por um prédio comprido, e em cada cômodo uma parte da vida dela acontece sem ela. No começo é bonito. No décimo cômodo é solitário. Ela gostaria de voltar, mas esqueceu para onde. O pânico sobe, chega ao alto e desce, como uma maré. No sofá, a pessoa se senta com um tranco várias vezes, diz meia palavra e cai de volta. O amigo responde todas as vezes, embora não esteja claro se alguém ouve."
         },
         {
           at: { en: "Coming down, 6 to 14 hours in", pt: "Descida, de 6 a 14 horas depois" },
@@ -261,7 +261,7 @@ trips("dxm", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "Cut off from everything, for hours, and wide awake inside. The person does not know who is holding on to them or that they are being held. They hit out, fall over the table and get up again on a leg that is bleeding. Later they lie still, and that is not better: they vomit without waking up. The friend turns them onto their side, clears the mouth and calls an ambulance. The friend puts the empty packages on the table for the crew. On one of them paracetamol is listed next to the cough medicine, and that makes it a second emergency, one that nobody can see yet.",
-          pt: "Isolada de tudo, por horas, e bem acordada por dentro. A pessoa não sabe quem a segura, nem que está sendo segurada. Dá golpes no ar, cai por cima da mesa e se levanta de novo com uma perna sangrando. Mais tarde fica imóvel, e isso não é melhor: ela vomita sem acordar. O amigo a vira de lado, limpa a boca e chama uma ambulância. Deixa as embalagens vazias na mesa para a equipe. Em uma delas, o paracetamol aparece ao lado do remédio para tosse, e isso faz dela uma segunda emergência, que ainda ninguém consegue ver."
+          pt: "Isolada de tudo, por horas, e bem acordada por dentro. A pessoa não sabe quem a segura, nem que está sendo segurada. Dá golpes no ar, cai por cima da mesa e se levanta de novo com uma perna sangrando. Mais tarde fica imóvel, e isso não é melhor: ela vomita sem acordar. O amigo a vira de lado, limpa a boca e chama uma ambulância. Deixa as embalagens vazias na mesa para a equipe. Em uma delas, o paracetamol aparece ao lado do remédio para tosse, e isso cria uma segunda emergência, que ninguém consegue ver ainda."
         },
         {
           at: { en: "Coming down, 6 to 14 hours in", pt: "Descida, de 6 a 14 horas depois" },
@@ -296,7 +296,7 @@ trips("dxm", {
       url: "https://erowid.org/chemicals/dxm/faq/dxm_experience.shtml",
       desc: {
         en: "A collection of users’ descriptions by level, not a study: sight and sound chopped into frames, helium body, sentences without an end",
-        pt: "Uma reunião de descrições de usuários por nível, não um estudo: visão e som picotados em quadros, corpo de hélio, frases sem fim"
+        pt: "Uma coletânea de descrições de usuários por nível, não um estudo: visão e som picotados em quadros, corpo de hélio, frases sem fim"
       }
     },
     {

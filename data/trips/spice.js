@@ -33,7 +33,7 @@ trips("spice", {
         {
           at: { en: "Strongest part, 10 to 30 minutes in", pt: "Parte mais forte, de 10 a 30 minutos depois" },
           en: "The shoulders drop, the sofa is soft, and for a quarter of an hour it is a dense, drowsy high. On the screen a man falls into a pool and the person giggles, later than the friend. The music of the film seems to run straight through the head. They notice how hard their heart is working, put a hand on it and wait. It gets no worse. This is the packet on a mild day. The next one with the same name can be many times stronger, and nothing on it says so.",
-          pt: "Os ombros caem, o sofá é macio, e por um quarto de hora é um barato denso e sonolento. Na tela, um homem cai na piscina e a pessoa dá uma risadinha, mais tarde que o amigo. A música do filme parece atravessar a cabeça. Ela percebe como o coração está trabalhando, põe a mão no peito e espera. Não piora. Este é o pacote em um dia fraco. O próximo com o mesmo nome pode ser muitas vezes mais forte, e nada nele avisa."
+          pt: "Os ombros caem, o sofá é macio, e por quinze minutos é um barato denso e sonolento. Na tela, um homem cai na piscina e a pessoa dá uma risadinha, mais tarde que o amigo. A música do filme parece atravessar a cabeça. Ela percebe como o coração está trabalhando, põe a mão no peito e espera. Não piora. Este é o pacote em um dia fraco. O próximo com o mesmo nome pode ser muitas vezes mais forte, e nada nele avisa."
         },
         {
           at: { en: "After about 2 hours", pt: "Depois de umas 2 horas" },
@@ -112,7 +112,7 @@ trips("spice", {
         {
           at: { en: "Strongest part, 10 to 30 minutes in", pt: "Parte mais forte, de 10 a 30 minutos depois" },
           en: "Good here means that nothing serious happens. They sit with a crisp between two fingers, halfway to the mouth, and stay like that while three scenes of the film go by. In their head it is warm, wadded and empty. The friend takes the crisp out of their hand, stays right beside them and keeps asking for their name. After a while a slow “mm” comes back. If no answer came at all, the friend would call an ambulance. The person is not enjoying this, as far as anyone can tell, but they are not afraid either. To get up, or to get help if they needed it, would be impossible for them.",
-          pt: "Bom, aqui, quer dizer que nada de grave acontece. A pessoa está sentada com uma batata frita entre dois dedos, no meio do caminho até a boca, e fica assim enquanto passam três cenas do filme. Na cabeça está quente, acolchoado e vazio. O amigo tira a batata da mão dela, fica bem ao lado e continua perguntando o nome. Depois de um tempo volta um “hum” lento. Se não viesse resposta nenhuma, o amigo chamaria uma ambulância. Pelo que dá para ver, ela não está gostando, mas também não está com medo. Levantar, ou pedir ajuda se precisasse, seria impossível para ela."
+          pt: "Bom, aqui, quer dizer que nada de grave acontece. A pessoa está sentada com uma batata frita entre dois dedos, no meio do caminho até a boca, e fica assim enquanto passam três cenas do filme. Dentro da cabeça, tudo é quente, acolchoado e vazio. O amigo tira a batata da mão dela, fica bem ao lado e continua perguntando o nome. Depois de um tempo volta um “hum” lento. Se não viesse resposta nenhuma, o amigo chamaria uma ambulância. Pelo que dá para ver, ela não está gostando, mas também não está com medo. Levantar, ou pedir ajuda se precisasse, seria impossível para ela."
         },
         {
           at: { en: "After about 2 hours", pt: "Depois de umas 2 horas" },
@@ -159,7 +159,7 @@ trips("spice", {
       parts: {
         eyes: {
           en: "Some people see and hear things that terrify them and that nobody else can see. Others have open eyes that no longer look at anything.",
-          pt: "Algumas pessoas veem e ouvem coisas que as apavoram e que ninguém mais vê. Outras têm os olhos abertos que já não olham para nada."
+          pt: "Algumas pessoas veem e ouvem coisas que as apavoram e que ninguém mais vê. Outras têm os olhos abertos, mas eles já não olham para nada."
         },
         body: {
           en: "It is no longer a feeling but a failure. The body goes limp and falls, or it stiffens and jerks in a seizure, even in people who never had one before. The heart races wildly or beats much too slowly. Vomit runs without being swallowed or spat out.",
@@ -167,7 +167,7 @@ trips("spice", {
         },
         mood: {
           en: "If the person is awake, then mostly in terror. They may hit out at whoever wants to help, because to them it is not help that is coming towards them.",
-          pt: "Se a pessoa está acordada, quase sempre está em terror. Ela pode bater em quem quer ajudar, porque para ela não é ajuda o que vem na sua direção."
+          pt: "Se a pessoa está acordada, quase sempre está apavorada. Ela pode bater em quem quer ajudar, porque para ela não é ajuda o que vem na sua direção."
         },
         time: {
           en: "Where am I, who is that, what did I take: none of it can be reached. Later there is usually a hole where this evening was. Nobody in this state can look after themselves, not even for a minute.",
@@ -204,7 +204,7 @@ trips("spice", {
     },
     {
       en: "A seizure, chest pain, a collapse, somebody who cannot be woken or who rages in fear: ambulance. Lying on the side protects against choking on vomit until it comes.",
-      pt: "Convulsão, dor no peito, desmaio, alguém que não acorda ou que se debate de medo: ambulância. Ficar deitado de lado protege contra engasgar com o vômito até ela chegar."
+      pt: "Convulsão, dor no peito, desmaio, alguém que não acorda ou que se debate de medo: ambulância. Ficar deitado de lado protege contra o engasgo com o vômito até ela chegar."
     }
   ],
   sources: [

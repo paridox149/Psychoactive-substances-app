@@ -21,7 +21,7 @@ trips("fentanyl", {
         },
         body: {
           en: "Within a minute or two the pain that filled the whole room shrinks to a point. Warmth spreads from the chest, the arms become heavy, the forehead itches a little, less than with morphine. Whoever lifts the head too early feels sick. Not everybody likes it: in an experiment with healthy volunteers the same people who felt high also reported discomfort and an unpleasant body.",
-          pt: "Em um ou dois minutos, a dor que enchia o quarto inteiro encolhe até virar um ponto. O calor se espalha a partir do peito, os braços pesam, a testa coça um pouco, menos do que com morfina. Quem levanta a cabeça cedo demais fica enjoado. Nem todo mundo gosta: em um experimento com voluntários saudáveis, as mesmas pessoas que sentiram o barato relataram também mal-estar e um corpo desagradável."
+          pt: "Em um ou dois minutos, a dor que enchia o quarto inteiro encolhe até virar um ponto. O calor se espalha a partir do peito, os braços pesam, a testa coça um pouco, menos do que com morfina. Quem levanta a cabeça cedo demais fica enjoado. Nem todo mundo gosta: em um experimento com voluntários saudáveis, as mesmas pessoas que sentiram o barato relataram também mal-estar e sensações desagradáveis no corpo."
         },
         mood: {
           en: "Calm, and a little surprised at how quickly fear can stop. What the hands of the doctor are doing seems to concern someone else.",
@@ -151,7 +151,7 @@ trips("fentanyl", {
   notes: [
     {
       en: "Blue or grey lips, no answer, hardly any breath: call an ambulance, naloxone, rescue breaths, whichever goes fastest first. Repeat the naloxone every two to three minutes until the breathing is normal, and stay, because the overdose can come back.",
-      pt: "Lábios azulados ou cinza, nenhuma resposta, quase nenhuma respiração: chame uma ambulância, naloxona, ventilações de resgate, começando pelo que for mais rápido. Repita a naloxona a cada dois ou três minutos até a respiração ficar normal, e fique, porque a overdose pode voltar."
+      pt: "Lábios azulados ou cinza, nenhuma resposta, quase nenhuma respiração: chame uma ambulância, aplique naloxona e faça ventilações de resgate, começando pelo que for mais rápido. Repita a naloxona a cada dois ou três minutos até a respiração ficar normal, e fique, porque a overdose pode voltar."
     },
     {
       en: "What most people get wrong: they think it only concerns those who want fentanyl. It is often in fake tablets and in other drugs, without anybody saying so, and hits people whose body does not know opioids.",
@@ -163,7 +163,7 @@ trips("fentanyl", {
     },
     {
       en: "Medical patches are for people already used to opioids. A hot bath or a heating pad makes more of it pass through the skin and has killed people. A used patch can still kill a child.",
-      pt: "Os adesivos médicos são para quem já está acostumado a opioides. Um banho quente ou uma bolsa térmica faz passar mais pela pele e já matou pessoas. Um adesivo usado ainda pode matar uma criança."
+      pt: "Os adesivos médicos são para quem já está acostumado a opioides. Um banho quente ou uma bolsa térmica faz passar mais fentanil pela pele e já matou pessoas. Um adesivo usado ainda pode matar uma criança."
     }
   ],
   sources: [

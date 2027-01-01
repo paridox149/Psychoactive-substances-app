@@ -83,7 +83,7 @@ trips("rape_snuff", {
       parts: {
         eyes: {
           en: "Everything turns, as after spinning on the spot. At the edge it goes dark. If other plants are in the powder, shapes and figures may appear that nobody put there, and the person no longer knows for sure what is real.",
-          pt: "Tudo gira, como depois de rodopiar no mesmo lugar. Nas bordas vai escurecendo. Se houver outras plantas no pó, podem aparecer formas e figuras que não estão ali, e a pessoa já não sabe ao certo o que é real."
+          pt: "Tudo gira, como depois de rodopiar no mesmo lugar. As bordas da visão vão escurecendo. Se houver outras plantas no pó, podem aparecer formas e figuras que não estão ali, e a pessoa já não sabe ao certo o que é real."
         },
         nose: {
           en: "The pain is still there, but it has become unimportant compared with what the body is doing.",
@@ -116,7 +116,7 @@ trips("rape_snuff", {
         {
           at: { en: "Within the hour", pt: "Dentro de uma hora" },
           en: "It lets go, and quite quickly. The person sits wrapped in a blanket, empty and dead tired, with a little blood in the handkerchief.",
-          pt: "Aquilo solta, e bem depressa. A pessoa fica sentada, enrolada em um cobertor, vazia e morta de cansaço, com um pouco de sangue no lenço."
+          pt: "Aquilo passa, e bem depressa. A pessoa fica sentada, enrolada em um cobertor, vazia e morta de cansaço, com um pouco de sangue no lenço."
         }
       ]
     }
@@ -124,7 +124,7 @@ trips("rape_snuff", {
   notes: [
     {
       en: "How strong a powder is cannot be seen. The amount of nicotine differs several times over from one to the next, and some contain other plants that act in a completely different way.",
-      pt: "Não dá para ver a força de um pó. A quantidade de nicotina varia várias vezes de um para outro, e alguns contêm outras plantas que agem de um jeito totalmente diferente."
+      pt: "Não dá para ver a força de um pó. A quantidade de nicotina pode ser várias vezes maior em um do que em outro, e alguns contêm outras plantas que agem de um jeito totalmente diferente."
     },
     {
       en: "A pipe that is passed around can pass on infections too, because the lining of the nose bleeds easily.",

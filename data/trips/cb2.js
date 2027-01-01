@@ -37,12 +37,12 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "The lamp makes the room golden. The person tells a story, the friend laughs, and it is the kind of evening in which every story works. The fingers keep going back to the rug, against the pile and with it, because both feel so different. When nobody speaks, the pattern gives a slight shimmer, as if it were winking. The water in the glass is cold, wet and wonderful.",
-          pt: "O abajur deixa a sala dourada. A pessoa conta uma história, o amigo ri, e é daquelas noites em que toda história dá certo. Os dedos voltam sempre ao tapete, a favor e contra os pelos, porque são duas sensações tão diferentes. Quando ninguém fala, a estampa cintila de leve, como se piscasse um olho. A água do copo é fria, molhada e maravilhosa."
+          pt: "O abajur deixa a sala dourada. A pessoa conta uma história, o amigo ri, e é daquelas noites em que toda história dá certo. Os dedos voltam sempre ao tapete, no sentido dos pelos e no sentido contrário, porque são duas sensações tão diferentes. Quando ninguém fala, a estampa cintila de leve, como se piscasse um olho. A água do copo é fria, molhada e maravilhosa."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "After about five hours it is over, without a bump. The person takes the bus home, because even a light dose is no state for driving or cycling.",
-          pt: "Depois de umas cinco horas acabou, sem solavanco. A pessoa volta de ônibus, porque nem com uma dose baixa dá para dirigir ou pedalar com segurança."
+          pt: "Depois de umas cinco horas, acaba, sem solavanco. A pessoa volta de ônibus, porque nem com uma dose baixa dá para dirigir ou pedalar com segurança."
         }
       ],
       mixed: [
@@ -66,7 +66,7 @@ trips("cb2", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "The nausea is the main thing. The smell of food from the kitchen is too much.",
-          pt: "O enjoo é o principal. O cheiro de comida que vem da cozinha é demais."
+          pt: "O enjoo é o principal. O cheiro de comida que vem da cozinha é forte demais."
         },
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
@@ -100,7 +100,7 @@ trips("cb2", {
         },
         sound: {
           en: "Everything is turned up. Music seems to be felt on the skin as well, and a laugh is bigger than usual. In a quiet room that is a pleasure. In a full and loud one it soon becomes too much.",
-          pt: "Tudo está mais alto. A música parece ser sentida na pele também, e uma risada é maior do que de costume. Em uma sala tranquila isso é um prazer. Em um lugar cheio e barulhento, logo é demais."
+          pt: "Tudo está mais alto. A música parece ser sentida na pele também, e uma risada é maior do que de costume. Em uma sala tranquila isso é um prazer. Em um lugar cheio e barulhento, logo passa do ponto."
         },
         body: {
           en: "Touch is the heart of it. Every single thread of the rug can be felt, a hand on the arm is a small event, and warmth runs through the limbs in thin streams. The person is aware of every muscle. With it comes a strong buzz, like a weak current, which some like and others cannot stand. The first hour is the roughest: nausea, a clenched jaw, a quick heart, and legs that do not want to sit still.",
@@ -108,7 +108,7 @@ trips("cb2", {
         },
         time: {
           en: "Playful and close to others. Things are funny, and the laughing hurts the belly. The head stays clearer than the eyes would suggest: most people can talk, know where they are and know that it is the drug. Still, in tests they react more slowly and remember less well where things are. It is short. After five to six hours it is over, when LSD would have half its time still ahead.",
-          pt: "Brincalhão e próximo dos outros. As coisas são engraçadas, e a barriga dói de tanto rir. A cabeça fica mais clara do que os olhos fariam pensar: a maioria consegue conversar, sabe onde está e sabe que é a droga. Mesmo assim, em testes as pessoas reagem mais devagar e lembram pior onde as coisas estão. É curto. Depois de cinco a seis horas acabou, quando o LSD ainda teria metade do tempo pela frente."
+          pt: "Brincalhão e próximo dos outros. As coisas são engraçadas, e a barriga dói de tanto rir. A cabeça fica mais clara do que os olhos fariam pensar: a maioria consegue conversar, sabe onde está e sabe que é a droga. Mesmo assim, em testes as pessoas reagem mais devagar e têm mais dificuldade para lembrar onde as coisas estão. É curto. Depois de cinco a seis horas acaba, quando o LSD ainda teria metade do tempo pela frente."
         }
       },
       good: [
@@ -142,12 +142,12 @@ trips("cb2", {
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "The eyes are having a party, and the body has not been invited. It is very beautiful, all this pink and gold, but the current in the legs does not let up for a second. The person sits down, stands up, sits down. When the friend strokes their back, it is lovely for a minute and then suddenly far too much. They want company, and five minutes later they want to be left alone. Somebody turns the music down, and the room becomes bigger at once.",
-          pt: "Os olhos estão em uma festa, e o corpo não foi convidado. É muito bonito, todo esse rosa e dourado, mas a corrente nas pernas não dá um segundo de descanso. A pessoa senta, levanta, senta. Quando o amigo passa a mão nas costas dela, é uma delícia por um minuto e depois, de repente, é demais. Ela quer companhia, e cinco minutos depois quer ficar sozinha. Alguém abaixa a música, e na mesma hora a sala parece maior."
+          pt: "Os olhos estão em uma festa, e o corpo não foi convidado. É muito bonito, todo esse rosa e dourado, mas a corrente nas pernas não dá um segundo de descanso. A pessoa senta, levanta, senta. Quando o amigo passa a mão nas costas dela, é uma delícia por um minuto e depois, de repente, passa do ponto. Ela quer companhia, e cinco minutos depois quer ficar sozinha. Alguém abaixa a música, e na mesma hora a sala parece maior."
         },
         {
           at: { en: "Coming down, 3 to 6 hours in", pt: "Descida, de 3 a 6 horas depois" },
           en: "Now that the body is calm, it would be just right. But by now there is not much left.",
-          pt: "Agora que o corpo se acalmou, estaria no ponto certo. Mas já não sobra muita coisa."
+          pt: "Agora que o corpo se acalmou, seria perfeito. Mas já não sobra muita coisa."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
@@ -182,7 +182,7 @@ trips("cb2", {
       parts: {
         move: {
           en: "Everything flickers at once, in every corner, so fast that the eyes find no place to rest. Objects change their shape and size while they are being looked at: the table leg bends, the lamp swells, the glass shrinks to a thimble. Faces, stairs and cars can no longer be read, and walking about is dangerous.",
-          pt: "Tudo tremula ao mesmo tempo, em todos os cantos, tão rápido que os olhos não acham onde descansar. Os objetos mudam de forma e tamanho enquanto são olhados: o pé da mesa se dobra, o abajur incha, o copo encolhe até virar um dedal. Já não dá para interpretar rostos, escadas e carros, e andar por aí é perigoso."
+          pt: "Tudo tremula ao mesmo tempo, em todos os cantos, tão rápido que os olhos não acham onde descansar. Os objetos mudam de forma e tamanho enquanto a pessoa olha para eles: o pé da mesa se dobra, o abajur incha, o copo encolhe até virar um dedal. Já não dá para interpretar rostos, escadas e carros, e andar por aí é perigoso."
         },
         colour: {
           en: "Too bright, like fireworks seen from too close. They no longer belong to the things but lie in front of them.",
@@ -206,7 +206,7 @@ trips("cb2", {
         },
         time: {
           en: "The mood tips from playful to anxious, often within minutes. There is too much of everything at once, and thoughts do not get through. The person loses track of the conversation and then of the place. What is treacherous about it is how small the step is: between a cheerful evening and this lies only a little more powder. The strongest part is over after three to four hours, which helps little while it is going on.",
-          pt: "O humor vira de brincalhão para ansioso, muitas vezes em poucos minutos. É tudo demais ao mesmo tempo, e os pensamentos não conseguem passar. A pessoa perde o fio da conversa e depois a noção do lugar. O traiçoeiro é como o passo é pequeno: entre uma noite alegre e isto há só um pouco mais de pó. A parte mais forte acaba depois de três a quatro horas, o que pouco ajuda enquanto está acontecendo."
+          pt: "O humor vira de brincalhão para ansioso, muitas vezes em poucos minutos. É tudo demais ao mesmo tempo, e os pensamentos não conseguem passar. A pessoa perde o fio da conversa e depois a noção do lugar. O traiçoeiro é que o passo é bem pequeno: entre uma noite alegre e isto há só um pouco mais de pó. A parte mais forte acaba depois de três a quatro horas, o que pouco ajuda enquanto está acontecendo."
         }
       },
       good: [
@@ -235,12 +235,12 @@ trips("cb2", {
         {
           at: { en: "First hour", pt: "Primeira hora" },
           en: "For a quarter of an hour it is the medium dose, and the person is delighted. Then it simply goes on climbing.",
-          pt: "Por um quarto de hora é a dose média, e a pessoa está encantada. Depois aquilo simplesmente continua subindo."
+          pt: "Por quinze minutos é a dose média, e a pessoa está encantada. Depois aquilo simplesmente continua subindo."
         },
         {
           at: { en: "Strongest part, 1 to 3 hours in", pt: "Parte mais forte, de 1 a 3 horas depois" },
           en: "It flips like a coin. Heads: a shower of golden flowers, laughter, love for the whole world. Tails: the same flowers, but they come closer, and there is no air between them. The friend’s face is now large, now tiny. The person clings to the leg of the table, because it is hard and cool and stays a table leg for the longest time. They vomit, feel better, laugh, and are afraid again. To the question of what their name is they give the right answer, after a long search.",
-          pt: "Aquilo vira como uma moeda. Cara: uma chuva de flores douradas, risos, amor pelo mundo inteiro. Coroa: as mesmas flores, mas elas chegam mais perto, e não há ar entre elas. O rosto do amigo ora é enorme, ora minúsculo. A pessoa se agarra ao pé da mesa, porque é duro e fresco e é o que fica mais tempo sendo um pé de mesa. Ela vomita, melhora, ri e sente medo de novo. À pergunta de qual é o seu nome, dá a resposta certa, depois de procurar muito."
+          pt: "Aquilo vira como uma moeda. Cara: uma chuva de flores douradas, risos, amor pelo mundo inteiro. Coroa: as mesmas flores, mas elas chegam mais perto, e não há ar entre elas. O rosto do amigo ora é enorme, ora minúsculo. A pessoa se agarra ao pé da mesa, porque é duro e fresco e é o que fica mais tempo sendo um pé de mesa. Ela vomita, melhora, ri e sente medo de novo. Quando perguntam o nome dela, dá a resposta certa, depois de procurar muito."
         },
         {
           at: { en: "Coming down, 3 to 7 hours in", pt: "Descida, de 3 a 7 horas depois" },
@@ -280,7 +280,7 @@ trips("cb2", {
   notes: [
     {
       en: "Nobody can choose the version. In a study with three strengths, even the strongest one did not bring more fear on average than a dummy pill. But a laboratory gives a known amount to healthy people, and among the cases that poison centres see, fear, agitation and confusion are common.",
-      pt: "Ninguém pode escolher a versão. Em um estudo com três forças, nem a mais forte trouxe, em média, mais medo do que um placebo. Mas um laboratório dá uma quantidade conhecida a pessoas saudáveis, e entre os casos que chegam aos centros de intoxicação, medo, agitação e confusão são comuns."
+      pt: "Ninguém pode escolher a versão. Em um estudo com três doses, nem a mais alta trouxe, em média, mais medo do que um placebo. Mas um laboratório dá uma quantidade conhecida a pessoas saudáveis, e entre os casos que chegam aos centros de intoxicação, medo, agitação e confusão são comuns."
     },
     {
       en: "Nobody can see how much is in a tablet, and with 2C-B a small difference is a big one. Pink powder that is sold as “tusi” is almost never 2C-B. It is mostly ketamine with MDMA and feels quite different from these texts.",
@@ -297,7 +297,7 @@ trips("cb2", {
       url: "https://doi.org/10.1038/s41386-026-02428-9",
       desc: {
         en: "Twenty-four volunteers, three strengths: duration, closeness to others, changed seeing and hearing, no more fear than with a dummy pill",
-        pt: "Vinte e quatro voluntários, três forças: duração, proximidade com os outros, visão e audição alteradas, não mais medo do que com placebo"
+        pt: "Vinte e quatro voluntários, três doses: duração, proximidade com os outros, visão e audição alteradas, não mais medo do que com placebo"
       }
     },
     {
@@ -329,7 +329,7 @@ trips("cb2", {
       url: "https://doi.org/10.1016/j.annemergmed.2020.04.022",
       desc: {
         en: "Cases of a poison centre: agitation, hallucinations, confusion, fear, a racing heart. Most were moderate, none was severe",
-        pt: "Casos de um centro de intoxicação: agitação, alucinações, confusão, medo, coração disparado. A maioria foi moderada, nenhum foi grave"
+        pt: "Casos de um centro de intoxicação: agitação, alucinações, confusão, medo, coração disparado. A maioria foi de gravidade moderada, e nenhum foi grave"
       }
     },
     {

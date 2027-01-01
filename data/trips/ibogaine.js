@@ -13,11 +13,11 @@ trips("ibogaine", {
         },
         body: {
           en: "The body feels slightly out of tune. On the way to the kitchen the floor seems softer than it is, and the hand looks for the door frame, as on the first steps after a long boat trip. Turning the head quickly brings a small wave of nausea. Lying still, the hum can also be felt as a fine vibration under the skin. What cannot be felt is the most important thing: even now the heart beats more slowly and recovers more slowly between two beats.",
-          pt: "O corpo parece um pouco desafinado. No caminho para a cozinha, o chão parece mais macio do que é, e a mão procura o batente da porta, como nos primeiros passos depois de uma longa viagem de barco. Virar a cabeça depressa traz uma pequena onda de enjoo. Com o corpo parado, o zumbido também pode ser sentido como uma vibração fina debaixo da pele. O que não dá para sentir é o mais importante: já agora o coração bate mais devagar e demora mais para se recuperar entre uma batida e outra."
+          pt: "O corpo parece um pouco desafinado. No caminho para a cozinha, o chão parece mais macio do que é, e a mão procura o batente da porta, como nos primeiros passos depois de uma longa viagem de barco. Virar a cabeça depressa traz uma pequena onda de enjoo. Com o corpo parado, o zumbido também pode ser sentido como uma vibração fina debaixo da pele. O que não dá para sentir é o mais importante: o coração já bate mais devagar e demora mais para se recuperar entre uma batida e outra."
         },
         move: {
           en: "There is nothing that would be called a vision. The rug lies still, and the lamp is a lamp. What moves is the person’s own balance: when they stand up, the whole picture seems to tilt by a finger’s width and to swing back late, like a cabin on a ship.",
-          pt: "Não há nada que se possa chamar de visão. O tapete está parado, e o abajur é um abajur. O que se mexe é o próprio equilíbrio: ao se levantar, a imagem inteira parece se inclinar um dedo e voltar com atraso, como a cabine de um navio."
+          pt: "Não há nada que se possa chamar de visão. O tapete está parado, e o abajur é um abajur. O que se mexe é o próprio equilíbrio: quando a pessoa se levanta, a imagem inteira parece se inclinar um dedo e voltar com atraso, como a cabine de um navio."
         },
         mood: {
           en: "It pulls inwards. The person does not want to chat, and not because of a bad mood. Something from the past comes into their head, often something they regret, and it comes with more weight than usual. It can be looked at soberly, almost like a file on a desk.",
@@ -37,7 +37,7 @@ trips("ibogaine", {
         {
           at: { en: "Strongest part, 3 to 8 hours in", pt: "Parte mais forte, de 3 a 8 horas depois" },
           en: "The person lies on the back with closed eyes and is completely awake. There are no pictures, only thoughts that are unusually clear and do not run away. They think of a friendship that they let die, and understand for the first time that they had been ashamed. It hurts, and it does not tear anything down. When they sit up, the room sways, so they stay where they are.",
-          pt: "A pessoa está deitada de costas, de olhos fechados e completamente acordada. Não há imagens, só pensamentos que estão claros como nunca e não fogem. Pensa em uma amizade que deixou morrer e entende pela primeira vez que tinha vergonha. Dói, mas não derruba nada. Quando se senta, a sala balança, então ela fica onde está."
+          pt: "A pessoa está deitada de costas, de olhos fechados e completamente acordada. Não há imagens, só pensamentos que estão claros como nunca e não fogem. Pensa em uma amizade que deixou morrer e entende pela primeira vez que tinha vergonha. Dói, mas não derruba. Quando se senta, a sala balança, então ela fica onde está."
         },
         {
           at: { en: "Fading, 8 to 20 hours in", pt: "Passando, de 8 a 20 horas depois" },
@@ -107,11 +107,11 @@ trips("ibogaine", {
         },
         closed: {
           en: "This is the centre of it, and hardly any other substance does it in this way: a waking dream. The person is awake, knows where they are, and with the eyes closed something like a film runs, for four to eight hours. It does not glow with patterns first and foremost, it shows scenes. The street where they grew up. A kitchen, a school desk, a face that one had forgotten. Often the person sees themselves as a child, from outside, as if they were standing in the corner of the room. Scenes melt into each other, repeat themselves, or turn into something from a cartoon, with masks and strange figures. They cannot be chosen. When the eyes open, the film stops, and when they close, it continues.",
-          pt: "Este é o centro da experiência, e quase nenhuma outra substância faz isso desse jeito: um sonho acordado. A pessoa está desperta, sabe onde está, e de olhos fechados passa algo como um filme, por quatro a oito horas. Não são principalmente padrões brilhantes, são cenas. A rua da infância. Uma cozinha, uma carteira de escola, um rosto esquecido. Muitas vezes a pessoa vê a si mesma quando criança, de fora, como se estivesse em pé no canto da sala. As cenas se fundem umas nas outras, se repetem ou viram algo de desenho animado, com máscaras e figuras estranhas. Não dá para escolhê-las. Quando os olhos se abrem, o filme para, e quando se fecham, ele continua."
+          pt: "Este é o centro da experiência, e quase nenhuma outra substância faz isso desse jeito: um sonho acordado. A pessoa está desperta, sabe onde está, e de olhos fechados passa algo como um filme, por quatro a oito horas. O principal não são padrões brilhantes, são cenas. A rua da infância. Uma cozinha, uma carteira de escola, um rosto esquecido. Muitas vezes a pessoa vê a si mesma quando criança, de fora, como se estivesse em pé no canto da sala. As cenas se fundem umas nas outras, se repetem ou viram algo de desenho animado, com máscaras e figuras estranhas. Não dá para escolhê-las. Quando os olhos se abrem, o filme para, e quando se fecham, ele continua."
         },
         move: {
           en: "With open eyes the room is unreliable. The lamp drags a stripe of light behind it when the eyes move. The wall rises and falls like a chest that breathes. A coat on the chair is a person until one looks a second time. Light hurts, so the lamp is soon covered.",
-          pt: "De olhos abertos, a sala não é confiável. O abajur arrasta uma faixa de luz quando os olhos se movem. A parede sobe e desce como um peito que respira. Um casaco na cadeira é uma pessoa até se olhar pela segunda vez. A luz incomoda, e por isso o abajur logo é coberto."
+          pt: "De olhos abertos, a sala não é confiável. O abajur arrasta uma faixa de luz quando os olhos se movem. A parede sobe e desce como um peito que respira. Um casaco na cadeira é uma pessoa até que se olhe de novo. A luz incomoda, e por isso o abajur logo é coberto."
         },
         mood: {
           en: "It is rarely fun. The film likes to show what one has done to others, and the person watches it without being able to argue: this is how she looked when I left. Remorse can be as sharp as on the day itself. Yet many describe that they see it from a strange calm distance, and that after hours of it something is let go.",
@@ -119,7 +119,7 @@ trips("ibogaine", {
         },
         time: {
           en: "The film ends suddenly, as if a reel had run out. Then comes the second part, which is at least as long: no more pictures, but a wide-awake, clear, sober thinking about everything that was shown. Outside it gets light, then it is noon, then evening. There is no sleep in it. More than a day passes before it is over, and often a second night without much sleep follows.",
-          pt: "O filme acaba de repente, como se o rolo tivesse terminado. Então vem a segunda parte, pelo menos tão longa quanto a primeira: nada mais de imagens, e sim um pensar desperto, claro e sóbrio sobre tudo o que foi mostrado. Lá fora clareia, depois é meio-dia, depois é noite. Não há sono nisso. Passa mais de um dia até terminar, e muitas vezes vem uma segunda noite quase sem dormir."
+          pt: "O filme acaba de repente, como se o rolo tivesse terminado. Então vem a segunda parte, pelo menos tão longa quanto a primeira: não há mais imagens, e sim um pensar desperto, claro e sóbrio sobre tudo o que foi mostrado. Lá fora clareia, depois é meio-dia, depois é noite. Em nenhum momento vem o sono. Passa mais de um dia até terminar, e muitas vezes vem uma segunda noite quase sem dormir."
         }
       },
       good: [
@@ -175,7 +175,7 @@ trips("ibogaine", {
         {
           at: { en: "The waking dream, 3 to 8 hours in", pt: "O sonho acordado, de 3 a 8 horas depois" },
           en: "The film shows only one thing: everything that they broke. Faces accuse them, turn into masks and come back. There is violence in some of the scenes, and the person does not know if it was a memory. It is dark, they are alone in it, and opening the eyes helps only as long as the eyes stay open. They believe that this is dying. The friend counts the pulse again and again. At some point it is very slow, then it races and flutters, and the person does not answer for several seconds. The friend calls an ambulance and says the word ibogaine right away, because the heart needs to be treated for it.",
-          pt: "O filme mostra uma coisa só: tudo o que a pessoa quebrou. Rostos a acusam, viram máscaras e voltam. Há violência em algumas cenas, e ela não sabe se foi lembrança. Está escuro, ela está sozinha ali, e abrir os olhos só ajuda enquanto os olhos ficam abertos. Ela acredita que isso é morrer. O amigo conta o pulso de novo e de novo. Em certo momento está muito lento, depois dispara e tremula, e a pessoa fica vários segundos sem responder. O amigo chama uma ambulância e diz logo a palavra ibogaína, porque o coração precisa ser tratado por causa dela."
+          pt: "O filme mostra uma coisa só: tudo o que a pessoa quebrou. Rostos a acusam, viram máscaras e voltam. Há violência em algumas cenas, e ela não sabe se foi lembrança. Está escuro, ela está sozinha ali, e abrir os olhos só ajuda enquanto os olhos ficam abertos. Ela acredita que isso é morrer. O amigo conta o pulso várias e várias vezes. Em certo momento está muito lento, depois dispara e tremula, e a pessoa fica vários segundos sem responder. O amigo chama uma ambulância e diz logo a palavra ibogaína, porque o coração precisa ser tratado por causa dela."
         },
         {
           at: { en: "The long quiet, 8 to 24 hours in", pt: "O longo silêncio, de 8 a 24 horas depois" },
@@ -193,7 +193,7 @@ trips("ibogaine", {
       parts: {
         body: {
           en: "There is no standing up, no sitting and no eating for a day or longer. The person lies there with a grey, damp face and vomits even when there is only water to bring up, or nothing. The arms tremble, and the muscles jerk. With every loss of water and salts the heart becomes more unstable, and with this dose it is already at its limit: it beats slowly, and between two beats it takes too long until it is ready for the next. From outside one sees only somebody who is lying very still.",
-          pt: "Por um dia ou mais não há como ficar em pé, sentar ou comer. A pessoa fica ali, com o rosto cinzento e úmido, e vomita mesmo quando só há água para sair, ou nada. Os braços tremem, e os músculos dão trancos. A cada perda de água e de sais, o coração fica mais instável, e com essa dose ele já está no limite: bate devagar, e entre uma batida e outra demora demais até estar pronto para a seguinte. De fora se vê apenas alguém deitado, muito quieto."
+          pt: "Por um dia ou mais não há como ficar em pé, sentar ou comer. A pessoa fica ali, com o rosto cinzento e úmido, e vomita mesmo quando só há água para sair, ou nada. Os braços tremem, e os músculos têm espasmos. A cada perda de água e de sais, o coração fica mais instável, e com essa dose ele já está no limite: bate devagar, e entre uma batida e outra demora demais até estar pronto para a seguinte. De fora se vê apenas alguém deitado, muito quieto."
         },
         closed: {
           en: "The film no longer deals only with the person’s own life. People report the birth of stars, the beginning of the world, endless rows of faces, the dead who speak. Others feel that their body no longer belongs to them, or that they are somebody else. It is overwhelming, it goes on for many hours, and many are certain that they have died.",

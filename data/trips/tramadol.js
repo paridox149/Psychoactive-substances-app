@@ -58,7 +58,7 @@ trips("tramadol", {
         },
         body: {
           en: "Warm and loose like after sport, and at the same time full of drive. Drivers in Ghana told researchers that they work for hours with it and do not feel how tired they are. The tiredness is not gone, it is only no longer reported. Others remember their first time differently: weak, dizzy, and nothing stayed in the stomach all day.",
-          pt: "Quente e solto como depois do esporte, e ao mesmo tempo cheio de energia. Motoristas em Gana contaram a pesquisadores que trabalham horas com ele sem sentir o quanto estão cansados. O cansaço não sumiu, só deixou de avisar. Outros se lembram da primeira vez de outro jeito: fraqueza, tontura, e nada parava no estômago o dia todo."
+          pt: "Quente e solto como depois de praticar esporte, e ao mesmo tempo cheio de energia. Motoristas em Gana contaram a pesquisadores que trabalham horas com o remédio sem sentir o quanto estão cansados. O cansaço não sumiu, só deixou de avisar. Outros se lembram da primeira vez de outro jeito: fraqueza, tontura, e nada parava no estômago o dia todo."
         },
         mood: {
           en: "Two engines in one car. One is an opioid and makes everything soft and unimportant. The other works like an antidepressant and wants to talk, tidy up and make plans. One user said he felt as if he had won the lottery. Others in the same study describe the other side: a short fuse, and no interest in anybody.",
@@ -103,7 +103,7 @@ trips("tramadol", {
         },
         time: {
           en: "The seizure is a hole. And it is not over with it: most seizures come within the first day, and in one hospital the breathing stopped in some patients only after many hours, on average almost eight.",
-          pt: "A convulsão é um buraco. E com ela não acabou: a maioria das convulsões vem no primeiro dia, e em um hospital a respiração de alguns pacientes só parou depois de muitas horas, em média quase oito."
+          pt: "A convulsão é um buraco. E ela não é o fim da história: a maioria das convulsões vem no primeiro dia, e em um hospital a respiração de alguns pacientes só parou depois de muitas horas, em média quase oito."
         }
       },
       story: [
@@ -115,12 +115,12 @@ trips("tramadol", {
         {
           at: { en: "In the middle of the story", pt: "No meio da história" },
           en: "“And then the man at the counter”. Nothing follows. The gaze goes stiff, the whole body stretches, slides from the armchair and begins to jerk. The glass breaks. The friend pushes the table away with one foot, puts a cushion under the head and looks at the clock. They do not hold the person down and put nothing into the mouth. They call an ambulance.",
-          pt: "“E aí o homem do balcão”. Não vem mais nada. O olhar endurece, o corpo inteiro se estica, escorrega da poltrona e começa a se debater. O copo se quebra. O amigo afasta a mesa com o pé, põe uma almofada debaixo da cabeça e olha o relógio. Não segura a pessoa e não põe nada na boca dela. Chama uma ambulância."
+          pt: "“E aí o homem do balcão…” Não vem mais nada. O olhar endurece, o corpo inteiro se estica, escorrega da poltrona e começa a se debater. O copo se quebra. O amigo afasta a mesa com o pé, põe uma almofada debaixo da cabeça e olha o relógio. Não segura a pessoa e não põe nada na boca dela. Chama uma ambulância."
         },
         {
           at: { en: "When the jerking stops", pt: "Quando os abalos param" },
           en: "They roll the person onto the side. Now it is quiet, and the quiet is the next danger, because the breaths are shallow and far apart. Naloxone helps with that, so they give it, and breathe for the person if the breathing stops. It does not prevent the next seizure, so the floor stays clear.",
-          pt: "Ele vira a pessoa de lado. Agora há silêncio, e o silêncio é o próximo perigo, porque a respiração é curta e espaçada. Para isso a naloxona ajuda, então ele aplica, e faz ventilações de resgate se a respiração parar. Ela não evita a próxima convulsão, por isso o chão continua livre."
+          pt: "Ele vira a pessoa de lado. Agora há silêncio, e o silêncio é o próximo perigo, porque a respiração é curta e espaçada. Nesse caso a naloxona ajuda, então ele a aplica e faz ventilações de resgate se a respiração parar. Ela não evita a próxima convulsão, por isso o chão continua livre."
         },
         {
           at: { en: "In the hospital", pt: "No hospital" },
@@ -137,7 +137,7 @@ trips("tramadol", {
     },
     {
       en: "What most people get wrong: that only people with epilepsy are at risk. Of 93 people treated in Hong Kong after an overdose, 23 had a seizure, but only 5 had ever had one before. A racing heart was more common in them, but a reliable sign does not exist.",
-      pt: "O erro mais comum: achar que só quem tem epilepsia corre risco. De 93 pessoas tratadas em Hong Kong depois de uma overdose, 23 tiveram convulsão, mas só 5 já tinham tido uma antes. O coração acelerado era mais comum nelas, mas um sinal confiável não existe."
+      pt: "O erro mais comum: achar que só quem tem epilepsia corre risco. De 93 pessoas tratadas em Hong Kong depois de uma overdose, 23 tiveram convulsão, mas só 5 já tinham tido uma antes. O coração acelerado era mais comum nelas, mas não existe um sinal confiável."
     },
     {
       en: "“Only a weak opioid” is misleading. Together with antidepressants, MDMA or DXM too much serotonin can build up: shaking, sweating, fever, stiff muscles, confusion. That too is a case for the ambulance.",
@@ -150,7 +150,7 @@ trips("tramadol", {
       url: "https://doi.org/10.1016/j.drugalcdep.2005.05.007",
       desc: {
         en: "Laboratory study with 22 recreational users: liking, smaller pupils, hardly any loss of skill",
-        pt: "Estudo de laboratório com 22 usuários recreativos: agrado, pupilas menores, quase nenhuma perda de habilidade"
+        pt: "Estudo de laboratório com 22 usuários recreativos: sensação agradável, pupilas menores, quase nenhuma perda de habilidade"
       }
     },
     {
@@ -188,7 +188,7 @@ trips("tramadol", {
     {
       ref: "Hassanian-Moghaddam et al. (2013) — American Journal of Emergency Medicine",
       url: "https://doi.org/10.1016/j.ajem.2012.05.013",
-      desc: { en: "Breathing that stopped, often only hours later", pt: "Parada da respiração, muitas vezes só horas depois" }
+      desc: { en: "Breathing that stopped, often only hours later", pt: "Parada respiratória, muitas vezes só horas depois" }
     },
     {
       ref: "Fuseini et al. (2019) — Nursing Open",

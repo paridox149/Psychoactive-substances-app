@@ -25,7 +25,7 @@ trips("ketamine", {
         },
         time: {
           en: "Thinking turns dreamy and slow, a little like being drunk but with a clearer head in the middle of it. Worries are still there, only further away, as if they were in the next room. Talking works, although words come out slowly or slightly slurred.",
-          pt: "O pensamento fica sonhador e lento, um pouco como na embriaguez, mas com uma cabeça mais clara no meio dela. As preocupações continuam ali, só que mais longe, como se estivessem no quarto ao lado. Dá para conversar, embora as palavras saiam devagar ou um pouco enroladas."
+          pt: "O pensamento fica sonhador e lento, um pouco como na embriaguez, mas com a cabeça mais clara no meio disso. As preocupações continuam ali, só que mais longe, como se estivessem no quarto ao lado. Dá para conversar, embora as palavras saiam devagar ou um pouco enroladas."
         }
       },
       good: [
@@ -81,7 +81,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 1.5 hours in", pt: "Parte mais forte, de 45 minutos a 1h30 depois" },
           en: "The room sways even when the head lies still. Closing the eyes makes it turn. The music sounds like a slowed-down tape, and the friend’s words come as if through a wall. The person vomits into the sink, holding on to the edge with hands that do not feel the edge. This is not fear but a drunken misery: dizzy, slow and cut off. They wish somebody would switch the feeling back on.",
-          pt: "A sala balança mesmo com a cabeça parada. Fechar os olhos faz tudo girar. A música parece uma fita em rotação lenta, e as palavras do amigo chegam como através de uma parede. A pessoa vomita na pia, segurando na borda com mãos que não sentem a borda. Não é medo, e sim um mal-estar de bêbado: tontura, lentidão e isolamento. Ela queria que alguém ligasse a sensibilidade de volta."
+          pt: "A sala balança mesmo com a cabeça parada. Fechar os olhos faz tudo girar. A música parece uma fita em rotação lenta, e as palavras do amigo chegam como através de uma parede. A pessoa vomita na pia, segurando na borda com mãos que não sentem a borda. Não é medo, e sim um mal-estar de bêbado: tontura, lentidão e isolamento. Ela queria que alguém ligasse a sensibilidade de novo."
         },
         {
           at: { en: "Coming down, 2 to 4 hours in", pt: "Descida, de 2 a 4 horas depois" },
@@ -115,7 +115,7 @@ trips("ketamine", {
         },
         body: {
           en: "The hand on the blanket looks like somebody else’s hand, or like one made of rubber. The person wants to lift it, and nothing happens, or it goes up by itself a little later. The body sinks away, as on an air mattress that loses its air in one place. Near the upper end of this dose it does not obey at all for minutes at a time. Then the person looks asleep and hears every word. Nausea is common, and vomiting is a danger for somebody who cannot turn over.",
-          pt: "A mão no cobertor parece a mão de outra pessoa, ou uma mão de borracha. A pessoa quer levantá-la, e nada acontece, ou ela sobe sozinha um pouco depois. O corpo afunda, como em um colchão de ar que esvazia em um ponto. Perto do limite de cima desta dose, ele não obedece de jeito nenhum por minutos seguidos. Aí a pessoa parece dormir e ouve cada palavra. O enjoo é comum, e vomitar é um perigo para quem não consegue se virar."
+          pt: "A mão no cobertor parece a mão de outra pessoa, ou uma mão de borracha. A pessoa quer levantá-la, e nada acontece, ou ela sobe sozinha um pouco depois. O corpo afunda, como em um colchão de ar que esvazia em um ponto. Perto do limite de cima desta dose, ele não obedece de jeito nenhum por minutos seguidos. Aí a pessoa parece dormir, mas ouve cada palavra. O enjoo é comum, e vomitar é um perigo para quem não consegue se virar."
         },
         time: {
           en: "Minutes turn into hours, or the same moment seems to start again and again, like a breath that never gets past its beginning. Sentences fall apart before the end. Some watch themselves from the ceiling or from the corner of the room, a small figure on a sofa, with interest and without much feeling. Parts of it will be missing from memory.",
@@ -153,7 +153,7 @@ trips("ketamine", {
         {
           at: { en: "Strongest part, 45 minutes to 1.5 hours in", pt: "Parte mais forte, de 45 minutos a 1h30 depois" },
           en: "For a while it is all softness and distance. Then the person wants to scratch their nose. The order goes out, and the arm stays where it is. They try again. Now they notice that they cannot move at all, and the friend’s calm face, far away and tiny, does not show whether this is known. They call out, and what comes is a low humming. A few minutes later the arm twitches, the fright dissolves, and the corridor behind the eyes is friendly once more. This comes round two or three times. In between, the friend turns them onto their side, because they have begun to retch.",
-          pt: "Por um tempo tudo é maciez e distância. Então a pessoa quer coçar o nariz. A ordem sai, e o braço fica onde está. Ela tenta de novo. Agora percebe que não consegue se mexer, e o rosto calmo do amigo, longe e minúsculo, não mostra se ele sabe disso. Ela chama, e o que sai é um murmúrio grave. Alguns minutos depois o braço dá um tranco, o susto se desfaz, e o corredor atrás dos olhos volta a ser simpático. Isso se repete duas ou três vezes. No meio, o amigo vira a pessoa de lado, porque ela começou a ter ânsia de vômito."
+          pt: "Por um tempo tudo é maciez e distância. Então a pessoa quer coçar o nariz. A ordem sai, e o braço fica onde está. Ela tenta de novo. Agora percebe que não consegue se mexer, e o rosto calmo do amigo, longe e minúsculo, não mostra se ele sabe disso. Ela chama, e o que sai é um murmúrio grave. Alguns minutos depois o braço dá um tranco, o susto se desfaz, e o corredor atrás dos olhos volta a ser simpático. Isso se repete duas ou três vezes. No meio disso, o amigo vira a pessoa de lado, porque ela começou a ter ânsia de vômito."
         },
         {
           at: { en: "Coming down, 2 to 4 hours in", pt: "Descida, de 2 a 4 horas depois" },
@@ -205,7 +205,7 @@ trips("ketamine", {
         },
         body: {
           en: "There is no hand, no weight, no breathing that could be felt, and no pain. The body lies there and breathes without its owner. It cannot move, may not be able to swallow or cough up what rises in the throat, and would not wake from a burn. The eyes may stay open, jerk from side to side and water, without seeing anything.",
-          pt: "Não há mão, nem peso, nem respiração que se possa sentir, nem dor. O corpo está deitado ali e respira sem o dono. Não consegue se mexer, pode não conseguir engolir nem tossir o que sobe pela garganta e não acordaria com uma queimadura. Os olhos podem ficar abertos, dar trancos de um lado para o outro e lacrimejar, sem ver nada."
+          pt: "Não há mão, nem peso, nem respiração que se possa sentir, nem dor. O corpo está deitado ali e respira sem o dono. Não consegue se mexer, pode não conseguir engolir nem tossir o que sobe pela garganta e não acordaria com uma queimadura. Os olhos podem ficar abertos, se mexer aos solavancos de um lado para o outro e lacrimejar, sem ver nada."
         },
         mood: {
           en: "It can be the greatest calm of a life or the greatest terror, and sometimes both in one night. Reports of it are so much like those of people who came close to death that researchers have compared the two word by word.",
@@ -230,7 +230,7 @@ trips("ketamine", {
         {
           at: { en: "Coming down, 2 to 5 hours in", pt: "Descida, de 2 a 5 horas depois" },
           en: "A ceiling. Somebody who owns a hand. Two people in uniform who were not there before. The first word takes three attempts. Walking is impossible for a long time yet.",
-          pt: "Um teto. Alguém que tem uma mão. Duas pessoas de uniforme que antes não estavam ali. A primeira palavra precisa de três tentativas. Andar ainda é impossível por muito tempo."
+          pt: "Um teto. Alguém que tem uma mão. Duas pessoas de uniforme que antes não estavam ali. A primeira palavra só sai na terceira tentativa. Andar ainda é impossível por muito tempo."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },

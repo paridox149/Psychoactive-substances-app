@@ -9,7 +9,7 @@ trips("mdma", {
       parts: {
         eyes: {
           en: "Hardly anything changes in what is seen. The pupils are wide, so the coloured lights over the dancers look brighter, and a bare bulb in the kitchen is unpleasant to look at. Nothing moves that was not moving before. Faces seem kinder, but that is a feeling about them, not a change in them.",
-          pt: "Quase nada muda no que se vê. As pupilas estão dilatadas, então as luzes coloridas sobre quem dança parecem mais fortes, e uma lâmpada sem cúpula na cozinha incomoda. Nada se mexe que já não estivesse se mexendo. Os rostos parecem mais gentis, mas isso é um sentimento em relação a eles, não uma mudança neles."
+          pt: "Quase nada muda no que se vê. As pupilas estão dilatadas, então as luzes coloridas sobre quem dança parecem mais fortes, e uma lâmpada sem cúpula na cozinha incomoda. Nada se mexe além do que já estava em movimento. Os rostos parecem mais gentis, mas isso é um sentimento em relação a eles, não uma mudança neles."
         },
         sound: {
           en: "The music reaches deeper. The bass is pleasant in the chest, and a melody heard a hundred times suddenly has something to say. Standing still becomes difficult: first a foot moves, then the shoulders.",
@@ -25,7 +25,7 @@ trips("mdma", {
         },
         time: {
           en: "The head stays fairly clear. The person knows where they are and what they took, and can follow a conversation, although they talk more than usual. How late it is stops mattering.",
-          pt: "A cabeça continua bem clara. A pessoa sabe onde está e o que tomou, e consegue acompanhar uma conversa, embora fale mais do que o normal. Que horas são deixa de importar."
+          pt: "A cabeça continua bem clara. A pessoa sabe onde está e o que tomou, e consegue acompanhar uma conversa, embora fale mais do que o normal. Deixa de importar que horas são."
         }
       },
       good: [
@@ -42,7 +42,7 @@ trips("mdma", {
         {
           at: { en: "Coming down, 3 to 5 hours in", pt: "Descida, de 3 a 5 horas depois" },
           en: "The warmth goes slowly. The music becomes music again, and the lights are a little harsh.",
-          pt: "O calor vai embora devagar. A música volta a ser música, e as luzes ficam um pouco duras."
+          pt: "O calor vai embora devagar. A música volta a ser música, e as luzes ficam um pouco agressivas."
         },
         {
           at: { en: "The next days", pt: "Os dias seguintes" },
@@ -59,7 +59,7 @@ trips("mdma", {
         {
           at: { en: "Strongest part, 1.5 to 2.5 hours in", pt: "Parte mais forte, de 1h30 a 2h30 depois" },
           en: "For an hour it is lovely. People smile, the person smiles back, and a conversation with someone from the crowd feels like an old friendship. Later the person hears themselves talk, much and fast, and wonders whether the other one still wants to listen. The closeness stays, but a little restlessness has moved in with it. The jaw hurts, the shirt sticks to the back. The friend laughs about something else, and for a second the person is sure it was about them. Then they ask, and it was not.",
-          pt: "Por uma hora é lindo. As pessoas sorriem, a pessoa sorri de volta, e uma conversa com alguém da multidão parece uma amizade antiga. Mais tarde, a pessoa ouve a si mesma falando, muito e depressa, e se pergunta se o outro ainda quer ouvir. A proximidade continua, mas uma certa inquietação se instalou junto. A mandíbula dói, a camisa gruda nas costas. O amigo ri de outra coisa, e por um segundo a pessoa tem certeza de que foi dela. Então pergunta, e não foi."
+          pt: "Por uma hora é lindo. Os outros sorriem, a pessoa sorri de volta, e uma conversa com alguém da multidão parece uma amizade antiga. Mais tarde, a pessoa ouve a si mesma falando, muito e depressa, e se pergunta se o outro ainda quer ouvir. A proximidade continua, mas uma certa inquietação se instalou junto. A mandíbula dói, a camisa gruda nas costas. O amigo ri de outra coisa, e por um segundo a pessoa tem certeza de que foi dela. Então pergunta, e não foi."
         },
         {
           at: { en: "Coming down, 3 to 5 hours in", pt: "Descida, de 3 a 5 horas depois" },
@@ -103,7 +103,7 @@ trips("mdma", {
         },
         colour: {
           en: "Stronger, with more detail. In a study, people found colours more intense, and flat pictures seemed to have depth, so that a poster on the wall can look like a window. Patterns that grow or walls that breathe do not usually belong to it.",
-          pt: "Mais fortes e com mais detalhe. Em um estudo, as pessoas acharam as cores mais intensas, e imagens planas pareciam ter profundidade, de modo que um pôster na parede pode parecer uma janela. Padrões que crescem ou paredes que respiram normalmente não fazem parte."
+          pt: "Mais fortes e com mais detalhes. Em um estudo, as pessoas acharam as cores mais intensas, e imagens planas pareciam ter profundidade, de modo que um pôster na parede pode parecer uma janela. Padrões que crescem ou paredes que respiram normalmente não fazem parte."
         },
         sound: {
           en: "The person is no longer listening to the music, they are standing in it. When it builds up and breaks, the rush from the beginning can come back for a few seconds, up the spine and over the scalp. Voices are good to hear, whatever they are saying.",
@@ -119,7 +119,7 @@ trips("mdma", {
         },
         time: {
           en: "Two hours feel like one song. Thoughts are warm, quick and a bit simple, and a plan that needs more than one step gets lost. The person knows what they took. What is missing is the voice that says “that is enough for now”.",
-          pt: "Duas horas parecem uma música só. Os pensamentos são calorosos, rápidos e um pouco simples, e um plano com mais de um passo se perde. A pessoa sabe o que tomou. O que falta é a voz que diz “por agora chega”."
+          pt: "Duas horas parecem uma música só. Os pensamentos são calorosos, rápidos e um pouco simples, e um plano com mais de um passo se perde. A pessoa sabe o que tomou. O que falta é a voz que diz “por enquanto já chega”."
         }
       },
       good: [
@@ -136,7 +136,7 @@ trips("mdma", {
         {
           at: { en: "Coming down, 3 to 5 hours in", pt: "Descida, de 3 a 5 horas depois" },
           en: "It runs out like warm water from a bathtub. The crowd is a crowd again, the light is hard, and there is a sadness that it is over.",
-          pt: "Escoa como água morna de uma banheira. A multidão volta a ser multidão, a luz é dura, e fica uma tristeza porque acabou."
+          pt: "Escoa como água morna de uma banheira. A multidão volta a ser multidão, a luz incomoda, e fica uma tristeza porque acabou."
         },
         {
           at: { en: "The next days", pt: "Os dias seguintes" },
@@ -213,7 +213,7 @@ trips("mdma", {
         },
         time: {
           en: "Thoughts start and do not finish. The person walks to the kitchen and stands there, and does not know why, or looks for the friend who is next to them. Whether it is too hot, too much or time to stop is something they can no longer judge for themselves.",
-          pt: "Os pensamentos começam e não terminam. A pessoa vai até a cozinha e fica parada lá sem saber por quê, ou procura o amigo que está ao lado. Se está quente demais, se é demais ou se é hora de parar, ela já não consegue julgar sozinha."
+          pt: "Os pensamentos começam e não terminam. A pessoa vai até a cozinha e fica parada lá sem saber por quê, ou procura o amigo que está ao lado. Se está quente demais, se já passou do ponto ou se é hora de parar, ela já não consegue julgar sozinha."
         }
       },
       good: [
@@ -225,7 +225,7 @@ trips("mdma", {
         {
           at: { en: "Strongest part, 1.5 to 2.5 hours in", pt: "Parte mais forte, de 1h30 a 2h30 depois" },
           en: "For a while it is bliss with a noise in it. The person lies on the kitchen floor because the tiles are cool, and everything they touch hums. They love the friend, the tiles and the fridge, and say so in half sentences. The lamp above shakes as if somebody were kicking the building. They try to stand up and dance, and the friend says no. That is why this is the good version: someone sober keeps them in the cool room, feels their forehead and neck every few minutes, asks simple questions, waits for the answers, and would call an ambulance if they came out confused or the skin got very hot. The person does not notice how close it is. The pulse can be seen in their neck.",
-          pt: "Por um tempo é êxtase com ruído. A pessoa está deitada no chão da cozinha, porque o piso é fresco, e tudo o que ela toca vibra. Ela ama o amigo, o piso e a geladeira, e diz isso em meias frases. A lâmpada lá em cima treme como se alguém chutasse o prédio. Ela tenta se levantar para dançar, e o amigo diz não. É por isso que esta é a versão boa: alguém sóbrio a mantém no cômodo fresco, sente a testa e a nuca dela a cada poucos minutos, faz perguntas simples, espera as respostas e chamaria uma ambulância se elas saíssem confusas ou se a pele ficasse muito quente. A pessoa não percebe que está tudo por um fio. Dá para ver o pulso no pescoço."
+          pt: "Por um tempo é êxtase com ruído. A pessoa está deitada no chão da cozinha, porque o piso é fresco, e tudo o que ela toca vibra. Ela ama o amigo, o piso e a geladeira, e diz isso em meias frases. A lâmpada lá em cima treme como se alguém chutasse o prédio. Ela tenta se levantar para dançar, e o amigo diz não. É por isso que esta é a versão boa: alguém sóbrio a mantém no cômodo fresco, põe a mão na testa e na nuca dela a cada poucos minutos, faz perguntas simples, espera as respostas e chamaria uma ambulância se elas saíssem confusas ou se a pele ficasse muito quente. A pessoa não percebe que está tudo por um fio. Dá para ver o pulso no pescoço."
         },
         {
           at: { en: "Coming down, 3 to 6 hours in", pt: "Descida, de 3 a 6 horas depois" },
@@ -269,7 +269,7 @@ trips("mdma", {
         {
           at: { en: "Strongest part, 1.5 to 2.5 hours in", pt: "Parte mais forte, de 1h30 a 2h30 depois" },
           en: "First there is fear, without a picture to go with it. The crowd is a single moving thing with many faces, and all of them are shaking. The person pushes through, pulls off their jumper and cannot stop walking. The friend speaks to them and gets an answer that belongs to another question. Their skin burns to the touch, yet they say they are cold. The legs twitch, and then the knees give way. The friend does not wait to see whether it passes. They call an ambulance at once, bring the person to the coolest place there is, take off what can be taken off, put wet cloths on the skin and fan it, and go on until help arrives. Overheating is one of the main ways MDMA kills, and it can go fast.",
-          pt: "Primeiro há medo, sem nenhuma imagem junto. A multidão é uma coisa só que se mexe, com muitos rostos, e todos tremem. A pessoa abre caminho à força, arranca o casaco e não consegue parar de andar. O amigo fala com ela e recebe uma resposta que é de outra pergunta. A pele dela queima ao toque, mas ela diz que está com frio. As pernas têm espasmos, e então os joelhos cedem. O amigo não espera para ver se passa. Chama uma ambulância na hora, leva a pessoa para o lugar mais fresco que houver, tira a roupa que der para tirar, põe panos molhados na pele e abana, e continua até a ajuda chegar. O superaquecimento é uma das principais formas como o MDMA mata, e pode ser rápido."
+          pt: "Primeiro há medo, sem nenhuma imagem junto. A multidão é uma coisa só que se mexe, com muitos rostos, e todos tremem. A pessoa abre caminho à força, arranca o casaco e não consegue parar de andar. O amigo fala com ela e recebe uma resposta que é de outra pergunta. A pele dela queima ao toque, mas ela diz que está com frio. As pernas têm espasmos, e então os joelhos cedem. O amigo não espera para ver se passa. Chama uma ambulância na hora, leva a pessoa para o lugar mais fresco que houver, tira a roupa que der para tirar, põe panos molhados na pele e abana, e continua até a ajuda chegar. O superaquecimento é uma das principais causas de morte por MDMA, e pode ser rápido."
         },
         {
           at: { en: "Coming down, 3 to 6 hours in", pt: "Descida, de 3 a 6 horas depois" },
@@ -291,15 +291,15 @@ trips("mdma", {
     },
     {
       en: "At every dose: very hot skin, confusion, a collapse, a seizure, or fever with stiff or jerking muscles means calling an ambulance. If the body is very hot, cooling starts at once and not only when help arrives.",
-      pt: "Em qualquer dose: pele muito quente, confusão, colapso, convulsão, ou febre com músculos rígidos ou com espasmos significa chamar uma ambulância. Se o corpo estiver muito quente, o resfriamento começa na hora, não só quando a ajuda chega."
+      pt: "Em qualquer dose: pele muito quente, confusão, colapso, convulsão, ou febre com músculos rígidos ou com espasmos exigem uma ambulância. Se o corpo estiver muito quente, o resfriamento começa na hora, não só quando a ajuda chega."
     },
     {
       en: "Some medicines make it dangerous even at a low dose. Together with MAOI antidepressants, tramadol, the cough medicine DXM or other drugs that raise serotonin, MDMA can cause serotonin syndrome. Fever, shaking, stiff or jerking muscles and confusion mean calling an ambulance.",
-      pt: "Alguns remédios tornam tudo perigoso mesmo em dose baixa. Junto com antidepressivos IMAO, tramadol, o remédio para tosse DXM ou outras drogas que aumentam a serotonina, o MDMA pode causar síndrome serotoninérgica. Febre, tremores, músculos rígidos ou com espasmos e confusão significam chamar uma ambulância."
+      pt: "Alguns remédios tornam tudo perigoso mesmo em dose baixa. Junto com antidepressivos IMAO, tramadol, o remédio para tosse DXM ou outras drogas que aumentam a serotonina, o MDMA pode causar síndrome serotoninérgica. Febre, tremores, músculos rígidos ou com espasmos e confusão exigem uma ambulância."
     },
     {
       en: "Water can become a danger at every dose too. Drinking litres quickly dilutes the blood’s salt, and women are at higher risk. Headache, vomiting and confusion after that mean calling an ambulance and drinking no more water.",
-      pt: "A água também pode virar um perigo em qualquer dose. Beber litros depressa dilui o sal do sangue, e o risco é maior para mulheres. Dor de cabeça, vômito e confusão depois disso significam chamar uma ambulância e não beber mais água."
+      pt: "A água também pode virar um perigo em qualquer dose. Beber litros depressa dilui o sal do sangue, e o risco é maior para mulheres. Dor de cabeça, vômito e confusão depois disso exigem uma ambulância, e não se deve beber mais água."
     },
     {
       en: "A pill does not show what is in it or how strong it is, so an evening planned as low can become a high one.",

@@ -13,7 +13,7 @@ trips("amphetamine", {
         },
         nose: {
           en: "The mouth is a little drier than usual, and a sip of water is enough to fix it. Food tastes the same, but after two bites the fork is put down, without any decision to stop.",
-          pt: "A boca fica um pouco mais seca do que o normal, e um gole de água resolve. A comida tem o mesmo gosto, mas depois de duas garfadas o garfo é largado no prato, sem nenhuma decisão de parar."
+          pt: "A boca fica um pouco mais seca do que o normal, e um gole de água resolve. A comida tem o mesmo gosto, mas depois de duas garfadas a pessoa larga o garfo no prato, sem ter decidido parar."
         },
         body: {
           en: "The heart beats slightly faster, which most people do not notice. The fingertips can be cool, as after holding a cold can. The weight of a long day leaves the shoulders and the eyelids.",
@@ -59,7 +59,7 @@ trips("amphetamine", {
         },
         nose: {
           en: "The tongue sticks to the roof of the mouth, and the lips are licked over and over. Chewing bread would be like chewing cardboard. The back teeth press together, and the person notices it only when the jaw begins to ache.",
-          pt: "A língua gruda no céu da boca, e os lábios são umedecidos toda hora. Mastigar pão seria como mastigar papelão. Os dentes de trás se apertam, e a pessoa só percebe quando a mandíbula começa a doer."
+          pt: "A língua gruda no céu da boca, e a pessoa umedece os lábios toda hora. Mastigar pão seria como mastigar papelão. Os dentes de trás se apertam, e a pessoa só percebe quando a mandíbula começa a doer."
         },
         body: {
           en: "A warm push from inside, while the hands stay cold, as if they had just been in the fridge. The heart beats clearly faster. One foot keeps tapping, also when the song is over.",
@@ -83,7 +83,7 @@ trips("amphetamine", {
         {
           at: { en: "One to four hours in", pt: "De uma a quatro horas depois" },
           en: "The friend says one sentence and gets ten back. In the middle of the eleventh, the person discovers the dirty stove and scrubs it as if there were a prize for it, still talking. The friend laughs and points at the glass of water. It has been standing there since eleven. Only now does the person feel how dry the throat is.",
-          pt: "O amigo fala uma frase e recebe dez de volta. No meio da décima primeira, a pessoa descobre o fogão sujo e começa a esfregá-lo como se valesse um prêmio, sem parar de falar. O amigo ri e aponta para o copo de água. Ele está ali desde as onze. Só agora a pessoa sente como a garganta está seca."
+          pt: "O amigo fala uma frase e recebe dez de volta. No meio da décima primeira, a pessoa descobre o fogão sujo e começa a esfregá-lo como se valesse um prêmio, sem parar de falar. O amigo ri e aponta para o copo de água. O copo está ali desde as onze. Só agora a pessoa sente como a garganta está seca."
         },
         {
           at: { en: "After about seven hours", pt: "Depois de umas sete horas" },
@@ -109,7 +109,7 @@ trips("amphetamine", {
         },
         body: {
           en: "The heart bangs, and now and then it seems to stumble. Sweat runs down the back while fingers and toes are cold or numb. The person sits down and is on their feet again ten seconds later. The hands look for work: a bottle cap is screwed on and off, on and off.",
-          pt: "O coração bate com força e, de vez em quando, parece tropeçar. O suor escorre pelas costas enquanto os dedos das mãos e dos pés estão frios ou dormentes. A pessoa se senta e dez segundos depois já está em pé. As mãos procuram o que fazer: uma tampinha é rosqueada e desrosqueada, de novo e de novo."
+          pt: "O coração bate com força e, de vez em quando, parece tropeçar. O suor escorre pelas costas enquanto os dedos das mãos e dos pés estão frios ou dormentes. A pessoa se senta e dez segundos depois já está em pé. As mãos procuram o que fazer: uma tampinha é rosqueada e desrosqueada, sem parar."
         },
         mood: {
           en: "There is a high, but a tight and hard one, like a string that is wound too far. Pleasure and fear lie side by side, and as the hours pass fear takes up more of the space. Every question sounds like a test.",
@@ -117,7 +117,7 @@ trips("amphetamine", {
         },
         time: {
           en: "Thoughts overtake one another, and none is thought to the end. A small repeated job brings some quiet: sorting coins, mixing them up, sorting them again. People who do this usually know that it is pointless, and go on.",
-          pt: "Os pensamentos se ultrapassam, e nenhum chega ao fim. Uma tarefa pequena e repetida traz algum sossego: separar moedas, misturar tudo, separar de novo. Quem faz isso costuma saber que não tem sentido, e continua."
+          pt: "Os pensamentos se atropelam, e nenhum chega ao fim. Uma tarefa pequena e repetida traz algum sossego: separar moedas, misturar tudo, separar de novo. Quem faz isso costuma saber que não tem sentido, e continua."
         }
       },
       story: [
@@ -129,7 +129,7 @@ trips("amphetamine", {
         {
           at: { en: "Two to six hours in", pt: "De duas a seis horas depois" },
           en: "The friend laughs to lighten the mood. The person hears only the laugh: why now, and why did those two look at each other? The water is sniffed at and put back, because there might be something in it. At four the person has pulled a stool up to the counter and taken a radio apart. The screws lie in rows, by size. The radio is not put back together.",
-          pt: "O amigo ri para aliviar o clima. A pessoa só escuta a risada: por que agora, e por que aqueles dois se olharam? A água é cheirada e devolvida, porque pode ter alguma coisa nela. Às quatro, a pessoa puxou um banco até a bancada e desmontou um rádio. Os parafusos estão em fileiras, por tamanho. O rádio não é montado de novo."
+          pt: "O amigo ri para aliviar o clima. A pessoa só escuta a risada: por que agora, e por que aqueles dois se olharam? A pessoa cheira a água e devolve, porque pode ter alguma coisa nela. Às quatro, ela já puxou um banco até a bancada e desmontou um rádio. Os parafusos estão em fileiras, por tamanho. O rádio não é montado de novo."
         },
         {
           at: { en: "If it goes well", pt: "Se correr bem" },

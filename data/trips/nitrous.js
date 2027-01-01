@@ -111,7 +111,7 @@ trips("nitrous", {
         },
         time: {
           en: "A thought runs in a circle and comes back to its start again and again, each time with the feeling “of course, this is it”. For a few seconds everything makes sense: one sentence explains the world. Then the person returns, and the sentence is either gone or means nothing. The philosopher William James wrote such sentences down, and when he was sober they were only disjointed words.",
-          pt: "Um pensamento corre em círculo e volta ao começo muitas vezes, cada vez com a sensação de “claro, é isso”. Por alguns segundos tudo faz sentido: uma única frase explica o mundo. Então a pessoa volta, e a frase sumiu ou não quer dizer nada. O filósofo William James anotava essas frases e, quando estava sóbrio, eram só palavras desconexas."
+          pt: "Um pensamento corre em círculos e volta ao começo muitas vezes, cada vez com a sensação de “claro, é isso”. Por alguns segundos tudo faz sentido: uma única frase explica o mundo. Então a pessoa volta, e a frase sumiu ou não quer dizer nada. O filósofo William James anotava essas frases e, quando voltava a ficar sóbrio, via que eram só palavras desconexas."
         }
       },
       good: [
@@ -145,7 +145,7 @@ trips("nitrous", {
         {
           at: { en: "Strongest part, 20 seconds to 2 minutes in", pt: "Parte mais forte, de 20 segundos a 2 minutos depois" },
           en: "The friend says “glass”, and the word stays: glass, glass, glass, in time with the throbbing. Each time the person is sure that now they have understood it, and each time it begins again from the front. First that is beautiful, then it is too much, because it does not stop. They try to remember which word comes next. No word comes next. Then the word falls apart, and there is the table.",
-          pt: "O amigo diz “copo”, e a palavra fica: copo, copo, copo, no ritmo da pulsação. A cada vez a pessoa tem certeza de que agora entendeu, e a cada vez tudo recomeça do início. Primeiro é bonito, depois é demais, porque não para. Ela tenta lembrar qual palavra vem depois. Não vem nenhuma. Então a palavra se desfaz, e ali está a mesa."
+          pt: "O amigo diz “copo”, e a palavra fica: copo, copo, copo, no ritmo da pulsação. A cada vez a pessoa tem certeza de que agora entendeu, e a cada vez tudo recomeça do início. Primeiro é bonito, depois passa do ponto, porque não para. Ela tenta lembrar qual palavra vem depois. Não vem nenhuma. Então a palavra se desfaz, e ali está a mesa."
         },
         {
           at: { en: "Coming back, 2 to 5 minutes in", pt: "A volta, de 2 a 5 minutos depois" },
@@ -163,7 +163,7 @@ trips("nitrous", {
         {
           at: { en: "Strongest part, 20 seconds to 2 minutes in", pt: "Parte mais forte, de 20 segundos a 2 minutos depois" },
           en: "The throbbing gets loud, and the kitchen door slides up towards the ceiling. In truth, the person is falling. They notice nothing of it. They are in a dark place where one thought turns in a circle, and the thought says that this is how it always was and that the evening was only a dream. It is a cold, clear horror. The friend kneels next to them and says their name, and the name arrives as a beat without a meaning.",
-          pt: "A pulsação fica alta, e a porta da cozinha escorrega em direção ao teto. Na verdade, é a pessoa que está caindo. Ela não percebe nada disso. Está em um lugar escuro onde um pensamento gira em círculo, e ele diz que sempre foi assim e que a noite foi só um sonho. É um horror frio e claro. O amigo se ajoelha ao lado dela e a chama pelo nome, e o nome chega como uma batida sem sentido."
+          pt: "A pulsação fica alta, e a porta da cozinha escorrega em direção ao teto. Na verdade, é a pessoa que está caindo. Ela não percebe nada disso. Está em um lugar escuro onde um pensamento gira em círculos, e ele diz que sempre foi assim e que a noite foi só um sonho. É um horror frio e claro. O amigo se ajoelha ao lado dela e a chama pelo nome, e o nome chega como uma batida sem sentido."
         },
         {
           at: { en: "Coming back, 2 to 5 minutes in", pt: "A volta, de 2 a 5 minutos depois" },

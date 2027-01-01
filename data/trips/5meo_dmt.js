@@ -29,7 +29,7 @@ trips("5meo_dmt", {
         },
         time: {
           en: "It is fast and short: nothing, then full strength in about one minute, then a slope. Most people still know where they are and that it will end. Thoughts become few. After ten to fifteen minutes it has faded.",
-          pt: "É rápido e curto: nada, depois força total em cerca de um minuto, depois uma descida. A maioria ainda sabe onde está e que isso vai acabar. Os pensamentos ficam poucos. Depois de dez a quinze minutos, já passou."
+          pt: "É rápido e curto: nada, depois força total em cerca de um minuto, depois uma descida. A maioria ainda sabe onde está e que isso vai acabar. Restam poucos pensamentos. Depois de dez a quinze minutos, já passou."
         }
       },
       good: [
@@ -51,14 +51,14 @@ trips("5meo_dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Calm, a little headache perhaps, and the surprise that it was all over so soon. There is hardly a picture to tell about. “It was like being a bell,” says the person.",
-          pt: "Calma, talvez uma leve dor de cabeça, e a surpresa de que tudo acabou tão cedo. Quase não há imagem para contar. “Foi como ser um sino”, diz a pessoa."
+          pt: "Calma, talvez uma leve dor de cabeça, e a surpresa por tudo ter acabado tão cedo. Quase não há imagem para contar. “Foi como ser um sino”, diz a pessoa."
         }
       ],
       mixed: [
         {
           at: { en: "First half minute", pt: "Primeiro meio minuto" },
           en: "Pressure on the chest, as if somebody were sitting on it. The person thinks: too much. At the same moment it doubles.",
-          pt: "Uma pressão no peito, como se alguém estivesse sentado em cima. A pessoa pensa: é demais. No mesmo instante, a pressão dobra."
+          pt: "Uma pressão no peito, como se alguém estivesse sentado em cima. A pessoa pensa: é forte demais. No mesmo instante, a pressão dobra."
         },
         {
           at: { en: "Strongest part, 1 to 3 minutes in", pt: "Parte mais forte, de 1 a 3 minutos depois" },
@@ -119,7 +119,7 @@ trips("5meo_dmt", {
         },
         mood: {
           en: "What fills the whiteness is feeling, as strong as it gets. It can be a love or a peace that is not directed at anybody, or plain fear of death, and it can flip from one to the other between two breaths. People cry, laugh, sob loudly or call out. They do not have the feeling. For these minutes they are nothing else.",
-          pt: "O que preenche o branco é sentimento, no máximo que se pode sentir. Pode ser um amor ou uma paz que não se dirige a ninguém, ou puro medo de morrer, e pode virar de um para o outro entre duas respirações. As pessoas choram, riem, soluçam alto ou gritam. Elas não têm o sentimento. Nesses minutos, não são outra coisa."
+          pt: "O que preenche o branco é sentimento, no máximo que se pode sentir. Pode ser um amor ou uma paz que não se dirige a ninguém, ou puro medo de morrer, e pode virar de um para o outro entre duas respirações. As pessoas choram, riem, soluçam alto ou gritam. Elas não têm o sentimento: nesses minutos, são só isso."
         },
         time: {
           en: "Thinking stops. In the strongest reports there was no thought, no name, no memory and nobody who noticed it. Others keep a thin remainder of themselves, like somebody watching from the last row. It may have been a second or a thousand years. By the clock, the strongest part is over after about five minutes, and after a quarter of an hour the person is mostly back.",
@@ -135,7 +135,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Strongest part, 1 to 5 minutes in", pt: "Parte mais forte, de 1 a 5 minutos depois" },
           en: "White. No rug, no friend, no evening, and nothing is missing. There is a peace in which even the question of whether it will last does not occur. In the apartment a person lies on the rug, trembles, draws enormous breaths and calls out so loudly that the neighbour’s dog barks. It sounds like pain, and it is joy. The friend has moved the glass away, and watches that the mouth and nose stay free.",
-          pt: "Branco. Sem tapete, sem amigo, sem noite, e nada faz falta. Há uma paz em que nem surge a pergunta se ela vai durar. No apartamento, uma pessoa está deitada no tapete, treme, puxa o ar com força e grita tão alto que o cachorro do vizinho late. Parece dor, e é alegria. O amigo já afastou o copo e cuida para que a boca e o nariz fiquem livres."
+          pt: "Branco. Sem tapete, sem amigo, sem noite, e nada faz falta. Há uma paz em que nem ocorre perguntar se ela vai durar. No apartamento, uma pessoa está deitada no tapete, treme, puxa o ar com força e grita tão alto que o cachorro do vizinho late. Parece dor, e é alegria. O amigo já afastou o copo e cuida para que a boca e o nariz fiquem livres."
         },
         {
           at: { en: "Coming back, 5 to 15 minutes in", pt: "Volta, de 5 a 15 minutos depois" },
@@ -209,7 +209,7 @@ trips("5meo_dmt", {
         },
         mood: {
           en: "In the minutes at the top there is often nobody to feel anything. The feeling comes on the way back and hits all at once: boundless relief, boundless grief or naked panic, often without knowing what it is about.",
-          pt: "Nos minutos do auge muitas vezes não há ninguém para sentir algo. O sentimento vem na volta e bate de uma vez: alívio sem limite, tristeza sem limite ou pânico puro, muitas vezes sem saber por quê."
+          pt: "Nos minutos do auge muitas vezes não há ninguém ali para sentir nada. O sentimento vem na volta e bate de uma vez: alívio sem limite, tristeza sem limite ou pânico puro, muitas vezes sem saber por quê."
         },
         time: {
           en: "For many, the film is cut. One moment the pipe, the next moment the ceiling and a friend with a frightened face, and in between up to twenty minutes that do not exist. Confusion goes on for an hour or more: questions are asked twice, sentences end in the middle, and the name of the street does not come to mind.",
@@ -235,7 +235,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Some feel lighter for days and very close to other people. Most of it cannot be told, because it was not remembered. The good outcome was luck, and a friend who was sober.",
-          pt: "Alguns se sentem mais leves por dias e muito próximos dos outros. A maior parte não pode ser contada, porque não ficou na memória. O bom resultado foi sorte, e um amigo sóbrio."
+          pt: "Alguns se sentem mais leves por dias e muito próximos dos outros. A maior parte não pode ser contada, porque não ficou na memória. O bom resultado se deve à sorte e a um amigo sóbrio."
         }
       ],
       mixed: [
@@ -257,7 +257,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "Something very large took place, and it is missing. The bruise on the hand is the only proof. Two weeks later, just before falling asleep, the roar returns for a few seconds.",
-          pt: "Algo muito grande aconteceu, e está faltando. O hematoma na mão é a única prova. Duas semanas depois, pouco antes de dormir, o estrondo volta por alguns segundos."
+          pt: "Algo muito grande aconteceu, e falta na memória. O hematoma na mão é a única prova. Duas semanas depois, pouco antes de dormir, o estrondo volta por alguns segundos."
         }
       ],
       bad: [
@@ -279,7 +279,7 @@ trips("5meo_dmt", {
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "For days or weeks the fear returns in flashes, in the shower or on the bus, and sleep comes only with the light on. If this does not get less, it needs a doctor or a mental health professional, and that is no weakness.",
-          pt: "Por dias ou semanas o medo volta em lampejos, no banho ou no ônibus, e o sono só vem com a luz acesa. Se isso não diminuir, é caso para um médico ou um profissional de saúde mental, e não é fraqueza."
+          pt: "Por dias ou semanas o medo volta em lampejos, no banho ou no ônibus, e o sono só vem com a luz acesa. Se isso não diminuir, é caso de procurar um médico ou um profissional de saúde mental, e não é fraqueza."
         }
       ]
     }
@@ -299,7 +299,7 @@ trips("5meo_dmt", {
     },
     {
       en: "The echoes that come back days later, often at the edge of sleep, are common. Most people find them neutral or pleasant, but after a frightening trip they can be frightening again.",
-      pt: "Os ecos que voltam dias depois, muitas vezes na beira do sono, são comuns. A maioria os acha neutros ou agradáveis, mas depois de uma viagem assustadora eles podem assustar de novo."
+      pt: "Os ecos que voltam dias depois, muitas vezes na hora de adormecer, são comuns. A maioria os acha neutros ou agradáveis, mas depois de uma viagem assustadora eles podem assustar de novo."
     }
   ],
   sources: [
@@ -308,7 +308,7 @@ trips("5meo_dmt", {
       url: "https://doi.org/10.1038/s41598-025-22620-z",
       desc: {
         en: "32 people interviewed in detail right after it: body first, few pictures, white or black space, strong feelings. Given through the nose, so slower than vapour",
-        pt: "32 pessoas entrevistadas em detalhe logo depois: primeiro o corpo, poucas imagens, espaço branco ou preto, sentimentos fortes. Dado pelo nariz, portanto mais lento que o vapor"
+        pt: "32 pessoas entrevistadas em detalhe logo depois: primeiro o corpo, poucas imagens, espaço branco ou preto, sentimentos fortes. Administrado pelo nariz, portanto mais lento que o vapor"
       }
     },
     {
@@ -340,7 +340,7 @@ trips("5meo_dmt", {
       url: "https://doi.org/10.1007/s00213-023-06517-1",
       desc: {
         en: "Review: why movements and sounds can look like a seizure, and the sudden returns afterwards",
-        pt: "Revisão: por que os movimentos e sons podem parecer uma convulsão, e as voltas repentinas depois"
+        pt: "Revisão: por que os movimentos e sons podem parecer uma convulsão, e a volta repentina dos efeitos depois"
       }
     },
     {
@@ -348,7 +348,7 @@ trips("5meo_dmt", {
       url: "https://doi.org/10.3389/fpsyt.2022.1049643",
       desc: {
         en: "Survey of 513 people about the returns days or weeks later and how they feel",
-        pt: "Pesquisa com 513 pessoas sobre as voltas dias ou semanas depois e como são sentidas"
+        pt: "Pesquisa com 513 pessoas sobre a volta dos efeitos dias ou semanas depois e como isso é sentido"
       }
     }
   ]

@@ -13,12 +13,12 @@ trips("mescaline", {
         },
         colour: {
           en: "The only change in what is seen, and a small one. It is as if a thin film of dust had been wiped off the room. The red of the rug is a little richer, and the line between two colours is a little sharper.",
-          pt: "A única mudança no que se vê, e ela é pequena. É como se uma camada fina de poeira tivesse sido tirada da sala. O vermelho do tapete é um pouco mais cheio, e a linha entre duas cores é um pouco mais nítida."
+          pt: "É a única mudança no que se vê, e é pequena. É como se uma camada fina de poeira tivesse sido tirada da sala. O vermelho do tapete é um pouco mais cheio, e a linha entre duas cores é um pouco mais nítida."
         },
         closed: { en: "Dark, as on any other day.", pt: "Escuro, como em qualquer outro dia." },
         body: {
           en: "The body notices first. It feels light and slightly electric, like the minutes before a journey, or like strong coffee without having been tired. The hands shake finely. Held out flat, a sheet of paper trembles at its edge, and the water in the glass makes small rings. The pulse is a little faster. The pupils are wide, so the window is too bright. Hunger does not come, often for six to eight hours.",
-          pt: "O corpo percebe primeiro. Ele fica leve e um pouco elétrico, como nos minutos antes de uma viagem, ou como depois de um café forte sem ter tido sono. As mãos tremem de leve. Uma folha de papel segurada na horizontal treme na borda, e a água do copo faz pequenos anéis. O pulso está um pouco mais rápido. As pupilas estão dilatadas, então a janela fica clara demais. A fome não vem, muitas vezes por seis a oito horas."
+          pt: "O corpo percebe primeiro. Ele fica leve e um pouco elétrico, como nos minutos antes de sair de viagem, ou como depois de um café forte sem ter tido sono. As mãos tremem de leve. Uma folha de papel segurada na horizontal treme na borda, e a água do copo faz pequenos anéis. O pulso está um pouco mais rápido. As pupilas estão dilatadas, então a janela fica clara demais. A fome não vem, muitas vezes por seis a oito horas."
         },
         time: {
           en: "Thinking stays clear. Energy and mood go up, and conversation comes easily, as with a mild stimulant. Time runs as it always does. The person knows the whole time where they are and that this comes from the drug.",
@@ -34,12 +34,12 @@ trips("mescaline", {
         {
           at: { en: "Strongest part, 2 to 4 hours in", pt: "Parte mais forte, de 2 a 4 horas depois" },
           en: "It is a good day, and it is hard to say how much of that is the drug. The rug is a fine deep red. The friend tells a story and laughs, and the answer comes at once and is funny. The glass is lifted with a hand that shakes slightly, so the water shivers, and both laugh about it. Lunch stays on the plate without being missed.",
-          pt: "É um bom dia, e é difícil dizer quanto disso vem da droga. O tapete é de um vermelho bonito e profundo. O amigo conta uma história e ri, e a resposta sai na hora e tem graça. O copo é levantado com uma mão que treme um pouco, a água estremece, e os dois riem disso. O almoço fica no prato e não faz falta."
+          pt: "É um bom dia, e é difícil dizer quanto disso vem da droga. O tapete é de um vermelho bonito e profundo. O amigo conta uma história e ri, e a resposta sai na hora e tem graça. A pessoa levanta o copo com a mão um pouco trêmula, a água estremece, e os dois riem disso. O almoço fica no prato e não faz falta."
         },
         {
           at: { en: "Afterwards", pt: "Depois" },
           en: "From about the sixth hour it fades, so slowly that there is no end to notice. In the evening the person is tired but not yet sleepy.",
-          pt: "A partir da sexta hora, mais ou menos, vai passando, tão devagar que não há um fim para perceber. À noite a pessoa está cansada, mas ainda sem sono."
+          pt: "A partir da sexta hora, mais ou menos, vai passando, tão devagar que não dá para perceber o fim. À noite a pessoa está cansada, mas ainda sem sono."
         }
       ],
       mixed: [
@@ -81,7 +81,7 @@ trips("mescaline", {
       parts: {
         move: {
           en: "Slow and light, never rushed. The white wall is no longer quite firm: it shimmers and trembles, like the surface of a full bathtub when somebody walks past. In the rug the threads seem to rise and settle again, all together and without hurry, as grass does in a weak wind. Often the movement matters less than the surface itself. Every thread can be seen, and the folds of a trouser leg look like a landscape of ridges and valleys in which the eyes get lost for minutes.",
-          pt: "Lento e leve, nunca apressado. A parede branca já não parece bem firme: ela cintila e treme, como a superfície de uma banheira cheia quando alguém passa ao lado. No tapete, os fios parecem subir e baixar de novo, todos juntos e sem pressa, como a grama em um vento fraco. Muitas vezes o movimento importa menos do que a própria superfície. Dá para ver cada fio, e as dobras de uma calça parecem uma paisagem de montanhas e vales em que os olhos se perdem por minutos."
+          pt: "Lento e leve, nunca apressado. A parede branca já não parece bem firme: ela cintila e treme, como a superfície de uma banheira cheia quando alguém passa ao lado. No tapete, os fios parecem subir e descer, todos juntos e sem pressa, como a grama quando bate um vento fraco. Muitas vezes o movimento importa menos do que a própria superfície. Dá para ver cada fio, e as dobras de uma calça parecem uma paisagem de montanhas e vales em que os olhos se perdem por minutos."
         },
         colour: {
           en: "This is what mescaline is known for. Things look lit from within: the red of the rug glows like a ruby with a light behind it, and a plain glass has green and violet in its rim. Two shades that looked the same yesterday are now far apart. At the edge of a strong colour new ones spill over, like water over the rim of a basin. The lamp gives off its light in soft waves, and shadows are not grey but reddish, green or violet. After a look into the lamp, its image stays in front of the eyes for a long time.",
@@ -93,11 +93,11 @@ trips("mescaline", {
         },
         size: {
           en: "Distances become unimportant rather than wrong. The corners of the room may not look square. What lies at the edge of sight can seem too big and far too colourful, almost like a monster, until the eyes turn to it and it is a cushion. Faces can look like caricatures of themselves, with one feature drawn too strongly.",
-          pt: "As distâncias ficam mais sem importância do que erradas. Os cantos da sala podem não parecer retos. O que está no canto do olho pode parecer grande demais e colorido demais, quase um monstro, até que o olhar se vira e é uma almofada. Os rostos podem parecer caricaturas de si mesmos, com um traço forte demais."
+          pt: "As distâncias não ficam propriamente erradas, elas perdem a importância. Os cantos da sala podem não parecer retos. O que está no canto do olho pode parecer grande demais e colorido demais, quase um monstro, até que o olhar se vira e é uma almofada. Os rostos podem parecer caricaturas de si mesmos, com um traço forte demais."
         },
         closed: {
           en: "It starts with a vague play of light and shade. Later there are pictures, sharp and splendid: a wide field of golden jewels with red and green stones, which is a different field a moment later. One early account tells of a grey stone that grew into a tall, richly carved tower. Its edges were covered with large coloured gems, and the colour dripped from them like slow rain. Often they look like nothing familiar. It is like visiting a treasury that keeps rebuilding itself.",
-          pt: "Começa com um jogo vago de luz e sombra. Mais tarde vêm imagens, nítidas e suntuosas: um campo imenso de joias douradas com pedras vermelhas e verdes, que um momento depois já é outro campo. Um relato antigo conta de uma pedra cinza que cresceu até virar uma torre alta e toda esculpida. As arestas estavam cobertas de grandes pedras coloridas, e a cor pingava delas como uma chuva lenta. Muitas vezes não se parecem com nada conhecido. É como visitar uma sala de tesouros que não para de se reconstruir."
+          pt: "Começa com um jogo vago de luz e sombra. Mais tarde vêm imagens, nítidas e suntuosas: um campo imenso de joias douradas com pedras vermelhas e verdes, que um momento depois já é outro campo. Um relato antigo fala de uma pedra cinza que cresceu até virar uma torre alta e toda esculpida. As arestas estavam cobertas de grandes pedras coloridas, e a cor pingava delas como uma chuva lenta. Muitas vezes não se parecem com nada conhecido. É como visitar uma sala de tesouros que não para de se reconstruir."
         },
         sound: {
           en: "Sounds seem larger and nearer. With the eyes closed, music can take part in what is seen: a run of notes on a piano becomes waves and lines of pure colour.",
@@ -105,11 +105,11 @@ trips("mescaline", {
         },
         body: {
           en: "The first hour or two often bring nausea, sometimes vomiting. Then the body is wide awake for most of the day. The hands shake so clearly that the glass is better held with both. The jaw tightens, and the legs, neck and back are tense, as after a day of carrying boxes. The heart works noticeably harder for hours. Walking is possible, a little unsure.",
-          pt: "A primeira ou as duas primeiras horas costumam trazer enjoo, às vezes vômito. Depois o corpo fica bem acordado por quase todo o dia. As mãos tremem tanto que é melhor segurar o copo com as duas. A mandíbula se aperta, e pernas, pescoço e costas ficam tensos, como depois de um dia carregando caixas. O coração trabalha visivelmente mais por horas. Dá para andar, com um pouco de insegurança."
+          pt: "A primeira ou as duas primeiras horas costumam trazer enjoo, às vezes vômito. Depois o corpo fica bem acordado por quase todo o dia. As mãos tremem tanto que é melhor segurar o copo com as duas. A mandíbula se aperta, e pernas, pescoço e costas ficam tensos, como depois de um dia carregando caixas. O coração trabalha nitidamente mais por horas. Dá para andar, com um pouco de insegurança."
         },
         time: {
           en: "The head stays surprisingly clear. Most people can hold a conversation and know where they are while the rug glows in front of them. Feelings are large: awe, warmth towards other people, a tenderness even for small things such as a pebble or a leaf. Of time there is simply plenty. Half an hour with the folds of a blanket does not feel wasted, and the clock is of no interest.",
-          pt: "A cabeça continua surpreendentemente clara. A maioria consegue conversar e sabe onde está, enquanto o tapete brilha à sua frente. Os sentimentos são grandes: encantamento, carinho pelas outras pessoas, uma ternura até por coisas pequenas, como uma pedrinha ou uma folha. Tempo, simplesmente, há de sobra. Meia hora com as dobras de um cobertor não parece perdida, e o relógio não interessa."
+          pt: "A cabeça continua surpreendentemente clara. A maioria consegue conversar e sabe onde está, enquanto o tapete brilha à sua frente. Os sentimentos são grandes: encantamento, carinho pelas outras pessoas, uma ternura até por coisas pequenas, como uma pedrinha ou uma folha. Simplesmente há tempo de sobra. Meia hora com as dobras de um cobertor não parece perdida, e o relógio não interessa."
         }
       },
       good: [
@@ -143,7 +143,7 @@ trips("mescaline", {
         {
           at: { en: "Strongest part, 2 to 6 hours in", pt: "Parte mais forte, de 2 a 6 horas depois" },
           en: "For an hour everything glows, and it is splendid. Then it is still splendid, and the person would like a break. Looking away does not help, because the wall shimmers as well and the cushion at the edge of sight looks like a crouching animal. The thighs tremble. The friend laughs, and the face is a caricature, no longer a kind one. The person says that it looks odd, the friend stops laughing, and the face settles. A little later a fold in the blanket is a mountain range at sunset, and the unease is gone. It comes back twice more.",
-          pt: "Por uma hora tudo brilha, e é magnífico. Depois continua magnífico, e a pessoa gostaria de uma pausa. Desviar o olhar não ajuda, porque a parede também cintila, e a almofada no canto do olho parece um animal agachado. As coxas tremem. O amigo ri, e o rosto é uma caricatura, agora não mais gentil. A pessoa diz que aquilo está estranho, o amigo para de rir, e o rosto se acalma. Pouco depois, uma dobra do cobertor é uma serra ao pôr do sol, e o desconforto sumiu. Ele ainda volta mais duas vezes."
+          pt: "Por uma hora tudo brilha, e é magnífico. Depois continua magnífico, e a pessoa gostaria de uma pausa. Desviar o olhar não ajuda, porque a parede também cintila, e a almofada no canto do olho parece um animal agachado. As coxas tremem. O amigo ri, e o rosto é uma caricatura que já não é gentil. A pessoa diz que aquilo está estranho, o amigo para de rir, e o rosto se acalma. Pouco depois, uma dobra do cobertor é uma serra ao pôr do sol, e o desconforto sumiu. Ele ainda volta mais duas vezes."
         },
         {
           at: { en: "Coming down, 6 to 10 hours in", pt: "Descida, de 6 a 10 horas depois" },
@@ -183,7 +183,7 @@ trips("mescaline", {
       parts: {
         move: {
           en: "There is hardly a place left that keeps still. Objects change shape while they are looked at: the table leg bends, the lamp grows a neck, the cushion swells. It happens slowly enough to be watched, and that can make it more convincing than a quick flicker.",
-          pt: "Quase não sobra um lugar que fique parado. Os objetos mudam de forma enquanto são olhados: o pé da mesa se curva, o abajur ganha um pescoço, a almofada incha. Acontece devagar o bastante para ser acompanhado, e isso pode deixar tudo mais convincente do que um tremular rápido."
+          pt: "Quase não sobra um lugar que fique parado. Os objetos mudam de forma enquanto a pessoa olha para eles: o pé da mesa se curva, o abajur ganha um pescoço, a almofada incha. Acontece devagar o bastante para ser acompanhado, e isso pode deixar tudo mais convincente do que um tremular rápido."
         },
         colour: {
           en: "Glaring and heavy. Everything seems to burn with its own light, as if the room were a shop full of coloured glass with the sun behind it. At this strength it is no longer a choice whether to look.",
@@ -191,11 +191,11 @@ trips("mescaline", {
         },
         pattern: {
           en: "A dense, coloured lattice lies over everything, wall, floor and faces alike, like a stained-glass window through which the room can only be guessed.",
-          pt: "Uma treliça densa e colorida cobre tudo, parede, chão e rostos, como um vitral através do qual a sala só pode ser adivinhada."
+          pt: "Uma treliça densa e colorida cobre tudo, parede, chão e rostos, como um vitral através do qual só dá para adivinhar a sala."
         },
         size: {
           en: "The room has no reliable measure any more. The friend may sit at the other end of a hall, and the person’s own feet may lie far away. Limbs can look scaly or oddly coloured when they are not looked at directly.",
-          pt: "A sala já não tem medida confiável. O amigo pode estar sentado no outro extremo de um salão, e os próprios pés podem estar muito longe. Braços e pernas podem parecer escamosos ou de uma cor estranha quando não são olhados diretamente."
+          pt: "A sala já não tem medida confiável. O amigo pode estar sentado no outro extremo de um salão, e os próprios pés podem estar muito longe. Braços e pernas podem parecer escamosos ou de uma cor estranha quando não se olha direto para eles."
         },
         closed: {
           en: "No quieter than with the eyes open. Halls, towers, carpets of jewels and lacework made of light build themselves up in full sharpness, one behind the other. Opening the eyes does not switch them off. It only changes the background.",
@@ -207,7 +207,7 @@ trips("mescaline", {
         },
         body: {
           en: "Vomiting is common: in one study, almost half the people vomited at a very high strength. The heart pounds for hours. Shaking, cramped muscles and cold sweat come and go, and the body can feel like a heavy thing that belongs to somebody else. Hot skin together with confusion is a different matter: that is overheating and an emergency.",
-          pt: "É comum vomitar: em um estudo, quase metade das pessoas vomitou com uma força muito alta. O coração bate forte por horas. Tremores, músculos contraídos e suor frio vão e voltam, e o corpo pode parecer uma coisa pesada que pertence a outra pessoa. Pele quente junto com confusão é outro caso: isso é superaquecimento e uma emergência."
+          pt: "É comum vomitar: em um estudo, quase metade das pessoas vomitou com uma dose muito alta. O coração bate forte por horas. Tremores, músculos contraídos e suor frio vão e voltam, e o corpo pode parecer uma coisa pesada que pertence a outra pessoa. Pele quente junto com confusão é outro caso: isso é superaquecimento e uma emergência."
         },
         time: {
           en: "Here the famous clearness gives way to fog. Thoughts break off, and a moment can repeat itself or stand still. Feelings swing from awe to terror. “I” can become a loose word. What weighs most is the length: twelve to fourteen hours or more, and no way to shorten it.",
@@ -223,7 +223,7 @@ trips("mescaline", {
         {
           at: { en: "Strongest part, 2 to 7 hours in", pt: "Parte mais forte, de 2 a 7 horas depois" },
           en: "The coloured lattice closes over the room, and the person stops trying to find the wall behind it. Towers build themselves and sink. The friend’s laugh arrives as a shower of gold. For a long time there is nobody there who would say “I”, only looking, and it feels holy. Then somebody shivers, and it is this body, damp and cold. The glass shines on the table like a lantern, and it would not occur to anyone to drink from it, so the friend holds it to their lips. The person could not find the door, could not judge the stairs and could not say what day it is.",
-          pt: "A treliça colorida se fecha sobre a sala, e a pessoa para de procurar a parede por trás. Torres se erguem e afundam. A risada do amigo chega como uma chuva de ouro. Por muito tempo não há ninguém ali que diria “eu”, só o olhar, e isso parece sagrado. Então alguém sente um calafrio, e é este corpo, úmido e frio. O copo brilha na mesa como uma lanterna, e ninguém teria a ideia de beber dele, por isso o amigo o leva até a boca da pessoa. Ela não conseguiria achar a porta, avaliar a escada nem dizer que dia é."
+          pt: "A treliça colorida se fecha sobre a sala, e a pessoa para de procurar a parede por trás. Torres se erguem e afundam. A risada do amigo chega como uma chuva de ouro. Por muito tempo não há ninguém ali que diga “eu”, só o olhar, e isso parece sagrado. Então alguém sente um calafrio, e é este corpo, úmido e frio. O copo brilha na mesa como uma lanterna, e ninguém teria a ideia de beber dele, por isso o amigo o leva até a boca da pessoa. Ela não conseguiria achar a porta, avaliar a escada nem dizer que dia é."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },
@@ -267,7 +267,7 @@ trips("mescaline", {
         {
           at: { en: "Strongest part, 2 to 7 hours in", pt: "Parte mais forte, de 2 a 7 horas depois" },
           en: "Everything burns with colour, with the eyes open or closed. The lamp has a neck and turns. The friend’s face is a painted mask with a mouth that moves too late. The same minute happens again and again, and the person is certain that it will never be anything else. They shake, talk without sense and want to get out. The friend keeps the door and the stairs out of reach, turns the lamp down, says the same short sentences and feels their forehead. At first it is cold and wet. Later the skin is hot, and the answers no longer fit any question. Heat together with confusion means that the body is overheating, so the friend calls an ambulance and cools them down until help comes.",
-          pt: "Tudo arde em cores, com os olhos abertos ou fechados. O abajur tem um pescoço e se vira. O rosto do amigo é uma máscara pintada com uma boca que se mexe tarde demais. O mesmo minuto acontece de novo e de novo, e a pessoa tem certeza de que nunca mais será outra coisa. Ela treme, fala sem sentido e quer sair. O amigo a mantém longe da porta e da escada, abaixa a luz, repete as mesmas frases curtas e põe a mão na testa dela. No começo está fria e molhada. Mais tarde a pele está quente, e as respostas já não combinam com pergunta nenhuma. Calor junto com confusão significa que o corpo está superaquecendo, então o amigo chama uma ambulância e resfria a pessoa até o socorro chegar."
+          pt: "Tudo arde em cores, com os olhos abertos ou fechados. O abajur tem um pescoço e se vira. O rosto do amigo é uma máscara pintada com uma boca que se mexe tarde demais. O mesmo minuto se repete sem parar, e a pessoa tem certeza de que nunca mais vai ser diferente. Ela treme, fala sem sentido e quer sair. O amigo a mantém longe da porta e da escada, abaixa a luz, repete as mesmas frases curtas e põe a mão na testa dela. No começo está fria e molhada. Mais tarde a pele está quente, e as respostas já não combinam com pergunta nenhuma. Calor junto com confusão significa que o corpo está superaquecendo, então o amigo chama uma ambulância e resfria a pessoa até o socorro chegar."
         },
         {
           at: { en: "Coming down, 7 to 14 hours in", pt: "Descida, de 7 a 14 horas depois" },
@@ -285,11 +285,11 @@ trips("mescaline", {
   notes: [
     {
       en: "Nobody can choose the version. In a study with people who were prepared and never left alone, clear fear and bad effects appeared only at the highest strength. At home the person, the place and the powder are less well known.",
-      pt: "Ninguém pode escolher a versão. Em um estudo com pessoas preparadas e nunca deixadas sozinhas, medo claro e efeitos ruins só apareceram na força mais alta. Em casa, a pessoa, o lugar e o pó são menos conhecidos."
+      pt: "Ninguém pode escolher a versão. Em um estudo com pessoas preparadas e nunca deixadas sozinhas, medo evidente e efeitos ruins só apareceram na dose mais alta. Em casa, a pessoa, o lugar e o pó são menos conhecidos."
     },
     {
       en: "At the low dose, several measures in that study did not differ from an empty capsule, and some people could not tell the two apart. Whoever expects a trip there and takes more will get it hours later, all at once.",
-      pt: "Na dose baixa, várias medidas desse estudo não foram diferentes de uma cápsula sem nada, e algumas pessoas não souberam distinguir as duas. Quem espera uma viagem nesse ponto e toma mais vai recebê-la horas depois, de uma vez só."
+      pt: "Na dose baixa, várias medidas desse estudo não foram diferentes das de uma cápsula sem nada, e algumas pessoas não souberam distinguir as duas. Quem espera uma viagem nesse ponto e toma mais vai recebê-la horas depois, de uma vez só."
     },
     {
       en: "Call an ambulance for hot skin with confusion, chest pain, fainting, a seizure or a person who stops responding. This is true for every dose.",
@@ -302,7 +302,7 @@ trips("mescaline", {
       url: "https://doi.org/10.1038/s41398-024-03116-2",
       desc: {
         en: "Sixteen volunteers, four strengths and an inactive capsule: how strong it was, how long it lasted, how many vomited",
-        pt: "Dezesseis voluntários, quatro forças e uma cápsula inativa: a intensidade, a duração e quantos vomitaram"
+        pt: "Dezesseis voluntários, quatro doses e uma cápsula inativa: a intensidade, a duração e quantos vomitaram"
       }
     },
     {
