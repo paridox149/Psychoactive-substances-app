@@ -267,7 +267,7 @@ trips("thc", {
       url: "https://doi.org/10.1016/j.drugalcdep.2020.107969",
       desc: {
         en: "Seventeen people ate cannabis in brownies: nothing for 30 to 60 minutes, strongest after 1.5 to 3 hours, slower thinking and memory",
-        pt: "Dezessete pessoas comeram maconha em brownies: nada por 30 a 60 minutos, efeito mais forte depois de 1,5 a 3 horas, pensamento e memória mais lentos"
+        pt: "Dezessete pessoas comeram maconha em brownies: nada por 30 a 60 minutos, efeito mais forte depois de 1h30 a 3 horas, pensamento e memória mais lentos"
       }
     },
     {

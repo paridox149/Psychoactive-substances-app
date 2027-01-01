@@ -39,7 +39,7 @@ trips("ayahuasca", {
           pt: "Espera, com o gosto amargo na boca. A pessoa se pergunta se vai acontecer alguma coisa. Então a barriga esquenta, e os braços ficam pesados, como depois de nadar muito."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The nausea rises, the bucket is used once, and then the stomach is quiet. What follows is soft: threads of light behind the eyelids, a warm blanket, the friend’s voice. The person thinks of their grandmother and cries a little, without being sad. “All good?” asks the friend. “Yes. I just had to think of her hands.”",
           pt: "O enjoo sobe, o balde é usado uma vez, e depois o estômago sossega. O que vem em seguida é suave: fios de luz atrás das pálpebras, um cobertor quente, a voz do amigo. A pessoa pensa na avó e chora um pouco, sem estar triste. “Tudo bem?”, pergunta o amigo. “Tudo. É que me lembrei das mãos dela.”"
         },
@@ -61,7 +61,7 @@ trips("ayahuasca", {
           pt: "Mãos frias, queixo tremendo, um estômago que conversa. A pessoa se levanta, se senta, se levanta de novo."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "For an hour the nausea is the whole evening. It climbs up, stops just below the throat and sinks again. In between there are moments in which it is quiet, the patterns turn, and something like sadness comes up that has been waiting for a long time. Then the belly calls again. The friend holds the bucket and makes a silly joke, and laughing hurts.",
           pt: "Por uma hora o enjoo é a noite inteira. Ele sobe, trava logo abaixo da garganta e desce de novo. No meio há momentos em que tudo se acalma, os padrões giram, e aparece algo como uma tristeza que esperava fazia tempo. Depois a barriga chama outra vez. O amigo segura o balde e faz uma piada boba, e rir dói."
         },
@@ -83,7 +83,7 @@ trips("ayahuasca", {
           pt: "O gosto não vai embora, e a ideia de que isso foi um erro também não. O coração bate na garganta."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "Vomiting, and then more vomiting when there is nothing left to bring up. Diarrhoea follows right behind it. The bathroom tiles are cold, the shirt is wet, and the knees tremble. A memory comes up that the person did not want, an argument, a last phone call, and it stays. The friend brings water, sits down in the doorway and waits.",
           pt: "Vômito, e depois mais vômito quando já não há nada para pôr para fora. A diarreia vem logo em seguida. Os azulejos do banheiro estão frios, a camisa está molhada, e os joelhos tremem. Aparece uma lembrança que a pessoa não queria, uma briga, um último telefonema, e ela fica. O amigo traz água, se senta na porta e espera."
         },
@@ -137,7 +137,7 @@ trips("ayahuasca", {
           pt: "Tremedeira debaixo do cobertor. Em volta do abajur há um anel de cor. A pessoa puxa o ar pelo nariz e conta, porque o medo é real: muitos pensam nessa hora que vão enlouquecer ou morrer."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The bucket, twice, loud and without shame. Then quiet, and behind the eyelids a green thread that becomes a snake. It looks at the person for a long time and is not angry. It slides through the kitchen of the childhood home. There stands the father, younger than the person is today, tired, with a letter in his hand. The person had always thought that he was angry. Now they see that he was afraid. They cry for a quarter of an hour, and it feels like setting down a heavy bag. The friend puts a hand on their back.",
           pt: "O balde, duas vezes, sem vergonha do barulho. Depois silêncio, e atrás das pálpebras um fio verde que vira uma cobra. Ela olha para a pessoa por muito tempo e não está brava. Desliza pela cozinha da casa da infância. Lá está o pai, mais novo do que a pessoa é hoje, cansado, com uma carta na mão. A pessoa sempre achou que ele estava bravo. Agora vê que ele estava com medo. Ela chora por quinze minutos, e é como largar uma mala pesada. O amigo põe a mão nas costas dela."
         },
@@ -159,7 +159,7 @@ trips("ayahuasca", {
           pt: "Começa com calafrios e pele arrepiada. Depois o estômago dá um nó, e os pensamentos começam a correr."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "One wave brings a forest full of eyes, and the next one brings nothing but sickness. In the third there is a red figure that comes closer step by step. The person wants to get up, and the friend supports them to the bathroom, because the floor is moving. After vomiting, the red figure is gone, and in its place is the face of a friend who died. It is terrible and a gift. This goes on for two hours, and nobody can say when the next wave will come.",
           pt: "Uma onda traz uma mata cheia de olhos, e a seguinte não traz nada além de enjoo. Na terceira há uma figura vermelha que se aproxima passo a passo. A pessoa quer se levantar, e o amigo a apoia até o banheiro, porque o chão se mexe. Depois do vômito, a figura vermelha sumiu, e no lugar dela está o rosto de um amigo que morreu. É terrível e é um presente. Isso continua por duas horas, e ninguém sabe dizer quando virá a próxima onda."
         },
@@ -181,7 +181,7 @@ trips("ayahuasca", {
           pt: "A coisa que se arrasta pelo corpo parece uma invasora. A pessoa se agarra ao balde e diz baixinho: “Tira isso de mim.”"
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The vomiting brings no relief. Behind the eyelids, small circles turn inside a larger one that is about to burst. With open eyes it is no better, because everything in the room flows towards the person, as if it were being pushed down their throat. Then the certainty arrives: I am going mad, and it will stay like this. They see everything they ever did wrong, over and over. The friend does not argue. Only the name, the day, the hand, and that it will pass.",
           pt: "O vômito não traz alívio. Atrás das pálpebras, pequenos círculos giram dentro de um maior que está prestes a estourar. De olhos abertos não melhora, porque tudo na sala corre na direção da pessoa, como se fosse empurrado pela garganta dela. Então vem a certeza: estou enlouquecendo, e vai ficar assim. Ela vê tudo o que já fez de errado, de novo e de novo. O amigo não discute. Só o nome, o dia, a mão, e que vai passar."
         },
@@ -231,12 +231,12 @@ trips("ayahuasca", {
           pt: "Chega cedo e com força. Os dentes batem tão alto que o amigo ouve. O primeiro vômito vem antes da primeira imagem."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1,5 a 3,5 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "The person believes that they are dying, and after a long fight they stop fighting. What follows is described as the largest thing that can happen: a light that is made of affection, and the certainty of belonging to everything. In the apartment somebody lies on their side on a wet towel, weeping, and cannot say their name. The friend wipes the face, changes the bucket, checks the breathing, and does not go to sleep. Without that person in the room, this would be dangerous.",
           pt: "A pessoa acredita que está morrendo e, depois de uma longa luta, para de lutar. O que vem em seguida é descrito como a maior coisa que pode acontecer: uma luz feita de afeto, e a certeza de pertencer a tudo. No apartamento, alguém está deitado de lado em uma toalha molhada, chorando, sem conseguir dizer o próprio nome. O amigo limpa o rosto, troca o balde, confere a respiração e não dorme. Sem essa pessoa na sala, seria perigoso."
         },
         {
-          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3,5 a 6 horas depois" },
+          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "The person recognizes their own hand, then the lamp, then the friend. Walking is still not possible without support.",
           pt: "A pessoa reconhece a própria mão, depois o abajur, depois o amigo. Andar sem apoio ainda não dá."
         },
@@ -253,12 +253,12 @@ trips("ayahuasca", {
           pt: "As cobras chegam antes de a pessoa se deitar. São grossas como troncos de árvore e feitas de cor."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1,5 a 3,5 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "In one wave the person is torn apart, in the next one put together again by many hands. They beg for it to stop, and ten minutes later they thank somebody who is not there. They see their mother as a girl. They see their own corpse. The friend hears only moaning, retching and now and then a clear sentence that fits nothing. Twice the person tries to stand up, and twice they are caught.",
           pt: "Em uma onda a pessoa é despedaçada, na seguinte é montada de novo por muitas mãos. Implora para que pare, e dez minutos depois agradece a alguém que não está ali. Vê a mãe quando menina. Vê o próprio cadáver. O amigo ouve apenas gemidos, ânsias e de vez em quando uma frase clara que não combina com nada. Duas vezes a pessoa tenta se levantar, e duas vezes é segurada."
         },
         {
-          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3,5 a 6 horas depois" },
+          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "Long silence. Then the first question: “Did I hurt anyone?” No.",
           pt: "Um longo silêncio. Depois a primeira pergunta: “Eu machuquei alguém?” Não."
         },
@@ -275,12 +275,12 @@ trips("ayahuasca", {
           pt: "Cólicas, frio, coração disparado. “É demais”, e mal começou."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1,5 a 3,5 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "There is no apartment. There is a dark place in which the person is being punished, and every wave begins the punishment again. They do not know that they drank something. They scream at the friend, because the friend has the wrong face, and crawl towards the door. The friend blocks the stairs, moves the lamp away and keeps the person on their side while they vomit. Then the friend notices that something else is going on: the skin is burning hot, the legs jerk and are stiff, the heart races. That is no longer the trip. It can be serotonin syndrome, which occurs when ayahuasca meets certain medicines, and the friend calls an ambulance at once.",
           pt: "Não há apartamento. Há um lugar escuro em que a pessoa está sendo castigada, e cada onda recomeça o castigo. Ela não sabe que bebeu alguma coisa. Grita com o amigo, porque o amigo está com o rosto errado, e se arrasta até a porta. O amigo bloqueia a escada, tira o abajur de perto e mantém a pessoa de lado enquanto ela vomita. Então percebe que está acontecendo outra coisa: a pele está ardendo de quente, as pernas dão trancos e estão rígidas, o coração dispara. Isso não é mais a viagem. Pode ser síndrome serotoninérgica, que acontece quando a ayahuasca encontra certos remédios, e o amigo chama uma ambulância na hora."
         },
         {
-          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3,5 a 6 horas depois" },
+          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "A hospital light, a needle in the arm, a voice that says the date. The snakes are still crawling along the edges of the ceiling.",
           pt: "Uma luz de hospital, uma agulha no braço, uma voz que diz a data. As cobras ainda se arrastam pelas bordas do teto."
         },

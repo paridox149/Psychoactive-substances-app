@@ -35,7 +35,7 @@ trips("jurema", {
           pt: "A boca está seca e áspera. A barriga reclama. O amigo pergunta que gosto tem, e a careta já responde."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The sick feeling has settled. Warmth lies over the shoulders, and the light is the colour of honey. With the eyes closed, ripples run over dark water. The person thinks of a river from a holiday long ago and of who was there. The friend laughs at something, and the laugh is good to have in the room. Nothing big happens, and nothing is missing.",
           pt: "O enjoo se acalmou. Um calor cobre os ombros, e a luz tem cor de mel. De olhos fechados, ondinhas correm sobre uma água escura. A pessoa pensa em um rio de umas férias antigas e em quem estava lá. O amigo ri de alguma coisa, e é bom ter essa risada na sala. Não acontece nada de grande, e não falta nada."
         },
@@ -57,7 +57,7 @@ trips("jurema", {
           pt: "O estômago se fecha como um punho. O balde sai do canto e vem para o colo."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "Warm and ill at the same time, like a day in bed with a fever as a child. The patterns are pretty but shy, and every wave of nausea wipes them away. The person becomes sad over something that happened ten years ago, is surprised by it, and then it passes. They vomit once, late, and are glad about it.",
           pt: "Calor e mal-estar ao mesmo tempo, como um dia de febre na cama na infância. Os padrões são bonitos, mas tímidos, e cada onda de enjoo os apaga. A pessoa fica triste por algo que aconteceu há dez anos, se surpreende com isso, e depois passa. Vomita uma vez, mais tarde, e fica contente por isso."
         },
@@ -79,7 +79,7 @@ trips("jurema", {
           pt: "O corpo quer pôr aquilo para fora. Não sai nada, só saliva e cólicas."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The retching goes on for an hour. Between the cramps, the person shivers on the bathroom floor, and the thoughts go round in a circle: why did I do this, what if it gets stronger. It does not get much stronger, but the fear of it is enough. Old guilt turns up and sits down next to them. The friend wraps a towel around their shoulders.",
           pt: "As ânsias duram uma hora. Entre as cólicas, a pessoa treme no chão do banheiro, e os pensamentos andam em círculo: por que fiz isso, e se ficar mais forte? Não fica muito mais forte, mas o medo disso já basta. Uma culpa antiga aparece e se senta ao lado. O amigo põe uma toalha sobre os ombros dela."
         },
@@ -125,7 +125,7 @@ trips("jurema", {
           pt: "A boca áspera, os dedos frios, o balde. “Está começando”, diz a pessoa, e um minuto depois: “Não. Agora está começando.”"
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The stomach empties itself, and behind it everything opens. Leaves, thousands of them, each with a fine bright edge, and a path between them. Somebody walks ahead. The person cannot see the face, but knows the walk: it is the grandfather, who died long ago. He does not turn round. He only walks slowly enough to be followed. For a while there is fear of losing him, then no fear at all. In the apartment tears fall on the rug, and the friend pushes the glass of water closer without a word.",
           pt: "O estômago se esvazia, e por trás dele tudo se abre. Folhas, milhares delas, cada uma com uma borda fina e clara, e um caminho no meio. Alguém vai na frente. A pessoa não consegue ver o rosto, mas conhece o jeito de andar: é o avô, que morreu há muito tempo. Ele não se vira. Só anda devagar o bastante para ser seguido. Por um tempo há medo de perdê-lo, depois não há medo nenhum. No apartamento, lágrimas caem no tapete, e o amigo empurra o copo de água para mais perto, sem dizer nada."
         },
@@ -147,7 +147,7 @@ trips("jurema", {
           pt: "Tremor, e nenhum cobertor esquenta o bastante. As primeiras cores vêm junto com a primeira ânsia."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "A wave of beauty, a wave of sickness, a wave of fear, and nobody has shuffled them. A garden with leaves of glass turns into a throat. Then the stomach turns as well, and it is a relief to be only sick for a moment. Somebody seems to stand behind the curtain. The friend walks over, moves the curtain and shows that there is a window. “I know,” says the person, and keeps an eye on the curtain.",
           pt: "Uma onda de beleza, uma onda de enjoo, uma onda de medo, sem ninguém para pôr ordem. Um jardim de folhas de vidro vira uma garganta. Depois o estômago também vira, e é um alívio estar apenas enjoado por um momento. Parece haver alguém atrás da cortina. O amigo vai até lá, mexe na cortina e mostra que ali há uma janela. “Eu sei”, diz a pessoa, e não tira os olhos da cortina."
         },
@@ -169,7 +169,7 @@ trips("jurema", {
           pt: "Suor frio, barriga dura, um coração que bate nos ouvidos. A pessoa quer ir para casa e lembra que isso significa descer escadas."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1,5 a 3 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3 hours in", pt: "Parte mais forte, de 1h30 a 3 horas depois" },
           en: "The faces behind the eyelids look back, and they are not pleased. With the eyes open they are still there, flat, in the pattern of the rug. Each time the person thinks it is getting better, the next wave lifts them up again. They cry, apologize to somebody who is not there, and ask the friend every few minutes if they have gone mad. The friend switches on more light, sits down on the worst part of the rug, and answers every time as if it were the first.",
           pt: "Os rostos atrás das pálpebras olham de volta, e não estão contentes. De olhos abertos continuam ali, achatados, no desenho do tapete. Toda vez que a pessoa acha que está melhorando, a próxima onda a levanta de novo. Ela chora, pede desculpas a alguém que não está ali e pergunta ao amigo de poucos em poucos minutos se ficou louca. O amigo acende mais luz, se senta na pior parte do tapete e responde todas as vezes como se fosse a primeira."
         },
@@ -215,12 +215,12 @@ trips("jurema", {
           pt: "Rápido demais, frio demais. O balde é usado antes de o amigo se sentar."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1,5 a 3,5 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "A night with a sky of moving signs, and on the ground a fire with many people around it, who make room. The person sits down among them and stops being somebody in particular. There is an old woman who looks at them as one looks at a newborn child. All guilt is known, and none of it counts. In the apartment a soaked and shivering body lies on its side, mumbles and weeps, and could not save itself from anything. The friend keeps the mouth clean and the blanket dry, hour after hour.",
           pt: "Uma noite com um céu de sinais em movimento, e no chão uma fogueira com muita gente em volta, que abre espaço. A pessoa se senta no meio deles e deixa de ser alguém em especial. Há uma velha que olha para ela como se olha para um recém-nascido. Toda culpa é conhecida, e nenhuma conta. No apartamento, um corpo encharcado e trêmulo está deitado de lado, murmura e chora, e não conseguiria se salvar de nada. O amigo mantém a boca limpa e o cobertor seco, hora após hora."
         },
         {
-          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3,5 a 6 horas depois" },
+          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "The fire becomes the lamp. The first word is “thirsty”.",
           pt: "A fogueira vira o abajur. A primeira palavra é “sede”."
         },
@@ -237,12 +237,12 @@ trips("jurema", {
           pt: "O tapete se abre como um poço, e a pessoa se agarra ao balde para não cair dentro."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1,5 a 3,5 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "They are buried, and it is dark and peaceful. They are dug up again, and it is bright and horrible. Roots grow through the chest. Somebody who died long ago holds their hand, and then it is the friend’s hand, and then it is a root again. They want to say that they need help and hear a growl. The friend understands it anyway and turns them onto the other side.",
           pt: "A pessoa é enterrada, e é escuro e tranquilo. É desenterrada, e é claro e horrível. Raízes crescem pelo peito. Alguém que morreu há muito tempo segura a mão dela, e depois é a mão do amigo, e depois é uma raiz de novo. Ela quer dizer que precisa de ajuda e ouve um rosnado. O amigo entende mesmo assim e a vira para o outro lado."
         },
         {
-          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3,5 a 6 horas depois" },
+          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "For an hour the room comes and goes. When it stays, the person checks it with their hand.",
           pt: "Por uma hora a sala vai e volta. Quando ela fica, a pessoa a confere com a mão."
         },
@@ -259,12 +259,12 @@ trips("jurema", {
           pt: "As cólicas dobram o corpo em dois. A parede já se mexe, e ninguém tocou no abajur, mas ficou escuro."
         },
         {
-          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1,5 a 3,5 horas depois" },
+          at: { en: "Strongest part, 1.5 to 3.5 hours in", pt: "Parte mais forte, de 1h30 a 3h30 depois" },
           en: "Whatever is there wants something, and the person does not understand what. They have no name for themselves any more, only for the fear. They strike out, crawl under the table and scream when they are touched. The friend takes the glass and the lamp away, stays at a distance of one arm and keeps speaking. Later the person holds their head and says one clear sentence: it is going to burst. A sudden, pounding headache like that can mean that the blood pressure has shot up, because a plant that makes jurema work by mouth does not go together with some foods and many medicines. The friend calls an ambulance.",
           pt: "O que quer que esteja ali quer alguma coisa, e a pessoa não entende o quê. Ela não tem mais nome para si, só para o medo. Bate, se arrasta para debaixo da mesa e grita quando alguém a toca. O amigo tira o copo e o abajur dali, fica a um braço de distância e continua falando. Mais tarde, a pessoa segura a cabeça e diz uma frase clara: vai estourar. Uma dor de cabeça assim, repentina e latejante, pode significar que a pressão disparou, porque uma planta que faz a jurema agir pela boca não combina com alguns alimentos e com muitos remédios. O amigo chama uma ambulância."
         },
         {
-          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3,5 a 6 horas depois" },
+          at: { en: "Fading, 3.5 to 6 hours in", pt: "Passando, de 3h30 a 6 horas depois" },
           en: "White light, a cuff on the arm that tightens, a number that somebody reads out. The corridor still has roots.",
           pt: "Luz branca, uma braçadeira que aperta o braço, um número que alguém lê em voz alta. O corredor ainda tem raízes."
         },
