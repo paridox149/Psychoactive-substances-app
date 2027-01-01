@@ -66,10 +66,9 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
   (`--tap` in `css/base.css`; `tools/lint.mjs` tests it). Left small on purpose: the signs between the names in the web of a mix, which would
   cover each other (the list below it has the same pairs), and links inside the lists of sources.
 
-- [ ] 19. **What the trip would look like (L).** A small button under the effects of a dose opens a detailed description of the experience: what
-  moves and how, colours, patterns, sound, body, time; a good, a mixed and a bad version, or one for stimulants and depressants. Built, with
-  the texts of psilocybin and cocaine. The other 48 follow once the owner has approved these two. How they are written:
-  [notes/trips.md](notes/trips.md).
+- [x] 19. **What the trip would look like (L).** A small button under the effects of a dose opens a detailed description of the experience: what
+  moves and how, colours, patterns, sound, body, time; a good, a mixed and a bad version, or one for stimulants and depressants. Done for all
+  50 substances on 1 January 2027, waits for the combined release. How they are written: [notes/trips.md](notes/trips.md).
 
 ### Under the hood
 
@@ -80,7 +79,7 @@ Not wanted, decided by the owner on 25 December 2026 after seeing them: 1. subst
 ## Order
 
 1. Done: the living backgrounds (2), smarter search (9), use without internet (10), picture comparison (16), the two phone fixes (17, 18), plain
-   words (14), the short view (12), my medicines (8).
+   words (14), the short view (12), my medicines (8), what the trip would look like (19).
 2. 6, 7, 11, 13, 15.
 
 The order may change with what the owner says.

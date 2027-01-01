@@ -2,6 +2,7 @@
 Davy
 Humphry
 Paraíba
+Quincey
 adderall
 aergic
 alikes
@@ -58,6 +59,7 @@ dimethoxyphenethylamine
 dimethyltryptamine
 dimetiltriptamina
 dimetoxifenetilamina
+dirty
 dissociatives
 divinorum
 dock
@@ -120,6 +122,7 @@ hole
 hostilis
 houston
 hppd
+hydromorphone
 hyponatraemia
 hyponatremia
 iboga
@@ -249,6 +252,7 @@ sapo
 scaline
 scalines
 sceletium
+screw
 sedesdem
 semisynthetic
 serotonergics
@@ -266,6 +270,7 @@ snri
 speciosa
 speed
 spice
+sprite
 stilnox
 stramonium
 strassman
